@@ -20,9 +20,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
     }
   };
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="space-y-5">
       {/* Hero Card */}
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-7 text-center">
         <img
           src="./logo.png"
           alt="LamasCanyon"
@@ -34,7 +34,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               LamasCanyon
             </h1>
             <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-300">
-              v1.2.0
+              v1.2.1
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
@@ -86,7 +86,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
       </div>
 
       {/* Developer / Publisher Card */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-100">
           <Sparkles className="h-4 w-4 text-amber-400" />
           Geliştirici &amp; Yayımcı Hakkında
