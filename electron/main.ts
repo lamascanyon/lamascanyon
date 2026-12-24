@@ -304,24 +304,40 @@ function registerIpcHandlers(): void {
   });
 }
 
-app.whenReady().then(async () => {
-  binaryManager.scanAll();
-  registerIpcHandlers();
-  createWindow();
-  createTray();
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
 
-  if (configManager.get().autoStartServices) {
-    await serviceManager.startAll();
-  }
-
-  // Silent startup update check
-  setTimeout(async () => {
-    const info = await updateManager.checkForUpdates(true);
-    if (info.hasUpdate && mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('updates:available', info);
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+      mainWindow.focus();
+    } else {
+      createWindow();
     }
-  }, 4000);
-});
+  });
+
+  app.whenReady().then(async () => {
+    binaryManager.scanAll();
+    registerIpcHandlers();
+    createWindow();
+    createTray();
+
+    if (configManager.get().autoStartServices) {
+      await serviceManager.startAll();
+    }
+
+    // Silent startup update check
+    setTimeout(async () => {
+      const info = await updateManager.checkForUpdates(true);
+      if (info.hasUpdate && mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updates:available', info);
+      }
+    }, 4000);
+  });
+}
 
 app.on('before-quit', async (e) => {
   if (!isQuitting) {
