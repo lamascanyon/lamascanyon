@@ -57,7 +57,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               LamasCanyon
             </h1>
             <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v1.2.6
+              v1.2.7
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
@@ -72,7 +72,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           modern arayüzde birleştirir.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <div className="flex flex-col items-center gap-2 pt-1">
           <button
             type="button"
             disabled={checking}
@@ -84,7 +84,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </button>
 
           {updateResult && (
-            <div className="text-xs">
+            <div className="text-center text-xs">
               {updateResult.hasUpdate ? (
                 <button
                   type="button"
@@ -154,17 +154,17 @@ export const AboutView: React.FC<AboutViewProps> = ({
       <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
           <History className="h-4 w-4 text-sky-400" />
-          v1.2.6 Sürüm Notları &amp; İyileştirmeler
+          v1.2.7 Sürüm Notları &amp; İyileştirmeler
         </div>
         <ul className="list-disc space-y-1.5 pl-5 text-xs text-slate-300">
           <li>
-            <strong>Bağımsız Hakkında Sayfası:</strong> Hakkında bölümü Ayarlar&apos;dan ayrılarak
-            doğrudan yan menüye taşındı.
+            <strong>Metin Seçim Kontrastı:</strong> Metin seçildiğinde okunabilirliği bozan sarı
+            seçim vurgusu kaldırıldı; hem gece hem gündüz temasında net okyanus mavisi seçim
+            vurgusu uygulandı.
           </li>
           <li>
-            <strong>Açılışta Güncelleme Durum Bildirimi:</strong> Uygulama açıldığında otomatik
-            olarak yeni sürüm kontrolü yapar; güncelleme varsa uyarır, güncelse &quot;Sürümünüz
-            güncel&quot; bilgisi gösterir.
+            <strong>Hakkında Güncelleme Düzeni:</strong> Güncelleme durum mesajı (&quot;Sürümünüz
+            güncel&quot;) butonun hemen alt satırına alındı.
           </li>
         </ul>
       </div>

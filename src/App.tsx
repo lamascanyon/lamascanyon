@@ -132,7 +132,7 @@ export function App() {
             LamasCanyon
           </h1>
           <p className="lamas-sidebar-sub mt-1 text-xs font-medium">
-            v1.2.6 · Erdemli, Akdeniz
+            v1.2.7 · Erdemli, Akdeniz
           </p>
         </div>
         <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
@@ -223,7 +223,7 @@ export function App() {
               {runningCount > 0 ? (
                 <span className="text-emerald-400">{runningCount} servis aktif</span>
               ) : (
-                'v1.2.6 · Erdemli'
+                'v1.2.7 · Erdemli'
               )}
             </div>
           </div>

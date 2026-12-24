@@ -219,4 +219,9 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #0284c7;
   }
+
+  ::selection {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
 }
