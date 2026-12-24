@@ -1,6 +1,6 @@
 {
   "name": "lamascanyon",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "LamasCanyon — Mersin & Erdemli'den ilham alan taşınabilir Windows localhost stüdyosu",
   "main": "dist-electron/electron/main.js",
   "scripts": {

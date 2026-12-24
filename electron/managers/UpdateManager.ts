@@ -140,23 +140,29 @@ export class UpdateManager extends EventEmitter {
     const writer = fs.createWriteStream(tempFile);
     const reader = res.body.getReader();
 
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (value) {
-        writer.write(Buffer.from(value));
-        receivedBytes += value.byteLength;
-        if (totalBytes > 0) {
-          this.emit('progress', Math.min(99, Math.round((receivedBytes / totalBytes) * 100)));
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          writer.write(Buffer.from(value));
+          receivedBytes += value.byteLength;
+          if (totalBytes > 0) {
+            this.emit('progress', Math.min(99, Math.round((receivedBytes / totalBytes) * 100)));
+          }
         }
       }
-    }
 
-    await new Promise<void>((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-      writer.end();
-    });
+      await new Promise<void>((resolve, reject) => {
+        writer.on('finish', resolve);
+        writer.on('error', reject);
+        writer.end();
+      });
+    } catch (err) {
+      writer.destroy();
+      if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
+      throw err;
+    }
 
     this.emit('progress', 100);
     this.logManager.add('updater', 'info', `Update downloaded to ${tempFile}. Installing...`);

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download } from 'lucide-react';
+import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History } from 'lucide-react';
 import type { UpdateCheckResult } from '../../shared/types';
 
 interface AboutViewProps {
@@ -53,7 +53,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               LamasCanyon
             </h1>
             <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v1.2.4
+              v1.2.5
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
@@ -122,6 +122,13 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
 
           <div className="flex flex-wrap gap-2.5">
             <button
+              onClick={() => onOpenExternal('https://github.com/lamascanyon/lamascanyon')}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            >
+              <GitBranch className="h-3.5 w-3.5" />
+              GitHub Sayfamız
+            </button>
+            <button
               onClick={() => onOpenExternal('https://www.ugurarikan.com.tr')}
               className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500"
             >
@@ -137,6 +144,33 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Current Release Changelog */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
+        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+          <History className="h-4 w-4 text-sky-400" />
+          v1.2.5 Sürüm Notları &amp; İyileştirmeler
+        </div>
+        <ul className="list-disc space-y-1.5 pl-5 text-xs text-slate-300">
+          <li>
+            <strong>Tepsi Başlangıç Bildirimi:</strong> Küçültülmüş başlatıldığında Windows bildirim
+            merkezinde bilgilendirme gösterir; tıklayınca pencere açılır.
+          </li>
+          <li>
+            <strong>Paralel Servis Tarama &amp; Hızlı Kapanış:</strong> Servis durum kontrolleri ve
+            tümünü durdurma işlemleri paralel hale getirildi; çıkışta 4.5 sn güvenlik zaman aşımı ile
+            takılma riski kaldırıldı.
+          </li>
+          <li>
+            <strong>Dinamik Sistem Tepsisi Durumu:</strong> Tepsi simgesi üzerinde aktif servis sayısı
+            canlı gösterilir.
+          </li>
+          <li>
+            <strong>Güvenli Güncelleme İndirme:</strong> İndirme kesintilerinde yarım kalan geçici
+            dosyalar otomatik temizlenir.
+          </li>
+        </ul>
       </div>
 
       {/* License & Stack */}

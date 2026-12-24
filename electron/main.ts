@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell, Tray } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { AppConfig, PhpIniSettings, QuickAppRequest, ServiceId, ToolPackageOption } from '../shared/types';
@@ -82,6 +82,16 @@ function createWindow(): void {
   mainWindow.once('ready-to-show', () => {
     if (!configManager.get().startMinimized) {
       mainWindow?.show();
+    } else if (Notification.isSupported()) {
+      const notif = new Notification({
+        title: 'LamasCanyon Arka Planda Çalışıyor',
+        body: 'Sistem tepsisi simgesine tıklayarak pencereyi açabilirsiniz.',
+      });
+      notif.on('click', () => {
+        mainWindow?.show();
+        mainWindow?.focus();
+      });
+      notif.show();
     }
   });
 
@@ -298,8 +308,16 @@ function registerIpcHandlers(): void {
   ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));
 
   serviceManager.on('status-changed', async () => {
+    const statuses = await serviceManager.getStatuses();
+    const runningCount = statuses.filter((s) => s.status === 'running').length;
+    if (tray) {
+      tray.setToolTip(
+        runningCount > 0
+          ? `LamasCanyon — ${runningCount} servis aktif`
+          : 'LamasCanyon — Akdeniz Localhost Stüdyosu'
+      );
+    }
     if (mainWindow && !mainWindow.isDestroyed()) {
-      const statuses = await serviceManager.getStatuses();
       mainWindow.webContents.send('services:statusChanged', statuses);
     }
   });
@@ -356,8 +374,9 @@ app.on('before-quit', async (e) => {
   if (!isQuitting) {
     isQuitting = true;
     e.preventDefault();
-    await tunnelManager.stop();
-    await serviceManager.stopAll();
+    const shutdown = Promise.allSettled([tunnelManager.stop(), serviceManager.stopAll()]);
+    const timeout = new Promise((resolve) => setTimeout(resolve, 4500));
+    await Promise.race([shutdown, timeout]);
     app.exit(0);
   }
 });

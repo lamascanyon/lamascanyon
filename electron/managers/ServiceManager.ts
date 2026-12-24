@@ -86,30 +86,31 @@ export class ServiceManager extends EventEmitter {
   }
 
   async getStatuses(): Promise<ServiceInfo[]> {
-    const results: ServiceInfo[] = [];
-    for (const id of Object.keys(SERVICE_NAMES) as ServiceId[]) {
-      const state = this.processes.get(id)!;
-      const port = this.getPortForService(id);
-      const binCat = id === 'php-cgi' ? 'php' : id;
-      const bin = this.binaryManager.getActiveBinary(binCat);
-      const portOpen = await this.isPortOpen(port);
-      const portBusyByOther = state.status !== 'running' && portOpen;
-      const portOwner = portBusyByOther ? await this.getPortOwner(port) : null;
+    const ids = Object.keys(SERVICE_NAMES) as ServiceId[];
+    return Promise.all(
+      ids.map(async (id) => {
+        const state = this.processes.get(id)!;
+        const port = this.getPortForService(id);
+        const binCat = id === 'php-cgi' ? 'php' : id;
+        const bin = this.binaryManager.getActiveBinary(binCat);
+        const portOpen = await this.isPortOpen(port);
+        const portBusyByOther = state.status !== 'running' && portOpen;
+        const portOwner = portBusyByOther ? await this.getPortOwner(port) : null;
 
-      results.push({
-        id,
-        name: SERVICE_NAMES[id],
-        status: state.status,
-        pid: state.pid,
-        port,
-        portBusyByOther,
-        portOwner,
-        version: bin?.version ?? 'N/A',
-        startedAt: state.startedAt,
-        lastError: state.lastError,
-      });
-    }
-    return results;
+        return {
+          id,
+          name: SERVICE_NAMES[id],
+          status: state.status,
+          pid: state.pid,
+          port,
+          portBusyByOther,
+          portOwner,
+          version: bin?.version ?? 'N/A',
+          startedAt: state.startedAt,
+          lastError: state.lastError,
+        };
+      })
+    );
   }
 
   private getPortOwner(port: number): Promise<{ pid: number; name: string } | null> {
@@ -289,12 +290,11 @@ export class ServiceManager extends EventEmitter {
   }
 
   async stopAll(): Promise<void> {
-    for (const id of Object.keys(SERVICE_NAMES) as ServiceId[]) {
+    const runningIds = (Object.keys(SERVICE_NAMES) as ServiceId[]).filter((id) => {
       const state = this.processes.get(id);
-      if (state && (state.status === 'running' || state.status === 'starting')) {
-        await this.stopService(id);
-      }
-    }
+      return Boolean(state && (state.status === 'running' || state.status === 'starting'));
+    });
+    await Promise.allSettled(runningIds.map((id) => this.stopService(id)));
   }
 
   private isActivePhpNts(): boolean {
