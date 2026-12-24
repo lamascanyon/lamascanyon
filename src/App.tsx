@@ -6,9 +6,11 @@ import {
   Database,
   Terminal,
   Settings,
+  Info,
   Sun,
   Moon,
   Download,
+  CheckCircle2,
   X,
 } from 'lucide-react';
 import type {
@@ -29,8 +31,9 @@ import { PhpView } from './components/PhpView';
 import { ToolsView } from './components/ToolsView';
 import { TerminalLogsView } from './components/TerminalLogsView';
 import { SettingsView } from './components/SettingsView';
+import { AboutView } from './components/AboutView';
 
-type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'settings';
+type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'settings' | 'about';
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
@@ -50,6 +53,7 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [splashDone, setSplashDone] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [upToDateBanner, setUpToDateBanner] = useState<string | null>(null);
   const [updateProgress, setUpdateProgress] = useState<number | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [summerMode, setSummerMode] = useState<boolean>(() => {
@@ -96,11 +100,19 @@ export function App() {
       setLogs((prev) => [...prev.slice(-400), entry]);
     });
     const unsubUpdate = window.localforge.updates.onAvailable(setUpdateInfo);
+    const unsubChecked = window.localforge.updates.onChecked((info) => {
+      setUpdateInfo(info);
+      if (!info.hasUpdate && !info.error) {
+        setUpToDateBanner(`LamasCanyon güncel (v${info.currentVersion})`);
+        setTimeout(() => setUpToDateBanner(null), 5000);
+      }
+    });
     const unsubProgress = window.localforge.updates.onProgress(setUpdateProgress);
     return () => {
       unsubStatus();
       unsubLog();
       unsubUpdate();
+      unsubChecked();
       unsubProgress();
     };
   }, []);
@@ -120,7 +132,7 @@ export function App() {
             LamasCanyon
           </h1>
           <p className="lamas-sidebar-sub mt-1 text-xs font-medium">
-            v1.2.5 · Erdemli, Akdeniz
+            v1.2.6 · Erdemli, Akdeniz
           </p>
         </div>
         <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
@@ -139,7 +151,8 @@ export function App() {
     { id: 'php', label: 'PHP & Paketler', icon: <Sliders className="h-4 w-4" /> },
     { id: 'tools', label: 'Veritabanı & Mail', icon: <Database className="h-4 w-4" /> },
     { id: 'terminal', label: 'Terminal & Loglar', icon: <Terminal className="h-4 w-4" /> },
-    { id: 'settings', label: 'Ayarlar & Hakkında', icon: <Settings className="h-4 w-4" /> },
+    { id: 'settings', label: 'Ayarlar', icon: <Settings className="h-4 w-4" /> },
+    { id: 'about', label: 'Hakkında', icon: <Info className="h-4 w-4" /> },
   ];
 
   const handleStartAll = async () => {
@@ -210,7 +223,7 @@ export function App() {
               {runningCount > 0 ? (
                 <span className="text-emerald-400">{runningCount} servis aktif</span>
               ) : (
-                'v1.2.5 · Erdemli'
+                'v1.2.6 · Erdemli'
               )}
             </div>
           </div>
@@ -257,6 +270,21 @@ export function App() {
 
       {/* Main Content */}
       <main className="flex flex-1 flex-col overflow-y-auto p-6">
+        {upToDateBanner && !updateInfo?.hasUpdate && (
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
+            <div className="flex items-center gap-2 font-medium">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>{upToDateBanner}</span>
+            </div>
+            <button
+              onClick={() => setUpToDateBanner(null)}
+              className="rounded p-0.5 opacity-70 hover:opacity-100"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
         {updateInfo?.hasUpdate && (
           <div className="lamas-update-banner mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs">
             <div className="flex items-center gap-2 font-medium">
@@ -401,11 +429,16 @@ export function App() {
         )}
 
         {tab === 'settings' && (
-          <SettingsView
-            config={config}
-            onSave={handleSaveSettings}
-            onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
-          />
+          <SettingsView config={config} onSave={handleSaveSettings} />
+        )}
+
+        {tab === 'about' && (
+          <div className="h-full overflow-y-auto pr-1">
+            <AboutView
+              initialUpdateResult={updateInfo}
+              onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
+            />
+          </div>
         )}
         </div>
       </main>

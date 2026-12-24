@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import { FolderOpen, Save } from 'lucide-react';
 import type { AppConfig } from '../../shared/types';
-import { AboutView } from './AboutView';
 
 interface SettingsViewProps {
   config: AppConfig;
   onSave: (patch: Partial<AppConfig>) => Promise<void>;
-  onOpenExternal: (url: string) => void;
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({
-  config,
-  onSave,
-  onOpenExternal,
-}) => {
-  const [subTab, setSubTab] = useState<'general' | 'services' | 'about'>('general');
+export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave }) => {
+  const [subTab, setSubTab] = useState<'general' | 'services'>('general');
   const [form, setForm] = useState<AppConfig>(config);
   const [saved, setSaved] = useState(false);
 
@@ -37,9 +31,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Unified Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">Ayarlar &amp; Hakkında</h2>
+          <h2 className="text-base font-semibold text-slate-100">Ayarlar</h2>
           <p className="text-xs text-slate-400">
-            Genel tercihler, aktif servisler, portlar ve geliştirici bilgileri.
+            Genel tercihler, aktif servisler ve port yapılandırması.
           </p>
         </div>
 
@@ -62,24 +56,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           >
             Servisler &amp; Portlar
           </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('about')}
-            className={`rounded-md px-3 py-1.5 font-medium transition ${
-              subTab === 'about' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Hakkında
-          </button>
         </div>
       </div>
 
-      {subTab === 'about' ? (
-        <div className="flex-1 overflow-y-auto pr-1">
-          <AboutView onOpenExternal={onOpenExternal} />
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-5 overflow-y-auto pr-1">
+      <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-5 overflow-y-auto pr-1">
           {subTab === 'general' ? (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
@@ -265,7 +245,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </button>
           </div>
         </form>
-      )}
     </div>
   );
 };

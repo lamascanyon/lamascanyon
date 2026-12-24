@@ -4,11 +4,15 @@ import type { UpdateCheckResult } from '../../shared/types';
 
 interface AboutViewProps {
   onOpenExternal: (url: string) => void;
+  initialUpdateResult?: UpdateCheckResult | null;
 }
 
-export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
+export const AboutView: React.FC<AboutViewProps> = ({
+  onOpenExternal,
+  initialUpdateResult = null,
+}) => {
   const [checking, setChecking] = useState(false);
-  const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
+  const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(initialUpdateResult);
   const [installing, setInstalling] = useState(false);
   const [installError, setInstallError] = useState<string | null>(null);
 
@@ -53,7 +57,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               LamasCanyon
             </h1>
             <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v1.2.5
+              v1.2.6
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
@@ -150,25 +154,17 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
       <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
           <History className="h-4 w-4 text-sky-400" />
-          v1.2.5 Sürüm Notları &amp; İyileştirmeler
+          v1.2.6 Sürüm Notları &amp; İyileştirmeler
         </div>
         <ul className="list-disc space-y-1.5 pl-5 text-xs text-slate-300">
           <li>
-            <strong>Tepsi Başlangıç Bildirimi:</strong> Küçültülmüş başlatıldığında Windows bildirim
-            merkezinde bilgilendirme gösterir; tıklayınca pencere açılır.
+            <strong>Bağımsız Hakkında Sayfası:</strong> Hakkında bölümü Ayarlar&apos;dan ayrılarak
+            doğrudan yan menüye taşındı.
           </li>
           <li>
-            <strong>Paralel Servis Tarama &amp; Hızlı Kapanış:</strong> Servis durum kontrolleri ve
-            tümünü durdurma işlemleri paralel hale getirildi; çıkışta 4.5 sn güvenlik zaman aşımı ile
-            takılma riski kaldırıldı.
-          </li>
-          <li>
-            <strong>Dinamik Sistem Tepsisi Durumu:</strong> Tepsi simgesi üzerinde aktif servis sayısı
-            canlı gösterilir.
-          </li>
-          <li>
-            <strong>Güvenli Güncelleme İndirme:</strong> İndirme kesintilerinde yarım kalan geçici
-            dosyalar otomatik temizlenir.
+            <strong>Açılışta Güncelleme Durum Bildirimi:</strong> Uygulama açıldığında otomatik
+            olarak yeni sürüm kontrolü yapar; güncelleme varsa uyarır, güncelse &quot;Sürümünüz
+            güncel&quot; bilgisi gösterir.
           </li>
         </ul>
       </div>

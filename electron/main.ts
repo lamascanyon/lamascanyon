@@ -360,13 +360,16 @@ if (!gotSingleInstanceLock) {
       await serviceManager.startAll();
     }
 
-    // Silent startup update check
+    // Silent startup update check (notifies both when updated and when up-to-date)
     setTimeout(async () => {
       const info = await updateManager.checkForUpdates(true);
-      if (info.hasUpdate && mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('updates:available', info);
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('updates:checked', info);
+        if (info.hasUpdate) {
+          mainWindow.webContents.send('updates:available', info);
+        }
       }
-    }, 4000);
+    }, 2500);
   });
 }
 
