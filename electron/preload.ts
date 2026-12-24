@@ -96,7 +96,9 @@ export interface LocalForgeApi {
   };
   updates: {
     check: () => Promise<UpdateCheckResult>;
+    install: (downloadUrl: string) => Promise<void>;
     onAvailable: (cb: (info: UpdateCheckResult) => void) => () => void;
+    onProgress: (cb: (percent: number) => void) => () => void;
   };
   shell: {
     openExternal: (url: string) => Promise<void>;
@@ -191,10 +193,16 @@ const api: LocalForgeApi = {
   },
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),
+    install: (downloadUrl) => ipcRenderer.invoke('updates:install', downloadUrl),
     onAvailable: (cb) => {
       const listener = (_e: Electron.IpcRendererEvent, info: UpdateCheckResult) => cb(info);
       ipcRenderer.on('updates:available', listener);
       return () => ipcRenderer.removeListener('updates:available', listener);
+    },
+    onProgress: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, percent: number) => cb(percent);
+      ipcRenderer.on('updates:progress', listener);
+      return () => ipcRenderer.removeListener('updates:progress', listener);
     },
   },
   shell: {

@@ -50,6 +50,8 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [splashDone, setSplashDone] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [updateProgress, setUpdateProgress] = useState<number | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
   const [summerMode, setSummerMode] = useState<boolean>(() => {
     return localStorage.getItem('lamas-theme') === 'summer';
   });
@@ -94,10 +96,12 @@ export function App() {
       setLogs((prev) => [...prev.slice(-400), entry]);
     });
     const unsubUpdate = window.localforge.updates.onAvailable(setUpdateInfo);
+    const unsubProgress = window.localforge.updates.onProgress(setUpdateProgress);
     return () => {
       unsubStatus();
       unsubLog();
       unsubUpdate();
+      unsubProgress();
     };
   }, []);
 
@@ -118,7 +122,7 @@ export function App() {
             LamasCanyon
           </h1>
           <p className="lamas-sidebar-sub mt-1 text-xs font-medium text-cyan-300/80">
-            v1.2.1 · Erdemli, Akdeniz
+            v1.2.2 · Erdemli, Akdeniz
           </p>
         </div>
         <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800/70">
@@ -208,7 +212,7 @@ export function App() {
               {runningCount > 0 ? (
                 <span className="text-emerald-400">{runningCount} servis aktif</span>
               ) : (
-                'v1.2.1 · Erdemli'
+                'v1.2.2 · Erdemli'
               )}
             </div>
           </div>
@@ -265,16 +269,40 @@ export function App() {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                onClick={() =>
-                  window.localforge.shell.openExternal(
-                    updateInfo.downloadUrl || updateInfo.releaseUrl
-                  )
-                }
-                className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
-              >
-                İndir &amp; Güncelle
-              </button>
+              {updateError && <span className="text-rose-400">{updateError}</span>}
+              {updateProgress !== null ? (
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-32 overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className="h-full bg-amber-400 transition-all"
+                      style={{ width: `${updateProgress}%` }}
+                    />
+                  </div>
+                  <span className="font-mono font-semibold text-amber-300">
+                    %{updateProgress}
+                  </span>
+                </div>
+              ) : (
+                <button
+                  onClick={async () => {
+                    if (updateInfo.downloadUrl) {
+                      setUpdateError(null);
+                      setUpdateProgress(0);
+                      try {
+                        await window.localforge.updates.install(updateInfo.downloadUrl);
+                      } catch (err) {
+                        setUpdateProgress(null);
+                        setUpdateError(err instanceof Error ? err.message : String(err));
+                      }
+                    } else {
+                      void window.localforge.shell.openExternal(updateInfo.releaseUrl);
+                    }
+                  }}
+                  className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
+                >
+                  Şimdi Güncelle
+                </button>
+              )}
               <button
                 onClick={() => setUpdateInfo(null)}
                 className="rounded p-1 text-slate-400 hover:text-white"

@@ -9,14 +9,33 @@ interface AboutViewProps {
 export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
   const [checking, setChecking] = useState(false);
   const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(null);
+  const [installing, setInstalling] = useState(false);
+  const [installError, setInstallError] = useState<string | null>(null);
 
   const handleCheckUpdates = async () => {
     setChecking(true);
+    setInstallError(null);
     try {
       const res = await window.localforge.updates.check();
       setUpdateResult(res);
     } finally {
       setChecking(false);
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    if (!updateResult) return;
+    if (!updateResult.downloadUrl) {
+      onOpenExternal(updateResult.releaseUrl);
+      return;
+    }
+    setInstalling(true);
+    setInstallError(null);
+    try {
+      await window.localforge.updates.install(updateResult.downloadUrl);
+    } catch (err) {
+      setInstalling(false);
+      setInstallError(err instanceof Error ? err.message : String(err));
     }
   };
   return (
@@ -34,7 +53,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               LamasCanyon
             </h1>
             <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-300">
-              v1.2.1
+              v1.2.2
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
@@ -65,13 +84,12 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               {updateResult.hasUpdate ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenExternal(updateResult.downloadUrl || updateResult.releaseUrl)
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 font-semibold text-slate-950 hover:bg-amber-400"
+                  disabled={installing}
+                  onClick={handleInstallUpdate}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  v{updateResult.latestVersion} İndir
+                  {installing ? 'İndiriliyor ve kuruluyor...' : `v${updateResult.latestVersion} Şimdi Güncelle`}
                 </button>
               ) : (
                 <span className="text-emerald-400">
@@ -80,6 +98,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
                     : `Sürümünüz güncel (v${updateResult.currentVersion}) ✓`}
                 </span>
               )}
+              {installError && <div className="mt-1 text-rose-400">{installError}</div>}
             </div>
           )}
         </div>

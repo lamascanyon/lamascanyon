@@ -286,6 +286,13 @@ function registerIpcHandlers(): void {
     packageManager.installToolPackage(id)
   );
   ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
+  ipcMain.handle('updates:install', async (_e, downloadUrl: string) => {
+    await updateManager.downloadAndInstall(downloadUrl, async () => {
+      isQuitting = true;
+      await tunnelManager.stop();
+      await serviceManager.stopAll();
+    });
+  });
 
   ipcMain.handle('shell:openExternal', (_e, url: string) => shell.openExternal(url));
   ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));
@@ -300,6 +307,12 @@ function registerIpcHandlers(): void {
   logManager.on('log', (entry) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('logs:entry', entry);
+    }
+  });
+
+  updateManager.on('progress', (percent: number) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('updates:progress', percent);
     }
   });
 }

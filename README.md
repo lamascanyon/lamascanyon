@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.2.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.2.1" />
+      <img src="https://img.shields.io/badge/version-v1.2.2-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.2.2" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
