@@ -53,7 +53,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
               LamasCanyon
             </h1>
             <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v1.2.3
+              v1.2.4
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">
