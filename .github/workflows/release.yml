@@ -12,6 +12,9 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
+      - name: Enable Windows Developer Mode (symlink support for electron-builder)
+        run: reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,7 +32,7 @@ jobs:
 
       - name: Build Windows executables
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run dist
 
       - name: Publish GitHub Release
