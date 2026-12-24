@@ -25,7 +25,7 @@ Named after **Lamas Canyon** (*Lamas Kanyonu* in Erdemli, Mersin), its ancient M
 ## Development Setup
 
 ```bash
-git clone https://github.com/<your-username>/lamascanyon.git
+git clone https://github.com/lamascanyon/lamascanyon.git
 cd lamascanyon
 npm install
 npm run dev

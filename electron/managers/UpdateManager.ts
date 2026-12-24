@@ -2,7 +2,7 @@ import { app, Notification, shell } from 'electron';
 import type { UpdateCheckResult } from '../../shared/types';
 import type { LogManager } from './LogManager';
 
-const GITHUB_OWNER = 'ugurarikan';
+const GITHUB_OWNER = 'lamascanyon';
 const GITHUB_REPO = 'lamascanyon';
 
 interface GitHubReleaseResponse {
