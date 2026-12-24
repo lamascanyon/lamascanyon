@@ -8,13 +8,13 @@ on:
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   release:
     runs-on: windows-latest
     steps:
-      - name: Enable Windows Developer Mode (symlink support for electron-builder)
-        run: reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,6 +29,18 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Pre-warm winCodeSign cache (avoid macOS symlink error on Windows)
+        shell: pwsh
+        run: |
+          $cacheDir = "$env:LOCALAPPDATA\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0"
+          if (!(Test-Path $cacheDir)) {
+            New-Item -ItemType Directory -Force -Path $cacheDir | Out-Null
+            $archive = "$env:TEMP\winCodeSign-2.6.0.7z"
+            Invoke-WebRequest -Uri "https://github.com/electron-userland/electron-builder-binaries/releases/download/winCodeSign-2.6.0/winCodeSign-2.6.0.7z" -OutFile $archive
+            7z x $archive "-o$cacheDir" -y | Out-Null
+            $global:LASTEXITCODE = 0
+          }
 
       - name: Build Windows executables
         env:
