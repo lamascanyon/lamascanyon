@@ -109,24 +109,22 @@ export function App() {
     return (
       <div className="lamas-shell flex h-screen flex-col items-center justify-center gap-5 px-6">
         <div className="relative flex items-center justify-center">
-          <div className="absolute h-28 w-28 animate-ping rounded-3xl bg-cyan-400/15" />
-          <div className="absolute h-24 w-24 animate-pulse rounded-3xl bg-yellow-400/20 blur-xl" />
           <img
             src="./logo.png"
-            alt="Lamas"
-            className="relative h-24 w-24 rounded-3xl shadow-2xl shadow-cyan-500/25"
+            alt="LamasCanyon"
+            className="relative h-24 w-24 rounded-2xl border border-sky-500/30 shadow-lg"
           />
         </div>
         <div className="text-center">
-          <h1 className="lamas-sidebar-brand bg-gradient-to-r from-yellow-300 via-amber-300 to-cyan-300 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
+          <h1 className="lamas-sidebar-brand text-2xl font-extrabold tracking-tight">
             LamasCanyon
           </h1>
-          <p className="lamas-sidebar-sub mt-1 text-xs font-medium text-cyan-300/80">
-            v1.2.2 · Erdemli, Akdeniz
+          <p className="lamas-sidebar-sub mt-1 text-xs font-medium">
+            v1.2.3 · Erdemli, Akdeniz
           </p>
         </div>
-        <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800/70">
-          <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-cyan-400 to-yellow-400" />
+        <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-sky-500" />
         </div>
         <span className="text-[11px] text-slate-400">Servisler ve ikili dosyalar hazırlanıyor...</span>
       </div>
@@ -197,22 +195,22 @@ export function App() {
   return (
     <div className="lamas-shell flex h-screen overflow-hidden">
       {/* Sidebar */}
-      <aside className="lamas-sidebar flex w-60 shrink-0 flex-col border-r border-cyan-950/60 bg-[#061428]/90 backdrop-blur">
-        <div className="flex items-center gap-2.5 border-b border-cyan-950/60 px-5 py-4">
+      <aside className="lamas-sidebar flex w-60 shrink-0 flex-col border-r">
+        <div className="flex items-center gap-2.5 border-b border-slate-800 px-5 py-4">
           <img
             src="./logo.png"
-            alt="Lamas"
-            className="h-10 w-10 rounded-xl shadow-md shadow-yellow-400/15"
+            alt="LamasCanyon"
+            className="h-10 w-10 rounded-xl"
           />
           <div>
-            <div className="lamas-sidebar-brand bg-gradient-to-r from-yellow-300 via-amber-300 to-cyan-300 bg-clip-text text-base font-extrabold tracking-tight text-transparent">
+            <div className="lamas-sidebar-brand text-base font-extrabold tracking-tight">
               LamasCanyon
             </div>
-            <div className="lamas-sidebar-sub text-[11px] text-cyan-300/80">
+            <div className="lamas-sidebar-sub text-[11px]">
               {runningCount > 0 ? (
                 <span className="text-emerald-400">{runningCount} servis aktif</span>
               ) : (
-                'v1.2.2 · Erdemli'
+                'v1.2.3 · Erdemli'
               )}
             </div>
           </div>
@@ -223,10 +221,10 @@ export function App() {
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                 tab === item.id
-                  ? 'lamas-nav-active border border-yellow-400/30 bg-gradient-to-r from-cyan-500/20 to-yellow-400/10 text-yellow-300'
-                  : 'text-slate-400 hover:bg-cyan-950/40 hover:text-slate-200'
+                  ? 'lamas-nav-active'
+                  : 'border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200'
               }`}
             >
               {item.icon}
@@ -235,10 +233,10 @@ export function App() {
           ))}
         </nav>
 
-        <div className="space-y-2 border-t border-cyan-950/60 p-3 text-[11px] text-slate-400">
+        <div className="space-y-2 border-t border-slate-800 p-3 text-[11px] text-slate-400">
           <button
             onClick={() => setSummerMode((prev) => !prev)}
-            className="lamas-theme-btn flex w-full items-center justify-between rounded-lg border border-cyan-900/50 bg-cyan-950/30 px-2.5 py-1.5 text-[11px] font-medium text-cyan-200 transition hover:border-yellow-400/40"
+            className="lamas-theme-btn flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
           >
             <span className="flex items-center gap-1.5">
               {summerMode ? (
@@ -260,8 +258,8 @@ export function App() {
       {/* Main Content */}
       <main className="flex flex-1 flex-col overflow-y-auto p-6">
         {updateInfo?.hasUpdate && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 to-cyan-500/15 px-4 py-2.5 text-xs">
-            <div className="flex items-center gap-2 font-medium text-amber-300">
+          <div className="lamas-update-banner mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs">
+            <div className="flex items-center gap-2 font-medium">
               <Download className="h-4 w-4 shrink-0" />
               <span>
                 LamasCanyon <strong>v{updateInfo.latestVersion}</strong> yayınlandı! (Mevcut: v

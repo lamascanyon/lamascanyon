@@ -49,11 +49,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenExternal }) => {
         />
         <div>
           <div className="flex items-center justify-center gap-2">
-            <h1 className="lamas-sidebar-brand bg-gradient-to-r from-yellow-300 via-amber-300 to-cyan-300 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
+            <h1 className="lamas-sidebar-brand text-2xl font-extrabold tracking-tight">
               LamasCanyon
             </h1>
-            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-300">
-              v1.2.2
+            <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
+              v1.2.3
             </span>
           </div>
           <p className="mt-1.5 text-sm text-slate-300">

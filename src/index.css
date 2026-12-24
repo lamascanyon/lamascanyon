@@ -1,65 +1,134 @@
 @import "tailwindcss";
 
 @layer base {
+  /* === Akdeniz Gecesi (Premium Sharp Dark) === */
   body {
-    background-color: #051120;
-    color: #f1f5f9;
-    background-image:
-      radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08), transparent 40%),
-      radial-gradient(circle at 85% 85%, rgba(250, 204, 21, 0.06), transparent 42%);
-    background-attachment: fixed;
+    background-color: #071322;
+    color: #f8fafc;
   }
 
-  /* Mediterranean Summer Day Theme */
+  .lamas-shell {
+    background-color: #071322;
+    color: #f8fafc;
+  }
+
+  .lamas-sidebar {
+    background-color: #040c17;
+    border-color: #162c46;
+  }
+
+  .lamas-sidebar-brand {
+    color: #facc15;
+  }
+
+  .lamas-sidebar-sub {
+    color: #38bdf8;
+  }
+
+  .lamas-nav-active {
+    background-color: #0f2942;
+    border-color: #0284c7;
+    color: #facc15;
+  }
+
+  .lamas-theme-btn {
+    background-color: #0b1d33;
+    border-color: #1b3554;
+    color: #e2e8f0;
+  }
+  .lamas-theme-btn:hover {
+    border-color: #0284c7;
+  }
+
+  .lamas-update-banner {
+    background-color: #0f2942;
+    border-color: #eab308;
+    color: #fef08a;
+  }
+
+  /* === Akdeniz Yazı (Premium Sharp Light) === */
   html.summer body {
-    background-color: #f4f9fb;
-    color: #0c1b2e;
-    background-image:
-      radial-gradient(circle at 12% 12%, rgba(8, 145, 178, 0.11), transparent 42%),
-      radial-gradient(circle at 88% 8%, rgba(234, 179, 8, 0.16), transparent 42%);
+    background-color: #f3f7fa;
+    color: #0f172a;
   }
 
   html.summer .lamas-shell {
-    background-color: transparent;
+    background-color: #f3f7fa;
     color: #0f172a;
   }
 
   html.summer .lamas-sidebar {
-    background-color: rgba(255, 255, 255, 0.92) !important;
-    border-color: #cbd5e1 !important;
+    background-color: #ffffff;
+    border-color: #dce6ee;
   }
 
   html.summer .lamas-sidebar-brand {
-    background-image: linear-gradient(to right, #0e7490, #0284c7, #d97706) !important;
+    color: #0369a1;
   }
 
   html.summer .lamas-sidebar-sub {
-    color: #0e7490 !important;
+    color: #0284c7;
   }
 
   html.summer .lamas-nav-active {
-    background: linear-gradient(to right, rgba(6, 182, 212, 0.15), rgba(250, 204, 21, 0.2)) !important;
-    border-color: rgba(14, 116, 144, 0.35) !important;
-    color: #0e7490 !important;
+    background-color: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
   }
 
   html.summer .lamas-theme-btn {
-    background-color: #f1f5f9 !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  html.summer .lamas-theme-btn:hover {
+    background-color: #e2e8f0;
   }
 
+  html.summer .lamas-update-banner {
+    background-color: #fef9c3;
+    border-color: #ca8a04;
+    color: #713f12;
+  }
+
+  /* Consistent surface overrides for Night */
+  html:not(.summer) .bg-slate-900\/70,
+  html:not(.summer) .bg-slate-900\/60,
+  html:not(.summer) .bg-slate-900\/50,
+  html:not(.summer) .bg-slate-900 {
+    background-color: #0b1d33;
+  }
+
+  html:not(.summer) .bg-slate-950\/70,
+  html:not(.summer) .bg-slate-950\/60,
+  html:not(.summer) .bg-slate-950 {
+    background-color: #06101e;
+  }
+
+  html:not(.summer) .bg-slate-800,
+  html:not(.summer) .bg-slate-800\/80 {
+    background-color: #132b47;
+  }
+
+  html:not(.summer) .border-slate-800,
+  html:not(.summer) .border-slate-800\/80,
+  html:not(.summer) .border-slate-700 {
+    border-color: #1b3554;
+  }
+
+  /* Consistent surface & contrast overrides for Summer */
   html.summer .bg-slate-900\/70,
   html.summer .bg-slate-900\/60,
   html.summer .bg-slate-900\/50,
   html.summer .bg-slate-900 {
-    background-color: rgba(255, 255, 255, 0.92) !important;
+    background-color: #ffffff !important;
   }
 
+  html.summer .bg-slate-950\/90,
   html.summer .bg-slate-950\/70,
   html.summer .bg-slate-950\/60,
   html.summer .bg-slate-950 {
-    background-color: #f1f5f9 !important;
+    background-color: #f8fafc !important;
   }
 
   html.summer .bg-slate-800,
@@ -73,14 +142,8 @@
 
   html.summer .border-slate-800,
   html.summer .border-slate-800\/80,
-  html.summer .border-slate-700,
-  html.summer .border-cyan-950\/60 {
-    border-color: #d2e2ea !important;
-  }
-
-  html.summer .border-cyan-500\/40,
-  html.summer .border-cyan-500\/30 {
-    border-color: rgba(14, 116, 144, 0.35) !important;
+  html.summer .border-slate-700 {
+    border-color: #dce6ee !important;
   }
 
   html.summer .text-slate-100,
@@ -100,7 +163,7 @@
   html.summer .text-cyan-400,
   html.summer .text-cyan-300,
   html.summer .text-cyan-200 {
-    color: #0e7490 !important;
+    color: #0369a1 !important;
   }
 
   html.summer .text-emerald-400,
@@ -129,19 +192,19 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #061325;
+    background: #040c17;
   }
   html.summer ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #e2e8f0;
   }
   ::-webkit-scrollbar-thumb {
-    background: #16324f;
+    background: #1b3554;
     border-radius: 4px;
   }
   html.summer ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #94a3b8;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #0ea5e9;
+    background: #0284c7;
   }
 }
