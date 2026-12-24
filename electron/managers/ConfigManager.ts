@@ -1,0 +1,141 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { AppConfig } from '../../shared/types';
+
+export class ConfigManager {
+  private configPath: string;
+  private config: AppConfig;
+
+  constructor(baseDataDir: string) {
+    if (!fs.existsSync(baseDataDir)) {
+      fs.mkdirSync(baseDataDir, { recursive: true });
+    }
+    this.configPath = path.join(baseDataDir, 'localforge.json');
+    this.config = this.loadOrCreate(baseDataDir);
+    this.ensureDirectories();
+  }
+
+  private loadOrCreate(baseDataDir: string): AppConfig {
+    const defaultBinRoot = fs.existsSync('C:\\laragon\\bin')
+      ? 'C:\\laragon\\bin'
+      : path.join(baseDataDir, 'bin');
+    const defaultWwwRoot = fs.existsSync('C:\\laragon\\www')
+      ? 'C:\\laragon\\www'
+      : path.join(baseDataDir, 'www');
+    const defaultDataRoot = fs.existsSync('C:\\laragon\\data')
+      ? 'C:\\laragon\\data'
+      : path.join(baseDataDir, 'data');
+
+    const defaults: AppConfig = {
+      binRoot: defaultBinRoot,
+      wwwRoot: defaultWwwRoot,
+      dataRoot: defaultDataRoot,
+      etcRoot: path.join(baseDataDir, 'etc'),
+      webServer: 'apache',
+      domainSuffix: '.test',
+      autoVhost: true,
+      sslEnabled: true,
+      runAtStartup: false,
+      startMinimized: false,
+      autoStartServices: false,
+      minimizeToTray: true,
+      enabledServices: {
+        apache: true,
+        nginx: false,
+        mysql: true,
+        redis: true,
+        memcached: false,
+        mailpit: true,
+      },
+      activeVersions: {
+        apache: '',
+        nginx: '',
+        php: '',
+        mysql: '',
+        redis: '',
+        memcached: '',
+        mailpit: '',
+        nodejs: '',
+        python: '',
+      },
+      ports: {
+        http: 80,
+        https: 443,
+        phpCgi: 9000,
+        mysql: 3306,
+        redis: 6379,
+        memcached: 11211,
+        mailpitSmtp: 1025,
+        mailpitUi: 8025,
+      },
+    };
+
+    if (fs.existsSync(this.configPath)) {
+      try {
+        const raw = fs.readFileSync(this.configPath, 'utf8');
+        const parsed = JSON.parse(raw) as Partial<AppConfig>;
+        return {
+          ...defaults,
+          ...parsed,
+          enabledServices: { ...defaults.enabledServices, ...(parsed.enabledServices ?? {}) },
+          activeVersions: { ...defaults.activeVersions, ...(parsed.activeVersions ?? {}) },
+          ports: { ...defaults.ports, ...(parsed.ports ?? {}) },
+        };
+      } catch {
+        // Fallback to defaults if corrupted
+      }
+    }
+
+    fs.writeFileSync(this.configPath, JSON.stringify(defaults, null, 2), 'utf8');
+    return defaults;
+  }
+
+  ensureDirectories(): void {
+    const dirs = [
+      this.config.binRoot,
+      this.config.wwwRoot,
+      this.config.dataRoot,
+      this.config.etcRoot,
+      path.join(this.config.etcRoot, 'apache2'),
+      path.join(this.config.etcRoot, 'apache2', 'sites-enabled'),
+      path.join(this.config.etcRoot, 'nginx'),
+      path.join(this.config.etcRoot, 'nginx', 'sites-enabled'),
+      path.join(this.config.etcRoot, 'mysql'),
+      path.join(this.config.etcRoot, 'ssl'),
+      path.join(this.config.etcRoot, 'logs'),
+      path.join(this.config.etcRoot, 'tmp'),
+    ];
+
+    for (const dir of dirs) {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+    }
+  }
+
+  get(): AppConfig {
+    return JSON.parse(JSON.stringify(this.config)) as AppConfig;
+  }
+
+  update(patch: Partial<AppConfig>): AppConfig {
+    this.config = {
+      ...this.config,
+      ...patch,
+      enabledServices: {
+        ...this.config.enabledServices,
+        ...(patch.enabledServices ?? {}),
+      },
+      activeVersions: {
+        ...this.config.activeVersions,
+        ...(patch.activeVersions ?? {}),
+      },
+      ports: {
+        ...this.config.ports,
+        ...(patch.ports ?? {}),
+      },
+    };
+    this.ensureDirectories();
+    fs.writeFileSync(this.configPath, JSON.stringify(this.config, null, 2), 'utf8');
+    return this.get();
+  }
+}

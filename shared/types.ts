@@ -1,0 +1,186 @@
+export type WebServerType = 'apache' | 'nginx';
+
+export type ServiceId =
+  | 'apache'
+  | 'nginx'
+  | 'php-cgi'
+  | 'mysql'
+  | 'redis'
+  | 'memcached'
+  | 'mailpit';
+
+export type ServiceState = 'stopped' | 'starting' | 'running' | 'error';
+
+export type BinaryCategory =
+  | 'apache'
+  | 'nginx'
+  | 'php'
+  | 'mysql'
+  | 'redis'
+  | 'memcached'
+  | 'mailpit'
+  | 'nodejs'
+  | 'python'
+  | 'composer'
+  | 'git'
+  | 'heidisql'
+  | 'ngrok'
+  | 'cmder';
+
+export interface ActiveVersions {
+  apache: string;
+  nginx: string;
+  php: string;
+  mysql: string;
+  redis: string;
+  memcached: string;
+  mailpit: string;
+  nodejs: string;
+  python: string;
+}
+
+export interface ServicePorts {
+  http: number;
+  https: number;
+  phpCgi: number;
+  mysql: number;
+  redis: number;
+  memcached: number;
+  mailpitSmtp: number;
+  mailpitUi: number;
+}
+
+export interface EnabledServices {
+  apache: boolean;
+  nginx: boolean;
+  mysql: boolean;
+  redis: boolean;
+  memcached: boolean;
+  mailpit: boolean;
+}
+
+export interface AppConfig {
+  binRoot: string;
+  wwwRoot: string;
+  dataRoot: string;
+  etcRoot: string;
+  webServer: WebServerType;
+  domainSuffix: string;
+  autoVhost: boolean;
+  sslEnabled: boolean;
+  runAtStartup: boolean;
+  startMinimized: boolean;
+  autoStartServices: boolean;
+  minimizeToTray: boolean;
+  enabledServices: EnabledServices;
+  activeVersions: ActiveVersions;
+  ports: ServicePorts;
+}
+
+export interface BinaryVersion {
+  id: string;
+  category: BinaryCategory;
+  name: string;
+  version: string;
+  dirPath: string;
+  exePath: string;
+}
+
+export interface ServiceInfo {
+  id: ServiceId;
+  name: string;
+  status: ServiceState;
+  pid: number | null;
+  port: number;
+  portBusyByOther: boolean;
+  portOwner?: { pid: number; name: string } | null;
+  version: string;
+  startedAt: number | null;
+  lastError: string | null;
+}
+
+export interface VirtualHost {
+  name: string;
+  domain: string;
+  rootPath: string;
+  documentRoot: string;
+  framework: string;
+  sslEnabled: boolean;
+  inHosts: boolean;
+  hasApacheConf: boolean;
+  hasNginxConf: boolean;
+}
+
+export interface PhpExtension {
+  name: string;
+  enabled: boolean;
+  isZend: boolean;
+}
+
+export interface PhpIniSettings {
+  memoryLimit: string;
+  uploadMaxFilesize: string;
+  postMaxSize: string;
+  maxExecutionTime: string;
+  displayErrors: boolean;
+}
+
+export interface LogEntry {
+  id: string;
+  timestamp: string;
+  source: string;
+  level: 'info' | 'warn' | 'error';
+  message: string;
+}
+
+export interface TunnelInfo {
+  domain: string;
+  port: number;
+  publicUrl: string | null;
+  status: 'stopped' | 'starting' | 'running' | 'error';
+  error?: string;
+}
+
+export interface QuickAppRequest {
+  projectName: string;
+  template: 'blank' | 'laravel' | 'wordpress' | 'vite-react' | 'node-express';
+  createDatabase: boolean;
+}
+
+export interface PhpReleaseOption {
+  version: string;
+  variant: 'nts' | 'ts';
+  arch: 'x64';
+  filename: string;
+  url: string;
+  installed: boolean;
+}
+
+export interface ToolPackageOption {
+  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit';
+  name: string;
+  description: string;
+  version: string;
+  installed: boolean;
+}
+
+export interface UpdateCheckResult {
+  currentVersion: string;
+  latestVersion: string;
+  hasUpdate: boolean;
+  releaseUrl: string;
+  downloadUrl: string | null;
+  releaseNotes: string;
+  error?: string;
+}
+
+export interface MailpitMessage {
+  ID: string;
+  From: { Name: string; Address: string };
+  To: Array<{ Name: string; Address: string }>;
+  Subject: string;
+  Created: string;
+  Size: number;
+  Read: boolean;
+  Snippet: string;
+}

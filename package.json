@@ -1,0 +1,64 @@
+{
+  "name": "lamascanyon",
+  "version": "1.2.0",
+  "description": "LamasCanyon — Mersin & Erdemli'den ilham alan taşınabilir Windows localhost stüdyosu",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev:vite": "vite",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "dev": "concurrently -k \"npm:dev:vite\" \"wait-on http://localhost:5173 && npm run build:electron && electron .\"",
+    "build": "vite build && tsc -p tsconfig.electron.json",
+    "dist": "npm run build && electron-builder --win",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "build": {
+    "appId": "com.lamascanyon.app",
+    "productName": "LamasCanyon",
+    "copyright": "Copyright © 2026 Uğur ARIKAN",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "keywords": [
+    "localhost",
+    "php",
+    "apache",
+    "nginx",
+    "mysql",
+    "laragon",
+    "electron"
+  ],
+  "author": "Uğur ARIKAN <mektup@ugurarikan.com.tr> (https://www.ugurarikan.com.tr)",
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^9.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "wait-on": "^8.0.0"
+  }
+}

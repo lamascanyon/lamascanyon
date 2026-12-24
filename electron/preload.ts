@@ -1,0 +1,206 @@
+import { contextBridge, ipcRenderer } from 'electron';
+import type {
+  AppConfig,
+  BinaryCategory,
+  BinaryVersion,
+  LogEntry,
+  MailpitMessage,
+  PhpExtension,
+  PhpIniSettings,
+  PhpReleaseOption,
+  QuickAppRequest,
+  ServiceId,
+  ServiceInfo,
+  ToolPackageOption,
+  TunnelInfo,
+  UpdateCheckResult,
+  VirtualHost,
+} from '../shared/types';
+
+export interface LocalForgeApi {
+  config: {
+    get: () => Promise<AppConfig>;
+    update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
+    pickDirectory: (title: string) => Promise<string | null>;
+  };
+  binaries: {
+    scanAll: () => Promise<Record<BinaryCategory, BinaryVersion[]>>;
+  };
+  services: {
+    getStatuses: () => Promise<ServiceInfo[]>;
+    start: (id: ServiceId) => Promise<void>;
+    stop: (id: ServiceId) => Promise<void>;
+    restart: (id: ServiceId) => Promise<void>;
+    startAll: () => Promise<void>;
+    stopAll: () => Promise<void>;
+    killPortOwner: (pid: number) => Promise<void>;
+    onStatusChanged: (cb: (statuses: ServiceInfo[]) => void) => () => void;
+  };
+  vhosts: {
+    list: () => Promise<VirtualHost[]>;
+    syncAll: (updateHosts?: boolean) => Promise<VirtualHost[]>;
+    readEnv: (rootPath: string) => Promise<{ exists: boolean; content: string }>;
+    writeEnv: (rootPath: string, content: string) => Promise<void>;
+  };
+  ssl: {
+    trustRootCA: () => Promise<string>;
+  };
+  php: {
+    getExtensions: () => Promise<PhpExtension[]>;
+    toggleExtension: (name: string, enable: boolean) => Promise<boolean>;
+    getSettings: () => Promise<PhpIniSettings>;
+    updateSettings: (settings: PhpIniSettings) => Promise<boolean>;
+    openIni: () => Promise<void>;
+    getXdebugStatus: () => Promise<{ available: boolean; enabled: boolean }>;
+    toggleXdebug: (enable: boolean) => Promise<boolean>;
+  };
+  db: {
+    listDatabases: () => Promise<string[]>;
+    createDatabase: (name: string) => Promise<void>;
+    dropDatabase: (name: string) => Promise<void>;
+    runQuery: (sql: string, database?: string) => Promise<string>;
+    openHeidiSql: () => Promise<boolean>;
+    exportDatabase: (name: string) => Promise<string | null>;
+    importDatabase: (name: string) => Promise<string | null>;
+  };
+  quickapp: {
+    create: (req: QuickAppRequest) => Promise<{ projectPath: string; domain: string }>;
+  };
+  terminal: {
+    openExternal: (cwd?: string) => Promise<void>;
+    runCommand: (command: string, cwd?: string) => Promise<{ stdout: string; stderr: string; code: number }>;
+    getPathSegments: () => Promise<string[]>;
+  };
+  tunnel: {
+    getStatus: () => Promise<TunnelInfo>;
+    start: (port: number, domain: string) => Promise<TunnelInfo>;
+    stop: () => Promise<void>;
+  };
+  logs: {
+    getAll: () => Promise<LogEntry[]>;
+    clear: () => Promise<void>;
+    listFiles: () => Promise<Array<{ name: string; path: string; size: number }>>;
+    readFileTail: (filePath: string) => Promise<string>;
+    onLog: (cb: (entry: LogEntry) => void) => () => void;
+  };
+  mailpit: {
+    getMessages: () => Promise<MailpitMessage[]>;
+  };
+  packages: {
+    listPhpReleases: () => Promise<PhpReleaseOption[]>;
+    installPhp: (url: string) => Promise<string>;
+    isPhpMyAdminInstalled: () => Promise<boolean>;
+    installPhpMyAdmin: () => Promise<string>;
+    listToolPackages: () => Promise<ToolPackageOption[]>;
+    installToolPackage: (id: ToolPackageOption['id']) => Promise<string>;
+  };
+  updates: {
+    check: () => Promise<UpdateCheckResult>;
+    onAvailable: (cb: (info: UpdateCheckResult) => void) => () => void;
+  };
+  shell: {
+    openExternal: (url: string) => Promise<void>;
+    openPath: (targetPath: string) => Promise<void>;
+  };
+}
+
+const api: LocalForgeApi = {
+  config: {
+    get: () => ipcRenderer.invoke('config:get'),
+    update: (patch) => ipcRenderer.invoke('config:update', patch),
+    pickDirectory: (title) => ipcRenderer.invoke('config:pickDirectory', title),
+  },
+  binaries: {
+    scanAll: () => ipcRenderer.invoke('binaries:scanAll'),
+  },
+  services: {
+    getStatuses: () => ipcRenderer.invoke('services:getStatuses'),
+    start: (id) => ipcRenderer.invoke('services:start', id),
+    stop: (id) => ipcRenderer.invoke('services:stop', id),
+    restart: (id) => ipcRenderer.invoke('services:restart', id),
+    startAll: () => ipcRenderer.invoke('services:startAll'),
+    stopAll: () => ipcRenderer.invoke('services:stopAll'),
+    killPortOwner: (pid) => ipcRenderer.invoke('services:killPortOwner', pid),
+    onStatusChanged: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, statuses: ServiceInfo[]) => cb(statuses);
+      ipcRenderer.on('services:statusChanged', listener);
+      return () => ipcRenderer.removeListener('services:statusChanged', listener);
+    },
+  },
+  vhosts: {
+    list: () => ipcRenderer.invoke('vhosts:list'),
+    syncAll: (updateHosts = true) => ipcRenderer.invoke('vhosts:syncAll', updateHosts),
+    readEnv: (rootPath) => ipcRenderer.invoke('vhosts:readEnv', rootPath),
+    writeEnv: (rootPath, content) => ipcRenderer.invoke('vhosts:writeEnv', rootPath, content),
+  },
+  ssl: {
+    trustRootCA: () => ipcRenderer.invoke('ssl:trustRootCA'),
+  },
+  php: {
+    getExtensions: () => ipcRenderer.invoke('php:getExtensions'),
+    toggleExtension: (name, enable) => ipcRenderer.invoke('php:toggleExtension', name, enable),
+    getSettings: () => ipcRenderer.invoke('php:getSettings'),
+    updateSettings: (settings) => ipcRenderer.invoke('php:updateSettings', settings),
+    openIni: () => ipcRenderer.invoke('php:openIni'),
+    getXdebugStatus: () => ipcRenderer.invoke('php:getXdebugStatus'),
+    toggleXdebug: (enable) => ipcRenderer.invoke('php:toggleXdebug', enable),
+  },
+  db: {
+    listDatabases: () => ipcRenderer.invoke('db:listDatabases'),
+    createDatabase: (name) => ipcRenderer.invoke('db:createDatabase', name),
+    dropDatabase: (name) => ipcRenderer.invoke('db:dropDatabase', name),
+    runQuery: (sql, database) => ipcRenderer.invoke('db:runQuery', sql, database),
+    openHeidiSql: () => ipcRenderer.invoke('db:openHeidiSql'),
+    exportDatabase: (name) => ipcRenderer.invoke('db:exportDatabase', name),
+    importDatabase: (name) => ipcRenderer.invoke('db:importDatabase', name),
+  },
+  quickapp: {
+    create: (req) => ipcRenderer.invoke('quickapp:create', req),
+  },
+  terminal: {
+    openExternal: (cwd) => ipcRenderer.invoke('terminal:openExternal', cwd),
+    runCommand: (command, cwd) => ipcRenderer.invoke('terminal:runCommand', command, cwd),
+    getPathSegments: () => ipcRenderer.invoke('terminal:getPathSegments'),
+  },
+  tunnel: {
+    getStatus: () => ipcRenderer.invoke('tunnel:getStatus'),
+    start: (port, domain) => ipcRenderer.invoke('tunnel:start', port, domain),
+    stop: () => ipcRenderer.invoke('tunnel:stop'),
+  },
+  logs: {
+    getAll: () => ipcRenderer.invoke('logs:getAll'),
+    clear: () => ipcRenderer.invoke('logs:clear'),
+    listFiles: () => ipcRenderer.invoke('logs:listFiles'),
+    readFileTail: (filePath) => ipcRenderer.invoke('logs:readFileTail', filePath),
+    onLog: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, entry: LogEntry) => cb(entry);
+      ipcRenderer.on('logs:entry', listener);
+      return () => ipcRenderer.removeListener('logs:entry', listener);
+    },
+  },
+  mailpit: {
+    getMessages: () => ipcRenderer.invoke('mailpit:getMessages'),
+  },
+  packages: {
+    listPhpReleases: () => ipcRenderer.invoke('packages:listPhpReleases'),
+    installPhp: (url) => ipcRenderer.invoke('packages:installPhp', url),
+    isPhpMyAdminInstalled: () => ipcRenderer.invoke('packages:isPhpMyAdminInstalled'),
+    installPhpMyAdmin: () => ipcRenderer.invoke('packages:installPhpMyAdmin'),
+    listToolPackages: () => ipcRenderer.invoke('packages:listToolPackages'),
+    installToolPackage: (id) => ipcRenderer.invoke('packages:installToolPackage', id),
+  },
+  updates: {
+    check: () => ipcRenderer.invoke('updates:check'),
+    onAvailable: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, info: UpdateCheckResult) => cb(info);
+      ipcRenderer.on('updates:available', listener);
+      return () => ipcRenderer.removeListener('updates:available', listener);
+    },
+  },
+  shell: {
+    openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
+    openPath: (targetPath) => ipcRenderer.invoke('shell:openPath', targetPath),
+  },
+};
+
+contextBridge.exposeInMainWorld('localforge', api);

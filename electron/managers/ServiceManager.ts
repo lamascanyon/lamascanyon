@@ -1,0 +1,643 @@
+import { spawn, exec, execFileSync, type ChildProcess } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import type { ServiceId, ServiceInfo, ServiceState } from '../../shared/types';
+import type { BinaryManager } from './BinaryManager';
+import type { ConfigManager } from './ConfigManager';
+import type { LogManager } from './LogManager';
+
+interface ManagedProcess {
+  proc: ChildProcess | null;
+  status: ServiceState;
+  pid: number | null;
+  startedAt: number | null;
+  lastError: string | null;
+}
+
+const SERVICE_NAMES: Record<ServiceId, string> = {
+  apache: 'Apache HTTP',
+  nginx: 'Nginx',
+  'php-cgi': 'PHP FastCGI',
+  mysql: 'MySQL / MariaDB',
+  redis: 'Redis',
+  memcached: 'Memcached',
+  mailpit: 'Mailpit',
+};
+
+export class ServiceManager extends EventEmitter {
+  private processes = new Map<ServiceId, ManagedProcess>();
+
+  constructor(
+    private configManager: ConfigManager,
+    private binaryManager: BinaryManager,
+    private logManager: LogManager
+  ) {
+    super();
+    (Object.keys(SERVICE_NAMES) as ServiceId[]).forEach((id) => {
+      this.processes.set(id, {
+        proc: null,
+        status: 'stopped',
+        pid: null,
+        startedAt: null,
+        lastError: null,
+      });
+    });
+  }
+
+  private getPortForService(id: ServiceId): number {
+    const { ports } = this.configManager.get();
+    switch (id) {
+      case 'apache':
+      case 'nginx':
+        return ports.http;
+      case 'php-cgi':
+        return ports.phpCgi;
+      case 'mysql':
+        return ports.mysql;
+      case 'redis':
+        return ports.redis;
+      case 'memcached':
+        return ports.memcached;
+      case 'mailpit':
+        return ports.mailpitUi;
+    }
+  }
+
+  isPortOpen(port: number, host = '127.0.0.1'): Promise<boolean> {
+    return new Promise((resolve) => {
+      const socket = new net.Socket();
+      socket.setTimeout(350);
+      socket.once('connect', () => {
+        socket.destroy();
+        resolve(true);
+      });
+      socket.once('timeout', () => {
+        socket.destroy();
+        resolve(false);
+      });
+      socket.once('error', () => {
+        socket.destroy();
+        resolve(false);
+      });
+      socket.connect(port, host);
+    });
+  }
+
+  async getStatuses(): Promise<ServiceInfo[]> {
+    const results: ServiceInfo[] = [];
+    for (const id of Object.keys(SERVICE_NAMES) as ServiceId[]) {
+      const state = this.processes.get(id)!;
+      const port = this.getPortForService(id);
+      const binCat = id === 'php-cgi' ? 'php' : id;
+      const bin = this.binaryManager.getActiveBinary(binCat);
+      const portOpen = await this.isPortOpen(port);
+      const portBusyByOther = state.status !== 'running' && portOpen;
+      const portOwner = portBusyByOther ? await this.getPortOwner(port) : null;
+
+      results.push({
+        id,
+        name: SERVICE_NAMES[id],
+        status: state.status,
+        pid: state.pid,
+        port,
+        portBusyByOther,
+        portOwner,
+        version: bin?.version ?? 'N/A',
+        startedAt: state.startedAt,
+        lastError: state.lastError,
+      });
+    }
+    return results;
+  }
+
+  private getPortOwner(port: number): Promise<{ pid: number; name: string } | null> {
+    return new Promise((resolve) => {
+      exec(`netstat -ano -p TCP | findstr LISTENING`, { windowsHide: true }, (err, stdout) => {
+        if (err || !stdout) {
+          resolve(null);
+          return;
+        }
+        const regex = new RegExp(`:${port}\\s+[^\\s]+\\s+LISTENING\\s+(\\d+)`, 'i');
+        const match = stdout.match(regex);
+        if (!match) {
+          resolve(null);
+          return;
+        }
+        const pid = Number(match[1]);
+        exec(`tasklist /FI "PID eq ${pid}" /FO CSV /NH`, { windowsHide: true }, (tErr, tOut) => {
+          if (tErr || !tOut) {
+            resolve({ pid, name: 'Unknown' });
+            return;
+          }
+          const csvMatch = tOut.trim().match(/^"([^"]+)"/);
+          resolve({ pid, name: csvMatch ? csvMatch[1] : 'Unknown' });
+        });
+      });
+    });
+  }
+
+  killPortOwner(pid: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      exec(`taskkill /F /PID ${pid}`, { windowsHide: true }, (err, _stdout, stderr) => {
+        if (err) {
+          reject(new Error(stderr || err.message));
+          return;
+        }
+        this.logManager.add('port', 'info', `Killed process PID ${pid}`);
+        this.emitStatusChange();
+        resolve();
+      });
+    });
+  }
+
+  private emitStatusChange(): void {
+    this.emit('status-changed');
+  }
+
+  async startService(id: ServiceId): Promise<void> {
+    const current = this.processes.get(id)!;
+    if (current.status === 'running' || current.status === 'starting') return;
+
+    const port = this.getPortForService(id);
+    if (await this.isPortOpen(port)) {
+      const msg = `Port ${port} is already in use by another process.`;
+      current.status = 'error';
+      current.lastError = msg;
+      this.logManager.add(id, 'error', msg);
+      this.emitStatusChange();
+      return;
+    }
+
+    current.status = 'starting';
+    current.lastError = null;
+    this.emitStatusChange();
+
+    try {
+      const { exePath, args, cwd, env } = this.prepareSpawnSpec(id);
+      this.logManager.add(id, 'info', `Starting ${SERVICE_NAMES[id]}: ${exePath} ${args.join(' ')}`);
+
+      const child = spawn(exePath, args, {
+        cwd,
+        env: { ...process.env, ...env },
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+
+      current.proc = child;
+      current.pid = child.pid ?? null;
+      current.startedAt = Date.now();
+      current.status = 'running';
+      this.emitStatusChange();
+
+      child.stdout?.on('data', (chunk: Buffer) => {
+        this.logManager.add(id, 'info', chunk.toString('utf8'));
+      });
+      child.stderr?.on('data', (chunk: Buffer) => {
+        this.logManager.add(id, 'warn', chunk.toString('utf8'));
+      });
+      child.on('error', (err) => {
+        current.status = 'error';
+        current.lastError = err.message;
+        current.proc = null;
+        current.pid = null;
+        current.startedAt = null;
+        this.logManager.add(id, 'error', `Process error: ${err.message}`);
+        this.emitStatusChange();
+      });
+      child.on('exit', (code, signal) => {
+        const wasRunning = current.status === 'running' || current.status === 'starting';
+        current.proc = null;
+        current.pid = null;
+        current.startedAt = null;
+        if (wasRunning && code !== 0 && code !== null) {
+          current.status = 'error';
+          current.lastError = `Exited with code ${code}`;
+          this.logManager.add(id, 'error', `Exited unexpectedly (code=${code}, signal=${signal})`);
+        } else {
+          current.status = 'stopped';
+          this.logManager.add(id, 'info', `Stopped (code=${code ?? 0})`);
+        }
+        this.emitStatusChange();
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      current.status = 'error';
+      current.lastError = msg;
+      current.proc = null;
+      current.pid = null;
+      this.logManager.add(id, 'error', msg);
+      this.emitStatusChange();
+    }
+  }
+
+  async stopService(id: ServiceId): Promise<void> {
+    const current = this.processes.get(id)!;
+    if (!current.proc || !current.pid) {
+      current.status = 'stopped';
+      current.pid = null;
+      current.startedAt = null;
+      this.emitStatusChange();
+      return;
+    }
+
+    const pid = current.pid;
+    current.status = 'stopped';
+    current.proc = null;
+    current.pid = null;
+    current.startedAt = null;
+
+    await new Promise<void>((resolve) => {
+      exec(`taskkill /F /T /PID ${pid}`, () => {
+        resolve();
+      });
+    });
+
+    this.logManager.add(id, 'info', `Stopped PID ${pid}`);
+    this.emitStatusChange();
+  }
+
+  async restartService(id: ServiceId): Promise<void> {
+    await this.stopService(id);
+    await new Promise((r) => setTimeout(r, 400));
+    await this.startService(id);
+  }
+
+  async startAll(): Promise<void> {
+    const config = this.configManager.get();
+    const toStart: ServiceId[] = [config.webServer];
+    if (config.webServer === 'nginx' || this.isActivePhpNts()) {
+      toStart.push('php-cgi');
+    }
+    if (config.enabledServices.mysql && this.binaryManager.getActiveBinary('mysql')) {
+      toStart.push('mysql');
+    }
+    if (config.enabledServices.redis && this.binaryManager.getActiveBinary('redis')) {
+      toStart.push('redis');
+    }
+    if (config.enabledServices.memcached && this.binaryManager.getActiveBinary('memcached')) {
+      toStart.push('memcached');
+    }
+    if (config.enabledServices.mailpit && this.binaryManager.getActiveBinary('mailpit')) {
+      toStart.push('mailpit');
+    }
+
+    for (const id of toStart) {
+      await this.startService(id);
+    }
+  }
+
+  async stopAll(): Promise<void> {
+    for (const id of Object.keys(SERVICE_NAMES) as ServiceId[]) {
+      const state = this.processes.get(id);
+      if (state && (state.status === 'running' || state.status === 'starting')) {
+        await this.stopService(id);
+      }
+    }
+  }
+
+  private isActivePhpNts(): boolean {
+    const php = this.binaryManager.getActiveBinary('php');
+    if (!php) return false;
+    return !fs.existsSync(path.join(php.dirPath, 'php8apache2_4.dll'));
+  }
+
+  private prepareSpawnSpec(id: ServiceId): {
+    exePath: string;
+    args: string[];
+    cwd: string;
+    env: Record<string, string>;
+  } {
+    const config = this.configManager.get();
+
+    if (id === 'apache') {
+      const apache = this.binaryManager.getActiveBinary('apache');
+      if (!apache) throw new Error('Apache binary not found in binRoot/apache');
+      const confPath = this.writeApacheConfig(apache.dirPath);
+      return {
+        exePath: apache.exePath,
+        args: ['-f', confPath],
+        cwd: apache.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'nginx') {
+      const nginx = this.binaryManager.getActiveBinary('nginx');
+      if (!nginx) throw new Error('Nginx binary not found in binRoot/nginx');
+      const confPath = this.writeNginxConfig(nginx.dirPath);
+      return {
+        exePath: nginx.exePath,
+        args: ['-p', nginx.dirPath, '-c', confPath],
+        cwd: nginx.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'php-cgi') {
+      const php = this.binaryManager.getActiveBinary('php');
+      if (!php) throw new Error('PHP binary not found in binRoot/php');
+      const phpCgiExe = path.join(php.dirPath, 'php-cgi.exe');
+      if (!fs.existsSync(phpCgiExe)) {
+        throw new Error(`php-cgi.exe not found in ${php.dirPath}`);
+      }
+      const phpIni = path.join(php.dirPath, 'php.ini');
+      const args = ['-b', `127.0.0.1:${config.ports.phpCgi}`];
+      if (fs.existsSync(phpIni)) {
+        args.push('-c', phpIni);
+      }
+      return {
+        exePath: phpCgiExe,
+        args,
+        cwd: php.dirPath,
+        env: { PHP_FCGI_MAX_REQUESTS: '1000' },
+      };
+    }
+
+    if (id === 'mysql') {
+      const mysql = this.binaryManager.getActiveBinary('mysql');
+      if (!mysql) throw new Error('MySQL binary not found in binRoot/mysql');
+      const iniPath = this.writeMysqlConfig(mysql.dirPath, mysql.exePath, mysql.version);
+      return {
+        exePath: mysql.exePath,
+        args: [`--defaults-file=${iniPath}`, '--console'],
+        cwd: mysql.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'redis') {
+      const redis = this.binaryManager.getActiveBinary('redis');
+      if (!redis) throw new Error('Redis binary not found in binRoot/redis');
+      return {
+        exePath: redis.exePath,
+        args: ['--port', String(config.ports.redis)],
+        cwd: redis.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'memcached') {
+      const memcached = this.binaryManager.getActiveBinary('memcached');
+      if (!memcached) throw new Error('Memcached binary not found in binRoot/memcached');
+      return {
+        exePath: memcached.exePath,
+        args: ['-p', String(config.ports.memcached)],
+        cwd: memcached.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'mailpit') {
+      const mailpit = this.binaryManager.getActiveBinary('mailpit');
+      if (!mailpit) throw new Error('Mailpit binary not found in binRoot/mailpit');
+      return {
+        exePath: mailpit.exePath,
+        args: [
+          '--smtp',
+          `127.0.0.1:${config.ports.mailpitSmtp}`,
+          '--listen',
+          `127.0.0.1:${config.ports.mailpitUi}`,
+        ],
+        cwd: mailpit.dirPath,
+        env: {},
+      };
+    }
+
+    throw new Error(`Unsupported service: ${id}`);
+  }
+
+  private toPosix(p: string): string {
+    return p.replace(/\\/g, '/');
+  }
+
+  private writeApacheConfig(apacheDir: string): string {
+    const config = this.configManager.get();
+    const srvRoot = this.toPosix(apacheDir);
+    const docRoot = this.toPosix(config.wwwRoot);
+    const logsDir = this.toPosix(path.join(config.etcRoot, 'logs'));
+    const sitesGlob = this.toPosix(path.join(config.etcRoot, 'apache2', 'sites-enabled', '*.conf'));
+    const confPath = path.join(config.etcRoot, 'apache2', 'httpd.localforge.conf');
+
+    const php = this.binaryManager.getActiveBinary('php');
+    const phpApacheDll = php ? path.join(php.dirPath, 'php8apache2_4.dll') : '';
+    const hasTsPhp = Boolean(php && fs.existsSync(phpApacheDll));
+
+    const phpBlock = hasTsPhp && php
+      ? `LoadModule php_module "${this.toPosix(phpApacheDll)}"
+PHPIniDir "${this.toPosix(php.dirPath)}"
+<FilesMatch \\.php$>
+    SetHandler application/x-httpd-php
+</FilesMatch>`
+      : `LoadModule proxy_module modules/mod_proxy.so
+LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
+<FilesMatch \\.php$>
+    SetHandler "proxy:fcgi://127.0.0.1:${config.ports.phpCgi}"
+</FilesMatch>`;
+
+    const sslCert = this.toPosix(path.join(config.etcRoot, 'ssl', 'localforge.crt'));
+    const sslKey = this.toPosix(path.join(config.etcRoot, 'ssl', 'localforge.key'));
+    const hasDefaultCert =
+      config.sslEnabled && fs.existsSync(sslCert) && fs.existsSync(sslKey);
+
+    const sslListen = hasDefaultCert
+      ? `LoadModule ssl_module modules/mod_ssl.so
+Listen ${config.ports.https}
+<VirtualHost *:${config.ports.https}>
+    DocumentRoot "${docRoot}"
+    ServerName localhost
+    SSLEngine on
+    SSLCertificateFile "${sslCert}"
+    SSLCertificateKeyFile "${sslKey}"
+</VirtualHost>`
+      : '';
+
+    const content = `# Generated by LocalForge
+Define SRVROOT "${srvRoot}"
+ServerRoot "\${SRVROOT}"
+PidFile "${this.toPosix(path.join(config.etcRoot, 'tmp', 'httpd.pid'))}"
+Listen ${config.ports.http}
+
+LoadModule access_compat_module modules/mod_access_compat.so
+LoadModule alias_module modules/mod_alias.so
+LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule authz_host_module modules/mod_authz_host.so
+LoadModule autoindex_module modules/mod_autoindex.so
+LoadModule dir_module modules/mod_dir.so
+LoadModule env_module modules/mod_env.so
+LoadModule headers_module modules/mod_headers.so
+LoadModule log_config_module modules/mod_log_config.so
+LoadModule mime_module modules/mod_mime.so
+LoadModule rewrite_module modules/mod_rewrite.so
+LoadModule setenvif_module modules/mod_setenvif.so
+
+ServerAdmin admin@localhost
+ServerName localhost:${config.ports.http}
+DocumentRoot "${docRoot}"
+
+<Directory />
+    AllowOverride none
+    Require all denied
+</Directory>
+
+<Directory "${docRoot}">
+    Options Indexes FollowSymLinks Includes ExecCGI
+    AllowOverride All
+    Require all granted
+</Directory>
+
+DirectoryIndex index.php index.html index.htm
+TypesConfig conf/mime.types
+ErrorLog "${logsDir}/apache_error.log"
+CustomLog "${logsDir}/apache_access.log" common
+LogLevel warn
+
+${phpBlock}
+
+${sslListen}
+
+${
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php'))
+    ? `Alias /phpmyadmin "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}"
+<Directory "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}">
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>`
+    : ''
+}
+
+${
+  fs.existsSync(path.join(config.binRoot, 'adminer', 'index.php'))
+    ? `Alias /adminer "${this.toPosix(path.join(config.binRoot, 'adminer'))}"
+<Directory "${this.toPosix(path.join(config.binRoot, 'adminer'))}">
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>`
+    : ''
+}
+
+IncludeOptional "${sitesGlob}"
+`;
+
+    fs.writeFileSync(confPath, content, 'utf8');
+    return confPath;
+  }
+
+  private writeNginxConfig(nginxDir: string): string {
+    const config = this.configManager.get();
+    const docRoot = this.toPosix(config.wwwRoot);
+    const logsDir = this.toPosix(path.join(config.etcRoot, 'logs'));
+    const sitesGlob = this.toPosix(path.join(config.etcRoot, 'nginx', 'sites-enabled', '*.conf'));
+    const mimeTypes = this.toPosix(path.join(nginxDir, 'conf', 'mime.types'));
+    const confPath = path.join(config.etcRoot, 'nginx', 'nginx.localforge.conf');
+
+    const content = `# Generated by LocalForge
+worker_processes 1;
+pid "${this.toPosix(path.join(config.etcRoot, 'tmp', 'nginx.pid'))}";
+error_log "${logsDir}/nginx_error.log";
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include "${mimeTypes}";
+    default_type application/octet-stream;
+    access_log "${logsDir}/nginx_access.log";
+    sendfile on;
+    keepalive_timeout 65;
+    client_max_body_size 128M;
+
+    server {
+        listen ${config.ports.http};
+        server_name localhost;
+        root "${docRoot}";
+        index index.php index.html index.htm;
+
+        location / {
+            try_files $uri $uri/ /index.php?$query_string;
+        }
+
+${
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php'))
+    ? `        location ^~ /phpmyadmin {
+            alias "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}";
+            index index.php index.html;
+            location ~ ^/phpmyadmin/(.+\\.php)$ {
+                alias "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}/$1";
+                fastcgi_pass 127.0.0.1:${config.ports.phpCgi};
+                fastcgi_param SCRIPT_FILENAME $request_filename;
+                include "${this.toPosix(path.join(nginxDir, 'conf', 'fastcgi_params'))}";
+            }
+        }`
+    : ''
+}
+
+        location ~ \\.php$ {
+            fastcgi_pass 127.0.0.1:${config.ports.phpCgi};
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include "${this.toPosix(path.join(nginxDir, 'conf', 'fastcgi_params'))}";
+        }
+    }
+
+    include "${sitesGlob}";
+}
+`;
+    fs.writeFileSync(confPath, content, 'utf8');
+    return confPath;
+  }
+
+  private resolveMysqlDataDir(dataRoot: string, version: string): string {
+    const parts = version.split('.');
+    const majorMinor = parts.length >= 2 ? `${parts[0]}.${parts[1]}` : version;
+    const major = parts[0] || '';
+
+    const candidates = [
+      path.join(dataRoot, `mysql-${majorMinor}`),
+      path.join(dataRoot, `mysql-${major}`),
+      path.join(dataRoot, 'mysql'),
+      dataRoot,
+    ];
+
+    for (const c of candidates) {
+      if (fs.existsSync(path.join(c, 'ibdata1'))) {
+        return c;
+      }
+    }
+
+    return majorMinor ? path.join(dataRoot, `mysql-${majorMinor}`) : path.join(dataRoot, 'mysql');
+  }
+
+  private writeMysqlConfig(mysqlDir: string, mysqlExe: string, version: string): string {
+    const config = this.configManager.get();
+    const dataDir = this.resolveMysqlDataDir(config.dataRoot, version);
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+
+    if (!fs.existsSync(path.join(dataDir, 'ibdata1'))) {
+      this.logManager.add('mysql', 'info', `Initializing new MySQL data directory at ${dataDir}...`);
+      execFileSync(
+        mysqlExe,
+        ['--initialize-insecure', `--basedir=${mysqlDir}`, `--datadir=${dataDir}`],
+        { cwd: mysqlDir, windowsHide: true }
+      );
+    }
+
+    const iniPath = path.join(config.etcRoot, 'mysql', 'my.localforge.ini');
+    const content = `[mysqld]
+port=${config.ports.mysql}
+basedir=${this.toPosix(mysqlDir)}
+datadir=${this.toPosix(dataDir)}
+log-error=${this.toPosix(path.join(config.etcRoot, 'logs', 'mysql_error.log'))}
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+`;
+    fs.writeFileSync(iniPath, content, 'utf8');
+    return iniPath;
+  }
+}

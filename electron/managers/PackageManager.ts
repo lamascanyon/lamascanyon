@@ -1,0 +1,309 @@
+import { execFile } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { BinaryManager } from './BinaryManager';
+import type { ConfigManager } from './ConfigManager';
+import type { LogManager } from './LogManager';
+
+export interface PhpReleaseOption {
+  version: string;
+  variant: 'nts' | 'ts';
+  arch: 'x64';
+  filename: string;
+  url: string;
+  installed: boolean;
+}
+
+export interface ToolPackageOption {
+  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit';
+  name: string;
+  description: string;
+  version: string;
+  installed: boolean;
+}
+
+interface PhpReleasesJsonEntry {
+  version?: string;
+  'nts-vs17-x64'?: { zip?: { path?: string } };
+  'ts-vs17-x64'?: { zip?: { path?: string } };
+  'nts-vs16-x64'?: { zip?: { path?: string } };
+  'ts-vs16-x64'?: { zip?: { path?: string } };
+}
+
+export class PackageManager {
+  constructor(
+    private configManager: ConfigManager,
+    private binaryManager: BinaryManager,
+    private logManager: LogManager
+  ) {}
+
+  async listAvailablePhpReleases(): Promise<PhpReleaseOption[]> {
+    const installed = this.binaryManager.scanCategory('php').map((b) => b.name.toLowerCase());
+    const results: PhpReleaseOption[] = [];
+
+    try {
+      const res = await fetch('https://windows.php.net/downloads/releases/releases.json', {
+        headers: { 'User-Agent': 'LocalForge/1.0' },
+      });
+      if (res.ok) {
+        const data = (await res.json()) as Record<string, PhpReleasesJsonEntry>;
+        for (const entry of Object.values(data)) {
+          if (!entry.version) continue;
+          const ntsZip = entry['nts-vs17-x64']?.zip?.path ?? entry['nts-vs16-x64']?.zip?.path;
+          const tsZip = entry['ts-vs17-x64']?.zip?.path ?? entry['ts-vs16-x64']?.zip?.path;
+
+          if (ntsZip) {
+            const filename = path.basename(ntsZip);
+            const folderName = filename.replace(/\.zip$/i, '').toLowerCase();
+            results.push({
+              version: entry.version,
+              variant: 'nts',
+              arch: 'x64',
+              filename,
+              url: `https://windows.php.net/downloads/releases/${ntsZip}`,
+              installed: installed.some((n) => n.includes(entry.version!) && n.includes('nts')) || installed.includes(folderName),
+            });
+          }
+          if (tsZip) {
+            const filename = path.basename(tsZip);
+            const folderName = filename.replace(/\.zip$/i, '').toLowerCase();
+            results.push({
+              version: entry.version,
+              variant: 'ts',
+              arch: 'x64',
+              filename,
+              url: `https://windows.php.net/downloads/releases/${tsZip}`,
+              installed: installed.some((n) => n.includes(entry.version!) && !n.includes('nts')) || installed.includes(folderName),
+            });
+          }
+        }
+      }
+    } catch (err) {
+      this.logManager.add('package', 'warn', `Could not fetch PHP releases.json: ${String(err)}`);
+    }
+
+    return results.sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
+  }
+
+  private downloadAndExtract(url: string, destDir: string, zipName: string): Promise<void> {
+    const { etcRoot } = this.configManager.get();
+    const tmpZip = path.join(etcRoot, 'tmp', zipName);
+    if (!fs.existsSync(destDir)) {
+      fs.mkdirSync(destDir, { recursive: true });
+    }
+
+    const psScript = `
+      $ProgressPreference = 'SilentlyContinue';
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;
+      Invoke-WebRequest -Uri '${url}' -OutFile '${tmpZip}' -UseBasicParsing;
+      Expand-Archive -Path '${tmpZip}' -DestinationPath '${destDir}' -Force;
+      Remove-Item -Path '${tmpZip}' -Force -ErrorAction SilentlyContinue;
+    `.trim();
+
+    return new Promise((resolve, reject) => {
+      execFile(
+        'powershell.exe',
+        ['-NoProfile', '-Command', psScript],
+        { windowsHide: true },
+        (err, _stdout, stderr) => {
+          if (err) {
+            reject(new Error(stderr || err.message));
+            return;
+          }
+          resolve();
+        }
+      );
+    });
+  }
+
+  async installPhpFromUrl(url: string): Promise<string> {
+    const { binRoot } = this.configManager.get();
+    const filename = path.basename(new URL(url).pathname) || `php-${Date.now()}.zip`;
+    const folderName = filename.replace(/\.zip$/i, '');
+    const targetDir = path.join(binRoot, 'php', folderName);
+
+    this.logManager.add('package', 'info', `Downloading PHP from ${url}...`);
+    await this.downloadAndExtract(url, targetDir, filename);
+
+    // Initialize php.ini with common extensions enabled
+    const iniPath = path.join(targetDir, 'php.ini');
+    const devIni = path.join(targetDir, 'php.ini-development');
+    if (!fs.existsSync(iniPath) && fs.existsSync(devIni)) {
+      let content = fs.readFileSync(devIni, 'utf8');
+      content = content.replace(/^;\s*extension_dir\s*=\s*"ext"/m, 'extension_dir = "ext"');
+      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'zip'];
+      for (const ext of commonExts) {
+        content = content.replace(new RegExp(`^;\\s*extension=${ext}\\b`, 'gm'), `extension=${ext}`);
+      }
+      fs.writeFileSync(iniPath, content, 'utf8');
+    }
+
+    this.logManager.add('package', 'info', `Installed PHP into ${targetDir}`);
+    return folderName;
+  }
+
+  isPhpMyAdminInstalled(): boolean {
+    const { binRoot } = this.configManager.get();
+    return fs.existsSync(path.join(binRoot, 'phpmyadmin', 'index.php'));
+  }
+
+  async installPhpMyAdmin(): Promise<string> {
+    const { binRoot, etcRoot } = this.configManager.get();
+    const pmaDir = path.join(binRoot, 'phpmyadmin');
+    const extractTmp = path.join(etcRoot, 'tmp', `pma-${Date.now()}`);
+    const url = 'https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip';
+
+    this.logManager.add('package', 'info', 'Downloading latest phpMyAdmin...');
+    await this.downloadAndExtract(url, extractTmp, 'phpmyadmin-latest.zip');
+
+    // Find extracted inner folder (e.g. phpMyAdmin-5.2.x-all-languages)
+    const entries = fs.readdirSync(extractTmp, { withFileTypes: true });
+    const inner = entries.find((e) => e.isDirectory() && e.name.toLowerCase().startsWith('phpmyadmin'));
+    const sourceDir = inner ? path.join(extractTmp, inner.name) : extractTmp;
+
+    if (fs.existsSync(pmaDir)) {
+      fs.rmSync(pmaDir, { recursive: true, force: true });
+    }
+    fs.mkdirSync(pmaDir, { recursive: true });
+    fs.cpSync(sourceDir, pmaDir, { recursive: true });
+    fs.rmSync(extractTmp, { recursive: true, force: true });
+
+    // Configure config.inc.php for passwordless local root login (Laragon style)
+    const sampleConf = path.join(pmaDir, 'config.sample.inc.php');
+    const targetConf = path.join(pmaDir, 'config.inc.php');
+    if (fs.existsSync(sampleConf)) {
+      let conf = fs.readFileSync(sampleConf, 'utf8');
+      const secret = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+      conf = conf.replace(/\$cfg\['blowfish_secret'\]\s*=\s*'';/, `$cfg['blowfish_secret'] = '${secret}';`);
+      conf = conf.replace(
+        /\$cfg\['Servers'\]\[\$i\]\['AllowNoPassword'\]\s*=\s*false;/,
+        `$cfg['Servers'][$i]['AllowNoPassword'] = true;`
+      );
+      fs.writeFileSync(targetConf, conf, 'utf8');
+    }
+
+    this.logManager.add('package', 'info', `phpMyAdmin installed to ${pmaDir}`);
+    return pmaDir;
+  }
+
+  listToolPackages(): ToolPackageOption[] {
+    const { binRoot } = this.configManager.get();
+    return [
+      {
+        id: 'composer',
+        name: 'Composer',
+        description: 'PHP bağımlılık yöneticisi (composer.phar + composer.bat)',
+        version: 'latest',
+        installed: fs.existsSync(path.join(binRoot, 'composer', 'composer.phar')),
+      },
+      {
+        id: 'adminer',
+        name: 'Adminer',
+        description: 'Tek dosyalık hafif veritabanı yönetim arayüzü',
+        version: '4.8.1',
+        installed: fs.existsSync(path.join(binRoot, 'adminer', 'index.php')),
+      },
+      {
+        id: 'nginx',
+        name: 'Nginx',
+        description: 'Yüksek performanslı web sunucusu (Windows x64)',
+        version: '1.26.2',
+        installed: this.binaryManager.scanCategory('nginx').length > 0,
+      },
+      {
+        id: 'redis',
+        name: 'Redis',
+        description: 'Bellek içi önbellek ve kuyruk sunucusu (Windows x64)',
+        version: '5.0.14.1',
+        installed: this.binaryManager.scanCategory('redis').length > 0,
+      },
+      {
+        id: 'mailpit',
+        name: 'Mailpit',
+        description: 'Yerel SMTP e-posta yakalayıcı ve web arayüzü',
+        version: '1.21.8',
+        installed: this.binaryManager.scanCategory('mailpit').length > 0,
+      },
+    ];
+  }
+
+  async installToolPackage(id: ToolPackageOption['id']): Promise<string> {
+    const { binRoot } = this.configManager.get();
+
+    if (id === 'composer') {
+      const dir = path.join(binRoot, 'composer');
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      const pharPath = path.join(dir, 'composer.phar');
+      await this.downloadFile('https://getcomposer.org/composer-stable.phar', pharPath);
+      fs.writeFileSync(path.join(dir, 'composer.bat'), '@php "%~dp0composer.phar" %*\r\n', 'utf8');
+      this.logManager.add('package', 'info', 'Installed Composer');
+      return dir;
+    }
+
+    if (id === 'adminer') {
+      const dir = path.join(binRoot, 'adminer');
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      await this.downloadFile(
+        'https://github.com/vrana/adminer/releases/download/v4.8.1/adminer-4.8.1.php',
+        path.join(dir, 'index.php')
+      );
+      this.logManager.add('package', 'info', 'Installed Adminer');
+      return dir;
+    }
+
+    if (id === 'nginx') {
+      const target = path.join(binRoot, 'nginx');
+      await this.downloadAndExtract(
+        'https://nginx.org/download/nginx-1.26.2.zip',
+        target,
+        'nginx-1.26.2.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed Nginx 1.26.2');
+      return target;
+    }
+
+    if (id === 'redis') {
+      const target = path.join(binRoot, 'redis', 'redis-x64-5.0.14.1');
+      await this.downloadAndExtract(
+        'https://github.com/tporadowski/redis/releases/download/v5.0.14.1/Redis-x64-5.0.14.1.zip',
+        target,
+        'redis-5.0.14.1.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed Redis 5.0.14.1');
+      return target;
+    }
+
+    if (id === 'mailpit') {
+      const target = path.join(binRoot, 'mailpit', '1.21.8');
+      await this.downloadAndExtract(
+        'https://github.com/axllent/mailpit/releases/download/v1.21.8/mailpit-windows-amd64.zip',
+        target,
+        'mailpit-1.21.8.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed Mailpit 1.21.8');
+      return target;
+    }
+
+    throw new Error(`Unknown package: ${id}`);
+  }
+
+  private downloadFile(url: string, destPath: string): Promise<void> {
+    const psScript = `
+      $ProgressPreference = 'SilentlyContinue';
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;
+      Invoke-WebRequest -Uri '${url}' -OutFile '${destPath}' -UseBasicParsing;
+    `.trim();
+
+    return new Promise((resolve, reject) => {
+      execFile(
+        'powershell.exe',
+        ['-NoProfile', '-Command', psScript],
+        { windowsHide: true },
+        (err, _stdout, stderr) => {
+          if (err) reject(new Error(stderr || err.message));
+          else resolve();
+        }
+      );
+    });
+  }
+}

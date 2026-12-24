@@ -1,0 +1,340 @@
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell, Tray } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { AppConfig, PhpIniSettings, QuickAppRequest, ServiceId, ToolPackageOption } from '../shared/types';
+import { BinaryManager } from './managers/BinaryManager';
+import { ConfigManager } from './managers/ConfigManager';
+import { DatabaseManager } from './managers/DatabaseManager';
+import { LogManager } from './managers/LogManager';
+import { PhpIniManager } from './managers/PhpIniManager';
+import { QuickAppManager } from './managers/QuickAppManager';
+import { ServiceManager } from './managers/ServiceManager';
+import { SslManager } from './managers/SslManager';
+import { TerminalManager } from './managers/TerminalManager';
+import { TunnelManager } from './managers/TunnelManager';
+import { VhostManager } from './managers/VhostManager';
+import { PackageManager } from './managers/PackageManager';
+import { UpdateManager } from './managers/UpdateManager';
+
+let mainWindow: BrowserWindow | null = null;
+let tray: Tray | null = null;
+let isQuitting = false;
+
+const baseDataDir = path.join(app.getPath('appData'), 'LamasCanyon');
+const logManager = new LogManager();
+const configManager = new ConfigManager(baseDataDir);
+const binaryManager = new BinaryManager(configManager);
+const serviceManager = new ServiceManager(configManager, binaryManager, logManager);
+const sslManager = new SslManager(configManager, binaryManager, logManager);
+const vhostManager = new VhostManager(configManager, sslManager, logManager);
+const phpIniManager = new PhpIniManager(binaryManager);
+const databaseManager = new DatabaseManager(configManager, binaryManager);
+const quickAppManager = new QuickAppManager(
+  configManager,
+  binaryManager,
+  databaseManager,
+  vhostManager,
+  logManager
+);
+const terminalManager = new TerminalManager(configManager, binaryManager);
+const tunnelManager = new TunnelManager(binaryManager, logManager);
+const packageManager = new PackageManager(configManager, binaryManager, logManager);
+const updateManager = new UpdateManager(logManager);
+
+function getAssetPath(filename: string): string {
+  const candidate = path.join(__dirname, '..', '..', 'build', filename);
+  return candidate;
+}
+
+function createTrayIcon() {
+  const trayPath = getAssetPath('tray-icon.png');
+  if (fs.existsSync(trayPath)) {
+    const img = nativeImage.createFromPath(trayPath);
+    if (!img.isEmpty()) return img;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="7" fill="#0ea5e9"/>
+    <path d="M9 10h14v4H9zm2 6h10v4H11zm-2 6h14v3H9z" fill="#0f172a"/>
+  </svg>`;
+  const dataUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+  return nativeImage.createFromDataURL(dataUrl);
+}
+
+function createWindow(): void {
+  const iconPath = getAssetPath('icon.ico');
+  mainWindow = new BrowserWindow({
+    width: 1240,
+    height: 820,
+    minWidth: 960,
+    minHeight: 640,
+    backgroundColor: '#051120',
+    title: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
+    icon: fs.existsSync(iconPath) ? iconPath : undefined,
+    show: false,
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  mainWindow.once('ready-to-show', () => {
+    if (!configManager.get().startMinimized) {
+      mainWindow?.show();
+    }
+  });
+
+  const devUrl = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5173';
+  if (!app.isPackaged) {
+    mainWindow.loadURL(devUrl).catch(() => {
+      mainWindow?.loadFile(path.join(__dirname, '..', '..', 'dist', 'index.html'));
+    });
+  } else {
+    mainWindow.loadFile(path.join(__dirname, '..', '..', 'dist', 'index.html'));
+  }
+
+  mainWindow.on('close', (e) => {
+    if (!isQuitting && configManager.get().minimizeToTray) {
+      e.preventDefault();
+      mainWindow?.hide();
+    }
+  });
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+}
+
+function createTray(): void {
+  tray = new Tray(createTrayIcon());
+  tray.setToolTip('LamasCanyon — Akdeniz Localhost Stüdyosu');
+
+  const contextMenu = Menu.buildFromTemplate([
+    {
+      label: 'LamasCanyon Penceresini Aç',
+      click: () => {
+        if (mainWindow) {
+          mainWindow.show();
+          mainWindow.focus();
+        } else {
+          createWindow();
+        }
+      },
+    },
+    { type: 'separator' },
+    {
+      label: 'Tüm Servisleri Başlat',
+      click: () => {
+        void serviceManager.startAll();
+      },
+    },
+    {
+      label: 'Tüm Servisleri Durdur',
+      click: () => {
+        void serviceManager.stopAll();
+      },
+    },
+    { type: 'separator' },
+    {
+      label: 'WWW Klasörünü Aç',
+      click: () => {
+        void shell.openPath(configManager.get().wwwRoot);
+      },
+    },
+    {
+      label: 'Terminal Aç',
+      click: () => {
+        terminalManager.openExternalTerminal();
+      },
+    },
+    { type: 'separator' },
+    {
+      label: 'Çıkış',
+      click: () => {
+        isQuitting = true;
+        app.quit();
+      },
+    },
+  ]);
+
+  tray.setContextMenu(contextMenu);
+  tray.on('double-click', () => {
+    if (mainWindow) {
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+}
+
+function registerIpcHandlers(): void {
+  ipcMain.handle('config:get', () => configManager.get());
+  ipcMain.handle('config:update', (_e, patch: Partial<AppConfig>) => {
+    const updated = configManager.update(patch);
+    if (typeof patch.runAtStartup === 'boolean' && app.isPackaged) {
+      app.setLoginItemSettings({ openAtLogin: updated.runAtStartup });
+    }
+    return updated;
+  });
+  ipcMain.handle('config:pickDirectory', async (_e, title: string) => {
+    const res = await dialog.showOpenDialog({
+      title,
+      properties: ['openDirectory'],
+    });
+    return res.canceled ? null : res.filePaths[0] ?? null;
+  });
+
+  ipcMain.handle('binaries:scanAll', () => binaryManager.scanAll());
+
+  ipcMain.handle('services:getStatuses', () => serviceManager.getStatuses());
+  ipcMain.handle('services:start', (_e, id: ServiceId) => serviceManager.startService(id));
+  ipcMain.handle('services:stop', (_e, id: ServiceId) => serviceManager.stopService(id));
+  ipcMain.handle('services:restart', (_e, id: ServiceId) => serviceManager.restartService(id));
+  ipcMain.handle('services:startAll', () => serviceManager.startAll());
+  ipcMain.handle('services:stopAll', () => serviceManager.stopAll());
+  ipcMain.handle('services:killPortOwner', (_e, pid: number) => serviceManager.killPortOwner(pid));
+
+  ipcMain.handle('vhosts:list', () => vhostManager.listSites());
+  ipcMain.handle('vhosts:syncAll', (_e, updateHosts = true) => vhostManager.syncAll(updateHosts));
+  ipcMain.handle('vhosts:readEnv', (_e, rootPath: string) => vhostManager.readSiteEnv(rootPath));
+  ipcMain.handle('vhosts:writeEnv', (_e, rootPath: string, content: string) =>
+    vhostManager.writeSiteEnv(rootPath, content)
+  );
+
+  ipcMain.handle('ssl:trustRootCA', () => sslManager.trustRootCA());
+
+  ipcMain.handle('php:getExtensions', () => phpIniManager.getExtensions());
+  ipcMain.handle('php:toggleExtension', (_e, name: string, enable: boolean) =>
+    phpIniManager.toggleExtension(name, enable)
+  );
+  ipcMain.handle('php:getSettings', () => phpIniManager.getSettings());
+  ipcMain.handle('php:updateSettings', (_e, settings: PhpIniSettings) =>
+    phpIniManager.updateSettings(settings)
+  );
+  ipcMain.handle('php:openIni', async () => {
+    const ini = phpIniManager.getPhpIniPath();
+    if (ini) await shell.openPath(ini);
+  });
+  ipcMain.handle('php:getXdebugStatus', () => phpIniManager.getXdebugStatus());
+  ipcMain.handle('php:toggleXdebug', (_e, enable: boolean) => phpIniManager.toggleXdebug(enable));
+
+  ipcMain.handle('db:listDatabases', () => databaseManager.listDatabases());
+  ipcMain.handle('db:createDatabase', (_e, name: string) => databaseManager.createDatabase(name));
+  ipcMain.handle('db:dropDatabase', (_e, name: string) => databaseManager.dropDatabase(name));
+  ipcMain.handle('db:runQuery', (_e, sql: string, db?: string) => databaseManager.runQuery(sql, db));
+  ipcMain.handle('db:openHeidiSql', () => databaseManager.openHeidiSql());
+  ipcMain.handle('db:exportDatabase', async (_e, name: string) => {
+    const res = await dialog.showSaveDialog({
+      title: `${name} Veritabanını Dışa Aktar`,
+      defaultPath: `${name}.sql`,
+      filters: [{ name: 'SQL Files', extensions: ['sql'] }],
+    });
+    if (res.canceled || !res.filePath) return null;
+    await databaseManager.exportDatabase(name, res.filePath);
+    return res.filePath;
+  });
+  ipcMain.handle('db:importDatabase', async (_e, name: string) => {
+    const res = await dialog.showOpenDialog({
+      title: `${name} Veritabanına SQL İçe Aktar`,
+      filters: [{ name: 'SQL Files', extensions: ['sql'] }],
+      properties: ['openFile'],
+    });
+    if (res.canceled || !res.filePaths[0]) return null;
+    await databaseManager.importDatabase(name, res.filePaths[0]);
+    return res.filePaths[0];
+  });
+
+  ipcMain.handle('quickapp:create', (_e, req: QuickAppRequest) => quickAppManager.createApp(req));
+
+  ipcMain.handle('terminal:openExternal', (_e, cwd?: string) =>
+    terminalManager.openExternalTerminal(cwd)
+  );
+  ipcMain.handle('terminal:runCommand', (_e, command: string, cwd?: string) =>
+    terminalManager.runCommand(command, cwd)
+  );
+  ipcMain.handle('terminal:getPathSegments', () => terminalManager.getDynamicPathSegments());
+
+  ipcMain.handle('tunnel:getStatus', () => tunnelManager.getStatus());
+  ipcMain.handle('tunnel:start', (_e, port: number, domain: string) =>
+    tunnelManager.start(port, domain)
+  );
+  ipcMain.handle('tunnel:stop', () => tunnelManager.stop());
+
+  ipcMain.handle('logs:getAll', () => logManager.getAll());
+  ipcMain.handle('logs:clear', () => logManager.clear());
+  ipcMain.handle('logs:listFiles', () => logManager.listLogFiles(configManager.get().etcRoot));
+  ipcMain.handle('logs:readFileTail', (_e, filePath: string) => logManager.readFileTail(filePath));
+
+  ipcMain.handle('mailpit:getMessages', async () => {
+    const { ports } = configManager.get();
+    try {
+      const res = await fetch(`http://127.0.0.1:${ports.mailpitUi}/api/v1/messages`);
+      if (!res.ok) return [];
+      const data = (await res.json()) as { messages?: unknown[] };
+      return data.messages ?? [];
+    } catch {
+      return [];
+    }
+  });
+
+  ipcMain.handle('packages:listPhpReleases', () => packageManager.listAvailablePhpReleases());
+  ipcMain.handle('packages:installPhp', (_e, url: string) => packageManager.installPhpFromUrl(url));
+  ipcMain.handle('packages:isPhpMyAdminInstalled', () => packageManager.isPhpMyAdminInstalled());
+  ipcMain.handle('packages:installPhpMyAdmin', () => packageManager.installPhpMyAdmin());
+  ipcMain.handle('packages:listToolPackages', () => packageManager.listToolPackages());
+  ipcMain.handle('packages:installToolPackage', (_e, id: ToolPackageOption['id']) =>
+    packageManager.installToolPackage(id)
+  );
+  ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
+
+  ipcMain.handle('shell:openExternal', (_e, url: string) => shell.openExternal(url));
+  ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));
+
+  serviceManager.on('status-changed', async () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      const statuses = await serviceManager.getStatuses();
+      mainWindow.webContents.send('services:statusChanged', statuses);
+    }
+  });
+
+  logManager.on('log', (entry) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('logs:entry', entry);
+    }
+  });
+}
+
+app.whenReady().then(async () => {
+  binaryManager.scanAll();
+  registerIpcHandlers();
+  createWindow();
+  createTray();
+
+  if (configManager.get().autoStartServices) {
+    await serviceManager.startAll();
+  }
+
+  // Silent startup update check
+  setTimeout(async () => {
+    const info = await updateManager.checkForUpdates(true);
+    if (info.hasUpdate && mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('updates:available', info);
+    }
+  }, 4000);
+});
+
+app.on('before-quit', async (e) => {
+  if (!isQuitting) {
+    isQuitting = true;
+    e.preventDefault();
+    await tunnelManager.stop();
+    await serviceManager.stopAll();
+    app.exit(0);
+  }
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin' && isQuitting) {
+    app.quit();
+  }
+});

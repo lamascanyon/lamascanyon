@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+
+# Local portable runtime folders
+bin/
+data/
+etc/
+www/
+localforge.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local

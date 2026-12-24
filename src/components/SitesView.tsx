@@ -1,0 +1,513 @@
+import React, { useState } from 'react';
+import {
+  Globe,
+  ShieldCheck,
+  RefreshCw,
+  FolderOpen,
+  ExternalLink,
+  Share2,
+  Copy,
+  Check,
+  Square,
+  FileText,
+  X,
+  Wand2,
+  Plus,
+  Rocket,
+  Loader2,
+  CheckCircle2,
+} from 'lucide-react';
+import type { AppConfig, QuickAppRequest, TunnelInfo, VirtualHost } from '../../shared/types';
+
+interface SitesViewProps {
+  config: AppConfig;
+  sites: VirtualHost[];
+  tunnel: TunnelInfo;
+  onSyncAll: (updateHosts: boolean) => Promise<void>;
+  onTrustCA: () => Promise<void>;
+  onOpenExternal: (url: string) => void;
+  onOpenPath: (p: string) => void;
+  onStartTunnel: (port: number, domain: string) => Promise<void>;
+  onStopTunnel: () => Promise<void>;
+  onCreateApp: (req: QuickAppRequest) => Promise<{ projectPath: string; domain: string }>;
+}
+
+const TEMPLATES: Array<{
+  id: QuickAppRequest['template'];
+  name: string;
+  desc: string;
+}> = [
+  { id: 'blank', name: 'Blank PHP', desc: 'Temiz index.php başlangıç projesi' },
+  { id: 'laravel', name: 'Laravel', desc: 'Composer ile en güncel Laravel kurulumu' },
+  { id: 'wordpress', name: 'WordPress', desc: 'WordPress son sürümü indirip kurar' },
+  { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript projesi' },
+  { id: 'node-express', name: 'Node.js Express', desc: 'Hazır Express API başlangıç şablonu' },
+];
+
+export const SitesView: React.FC<SitesViewProps> = ({
+  config,
+  sites,
+  tunnel,
+  onSyncAll,
+  onTrustCA,
+  onOpenExternal,
+  onOpenPath,
+  onStartTunnel,
+  onStopTunnel,
+  onCreateApp,
+}) => {
+  const [syncing, setSyncing] = useState(false);
+  const [caMessage, setCaMessage] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  // .env editor state
+  const [envSite, setEnvSite] = useState<VirtualHost | null>(null);
+  const [envContent, setEnvContent] = useState('');
+  const [envSaved, setEnvSaved] = useState(false);
+
+  // Quick App modal state
+  const [showNewModal, setShowNewModal] = useState(false);
+  const [projectName, setProjectName] = useState('');
+  const [template, setTemplate] = useState<QuickAppRequest['template']>('blank');
+  const [createDatabase, setCreateDatabase] = useState(true);
+  const [creating, setCreating] = useState(false);
+  const [createResult, setCreateResult] = useState<{ projectPath: string; domain: string } | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
+
+  const handleSync = async () => {
+    setSyncing(true);
+    try {
+      await onSyncAll(true);
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const handleTrustCA = async () => {
+    try {
+      await onTrustCA();
+      setCaMessage('Root CA Windows güvenilir kök sertifikalarına eklendi.');
+    } catch (err) {
+      setCaMessage(`Hata: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
+  const copyUrl = (url: string) => {
+    navigator.clipboard.writeText(url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const openEnvEditor = async (site: VirtualHost) => {
+    const res = await window.localforge.vhosts.readEnv(site.rootPath);
+    setEnvContent(res.content);
+    setEnvSite(site);
+    setEnvSaved(false);
+  };
+
+  const applyLocalForgeEnvDefaults = () => {
+    if (!envSite) return;
+    const protocol = envSite.sslEnabled && config.sslEnabled ? 'https' : 'http';
+    const dbName = envSite.name.replace(/[^a-zA-Z0-9_]/g, '_');
+    const replacements: Record<string, string> = {
+      APP_URL: `${protocol}://${envSite.domain}`,
+      DB_HOST: '127.0.0.1',
+      DB_PORT: String(config.ports.mysql),
+      DB_DATABASE: dbName,
+      DB_USERNAME: 'root',
+      DB_PASSWORD: '',
+      MAIL_HOST: '127.0.0.1',
+      MAIL_PORT: String(config.ports.mailpitSmtp),
+    };
+    let next = envContent;
+    for (const [k, v] of Object.entries(replacements)) {
+      const regex = new RegExp(`^${k}=.*$`, 'm');
+      if (regex.test(next)) next = next.replace(regex, `${k}=${v}`);
+      else next += `\n${k}=${v}`;
+    }
+    setEnvContent(next.trim() + '\n');
+  };
+
+  const saveEnv = async () => {
+    if (!envSite) return;
+    await window.localforge.vhosts.writeEnv(envSite.rootPath, envContent);
+    setEnvSaved(true);
+    setTimeout(() => setEnvSaved(false), 2000);
+  };
+
+  const handleCreateProject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!projectName.trim()) return;
+    setCreating(true);
+    setCreateError(null);
+    setCreateResult(null);
+    try {
+      const res = await onCreateApp({ projectName, template, createDatabase });
+      setCreateResult(res);
+      setProjectName('');
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  return (
+    <div className="flex h-full flex-col gap-5">
+      {/* Unified Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <div>
+          <h2 className="text-base font-semibold text-slate-100">Siteler &amp; Projeler</h2>
+          <p className="text-xs text-slate-400">
+            <span className="font-mono text-slate-300">{config.wwwRoot}</span> altındaki tüm
+            projeler <span className="text-sky-400">*{config.domainSuffix}</span> alan adına eşlenir.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => {
+              setCreateResult(null);
+              setCreateError(null);
+              setShowNewModal(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+          >
+            <Plus className="h-4 w-4" />
+            Yeni Proje (Quick App)
+          </button>
+          <button
+            onClick={handleTrustCA}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+          >
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            SSL Root CA
+          </button>
+          <button
+            disabled={syncing}
+            onClick={handleSync}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
+            Vhosts &amp; Hosts Eşitle
+          </button>
+        </div>
+      </div>
+
+      {caMessage && (
+        <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200">
+          {caMessage}
+        </div>
+      )}
+
+      {tunnel.status !== 'stopped' && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-500/40 bg-violet-500/10 p-3.5 text-xs">
+          <div className="flex items-center gap-2 text-violet-200">
+            <Share2 className="h-4 w-4 text-violet-400" />
+            <span>
+              Ngrok Tünel ({tunnel.domain}):{' '}
+              {tunnel.publicUrl ? (
+                <button
+                  onClick={() => onOpenExternal(tunnel.publicUrl!)}
+                  className="font-mono font-semibold underline"
+                >
+                  {tunnel.publicUrl}
+                </button>
+              ) : (
+                tunnel.error || 'Başlatılıyor...'
+              )}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            {tunnel.publicUrl && (
+              <button
+                onClick={() => copyUrl(tunnel.publicUrl!)}
+                className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-2.5 py-1 text-white hover:bg-violet-500"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? 'Kopyalandı' : 'Kopyala'}
+              </button>
+            )}
+            <button
+              onClick={onStopTunnel}
+              className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-white hover:bg-rose-500"
+            >
+              <Square className="h-3 w-3 fill-current" />
+              Tüneli Kapat
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Sites Table filling remaining 100vh */}
+      <div className="flex-1 overflow-auto rounded-xl border border-slate-800 bg-slate-900/50">
+        {sites.length === 0 ? (
+          <div className="flex h-full flex-col items-center justify-center p-10 text-center text-sm text-slate-400">
+            <Globe className="mb-2 h-8 w-8 text-slate-600" />
+            Henüz <span className="font-mono">{config.wwwRoot}</span> klasöründe proje bulunamadı.
+          </div>
+        ) : (
+          <table className="w-full text-left text-xs">
+            <thead className="sticky top-0 border-b border-slate-800 bg-slate-950/90 text-[11px] uppercase tracking-wider text-slate-400">
+              <tr>
+                <th className="px-4 py-3">Proje / Domain</th>
+                <th className="px-4 py-3">Altyapı</th>
+                <th className="px-4 py-3">Document Root</th>
+                <th className="px-4 py-3">Durum</th>
+                <th className="px-4 py-3 text-right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {sites.map((site) => {
+                const protocol = site.sslEnabled && config.sslEnabled ? 'https' : 'http';
+                const portSuffix =
+                  protocol === 'http' && config.ports.http !== 80
+                    ? `:${config.ports.http}`
+                    : protocol === 'https' && config.ports.https !== 443
+                    ? `:${config.ports.https}`
+                    : '';
+                const url = `${protocol}://${site.domain}${portSuffix}`;
+
+                return (
+                  <tr key={site.name} className="transition hover:bg-slate-800/30">
+                    <td className="px-4 py-3">
+                      <div className="font-semibold text-slate-100">{site.name}</div>
+                      <button
+                        onClick={() => onOpenExternal(url)}
+                        className="font-mono text-sky-400 hover:underline"
+                      >
+                        {url}
+                      </button>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="rounded-md bg-slate-800 px-2 py-0.5 text-slate-300">
+                        {site.framework}
+                      </span>
+                    </td>
+                    <td className="max-w-xs truncate px-4 py-3 font-mono text-slate-400" title={site.documentRoot}>
+                      {site.documentRoot}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                            site.inHosts
+                              ? 'bg-emerald-500/15 text-emerald-300'
+                              : 'bg-amber-500/15 text-amber-300'
+                          }`}
+                        >
+                          {site.inHosts ? 'hosts ✓' : 'hosts yok'}
+                        </span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                            site.sslEnabled
+                              ? 'bg-sky-500/15 text-sky-300'
+                              : 'bg-slate-800 text-slate-400'
+                          }`}
+                        >
+                          {site.sslEnabled ? 'SSL ✓' : 'HTTP'}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          onClick={() => onOpenExternal(url)}
+                          className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
+                          title="Tarayıcıda Aç"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => onOpenPath(site.rootPath)}
+                          className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
+                          title="Klasörü Aç"
+                        >
+                          <FolderOpen className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => openEnvEditor(site)}
+                          className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
+                          title=".env Düzenle"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => onStartTunnel(config.ports.http, site.domain)}
+                          className="rounded-lg border border-violet-500/40 bg-violet-500/10 p-1.5 text-violet-300 hover:bg-violet-500/20"
+                          title="Ngrok ile Paylaş"
+                        >
+                          <Share2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {/* .env Editor Modal */}
+      {envSite && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-100">
+                  .env Düzenleyici — {envSite.name}
+                </h3>
+                <p className="font-mono text-[11px] text-slate-400">{envSite.rootPath}\.env</p>
+              </div>
+              <button
+                onClick={() => setEnvSite(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <textarea
+              rows={14}
+              value={envContent}
+              onChange={(e) => setEnvContent(e.target.value)}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
+            />
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={applyLocalForgeEnvDefaults}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-300 hover:bg-violet-500/20"
+              >
+                <Wand2 className="h-3.5 w-3.5" />
+                LamasCanyon Ayarlarını Uygula (DB &amp; Mailpit)
+              </button>
+              <div className="flex items-center gap-2">
+                {envSaved && <span className="text-xs text-emerald-400">Kaydedildi ✓</span>}
+                <button
+                  type="button"
+                  onClick={saveEnv}
+                  className="rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+                >
+                  Kaydet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Quick App Modal */}
+      {showNewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-2xl rounded-xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="rounded-lg bg-sky-500/15 p-2 text-sky-400">
+                  <Rocket className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-100">Yeni Proje Oluştur (Quick App)</h3>
+                  <p className="text-xs text-slate-400">
+                    Şablonu kurar, veritabanını açar ve sanal konak ayarlar.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowNewModal(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateProject} className="space-y-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-slate-300">Proje Adı</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="ornek-proje"
+                  value={projectName}
+                  onChange={(e) => setProjectName(e.target.value)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-slate-100 outline-none focus:border-sky-500"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-medium text-slate-300">Şablon Seçimi</label>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {TEMPLATES.map((t) => (
+                    <button
+                      type="button"
+                      key={t.id}
+                      onClick={() => setTemplate(t.id)}
+                      className={`rounded-xl border p-3 text-left transition ${
+                        template === t.id
+                          ? 'border-sky-500 bg-sky-500/10'
+                          : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold text-slate-100">{t.name}</div>
+                      <div className="mt-0.5 text-[11px] text-slate-400">{t.desc}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={createDatabase}
+                  onChange={(e) => setCreateDatabase(e.target.checked)}
+                  className="h-4 w-4 accent-sky-500"
+                />
+                MySQL çalışıyorsa aynı isimle otomatik veritabanı oluştur
+              </label>
+
+              {createError && (
+                <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+                  {createError}
+                </div>
+              )}
+
+              {createResult && (
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                    <span>Proje oluşturuldu: {createResult.projectPath}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenExternal(`http://${createResult.domain}`)}
+                    className="rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-500"
+                  >
+                    {createResult.domain} Aç
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={creating || !projectName.trim()}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
+              >
+                {creating ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Oluşturuluyor...
+                  </>
+                ) : (
+                  <>
+                    <Rocket className="h-4 w-4" />
+                    Projeyi Oluştur
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
