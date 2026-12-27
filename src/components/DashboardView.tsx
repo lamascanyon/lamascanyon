@@ -8,7 +8,6 @@ import {
   Terminal,
   Database,
   FolderOpen,
-  Cpu,
   Clock,
   FileText,
   Sparkles,
@@ -86,6 +85,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [importing, setImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!anyRunning) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [anyRunning]);
+
+  const missingCoreBinaries =
+    (binaries.php?.length ?? 0) === 0 ||
+    ((binaries.apache?.length ?? 0) === 0 && (binaries.nginx?.length ?? 0) === 0);
+
   const handleImport = async (mode: 'dir' | 'zip') => {
     setImportError(null);
     const chosen =
@@ -105,77 +114,70 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     }
   };
 
-  useEffect(() => {
-    if (!anyRunning) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [anyRunning]);
+  // Show only the selected web server + installed/running services so the grid stays clean
+  const visibleServices = services.filter((svc) => {
+    if (svc.id === 'apache' && config.webServer !== 'apache' && svc.status === 'stopped') return false;
+    if (svc.id === 'nginx' && config.webServer !== 'nginx' && svc.status === 'stopped') return false;
+    if (svc.version === 'N/A' && svc.status === 'stopped') return false;
+    return true;
+  });
 
-  const missingCoreBinaries =
-    (binaries.php?.length ?? 0) === 0 ||
-    ((binaries.apache?.length ?? 0) === 0 && (binaries.nginx?.length ?? 0) === 0);
-
-  const runtimeSelectors: Array<{
-    key: keyof AppConfig['activeVersions'];
-    label: string;
-  }> = [
+  const runtimeSelectors: Array<{ key: keyof AppConfig['activeVersions']; label: string }> = [
     { key: 'php', label: 'PHP' },
-    { key: 'apache', label: 'Apache' },
-    { key: 'nginx', label: 'Nginx' },
+    { key: config.webServer, label: config.webServer === 'apache' ? 'Apache' : 'Nginx' },
     { key: 'mysql', label: 'MySQL' },
     { key: 'nodejs', label: 'Node.js' },
     { key: 'python', label: 'Python' },
-    { key: 'redis', label: 'Redis' },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Top Quick Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-        <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex h-full flex-col gap-4">
+      {/* Clean Top Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3">
+        <div className="flex items-center gap-2">
           <button
             disabled={busy}
             onClick={onStartAll}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
           >
-            <Play className="h-4 w-4 fill-current" />
+            <Play className="h-3.5 w-3.5 fill-current" />
             {t.startAll}
           </button>
           <button
             disabled={busy || !anyRunning}
             onClick={onStopAll}
-            className="inline-flex items-center gap-2 rounded-lg bg-rose-600/90 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-500 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-rose-500 disabled:opacity-40"
           >
-            <Square className="h-4 w-4 fill-current" />
+            <Square className="h-3.5 w-3.5 fill-current" />
             {t.stopAll}
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => onOpenExternal(`http://localhost:${config.ports.http}`)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <Globe className="h-3.5 w-3.5 text-sky-400" />
             {t.web}
           </button>
           <button
             onClick={onOpenHeidiSql}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <Database className="h-3.5 w-3.5 text-amber-400" />
             {t.database}
           </button>
           <button
             onClick={onOpenTerminal}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <Terminal className="h-3.5 w-3.5 text-emerald-400" />
             {t.terminal}
           </button>
           <button
             onClick={() => onOpenPath(config.wwwRoot)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <FolderOpen className="h-3.5 w-3.5 text-violet-400" />
             {t.root}
@@ -184,53 +186,50 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {missingCoreBinaries && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
-          <div className="flex items-start gap-3">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <Sparkles className="h-5 w-5 shrink-0 text-amber-400" />
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">{t.onboardingTitle}</h3>
-              <p className="mt-0.5 text-xs text-slate-300">{t.onboardingDesc}</p>
+              <h3 className="text-xs font-semibold text-slate-100">{t.onboardingTitle}</h3>
+              <p className="text-[11px] text-slate-300">{t.onboardingDesc}</p>
             </div>
           </div>
           <button
             onClick={onGoToPackages}
-            className="rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500"
+            className="rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
           >
             {t.onboardingBtn}
           </button>
         </div>
       )}
 
-      {/* Active Web Server & Runtime Switchers */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-            <Cpu className="h-4 w-4 text-sky-400" />
-            {t.activeVersions}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Compact Runtime & Web Server Bar */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-slate-200">{t.activeVersions}</span>
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => {
                 setImportError(null);
                 setShowAddModal(true);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
             >
-              <Plus className="h-3.5 w-3.5 text-emerald-400" />
+              <Plus className="h-3 w-3 text-emerald-400" />
               {t.addVersion}
             </button>
             <button
               onClick={() => void onRescanBinaries()}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
               title={t.rescan}
             >
-              <RefreshCw className="h-3.5 w-3.5 text-sky-400" />
+              <RefreshCw className="h-3 w-3 text-sky-400" />
               {t.rescan}
             </button>
-            <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 p-1 text-xs">
+            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-[11px]">
               <button
                 onClick={() => onWebServerChange('apache')}
-                className={`rounded-md px-3 py-1 font-medium transition ${
+                className={`rounded-md px-2.5 py-1 font-medium transition ${
                   config.webServer === 'apache'
                     ? 'bg-sky-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
@@ -240,7 +239,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </button>
               <button
                 onClick={() => onWebServerChange('nginx')}
-                className={`rounded-md px-3 py-1 font-medium transition ${
+                className={`rounded-md px-2.5 py-1 font-medium transition ${
                   config.webServer === 'nginx'
                     ? 'bg-sky-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
@@ -252,27 +251,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {runtimeSelectors.map(({ key, label }) => {
             const list = binaries[key] ?? [];
             const currentVal = config.activeVersions[key] || '';
             return (
-              <div key={key} className="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5">
-                <div className="mb-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                  {label}
-                </div>
+              <div key={key} className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-1.5">
+                <span className="text-[11px] font-semibold text-slate-400">{label}</span>
                 <select
                   value={currentVal}
                   disabled={list.length === 0}
                   onChange={(e) => onVersionChange(key, e.target.value)}
-                  className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 outline-none focus:border-sky-500 disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-transparent text-xs font-medium text-slate-100 outline-none disabled:opacity-50"
                 >
                   {list.length === 0 ? (
-                    <option value="">Bulunamadı</option>
+                    <option value="">{t.notFound}</option>
                   ) : (
                     list.map((v) => (
-                      <option key={v.id} value={v.name}>
-                        {v.version} ({v.name})
+                      <option key={v.id} value={v.name} className="bg-slate-900 text-slate-100">
+                        {v.version}
                       </option>
                     ))
                   )}
@@ -283,13 +280,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((svc) => {
+      {/* Airy Service Cards Grid */}
+      <div className="grid flex-1 grid-cols-1 content-start gap-4 overflow-y-auto pr-1 md:grid-cols-2 xl:grid-cols-3">
+        {visibleServices.map((svc) => {
           const isRunning = svc.status === 'running';
           const isError = svc.status === 'error';
           const dotColor = isRunning
-            ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
+            ? 'bg-emerald-400'
             : isError
             ? 'bg-rose-500'
             : 'bg-slate-600';
@@ -297,17 +294,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           return (
             <div
               key={svc.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-4 transition hover:border-slate-700"
+              className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className={`h-2.5 w-2.5 rounded-full ${dotColor}`} />
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotColor}`} />
                     <div>
                       <h3 className="text-sm font-semibold text-slate-100">{svc.name}</h3>
                       <p className="text-xs text-slate-400">
-                        {t.version}: <span className="text-slate-300">{svc.version}</span> · {t.port}:{' '}
-                        <span className="font-mono text-sky-400">{svc.port}</span>
+                        v{svc.version} · <span className="font-mono text-sky-400">:{svc.port}</span>
                       </p>
                     </div>
                   </div>
@@ -321,7 +317,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           : 'bg-slate-800 text-slate-400'
                       }`}
                     >
-                      {isRunning ? `${t.running} (PID ${svc.pid})` : isError ? t.error : t.stopped}
+                      {isRunning ? `PID ${svc.pid}` : isError ? t.error : t.stopped}
                     </span>
                     {isRunning && svc.startedAt && (
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
@@ -334,19 +330,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                 {svc.portBusyByOther && (
                   <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-300">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 truncate">
                       <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                      <span>
+                      <span className="truncate">
                         {t.portBusy.replace('{port}', String(svc.port))}
-                        {svc.portOwner
-                          ? `: ${svc.portOwner.name} (PID ${svc.portOwner.pid})`
-                          : ` ${t.otherProcess}`}
+                        {svc.portOwner ? ` (${svc.portOwner.name})` : ''}
                       </span>
                     </div>
                     {svc.portOwner && (
                       <button
                         onClick={() => onKillPortOwner(svc.portOwner!.pid)}
-                        className="shrink-0 rounded bg-rose-600/90 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-rose-500"
+                        className="shrink-0 rounded bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-rose-500"
                       >
                         {t.kill}
                       </button>
@@ -361,11 +355,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
               </div>
 
-              <div className="mt-4 flex items-center gap-2 border-t border-slate-800/80 pt-3">
+              <div className="mt-4 flex items-center gap-2 pt-2">
                 {!isRunning ? (
                   <button
                     onClick={() => onServiceAction(svc.id, 'start')}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600/90 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
                     {t.start}
@@ -374,14 +368,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <>
                     <button
                       onClick={() => onServiceAction(svc.id, 'stop')}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-rose-600/90 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
                     >
                       <Square className="h-3.5 w-3.5 fill-current" />
                       {t.stop}
                     </button>
                     <button
                       onClick={() => onServiceAction(svc.id, 'restart')}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+                      className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
                       title={t.restart}
                     >
                       <RotateCw className="h-3.5 w-3.5" />
@@ -390,7 +384,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
                 <button
                   onClick={onGoToLogs}
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700"
+                  className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700"
                   title={t.logs}
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -398,7 +392,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {svc.id === 'mailpit' && isRunning && (
                   <button
                     onClick={() => onOpenExternal(`http://127.0.0.1:${config.ports.mailpitUi}`)}
-                    className="inline-flex items-center justify-center rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
+                    className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
                   >
                     {t.openUi}
                   </button>
