@@ -39,6 +39,7 @@ export class ConfigManager {
       startMinimized: false,
       autoStartServices: false,
       minimizeToTray: true,
+      onboardingCompleted: false,
       enabledServices: {
         apache: true,
         nginx: false,
@@ -77,6 +78,7 @@ export class ConfigManager {
         return {
           ...defaults,
           ...parsed,
+          onboardingCompleted: parsed.onboardingCompleted ?? true,
           enabledServices: { ...defaults.enabledServices, ...(parsed.enabledServices ?? {}) },
           activeVersions: { ...defaults.activeVersions, ...(parsed.activeVersions ?? {}) },
           ports: { ...defaults.ports, ...(parsed.ports ?? {}) },

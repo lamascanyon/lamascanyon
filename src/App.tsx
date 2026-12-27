@@ -45,13 +45,11 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.3.4');
+  const [appVersion, setAppVersion] = useState('1.3.6');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
-  const [showTour, setShowTour] = useState<boolean>(() => {
-    return !localStorage.getItem('lamas-tour-done');
-  });
+  const [showTour, setShowTour] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [services, setServices] = useState<ServiceInfo[]>([]);
@@ -118,6 +116,9 @@ export function App() {
     ]);
     setAppVersion(ver);
     setConfig(cfg);
+    if (cfg.onboardingCompleted === false && !localStorage.getItem('lamas-tour-done')) {
+      setShowTour(true);
+    }
     setServices(svcs);
     setBinaries(bins);
     setSites(vhosts);
@@ -529,6 +530,9 @@ export function App() {
           onClose={() => {
             localStorage.setItem('lamas-tour-done', '1');
             setShowTour(false);
+            if (config && !config.onboardingCompleted) {
+              void window.localforge.config.update({ onboardingCompleted: true }).then(setConfig);
+            }
           }}
         />
       )}

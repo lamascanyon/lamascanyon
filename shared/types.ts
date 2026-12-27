@@ -72,6 +72,7 @@ export interface AppConfig {
   startMinimized: boolean;
   autoStartServices: boolean;
   minimizeToTray: boolean;
+  onboardingCompleted?: boolean;
   enabledServices: EnabledServices;
   activeVersions: ActiveVersions;
   ports: ServicePorts;
