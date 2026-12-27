@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Terminal, Trash2, ExternalLink, FileText } from 'lucide-react';
+import { Terminal, Trash2, ExternalLink, FileText, FolderOpen } from 'lucide-react';
 import type { LogEntry } from '../../shared/types';
 import type { Translations } from '../i18n';
 
 interface TerminalLogsViewProps {
   logs: LogEntry[];
+  etcRoot: string;
   onClearLogs: () => void;
   onOpenExternalTerminal: () => void;
   t: Translations['terminal'];
@@ -12,6 +13,7 @@ interface TerminalLogsViewProps {
 
 export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
   logs,
+  etcRoot,
   onClearLogs,
   onOpenExternalTerminal,
   t,
@@ -155,18 +157,37 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
               <FileText className="h-4 w-4 text-sky-400" />
               {t.logFiles}
             </div>
-            <select
-              value={selectedFile}
-              onChange={(e) => handleSelectLogFile(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200 outline-none"
-            >
-              <option value="">{t.selectFile}</option>
-              {logFiles.map((f) => (
-                <option key={f.path} value={f.path}>
-                  {f.name} ({Math.round(f.size / 1024)} KB)
-                </option>
-              ))}
-            </select>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <select
+                value={selectedFile}
+                onChange={(e) => handleSelectLogFile(e.target.value)}
+                className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200 outline-none"
+              >
+                <option value="">{t.selectFile}</option>
+                {logFiles.map((f) => (
+                  <option key={f.path} value={f.path}>
+                    {f.name} ({Math.round(f.size / 1024)} KB)
+                  </option>
+                ))}
+              </select>
+              {selectedFile && (
+                <button
+                  onClick={() => window.localforge.shell.openPath(selectedFile)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"
+                  title={t.openExternally}
+                >
+                  <ExternalLink className="h-3 w-3 text-sky-400" />
+                  {t.openExternally}
+                </button>
+              )}
+              <button
+                onClick={() => window.localforge.shell.openPath(`${etcRoot}\\logs`)}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"
+                title={t.openFolder}
+              >
+                <FolderOpen className="h-3 w-3 text-amber-400" />
+              </button>
+            </div>
           </div>
           <pre className="min-h-0 flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-slate-300">
             {fileContent || t.selectHint}

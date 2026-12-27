@@ -306,4 +306,48 @@ export class PackageManager {
       );
     });
   }
+
+  async importLocalRuntime(
+    category: 'php' | 'apache' | 'nginx' | 'mysql' | 'nodejs' | 'python' | 'redis',
+    sourcePath: string
+  ): Promise<string> {
+    const { binRoot } = this.configManager.get();
+    if (!fs.existsSync(sourcePath)) {
+      throw new Error(`Source not found: ${sourcePath}`);
+    }
+
+    const stat = fs.statSync(sourcePath);
+    const baseName = path.basename(sourcePath, path.extname(sourcePath));
+    const targetDir = path.join(binRoot, category, baseName);
+
+    if (stat.isDirectory()) {
+      if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+      fs.cpSync(sourcePath, targetDir, { recursive: true });
+      this.logManager.add('package', 'info', `Imported ${category} folder to ${targetDir}`);
+      return baseName;
+    }
+
+    if (sourcePath.toLowerCase().endsWith('.zip')) {
+      if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+      await new Promise<void>((resolve, reject) => {
+        execFile(
+          'powershell.exe',
+          [
+            '-NoProfile',
+            '-Command',
+            `Expand-Archive -Path '${sourcePath}' -DestinationPath '${targetDir}' -Force`,
+          ],
+          { windowsHide: true },
+          (err, _stdout, stderr) => {
+            if (err) reject(new Error(stderr || err.message));
+            else resolve();
+          }
+        );
+      });
+      this.logManager.add('package', 'info', `Extracted ${category} archive to ${targetDir}`);
+      return baseName;
+    }
+
+    throw new Error('Please select a directory or a .zip archive.');
+  }
 }

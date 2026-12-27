@@ -25,6 +25,7 @@ export interface LocalForgeApi {
     get: () => Promise<AppConfig>;
     update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
     pickDirectory: (title: string) => Promise<string | null>;
+    pickZipFile: (title: string) => Promise<string | null>;
     applyPortableLayout: (baseDir?: string) => Promise<AppConfig>;
   };
   binaries: {
@@ -97,6 +98,10 @@ export interface LocalForgeApi {
     installPhpMyAdmin: () => Promise<string>;
     listToolPackages: () => Promise<ToolPackageOption[]>;
     installToolPackage: (id: ToolPackageOption['id']) => Promise<string>;
+    importLocalRuntime: (
+      category: 'php' | 'apache' | 'nginx' | 'mysql' | 'nodejs' | 'python' | 'redis',
+      sourcePath: string
+    ) => Promise<string>;
   };
   updates: {
     check: () => Promise<UpdateCheckResult>;
@@ -119,6 +124,7 @@ const api: LocalForgeApi = {
     get: () => ipcRenderer.invoke('config:get'),
     update: (patch) => ipcRenderer.invoke('config:update', patch),
     pickDirectory: (title) => ipcRenderer.invoke('config:pickDirectory', title),
+    pickZipFile: (title) => ipcRenderer.invoke('config:pickZipFile', title),
     applyPortableLayout: (baseDir) => ipcRenderer.invoke('config:applyPortableLayout', baseDir),
   },
   binaries: {
@@ -199,6 +205,8 @@ const api: LocalForgeApi = {
     installPhpMyAdmin: () => ipcRenderer.invoke('packages:installPhpMyAdmin'),
     listToolPackages: () => ipcRenderer.invoke('packages:listToolPackages'),
     installToolPackage: (id) => ipcRenderer.invoke('packages:installToolPackage', id),
+    importLocalRuntime: (category, sourcePath) =>
+      ipcRenderer.invoke('packages:importLocalRuntime', category, sourcePath),
   },
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),

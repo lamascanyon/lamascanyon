@@ -45,7 +45,7 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.3.2');
+  const [appVersion, setAppVersion] = useState('1.3.4');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
@@ -413,6 +413,12 @@ export function App() {
             }}
             onGoToPackages={() => setTab('php')}
             onGoToLogs={() => setTab('terminal')}
+            onRescanBinaries={async () => {
+              setBinaries(await window.localforge.binaries.scanAll());
+              setConfig(await window.localforge.config.get());
+              setServices(await window.localforge.services.getStatuses());
+              addToast(t.toasts.settingsSaved);
+            }}
             t={t.dashboard}
           />
         )}
@@ -479,6 +485,7 @@ export function App() {
         {tab === 'terminal' && (
           <TerminalLogsView
             logs={logs}
+            etcRoot={config.etcRoot}
             onClearLogs={() => {
               void window.localforge.logs.clear();
               setLogs([]);

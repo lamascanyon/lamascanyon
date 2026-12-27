@@ -12,6 +12,10 @@ import {
   Clock,
   FileText,
   Sparkles,
+  Plus,
+  RefreshCw,
+  FolderArchive,
+  X,
 } from 'lucide-react';
 import type {
   AppConfig,
@@ -40,6 +44,7 @@ interface DashboardViewProps {
   onKillPortOwner: (pid: number) => void;
   onGoToPackages: () => void;
   onGoToLogs: () => void;
+  onRescanBinaries: () => Promise<void>;
   t: Translations['dashboard'];
 }
 
@@ -71,10 +76,34 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onKillPortOwner,
   onGoToPackages,
   onGoToLogs,
+  onRescanBinaries,
   t,
 }) => {
   const anyRunning = services.some((s) => s.status === 'running' || s.status === 'starting');
   const [now, setNow] = useState(Date.now());
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [importCat, setImportCat] = useState<'php' | 'apache' | 'nginx' | 'mysql' | 'nodejs' | 'python' | 'redis'>('php');
+  const [importing, setImporting] = useState(false);
+  const [importError, setImportError] = useState<string | null>(null);
+
+  const handleImport = async (mode: 'dir' | 'zip') => {
+    setImportError(null);
+    const chosen =
+      mode === 'dir'
+        ? await window.localforge.config.pickDirectory(`Select ${importCat} folder`)
+        : await window.localforge.config.pickZipFile(`Select ${importCat} .zip`);
+    if (!chosen) return;
+    setImporting(true);
+    try {
+      await window.localforge.packages.importLocalRuntime(importCat, chosen);
+      await onRescanBinaries();
+      setShowAddModal(false);
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setImporting(false);
+    }
+  };
 
   useEffect(() => {
     if (!anyRunning) return;
@@ -179,27 +208,47 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <Cpu className="h-4 w-4 text-sky-400" />
             {t.activeVersions}
           </div>
-          <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 p-1 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => onWebServerChange('apache')}
-              className={`rounded-md px-3 py-1 font-medium transition ${
-                config.webServer === 'apache'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
+              onClick={() => {
+                setImportError(null);
+                setShowAddModal(true);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
             >
-              Apache
+              <Plus className="h-3.5 w-3.5 text-emerald-400" />
+              {t.addVersion}
             </button>
             <button
-              onClick={() => onWebServerChange('nginx')}
-              className={`rounded-md px-3 py-1 font-medium transition ${
-                config.webServer === 'nginx'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
+              onClick={() => void onRescanBinaries()}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              title={t.rescan}
             >
-              Nginx
+              <RefreshCw className="h-3.5 w-3.5 text-sky-400" />
+              {t.rescan}
             </button>
+            <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 p-1 text-xs">
+              <button
+                onClick={() => onWebServerChange('apache')}
+                className={`rounded-md px-3 py-1 font-medium transition ${
+                  config.webServer === 'apache'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Apache
+              </button>
+              <button
+                onClick={() => onWebServerChange('nginx')}
+                className={`rounded-md px-3 py-1 font-medium transition ${
+                  config.webServer === 'nginx'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Nginx
+              </button>
+            </div>
           </div>
         </div>
 
@@ -359,6 +408,66 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           );
         })}
       </div>
+
+      {showAddModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <FolderArchive className="h-4 w-4 text-sky-400" />
+                {t.addVersion}
+              </div>
+              <button
+                onClick={() => setShowAddModal(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-4 text-xs">
+              <div>
+                <label className="mb-1.5 block font-medium text-slate-300">Runtime / Servis</label>
+                <select
+                  value={importCat}
+                  onChange={(e) => setImportCat(e.target.value as typeof importCat)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-sky-500"
+                >
+                  <option value="php">PHP</option>
+                  <option value="apache">Apache</option>
+                  <option value="nginx">Nginx</option>
+                  <option value="mysql">MySQL / MariaDB</option>
+                  <option value="nodejs">Node.js</option>
+                  <option value="python">Python</option>
+                  <option value="redis">Redis</option>
+                </select>
+              </div>
+              {importError && (
+                <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 text-rose-300">
+                  {importError}
+                </div>
+              )}
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  disabled={importing}
+                  onClick={() => handleImport('dir')}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-600 px-3 py-2 font-semibold text-white hover:bg-sky-500 disabled:opacity-50"
+                >
+                  <FolderOpen className="h-3.5 w-3.5" />
+                  Klasör Seç
+                </button>
+                <button
+                  disabled={importing}
+                  onClick={() => handleImport('zip')}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+                >
+                  <FolderArchive className="h-3.5 w-3.5 text-amber-400" />
+                  .zip Seç
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

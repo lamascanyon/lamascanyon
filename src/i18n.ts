@@ -59,6 +59,8 @@ const tr = {
     onboardingDesc:
       'Henüz PHP veya Web Sunucusu (Apache / Nginx) kurulu görünmüyor. Paket Merkezi’nden tek tıkla kurup hemen başlayabilirsiniz.',
     onboardingBtn: 'Paket Merkezi’ne Git',
+    addVersion: 'Sürüm Ekle',
+    rescan: 'Yenile',
   },
   sites: {
     title: 'Siteler & Projeler',
@@ -129,6 +131,8 @@ const tr = {
     selectFile: 'Dosya seçin...',
     selectHint: 'İncelemek için yukarıdan bir log dosyası seçin.',
     emptyFile: '(Log dosyası boş)',
+    openExternally: 'Harici Aç',
+    openFolder: 'Log Klasörü',
   },
   settings: {
     title: 'Ayarlar',
@@ -261,6 +265,8 @@ const en: Translations = {
     onboardingTitle: 'Welcome to LamasCanyon — Quick Setup',
     onboardingDesc: 'No PHP or Web Server (Apache / Nginx) binaries were detected yet. Install them with one click from the Package Hub.',
     onboardingBtn: 'Open Package Hub',
+    addVersion: 'Add Version',
+    rescan: 'Rescan',
   },
   sites: {
     title: 'Sites & Projects',
@@ -331,6 +337,8 @@ const en: Translations = {
     selectFile: 'Select file...',
     selectHint: 'Select a log file above to inspect.',
     emptyFile: '(Log file is empty)',
+    openExternally: 'Open Externally',
+    openFolder: 'Logs Folder',
   },
   settings: {
     title: 'Settings',

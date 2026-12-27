@@ -239,6 +239,14 @@ function registerIpcHandlers(): void {
     });
     return res.canceled ? null : res.filePaths[0] ?? null;
   });
+  ipcMain.handle('config:pickZipFile', async (_e, title: string) => {
+    const res = await dialog.showOpenDialog({
+      title,
+      filters: [{ name: 'ZIP Archives', extensions: ['zip'] }],
+      properties: ['openFile'],
+    });
+    return res.canceled ? null : res.filePaths[0] ?? null;
+  });
   ipcMain.handle('config:applyPortableLayout', (_e, customDir?: string) => {
     const exeDir = process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(app.getPath('exe'));
     const base = customDir || path.join(exeDir, 'LamasCanyonData');
@@ -350,6 +358,14 @@ function registerIpcHandlers(): void {
   ipcMain.handle('packages:listToolPackages', () => packageManager.listToolPackages());
   ipcMain.handle('packages:installToolPackage', (_e, id: ToolPackageOption['id']) =>
     packageManager.installToolPackage(id)
+  );
+  ipcMain.handle(
+    'packages:importLocalRuntime',
+    (
+      _e,
+      category: 'php' | 'apache' | 'nginx' | 'mysql' | 'nodejs' | 'python' | 'redis',
+      sourcePath: string
+    ) => packageManager.importLocalRuntime(category, sourcePath)
   );
   ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
   ipcMain.handle('updates:install', async (_e, downloadUrl: string) => {
