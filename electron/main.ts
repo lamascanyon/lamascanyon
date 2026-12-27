@@ -178,6 +178,7 @@ function createTray(): void {
 }
 
 function registerIpcHandlers(): void {
+  ipcMain.handle('app:getVersion', () => app.getVersion());
   ipcMain.handle('config:get', () => configManager.get());
   ipcMain.handle('config:update', (_e, patch: Partial<AppConfig>) => {
     const updated = configManager.update(patch);

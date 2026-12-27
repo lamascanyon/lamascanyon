@@ -18,6 +18,9 @@ import type {
 } from '../shared/types';
 
 export interface LocalForgeApi {
+  app: {
+    getVersion: () => Promise<string>;
+  };
   config: {
     get: () => Promise<AppConfig>;
     update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
@@ -108,6 +111,9 @@ export interface LocalForgeApi {
 }
 
 const api: LocalForgeApi = {
+  app: {
+    getVersion: () => ipcRenderer.invoke('app:getVersion'),
+  },
   config: {
     get: () => ipcRenderer.invoke('config:get'),
     update: (patch) => ipcRenderer.invoke('config:update', patch),

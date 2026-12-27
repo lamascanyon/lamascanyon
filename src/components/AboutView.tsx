@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
 import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History } from 'lucide-react';
 import type { UpdateCheckResult } from '../../shared/types';
+import type { Translations } from '../i18n';
 
 interface AboutViewProps {
+  appVersion: string;
   onOpenExternal: (url: string) => void;
   initialUpdateResult?: UpdateCheckResult | null;
+  t: Translations['about'];
 }
 
 export const AboutView: React.FC<AboutViewProps> = ({
+  appVersion,
   onOpenExternal,
   initialUpdateResult = null,
+  t,
 }) => {
   const [checking, setChecking] = useState(false);
   const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(initialUpdateResult);
@@ -57,20 +62,13 @@ export const AboutView: React.FC<AboutViewProps> = ({
               LamasCanyon
             </h1>
             <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v1.2.7
+              v{appVersion}
             </span>
           </div>
-          <p className="mt-1.5 text-sm text-slate-300">
-            Akdeniz&apos;in İncisi Mersin &amp; Erdemli&apos;den İlham Alan Taşınabilir Localhost Stüdyosu
-          </p>
+          <p className="mt-1.5 text-sm text-slate-300">{t.tagline}</p>
         </div>
 
-        <p className="max-w-xl text-xs leading-relaxed text-slate-400">
-          Adını Erdemli&apos;nin doğal harikası <strong>Lamas Kanyonu</strong>, antik su kemerleri ve
-          dünyaca ünlü coğrafi işaretli <strong>Lamas Limonu</strong>&apos;ndan alan LamasCanyon;
-          Apache, Nginx, çoklu PHP, MySQL/MariaDB, Redis, Memcached ve Mailpit servislerini tek bir
-          modern arayüzde birleştirir.
-        </p>
+        <p className="max-w-xl text-xs leading-relaxed text-slate-400">{t.story}</p>
 
         <div className="flex flex-col items-center gap-2 pt-1">
           <button
@@ -80,7 +78,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
             className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
-            {checking ? 'Kontrol ediliyor...' : 'Güncellemeleri Kontrol Et'}
+            {checking ? t.checking : t.checkUpdates}
           </button>
 
           {updateResult && (
@@ -93,13 +91,13 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  {installing ? 'İndiriliyor ve kuruluyor...' : `v${updateResult.latestVersion} Şimdi Güncelle`}
+                  {installing ? '...' : `v${updateResult.latestVersion}`}
                 </button>
               ) : (
                 <span className="text-emerald-400">
                   {updateResult.error
                     ? updateResult.error
-                    : `Sürümünüz güncel (v${updateResult.currentVersion}) ✓`}
+                    : `${t.upToDate} (v${updateResult.currentVersion}) ✓`}
                 </span>
               )}
               {installError && <div className="mt-1 text-rose-400">{installError}</div>}
@@ -112,7 +110,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
       <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-100">
           <Sparkles className="h-4 w-4 text-amber-400" />
-          Geliştirici &amp; Yayımcı Hakkında
+          {t.developerTitle}
         </div>
 
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -130,7 +128,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
             >
               <GitBranch className="h-3.5 w-3.5" />
-              GitHub Sayfamız
+              {t.githubBtn}
             </button>
             <button
               onClick={() => onOpenExternal('https://www.ugurarikan.com.tr')}
@@ -154,17 +152,19 @@ export const AboutView: React.FC<AboutViewProps> = ({
       <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
           <History className="h-4 w-4 text-sky-400" />
-          v1.2.7 Sürüm Notları &amp; İyileştirmeler
+          v{appVersion} {t.changelogTitle}
         </div>
         <ul className="list-disc space-y-1.5 pl-5 text-xs text-slate-300">
           <li>
-            <strong>Metin Seçim Kontrastı:</strong> Metin seçildiğinde okunabilirliği bozan sarı
-            seçim vurgusu kaldırıldı; hem gece hem gündüz temasında net okyanus mavisi seçim
-            vurgusu uygulandı.
+            <strong>Çoklu Dil (TR / EN):</strong> Türkçe ve İngilizce arayüz desteği eklendi.
           </li>
           <li>
-            <strong>Hakkında Güncelleme Düzeni:</strong> Güncelleme durum mesajı (&quot;Sürümünüz
-            güncel&quot;) butonun hemen alt satırına alındı.
+            <strong>İlk Kurulum Sihirbazı:</strong> Eksik ikili dosya algılandığında yönlendirici
+            başlangıç kartı ve Paket Merkezi kısayolu eklendi.
+          </li>
+          <li>
+            <strong>Canlı Uptime &amp; Toast Bildirimleri:</strong> Servis çalışma süreleri,
+            siteler arama/filtre çubuğu ve sağ alt durum bildirimleri eklendi.
           </li>
         </ul>
       </div>
@@ -174,23 +174,17 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs">
           <div className="mb-1.5 flex items-center gap-2 font-semibold text-slate-100">
             <Code2 className="h-4 w-4 text-sky-400" />
-            Teknoloji Yığını
+            {t.stackTitle}
           </div>
-          <p className="leading-relaxed text-slate-400">
-            Electron, React 19, TypeScript, Vite ve Tailwind CSS v4 ile geliştirilmiştir. Açık kaynaklı
-            ve taşınabilir mimariye sahiptir.
-          </p>
+          <p className="leading-relaxed text-slate-400">{t.stackDesc}</p>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs">
           <div className="mb-1.5 flex items-center gap-2 font-semibold text-slate-100">
             <Heart className="h-4 w-4 text-rose-400" />
-            Lisans &amp; Katkı
+            {t.licenseTitle}
           </div>
-          <p className="leading-relaxed text-slate-400">
-            MIT Lisansı altında ücretsiz ve açık kaynak olarak yayınlanmıştır. Geliştirmeye katkıda
-            bulunmak için GitHub üzerinden pull request gönderebilirsiniz.
-          </p>
+          <p className="leading-relaxed text-slate-400">{t.licenseDesc}</p>
         </div>
       </div>
     </div>

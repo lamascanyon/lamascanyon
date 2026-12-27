@@ -12,7 +12,9 @@ import {
   Download,
   CheckCircle2,
   X,
+  Languages,
 } from 'lucide-react';
+import { translations, type Lang } from './i18n';
 import type {
   AppConfig,
   BinaryCategory,
@@ -35,8 +37,19 @@ import { AboutView } from './components/AboutView';
 
 type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'settings' | 'about';
 
+interface ToastItem {
+  id: number;
+  message: string;
+  type: 'success' | 'error';
+}
+
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
+  const [appVersion, setAppVersion] = useState('1.2.8');
+  const [lang, setLang] = useState<Lang>(() => {
+    return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
+  });
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [services, setServices] = useState<ServiceInfo[]>([]);
   const [binaries, setBinaries] = useState<Record<BinaryCategory, BinaryVersion[]>>(
@@ -76,8 +89,23 @@ export function App() {
     }
   }, [summerMode]);
 
+  const t = translations[lang];
+
+  const addToast = (message: string, type: 'success' | 'error' = 'success') => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 3500);
+  };
+
+  useEffect(() => {
+    localStorage.setItem('lamas-lang', lang);
+  }, [lang]);
+
   const loadAll = async () => {
-    const [cfg, svcs, bins, vhosts, allLogs, tun] = await Promise.all([
+    const [ver, cfg, svcs, bins, vhosts, allLogs, tun] = await Promise.all([
+      window.localforge.app.getVersion(),
       window.localforge.config.get(),
       window.localforge.services.getStatuses(),
       window.localforge.binaries.scanAll(),
@@ -85,6 +113,7 @@ export function App() {
       window.localforge.logs.getAll(),
       window.localforge.tunnel.getStatus(),
     ]);
+    setAppVersion(ver);
     setConfig(cfg);
     setServices(svcs);
     setBinaries(bins);
@@ -132,13 +161,13 @@ export function App() {
             LamasCanyon
           </h1>
           <p className="lamas-sidebar-sub mt-1 text-xs font-medium">
-            v1.2.7 · Erdemli, Akdeniz
+            v{appVersion} · Erdemli, Akdeniz
           </p>
         </div>
         <div className="h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
           <div className="h-full w-2/3 animate-pulse rounded-full bg-sky-500" />
         </div>
-        <span className="text-[11px] text-slate-400">Servisler ve ikili dosyalar hazırlanıyor...</span>
+        <span className="text-[11px] text-slate-400">{t.loading}</span>
       </div>
     );
   }
@@ -146,13 +175,13 @@ export function App() {
   const runningCount = services.filter((s) => s.status === 'running').length;
 
   const navItems: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-    { id: 'dashboard', label: 'Servisler', icon: <Server className="h-4 w-4" /> },
-    { id: 'sites', label: 'Siteler & Projeler', icon: <Globe className="h-4 w-4" /> },
-    { id: 'php', label: 'PHP & Paketler', icon: <Sliders className="h-4 w-4" /> },
-    { id: 'tools', label: 'Veritabanı & Mail', icon: <Database className="h-4 w-4" /> },
-    { id: 'terminal', label: 'Terminal & Loglar', icon: <Terminal className="h-4 w-4" /> },
-    { id: 'settings', label: 'Ayarlar', icon: <Settings className="h-4 w-4" /> },
-    { id: 'about', label: 'Hakkında', icon: <Info className="h-4 w-4" /> },
+    { id: 'dashboard', label: t.nav.dashboard, icon: <Server className="h-4 w-4" /> },
+    { id: 'sites', label: t.nav.sites, icon: <Globe className="h-4 w-4" /> },
+    { id: 'php', label: t.nav.php, icon: <Sliders className="h-4 w-4" /> },
+    { id: 'tools', label: t.nav.tools, icon: <Database className="h-4 w-4" /> },
+    { id: 'terminal', label: t.nav.terminal, icon: <Terminal className="h-4 w-4" /> },
+    { id: 'settings', label: t.nav.settings, icon: <Settings className="h-4 w-4" /> },
+    { id: 'about', label: t.nav.about, icon: <Info className="h-4 w-4" /> },
   ];
 
   const handleStartAll = async () => {
@@ -160,6 +189,7 @@ export function App() {
     try {
       await window.localforge.services.startAll();
       setServices(await window.localforge.services.getStatuses());
+      addToast(t.toasts.allStarted);
     } finally {
       setBusy(false);
     }
@@ -170,6 +200,7 @@ export function App() {
     try {
       await window.localforge.services.stopAll();
       setServices(await window.localforge.services.getStatuses());
+      addToast(t.toasts.allStopped);
     } finally {
       setBusy(false);
     }
@@ -203,6 +234,7 @@ export function App() {
     setConfig(next);
     setBinaries(await window.localforge.binaries.scanAll());
     setSites(await window.localforge.vhosts.list());
+    addToast(t.toasts.settingsSaved);
   };
 
   return (
@@ -221,9 +253,11 @@ export function App() {
             </div>
             <div className="lamas-sidebar-sub text-[11px]">
               {runningCount > 0 ? (
-                <span className="text-emerald-400">{runningCount} servis aktif</span>
+                <span className="text-emerald-400">
+                  {runningCount} {t.activeServices}
+                </span>
               ) : (
-                'v1.2.7 · Erdemli'
+                `v${appVersion} · Erdemli`
               )}
             </div>
           </div>
@@ -247,20 +281,29 @@ export function App() {
         </nav>
 
         <div className="space-y-2 border-t border-slate-800 p-3 text-[11px] text-slate-400">
-          <button
-            onClick={() => setSummerMode((prev) => !prev)}
-            className="lamas-theme-btn flex w-full items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
-          >
-            <span className="flex items-center gap-1.5">
-              {summerMode ? (
-                <Sun className="h-3.5 w-3.5 text-amber-500" />
-              ) : (
-                <Moon className="h-3.5 w-3.5 text-yellow-300" />
-              )}
-              {summerMode ? 'Akdeniz Yazı' : 'Akdeniz Gecesi'}
-            </span>
-            <span className="text-[10px] text-slate-400">Değiştir</span>
-          </button>
+          <div className="flex gap-1.5">
+            <button
+              onClick={() => setSummerMode((prev) => !prev)}
+              className="lamas-theme-btn flex flex-1 items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
+            >
+              <span className="flex items-center gap-1.5 truncate">
+                {summerMode ? (
+                  <Sun className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                ) : (
+                  <Moon className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
+                )}
+                <span className="truncate">{summerMode ? t.theme.summer : t.theme.night}</span>
+              </span>
+            </button>
+            <button
+              onClick={() => setLang((prev) => (prev === 'tr' ? 'en' : 'tr'))}
+              className="lamas-theme-btn inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold uppercase transition"
+              title="Language / Dil"
+            >
+              <Languages className="h-3.5 w-3.5" />
+              {lang}
+            </button>
+          </div>
           <div className="truncate font-mono">PHP: {config.activeVersions.php || '—'}</div>
           <div className="truncate font-mono">
             Web: {config.webServer.toUpperCase()} (:{config.ports.http})
@@ -359,7 +402,11 @@ export function App() {
             onKillPortOwner={async (pid) => {
               await window.localforge.services.killPortOwner(pid);
               setServices(await window.localforge.services.getStatuses());
+              addToast(t.toasts.portKilled);
             }}
+            onGoToPackages={() => setTab('php')}
+            onGoToLogs={() => setTab('terminal')}
+            t={t.dashboard}
           />
         )}
 
@@ -371,9 +418,11 @@ export function App() {
             onSyncAll={async (updateHosts) => {
               const updated = await window.localforge.vhosts.syncAll(updateHosts);
               setSites(updated);
+              addToast(t.toasts.vhostsSynced);
             }}
             onTrustCA={async () => {
               await window.localforge.ssl.trustRootCA();
+              addToast(t.toasts.caTrusted);
             }}
             onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
             onOpenPath={(p) => window.localforge.shell.openPath(p)}
@@ -394,6 +443,7 @@ export function App() {
               }
               return res;
             }}
+            t={t.sites}
           />
         )}
 
@@ -435,13 +485,34 @@ export function App() {
         {tab === 'about' && (
           <div className="h-full overflow-y-auto pr-1">
             <AboutView
+              appVersion={appVersion}
               initialUpdateResult={updateInfo}
               onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
+              t={t.about}
             />
           </div>
         )}
         </div>
       </main>
+
+      {/* Global Toast Notifications */}
+      {toasts.length > 0 && (
+        <div className="fixed right-5 bottom-5 z-50 flex flex-col gap-2">
+          {toasts.map((toast) => (
+            <div
+              key={toast.id}
+              className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-lg ${
+                toast.type === 'error'
+                  ? 'border-rose-500/40 bg-rose-950 text-rose-200'
+                  : 'border-emerald-500/40 bg-slate-900 text-emerald-300'
+              }`}
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>{toast.message}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

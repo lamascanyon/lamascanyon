@@ -16,8 +16,10 @@ import {
   Rocket,
   Loader2,
   CheckCircle2,
+  Search,
 } from 'lucide-react';
 import type { AppConfig, QuickAppRequest, TunnelInfo, VirtualHost } from '../../shared/types';
+import type { Translations } from '../i18n';
 
 interface SitesViewProps {
   config: AppConfig;
@@ -30,6 +32,7 @@ interface SitesViewProps {
   onStartTunnel: (port: number, domain: string) => Promise<void>;
   onStopTunnel: () => Promise<void>;
   onCreateApp: (req: QuickAppRequest) => Promise<{ projectPath: string; domain: string }>;
+  t: Translations['sites'];
 }
 
 const TEMPLATES: Array<{
@@ -55,10 +58,13 @@ export const SitesView: React.FC<SitesViewProps> = ({
   onStartTunnel,
   onStopTunnel,
   onCreateApp,
+  t,
 }) => {
   const [syncing, setSyncing] = useState(false);
   const [caMessage, setCaMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [frameworkFilter, setFrameworkFilter] = useState<string>('ALL');
 
   // .env editor state
   const [envSite, setEnvSite] = useState<VirtualHost | null>(null);
@@ -152,15 +158,24 @@ export const SitesView: React.FC<SitesViewProps> = ({
     }
   };
 
+  const frameworks = Array.from(new Set(sites.map((s) => s.framework))).sort();
+  const filteredSites = sites.filter((s) => {
+    const matchesSearch =
+      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      s.domain.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesFw = frameworkFilter === 'ALL' || s.framework === frameworkFilter;
+    return matchesSearch && matchesFw;
+  });
+
   return (
     <div className="flex h-full flex-col gap-5">
       {/* Unified Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">Siteler &amp; Projeler</h2>
+          <h2 className="text-base font-semibold text-slate-100">{t.title}</h2>
           <p className="text-xs text-slate-400">
-            <span className="font-mono text-slate-300">{config.wwwRoot}</span> altındaki tüm
-            projeler <span className="text-sky-400">*{config.domainSuffix}</span> alan adına eşlenir.
+            <span className="font-mono text-slate-300">{config.wwwRoot}</span> {t.subtitle}{' '}
+            <span className="text-sky-400">*{config.domainSuffix}</span> {t.mappedTo}
           </p>
         </div>
 
@@ -174,14 +189,14 @@ export const SitesView: React.FC<SitesViewProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
           >
             <Plus className="h-4 w-4" />
-            Yeni Proje (Quick App)
+            {t.newProject}
           </button>
           <button
             onClick={handleTrustCA}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
           >
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            SSL Root CA
+            {t.sslRootCa}
           </button>
           <button
             disabled={syncing}
@@ -189,8 +204,47 @@ export const SitesView: React.FC<SitesViewProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
-            Vhosts &amp; Hosts Eşitle
+            {t.syncHosts}
           </button>
+        </div>
+      </div>
+
+      {/* Search & Framework Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-2.5">
+        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+          <Search className="absolute top-2 left-2.5 h-3.5 w-3.5 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 py-1.5 pr-3 pl-8 text-xs text-slate-100 outline-none focus:border-sky-500"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <button
+            onClick={() => setFrameworkFilter('ALL')}
+            className={`rounded-lg px-2.5 py-1 font-medium transition ${
+              frameworkFilter === 'ALL'
+                ? 'bg-sky-600 text-white'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }`}
+          >
+            {t.allFrameworks} ({sites.length})
+          </button>
+          {frameworks.map((fw) => (
+            <button
+              key={fw}
+              onClick={() => setFrameworkFilter(fw)}
+              className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                frameworkFilter === fw
+                  ? 'bg-sky-600 text-white'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              {fw}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -241,24 +295,24 @@ export const SitesView: React.FC<SitesViewProps> = ({
 
       {/* Sites Table filling remaining 100vh */}
       <div className="flex-1 overflow-auto rounded-xl border border-slate-800 bg-slate-900/50">
-        {sites.length === 0 ? (
+        {filteredSites.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center p-10 text-center text-sm text-slate-400">
             <Globe className="mb-2 h-8 w-8 text-slate-600" />
-            Henüz <span className="font-mono">{config.wwwRoot}</span> klasöründe proje bulunamadı.
+            {t.empty}
           </div>
         ) : (
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 border-b border-slate-800 bg-slate-950/90 text-[11px] uppercase tracking-wider text-slate-400">
               <tr>
-                <th className="px-4 py-3">Proje / Domain</th>
-                <th className="px-4 py-3">Altyapı</th>
-                <th className="px-4 py-3">Document Root</th>
-                <th className="px-4 py-3">Durum</th>
-                <th className="px-4 py-3 text-right">İşlemler</th>
+                <th className="px-4 py-3">{t.colProject}</th>
+                <th className="px-4 py-3">{t.colFramework}</th>
+                <th className="px-4 py-3">{t.colDocRoot}</th>
+                <th className="px-4 py-3">{t.colStatus}</th>
+                <th className="px-4 py-3 text-right">{t.colActions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {sites.map((site) => {
+              {filteredSites.map((site) => {
                 const protocol = site.sslEnabled && config.sslEnabled ? 'https' : 'http';
                 const portSuffix =
                   protocol === 'http' && config.ports.http !== 80
