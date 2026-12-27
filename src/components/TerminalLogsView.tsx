@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Terminal, Trash2, ExternalLink, FileText } from 'lucide-react';
 import type { LogEntry } from '../../shared/types';
+import type { Translations } from '../i18n';
 
 interface TerminalLogsViewProps {
   logs: LogEntry[];
   onClearLogs: () => void;
   onOpenExternalTerminal: () => void;
+  t: Translations['terminal'];
 }
 
 export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
   logs,
   onClearLogs,
   onOpenExternalTerminal,
+  t,
 }) => {
   const [command, setCommand] = useState('php -v');
   const [cmdOutput, setCmdOutput] = useState<string>('');
@@ -52,17 +55,15 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
     <div className="flex h-full flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">Terminal &amp; Loglar</h2>
-          <p className="text-xs text-slate-400">
-            Aktif PHP/Node/Composer PATH ortamlı terminal, canlı log akışı ve servis log dosyaları.
-          </p>
+          <h2 className="text-base font-semibold text-slate-100">{t.title}</h2>
+          <p className="text-xs text-slate-400">{t.subtitle}</p>
         </div>
         <button
           onClick={onOpenExternalTerminal}
           className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          Harici Terminal Aç (Cmder / PowerShell)
+          {t.openExternal}
         </button>
       </div>
 

@@ -45,7 +45,7 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.2.9');
+  const [appVersion, setAppVersion] = useState('1.3.0');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
@@ -464,6 +464,7 @@ export function App() {
               await window.localforge.services.restart(config.webServer);
               setServices(await window.localforge.services.getStatuses());
             }}
+            t={t.php}
           />
         )}
 
@@ -471,6 +472,7 @@ export function App() {
           <ToolsView
             config={config}
             onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
+            t={t.tools}
           />
         )}
 
@@ -482,11 +484,12 @@ export function App() {
               setLogs([]);
             }}
             onOpenExternalTerminal={() => window.localforge.terminal.openExternal()}
+            t={t.terminal}
           />
         )}
 
         {tab === 'settings' && (
-          <SettingsView config={config} onSave={handleSaveSettings} />
+          <SettingsView config={config} onSave={handleSaveSettings} t={t.settings} />
         )}
 
         {tab === 'about' && (
@@ -494,6 +497,7 @@ export function App() {
             <AboutView
               appVersion={appVersion}
               initialUpdateResult={updateInfo}
+              updateProgress={updateProgress}
               onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
               onOpenTour={() => setShowTour(true)}
               t={t.about}

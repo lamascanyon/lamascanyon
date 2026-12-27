@@ -16,15 +16,18 @@ import type {
   PhpReleaseOption,
   ToolPackageOption,
 } from '../../shared/types';
+import type { Translations } from '../i18n';
 
 interface PhpViewProps {
   onBinariesChanged?: () => Promise<void>;
   onRestartWebServer?: () => Promise<void>;
+  t: Translations['php'];
 }
 
 export const PhpView: React.FC<PhpViewProps> = ({
   onBinariesChanged,
   onRestartWebServer,
+  t,
 }) => {
   const [subTab, setSubTab] = useState<'config' | 'packages'>('config');
   const [extensions, setExtensions] = useState<PhpExtension[]>([]);
@@ -142,10 +145,8 @@ export const PhpView: React.FC<PhpViewProps> = ({
       {/* Unified Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">PHP &amp; Paket Merkezi</h2>
-          <p className="text-xs text-slate-400">
-            php.ini ayarları, eklentiler, Xdebug ve tek tıkla PHP / araç kurulumları.
-          </p>
+          <h2 className="text-base font-semibold text-slate-100">{t.title}</h2>
+          <p className="text-xs text-slate-400">{t.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -158,7 +159,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-400"
             >
               <RotateCw className="h-3.5 w-3.5" />
-              Web Sunucusunu Yeniden Başlat
+              {t.restartWeb}
             </button>
           )}
           <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 p-1 text-xs">
@@ -168,7 +169,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                 subTab === 'config' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              PHP Ayarları &amp; Eklentiler
+              {t.tabConfig}
             </button>
             <button
               onClick={() => setSubTab('packages')}
@@ -176,7 +177,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                 subTab === 'packages' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              Paket &amp; Sürüm Kurulumu
+              {t.tabPackages}
             </button>
           </div>
         </div>

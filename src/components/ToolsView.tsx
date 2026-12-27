@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Database, Plus, Trash2, Mail, RefreshCw, ExternalLink, Download, Loader2, Upload } from 'lucide-react';
 import type { AppConfig, MailpitMessage } from '../../shared/types';
+import type { Translations } from '../i18n';
 
 interface ToolsViewProps {
   config: AppConfig;
   onOpenExternal: (url: string) => void;
+  t: Translations['tools'];
 }
 
-export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal }) => {
+export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t }) => {
   const [dbs, setDbs] = useState<string[]>([]);
   const [newDb, setNewDb] = useState('');
   const [dbError, setDbError] = useState<string | null>(null);
@@ -106,10 +108,8 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal }) 
     <div className="flex h-full flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">Veritabanı &amp; Mail</h2>
-          <p className="text-xs text-slate-400">
-            MySQL veritabanı yönetimi, SQL yedekleme/içe aktarma ve Mailpit yerel e-posta yakalayıcı.
-          </p>
+          <h2 className="text-base font-semibold text-slate-100">{t.title}</h2>
+          <p className="text-xs text-slate-400">{t.subtitle}</p>
         </div>
       </div>
 
