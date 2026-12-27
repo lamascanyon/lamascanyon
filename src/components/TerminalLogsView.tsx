@@ -48,7 +48,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
       return;
     }
     const content = await window.localforge.logs.readFileTail(filePath);
-    setFileContent(content || '(Log dosyası boş)');
+    setFileContent(content || t.emptyFile);
   };
 
   return (
@@ -169,7 +169,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
             </select>
           </div>
           <pre className="min-h-0 flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-slate-300">
-            {fileContent || 'İncelemek için yukarıdan bir log dosyası seçin.'}
+            {fileContent || t.selectHint}
           </pre>
         </div>
       </div>

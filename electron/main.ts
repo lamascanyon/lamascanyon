@@ -46,18 +46,63 @@ function getAssetPath(filename: string): string {
   return candidate;
 }
 
-function createTrayIcon() {
+type TrayDotColor = 'green' | 'yellow' | 'red';
+
+function createTrayIcon(dot: TrayDotColor = 'red') {
   const trayPath = getAssetPath('tray-icon.png');
+  let baseImg: Electron.NativeImage;
   if (fs.existsSync(trayPath)) {
     const img = nativeImage.createFromPath(trayPath);
-    if (!img.isEmpty()) return img;
+    baseImg = !img.isEmpty() ? img.resize({ width: 32, height: 32 }) : nativeImage.createEmpty();
+  } else {
+    baseImg = nativeImage.createEmpty();
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="7" fill="#0ea5e9"/>
-    <path d="M9 10h14v4H9zm2 6h10v4H11zm-2 6h14v3H9z" fill="#0f172a"/>
-  </svg>`;
-  const dataUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
-  return nativeImage.createFromDataURL(dataUrl);
+
+  if (baseImg.isEmpty()) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="7" fill="#0ea5e9"/>
+      <path d="M9 10h14v4H9zm2 6h10v4H11zm-2 6h14v3H9z" fill="#0f172a"/>
+    </svg>`;
+    baseImg = nativeImage.createFromDataURL(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
+  }
+
+  const size = baseImg.getSize();
+  const buf = Buffer.from(baseImg.toBitmap());
+  const dotColors: Record<TrayDotColor, [number, number, number]> = {
+    green: [16, 185, 129],
+    yellow: [245, 158, 11],
+    red: [239, 68, 68],
+  };
+  const [r, g, b] = dotColors[dot];
+  const cx = size.width - 7;
+  const cy = size.height - 7;
+  const outerR = 6;
+  const innerR = 4.5;
+
+  for (let y = 0; y < size.height; y++) {
+    for (let x = 0; x < size.width; x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= outerR) {
+        const idx = (y * size.width + x) * 4;
+        if (dist <= innerR) {
+          buf[idx] = b;
+          buf[idx + 1] = g;
+          buf[idx + 2] = r;
+          buf[idx + 3] = 255;
+        } else {
+          // Dark border around dot for crisp contrast
+          buf[idx] = 15;
+          buf[idx + 1] = 23;
+          buf[idx + 2] = 42;
+          buf[idx + 3] = 255;
+        }
+      }
+    }
+  }
+
+  return nativeImage.createFromBitmap(buf, size);
 }
 
 function createWindow(): void {
@@ -320,13 +365,34 @@ function registerIpcHandlers(): void {
 
   serviceManager.on('status-changed', async () => {
     const statuses = await serviceManager.getStatuses();
-    const runningCount = statuses.filter((s) => s.status === 'running').length;
+    const running = statuses.filter((s) => s.status === 'running');
+    const startingOrConflict = statuses.filter(
+      (s) => s.status === 'starting' || s.portBusyByOther
+    );
+    const errors = statuses.filter((s) => s.status === 'error');
+
     if (tray) {
-      tray.setToolTip(
-        runningCount > 0
-          ? `LamasCanyon — ${runningCount} servis aktif`
-          : 'LamasCanyon — Akdeniz Localhost Stüdyosu'
-      );
+      let dot: TrayDotColor = 'red';
+      let tooltip = 'LamasCanyon — Tüm servisler durduruldu';
+
+      if (errors.length > 0 && running.length === 0) {
+        dot = 'red';
+        tooltip = `LamasCanyon — Hata: ${errors.map((e) => e.name).join(', ')}`;
+      } else if (startingOrConflict.length > 0 || (running.length > 0 && errors.length > 0)) {
+        dot = 'yellow';
+        const parts: string[] = [];
+        if (running.length > 0) parts.push(`Aktif: ${running.map((r) => r.name).join(', ')}`);
+        if (startingOrConflict.length > 0) {
+          parts.push(`Uyarı: ${startingOrConflict.map((s) => s.name).join(', ')}`);
+        }
+        tooltip = `LamasCanyon — ${parts.join(' | ')}`;
+      } else if (running.length > 0) {
+        dot = 'green';
+        tooltip = `LamasCanyon — ${running.length} servis aktif (${running.map((r) => r.name).join(', ')})`;
+      }
+
+      tray.setImage(createTrayIcon(dot));
+      tray.setToolTip(tooltip.slice(0, 127));
     }
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('services:statusChanged', statuses);

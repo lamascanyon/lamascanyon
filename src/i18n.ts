@@ -127,6 +127,8 @@ const tr = {
     clear: 'Temizle',
     logFiles: 'Servis Log Dosyaları',
     selectFile: 'Dosya seçin...',
+    selectHint: 'İncelemek için yukarıdan bir log dosyası seçin.',
+    emptyFile: '(Log dosyası boş)',
   },
   settings: {
     title: 'Ayarlar',
@@ -170,6 +172,12 @@ const tr = {
     developerTitle: 'Geliştirici & Yayımcı Hakkında',
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
+    changelogItems: [
+      'Sağ alt sistem tepsisi ikonunda canlı durum noktası (yeşil / sarı / kırmızı) ve detaylı durum açıklaması eklendi.',
+      '6 dilde (TR, EN, DE, ES, FR, RU) tam çeviri ve çok dilli sürüm notları tamamlandı.',
+      'Kurulum sihirbazı ve ilk açılışta Sabit / Taşınabilir (Portable) mod + dil seçimi eklendi.',
+      '4 saatte bir arka plan güncelleme kontrolü ve canlı indirme yüzdesi eklendi.',
+    ],
     stackTitle: 'Teknoloji Yığını',
     stackDesc:
       'Electron, React 19, TypeScript, Vite ve Tailwind CSS v4 ile geliştirilmiştir. Açık kaynaklı ve taşınabilir mimariye sahiptir.',
@@ -321,6 +329,8 @@ const en: Translations = {
     clear: 'Clear',
     logFiles: 'Service Log Files',
     selectFile: 'Select file...',
+    selectHint: 'Select a log file above to inspect.',
+    emptyFile: '(Log file is empty)',
   },
   settings: {
     title: 'Settings',
@@ -364,6 +374,12 @@ const en: Translations = {
     developerTitle: 'Developer & Publisher',
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
+    changelogItems: [
+      'Added live status dot (green / yellow / red) and detailed hover tooltip to the System Tray icon.',
+      'Completed 6-language UI translations (TR, EN, DE, ES, FR, RU) including multi-language release notes.',
+      'Added installer language/directory selector and first-run Standard vs Portable setup wizard.',
+      'Added 4-hour background update polling and live download percentage progress.',
+    ],
     stackTitle: 'Tech Stack',
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
     licenseTitle: 'License & Free Forever',
@@ -456,6 +472,8 @@ const de: Translations = {
     title: 'Terminal & Logs',
     run: 'Ausführen',
     clear: 'Leeren',
+    selectHint: 'Wählen Sie oben eine Logdatei zur Ansicht.',
+    emptyFile: '(Logdatei ist leer)',
   },
   settings: {
     ...en.settings,
@@ -477,7 +495,13 @@ const de: Translations = {
     feedbackTitle: 'Feedback & Fehlerbericht',
     developerTitle: 'Entwickler & Herausgeber',
     githubBtn: 'GitHub-Repository',
-    changelogTitle: 'Versionshinweise',
+    changelogTitle: 'Versionshinweise & Verbesserungen',
+    changelogItems: [
+      'Live-Statuspunkt (Grün / Gelb / Rot) und detaillierter Tooltip im System-Tray-Symbol.',
+      'Vollständige 6-Sprachen-Unterstützung inklusive mehrsprachiger Versionshinweise.',
+      'Installationsassistent mit Sprachauswahl und Standard-/Portable-Modus.',
+      'Automatische Update-Prüfung alle 4 Stunden mit Live-Fortschrittsanzeige.',
+    ],
   },
 };
 
@@ -541,6 +565,8 @@ const es: Translations = {
     title: 'Terminal y Registros',
     run: 'Ejecutar',
     clear: 'Limpiar',
+    selectHint: 'Selecciona un archivo de registro arriba para inspeccionar.',
+    emptyFile: '(El archivo de registro está vacío)',
   },
   settings: {
     ...en.settings,
@@ -561,7 +587,13 @@ const es: Translations = {
     feedbackTitle: 'Comentarios y reporte de errores',
     developerTitle: 'Desarrollador y Editor',
     githubBtn: 'Repositorio GitHub',
-    changelogTitle: 'Notas de la versión',
+    changelogTitle: 'Notas de la versión y mejoras',
+    changelogItems: [
+      'Punto de estado en vivo (verde / amarillo / rojo) y descripción emergente en el icono de la bandeja.',
+      'Traducción completa en 6 idiomas incluyendo las notas de la versión.',
+      'Asistente inicial para elegir idioma y modo Estándar o Portable.',
+      'Comprobación automática de actualizaciones cada 4 horas con progreso en vivo.',
+    ],
   },
 };
 
@@ -626,6 +658,8 @@ const fr: Translations = {
     title: 'Terminal & Journaux',
     run: 'Exécuter',
     clear: 'Effacer',
+    selectHint: 'Sélectionnez un fichier journal ci-dessus pour l’inspecter.',
+    emptyFile: '(Le fichier journal est vide)',
   },
   settings: {
     ...en.settings,
@@ -646,7 +680,13 @@ const fr: Translations = {
     feedbackTitle: 'Commentaires & Signalement',
     developerTitle: 'Développeur & Éditeur',
     githubBtn: 'Dépôt GitHub',
-    changelogTitle: 'Notes de version',
+    changelogTitle: 'Notes de version & améliorations',
+    changelogItems: [
+      'Point d’état en direct (vert / jaune / rouge) et infobulle détaillée dans la barre d’état.',
+      'Traduction complète en 6 langues incluant les notes de version.',
+      'Assistant de premier démarrage pour choisir la langue et le mode Standard ou Portable.',
+      'Vérification automatique des mises à jour toutes les 4 heures avec progression en direct.',
+    ],
   },
 };
 
@@ -713,6 +753,8 @@ const ru: Translations = {
     title: 'Терминал и логи',
     run: 'Выполнить',
     clear: 'Очистить',
+    selectHint: 'Выберите файл журнала выше для просмотра.',
+    emptyFile: '(Файл журнала пуст)',
   },
   settings: {
     ...en.settings,
@@ -733,7 +775,13 @@ const ru: Translations = {
     feedbackTitle: 'Обратная связь и ошибки',
     developerTitle: 'Разработчик и издатель',
     githubBtn: 'Репозиторий GitHub',
-    changelogTitle: 'Список изменений',
+    changelogTitle: 'Список изменений и улучшений',
+    changelogItems: [
+      'Индикатор статуса в реальном времени (зелёный / жёлтый / красный) и подробная подсказка в трее.',
+      'Полный перевод интерфейса на 6 языков, включая список изменений.',
+      'Мастер первого запуска с выбором языка и режима (Обычный / Портативный).',
+      'Автоматическая проверка обновлений каждые 4 часа с процентом загрузки.',
+    ],
   },
 };
 

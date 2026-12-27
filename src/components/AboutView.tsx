@@ -199,17 +199,9 @@ export const AboutView: React.FC<AboutViewProps> = ({
           v{appVersion} {t.changelogTitle}
         </div>
         <ul className="list-disc space-y-1.5 pl-5 text-xs text-slate-300">
-          <li>
-            <strong>Çoklu Dil (TR / EN):</strong> Türkçe ve İngilizce arayüz desteği eklendi.
-          </li>
-          <li>
-            <strong>İlk Kurulum Sihirbazı:</strong> Eksik ikili dosya algılandığında yönlendirici
-            başlangıç kartı ve Paket Merkezi kısayolu eklendi.
-          </li>
-          <li>
-            <strong>Canlı Uptime &amp; Toast Bildirimleri:</strong> Servis çalışma süreleri,
-            siteler arama/filtre çubuğu ve sağ alt durum bildirimleri eklendi.
-          </li>
+          {t.changelogItems.map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
         </ul>
       </div>
 

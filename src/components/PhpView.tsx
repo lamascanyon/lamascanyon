@@ -94,7 +94,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
     e.preventDefault();
     await window.localforge.php.updateSettings(settings);
     setNeedsRestart(true);
-    setSavedMsg('php.ini ayarları kaydedildi.');
+    setSavedMsg(t.savedIniMsg);
     setTimeout(() => setSavedMsg(null), 3000);
   };
 
