@@ -63,7 +63,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
           {subTab === 'general' ? (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-                <h3 className="text-sm font-semibold text-slate-100">Başlangıç &amp; Sanal Konak</h3>
+                <h3 className="text-sm font-semibold text-slate-100">{t.startupHeading}</h3>
                 <div className="space-y-3 text-xs text-slate-300">
                   <label className="flex items-center gap-2.5">
                     <input
@@ -72,7 +72,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, runAtStartup: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Windows açılışında LamasCanyon&apos;u otomatik başlat
+                    {t.runAtStartup}
                   </label>
                   <label className="flex items-center gap-2.5">
                     <input
@@ -81,7 +81,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, startMinimized: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Sistem tepsisinde küçültülmüş başlat
+                    {t.startMinimized}
                   </label>
                   <label className="flex items-center gap-2.5">
                     <input
@@ -90,7 +90,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, autoStartServices: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Uygulama açılışında servisleri otomatik başlat
+                    {t.autoStartServices}
                   </label>
                   <label className="flex items-center gap-2.5">
                     <input
@@ -99,7 +99,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, minimizeToTray: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Kapatınca Sistem Tepsisine (Tray) küçült
+                    {t.minimizeToTray}
                   </label>
                   <label className="flex items-center gap-2.5 pt-2">
                     <input
@@ -108,10 +108,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, autoVhost: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Otomatik Virtual Host oluştur (*.test)
+                    {t.autoVhost}
                   </label>
                   <div className="pt-1">
-                    <label className="mb-1 block text-slate-400">Domain Uzantısı</label>
+                    <label className="mb-1 block text-slate-400">{t.domainSuffix}</label>
                     <input
                       value={form.domainSuffix}
                       onChange={(e) => setForm({ ...form, domainSuffix: e.target.value })}
@@ -122,7 +122,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
               </div>
 
               <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-                <h3 className="text-sm font-semibold text-slate-100">Dizinler (Taşınabilir Yapı)</h3>
+                <h3 className="text-sm font-semibold text-slate-100">{t.dirsHeading}</h3>
                 {(
                   [
                     ['binRoot', 'Binaries Klasörü (bin/)'],
@@ -145,7 +145,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                         className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-700"
                       >
                         <FolderOpen className="h-3.5 w-3.5" />
-                        Seç
+                        {t.pick}
                       </button>
                     </div>
                   </div>
@@ -156,7 +156,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
                 <h3 className="text-sm font-semibold text-slate-100">
-                  &quot;Tümünü Başlat&quot; İle Çalışacak Servisler
+                  {t.enabledServicesHeading}
                 </h3>
                 <div className="space-y-3 text-xs text-slate-300">
                   {(
@@ -192,13 +192,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       onChange={(e) => setForm({ ...form, sslEnabled: e.target.checked })}
                       className="h-4 w-4 accent-sky-500"
                     />
-                    Yerel SSL (HTTPS) Etkin
+                    {t.sslEnabled}
                   </label>
                 </div>
               </div>
 
               <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-                <h3 className="text-sm font-semibold text-slate-100">Servis Portları</h3>
+                <h3 className="text-sm font-semibold text-slate-100">{t.portsHeading}</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {(
                     [
@@ -234,7 +234,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
 
           <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-4">
             <div className="text-xs text-emerald-400">
-              {saved ? 'Ayarlar kaydedildi ve ikili dosyalar tarandı ✓' : ''}
+              {saved ? t.savedMsg : ''}
             </div>
             <button
               type="submit"

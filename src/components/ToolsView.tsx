@@ -119,7 +119,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
             <Database className="h-4 w-4 text-amber-400" />
-            MySQL Veritabanları
+            {t.mysqlTitle}
           </div>
           <div className="flex items-center gap-2">
             {pmaInstalled ? (
@@ -171,7 +171,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
         <form onSubmit={handleCreateDb} className="flex gap-2">
           <input
             type="text"
-            placeholder="Yeni veritabanı adı..."
+            placeholder={t.newDbPlaceholder}
             value={newDb}
             onChange={(e) => setNewDb(e.target.value)}
             className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 outline-none focus:border-sky-500"
@@ -181,7 +181,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
             className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
           >
             <Plus className="h-3.5 w-3.5" />
-            Oluştur
+            {t.create}
           </button>
         </form>
 
@@ -228,7 +228,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
         </div>
 
         <div className="space-y-2 border-t border-slate-800 pt-3">
-          <div className="text-xs font-medium text-slate-300">Hızlı SQL Çalıştır</div>
+          <div className="text-xs font-medium text-slate-300">{t.quickSql}</div>
           <textarea
             rows={2}
             value={sql}
@@ -239,7 +239,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
             onClick={handleRunSql}
             className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
-            Sorguyu Çalıştır
+            {t.runSql}
           </button>
           {sqlOut && (
             <pre className="max-h-28 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-2 font-mono text-[11px] text-emerald-300">
@@ -254,7 +254,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
             <Mail className="h-4 w-4 text-sky-400" />
-            Mailpit — Yerel E-posta Yakalayıcı
+            {t.mailpitTitle}
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -262,7 +262,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
               className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              Web Arayüzü
+              {t.webUi}
             </button>
             <button
               onClick={loadMail}
@@ -280,9 +280,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ config, onOpenExternal, t 
         </div>
 
         {messages.length === 0 ? (
-          <div className="py-12 text-center text-xs text-slate-500">
-            Yakalanmış e-posta yok (veya Mailpit servisi durdurulmuş).
-          </div>
+          <div className="py-12 text-center text-xs text-slate-500">{t.noMail}</div>
         ) : (
           <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
             {messages.map((m) => (

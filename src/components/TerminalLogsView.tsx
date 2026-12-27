@@ -71,7 +71,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
       <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold text-slate-100">
           <Terminal className="h-4 w-4 text-emerald-400" />
-          Hızlı Komut Çalıştır
+          {t.quickRun}
         </div>
 
         <div className="mb-3 flex flex-wrap gap-1.5">
@@ -98,7 +98,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
             type="submit"
             className="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50"
           >
-            {running ? 'Çalışıyor...' : 'Çalıştır'}
+            {running ? t.running : t.run}
           </button>
         </form>
 
@@ -113,13 +113,13 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="flex min-h-0 flex-col rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-100">Canlı Sistem Logları</span>
+            <span className="text-sm font-semibold text-slate-100">{t.liveLogs}</span>
             <button
               onClick={onClearLogs}
               className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-300 hover:bg-slate-700"
             >
               <Trash2 className="h-3 w-3" />
-              Temizle
+              {t.clear}
             </button>
           </div>
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-[11px]">
@@ -153,14 +153,14 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
               <FileText className="h-4 w-4 text-sky-400" />
-              Servis Log Dosyaları
+              {t.logFiles}
             </div>
             <select
               value={selectedFile}
               onChange={(e) => handleSelectLogFile(e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200 outline-none"
             >
-              <option value="">Dosya seçin...</option>
+              <option value="">{t.selectFile}</option>
               {logFiles.map((f) => (
                 <option key={f.path} value={f.path}>
                   {f.name} ({Math.round(f.size / 1024)} KB)

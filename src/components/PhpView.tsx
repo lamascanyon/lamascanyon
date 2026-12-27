@@ -194,7 +194,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
                   <Sliders className="h-4 w-4 text-sky-400" />
-                  php.ini Hızlı Ayarlar
+                  {t.iniTitle}
                 </div>
                 <button
                   type="button"
@@ -202,7 +202,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                   className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-slate-700"
                 >
                   <FileCode2 className="h-3 w-3" />
-                  php.ini Aç
+                  {t.openIni}
                 </button>
               </div>
 
@@ -252,7 +252,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                   <div>
                     <div className="font-medium text-slate-200">Xdebug (Port 9003)</div>
                     <div className="text-[10px] text-slate-500">
-                      {xdebug.available ? 'php_xdebug.dll algılandı' : 'php.ini üzerinden yönet'}
+                      {xdebug.available ? t.xdebugDetected : t.xdebugManageIni}
                     </div>
                   </div>
                   <button
@@ -264,7 +264,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                     }`}
                   >
-                    {xdebug.enabled ? 'Aktif' : 'Kapalı'}
+                    {xdebug.enabled ? t.xdebugActive : t.xdebugClosed}
                   </button>
                 </div>
               </div>
@@ -281,7 +281,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500"
               >
                 <Save className="h-3.5 w-3.5" />
-                Ayarları Kaydet
+                {t.saveSettings}
               </button>
             </div>
           </form>
@@ -290,16 +290,16 @@ export const PhpView: React.FC<PhpViewProps> = ({
           <div className="flex min-h-0 flex-col rounded-xl border border-slate-800 bg-slate-900/70 p-5 lg:col-span-2">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-semibold text-slate-100">PHP Eklentileri (Extensions)</h3>
+                <h3 className="text-sm font-semibold text-slate-100">{t.extensionsTitle}</h3>
                 <p className="text-xs text-slate-400">
-                  Toplam {extensions.length} eklenti ({extensions.filter((e) => e.enabled).length} aktif)
+                  {t.extTotal} {extensions.length} ({extensions.filter((e) => e.enabled).length} {t.extActive})
                 </p>
               </div>
               <div className="relative">
                 <Search className="absolute top-2 left-2.5 h-3.5 w-3.5 text-slate-500" />
                 <input
                   type="text"
-                  placeholder="Eklenti ara..."
+                  placeholder={t.searchExt}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="rounded-lg border border-slate-700 bg-slate-950 py-1.5 pr-3 pl-8 text-xs text-slate-100 outline-none focus:border-sky-500"
@@ -309,7 +309,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
 
             {filtered.length === 0 ? (
               <div className="flex flex-1 items-center justify-center text-xs text-slate-500">
-                Eklenti bulunamadı veya aktif PHP dizini ayarlanmadı.
+                {t.extEmpty}
               </div>
             ) : (
               <div className="grid flex-1 grid-cols-2 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
@@ -341,7 +341,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
           <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               <Package className="h-4 w-4 text-sky-400" />
-              Temel Araçlar (Tek Tıkla Kurulum)
+              {t.toolsTitle}
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {packages.map((pkg) => (
@@ -359,7 +359,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                   {pkg.installed ? (
                     <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-[11px] font-medium text-emerald-300">
                       <Check className="h-3 w-3" />
-                      Kurulu
+                      {t.installed}
                     </span>
                   ) : (
                     <button
@@ -373,7 +373,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                       ) : (
                         <Download className="h-3 w-3" />
                       )}
-                      Kur
+                      {t.install}
                     </button>
                   )}
                 </div>
@@ -385,10 +385,8 @@ export const PhpView: React.FC<PhpViewProps> = ({
           <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-semibold text-slate-100">Hızlı PHP Sürümü Ekle</h3>
-                <p className="text-xs text-slate-400">
-                  Resmi windows.php.net sürümlerini tek tıkla indirip <span className="font-mono">bin/php/</span> içine kurar.
-                </p>
+                <h3 className="text-sm font-semibold text-slate-100">{t.quickPhpTitle}</h3>
+                <p className="text-xs text-slate-400">{t.quickPhpDesc}</p>
               </div>
               <button
                 type="button"
@@ -401,14 +399,14 @@ export const PhpView: React.FC<PhpViewProps> = ({
                 ) : (
                   <Download className="h-3.5 w-3.5" />
                 )}
-                Sürümleri Listele
+                {t.listVersions}
               </button>
             </div>
 
             <div className="mb-4 flex gap-2">
               <input
                 type="url"
-                placeholder="veya özel PHP Windows .zip URL yapıştırın (https://windows.php.net/...)"
+                placeholder={t.customUrlPlaceholder}
                 value={customUrl}
                 onChange={(e) => setCustomUrl(e.target.value)}
                 className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
@@ -419,7 +417,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                 onClick={() => handleInstallPhp(customUrl)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-40"
               >
-                URL&apos;den Kur
+                {t.installFromUrl}
               </button>
             </div>
 
@@ -450,7 +448,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                     {rel.installed ? (
                       <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-[11px] font-medium text-emerald-300">
                         <Check className="h-3 w-3" />
-                        Kurulu
+                        {t.installed}
                       </span>
                     ) : (
                       <button
@@ -464,7 +462,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                         ) : (
                           <Download className="h-3 w-3" />
                         )}
-                        Kur
+                        {t.install}
                       </button>
                     )}
                   </div>
