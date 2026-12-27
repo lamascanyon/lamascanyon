@@ -20,6 +20,8 @@ interface GitHubReleaseResponse {
 }
 
 export class UpdateManager extends EventEmitter {
+  private lastNotifiedVersion: string | null = null;
+
   constructor(private logManager: LogManager) {
     super();
   }
@@ -86,7 +88,8 @@ export class UpdateManager extends EventEmitter {
 
       const downloadUrl = preferredAsset?.browser_download_url ?? null;
 
-      if (hasUpdate && notifyIfAvailable) {
+      if (hasUpdate && notifyIfAvailable && this.lastNotifiedVersion !== latestVersion) {
+        this.lastNotifiedVersion = latestVersion;
         this.logManager.add('updater', 'info', `New version available: v${latestVersion}`);
         if (Notification.isSupported()) {
           const notif = new Notification({

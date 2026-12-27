@@ -12,9 +12,8 @@ import {
   Download,
   CheckCircle2,
   X,
-  Languages,
 } from 'lucide-react';
-import { translations, type Lang } from './i18n';
+import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import type {
   AppConfig,
   BinaryCategory,
@@ -34,6 +33,7 @@ import { ToolsView } from './components/ToolsView';
 import { TerminalLogsView } from './components/TerminalLogsView';
 import { SettingsView } from './components/SettingsView';
 import { AboutView } from './components/AboutView';
+import { OnboardingTourModal } from './components/OnboardingTourModal';
 
 type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'settings' | 'about';
 
@@ -45,9 +45,12 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.2.8');
+  const [appVersion, setAppVersion] = useState('1.2.9');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
+  });
+  const [showTour, setShowTour] = useState<boolean>(() => {
+    return !localStorage.getItem('lamas-tour-done');
   });
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
@@ -295,14 +298,18 @@ export function App() {
                 <span className="truncate">{summerMode ? t.theme.summer : t.theme.night}</span>
               </span>
             </button>
-            <button
-              onClick={() => setLang((prev) => (prev === 'tr' ? 'en' : 'tr'))}
-              className="lamas-theme-btn inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold uppercase transition"
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              className="lamas-theme-btn rounded-lg border px-2 py-1.5 text-[11px] font-semibold outline-none"
               title="Language / Dil"
             >
-              <Languages className="h-3.5 w-3.5" />
-              {lang}
-            </button>
+              {(Object.keys(LANGUAGE_LABELS) as Lang[]).map((code) => (
+                <option key={code} value={code}>
+                  {code.toUpperCase()}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="truncate font-mono">PHP: {config.activeVersions.php || '—'}</div>
           <div className="truncate font-mono">
@@ -488,12 +495,23 @@ export function App() {
               appVersion={appVersion}
               initialUpdateResult={updateInfo}
               onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
+              onOpenTour={() => setShowTour(true)}
               t={t.about}
             />
           </div>
         )}
         </div>
       </main>
+
+      {showTour && (
+        <OnboardingTourModal
+          t={t.tour}
+          onClose={() => {
+            localStorage.setItem('lamas-tour-done', '1');
+            setShowTour(false);
+          }}
+        />
+      )}
 
       {/* Global Toast Notifications */}
       {toasts.length > 0 && (

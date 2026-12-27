@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History } from 'lucide-react';
+import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass } from 'lucide-react';
 import type { UpdateCheckResult } from '../../shared/types';
 import type { Translations } from '../i18n';
 
 interface AboutViewProps {
   appVersion: string;
   onOpenExternal: (url: string) => void;
+  onOpenTour: () => void;
   initialUpdateResult?: UpdateCheckResult | null;
   t: Translations['about'];
 }
@@ -13,6 +14,7 @@ interface AboutViewProps {
 export const AboutView: React.FC<AboutViewProps> = ({
   appVersion,
   onOpenExternal,
+  onOpenTour,
   initialUpdateResult = null,
   t,
 }) => {
@@ -71,15 +73,25 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <p className="max-w-xl text-xs leading-relaxed text-slate-400">{t.story}</p>
 
         <div className="flex flex-col items-center gap-2 pt-1">
-          <button
-            type="button"
-            disabled={checking}
-            onClick={handleCheckUpdates}
-            className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
-            {checking ? t.checking : t.checkUpdates}
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              disabled={checking}
+              onClick={handleCheckUpdates}
+              className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
+              {checking ? t.checking : t.checkUpdates}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenTour}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            >
+              <Compass className="h-3.5 w-3.5 text-amber-400" />
+              {t.showTour}
+            </button>
+          </div>
 
           {updateResult && (
             <div className="text-center text-xs">

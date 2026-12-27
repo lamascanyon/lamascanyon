@@ -361,16 +361,21 @@ if (!gotSingleInstanceLock) {
       await serviceManager.startAll();
     }
 
-    // Silent startup update check (notifies both when updated and when up-to-date)
-    setTimeout(async () => {
+    // Silent startup update check + periodic 4-hour background check
+    const runBackgroundUpdateCheck = async (emitUpToDate: boolean) => {
       const info = await updateManager.checkForUpdates(true);
       if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('updates:checked', info);
+        if (emitUpToDate || info.hasUpdate) {
+          mainWindow.webContents.send('updates:checked', info);
+        }
         if (info.hasUpdate) {
           mainWindow.webContents.send('updates:available', info);
         }
       }
-    }, 2500);
+    };
+
+    setTimeout(() => void runBackgroundUpdateCheck(true), 2500);
+    setInterval(() => void runBackgroundUpdateCheck(false), 4 * 60 * 60 * 1000);
   });
 }
 
