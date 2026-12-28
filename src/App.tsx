@@ -13,6 +13,7 @@ import {
   Download,
   RefreshCw,
   CheckCircle2,
+  Megaphone,
   X,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
@@ -25,6 +26,7 @@ import type {
   ServiceInfo,
   TunnelInfo,
   UpdateCheckResult,
+  AnnouncementInfo,
   VirtualHost,
   WebServerType,
 } from '../shared/types';
@@ -74,6 +76,7 @@ export function App() {
   const [updateProgress, setUpdateProgress] = useState<number | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [announcement, setAnnouncement] = useState<AnnouncementInfo | null>(null);
   const [summerMode, setSummerMode] = useState<boolean>(() => {
     return localStorage.getItem('lamas-theme') === 'summer';
   });
@@ -132,6 +135,11 @@ export function App() {
 
   useEffect(() => {
     void loadAll();
+    void window.localforge.updates.getAnnouncement().then((ann) => {
+      if (ann && localStorage.getItem('lamas-dismissed-ann') !== ann.id) {
+        setAnnouncement(ann);
+      }
+    });
     const unsubStatus = window.localforge.services.onStatusChanged(setServices);
     const unsubLog = window.localforge.logs.onLog((entry) => {
       setLogs((prev) => [...prev.slice(-400), entry]);
@@ -243,6 +251,7 @@ export function App() {
         setUpToDateBanner(`${t.about.upToDate} (v${res.currentVersion}) ✓`);
         setTimeout(() => setUpToDateBanner(null), 5000);
       } else if (res.error) {
+        setUpdateError(res.error);
         addToast(res.error, 'error');
       }
     } finally {
@@ -396,6 +405,77 @@ export function App() {
 
       {/* Main Content */}
       <main className="flex flex-1 flex-col overflow-y-auto p-6">
+        {announcement && (
+          <div
+            className={`mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs ${
+              announcement.level === 'critical'
+                ? 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                : announcement.level === 'warning'
+                ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                : 'border-sky-500/40 bg-sky-500/10 text-sky-200'
+            }`}
+          >
+            <div className="flex items-start gap-2.5">
+              <Megaphone className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <div className="font-bold">
+                  {announcement.title[lang] ?? announcement.title.en ?? announcement.title.tr}
+                </div>
+                <div className="opacity-90">
+                  {announcement.message[lang] ?? announcement.message.en ?? announcement.message.tr}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {announcement.actionUrl && (
+                <button
+                  type="button"
+                  onClick={() => void window.localforge.shell.openExternal(announcement.actionUrl!)}
+                  className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
+                >
+                  {announcement.actionLabel?.[lang] ??
+                    announcement.actionLabel?.en ??
+                    announcement.actionLabel?.tr ??
+                    'İndir'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.setItem('lamas-dismissed-ann', announcement.id);
+                  setAnnouncement(null);
+                }}
+                className="rounded p-1 opacity-70 hover:opacity-100"
+                title="Kapat"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {updateError && !updateInfo?.hasUpdate && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs text-rose-200">
+            <span>Güncelleme hatası: {updateError}</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  void window.localforge.shell.openExternal(
+                    'https://github.com/lamascanyon/lamascanyon/releases/latest'
+                  )
+                }
+                className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
+              >
+                Manuel İndir
+              </button>
+              <button onClick={() => setUpdateError(null)} className="rounded p-0.5 opacity-70 hover:opacity-100">
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {upToDateBanner && !updateInfo?.hasUpdate && (
           <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
             <div className="flex items-center gap-2 font-medium">

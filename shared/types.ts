@@ -220,6 +220,18 @@ export interface UpdateCheckResult {
   error?: string;
 }
 
+export interface AnnouncementInfo {
+  id: string;
+  active: boolean;
+  level: 'info' | 'warning' | 'critical';
+  minAffectedVersion?: string;
+  maxAffectedVersion?: string;
+  title: Record<string, string>;
+  message: Record<string, string>;
+  actionLabel?: Record<string, string>;
+  actionUrl?: string;
+}
+
 export interface MailpitMessage {
   ID: string;
   From: { Name: string; Address: string };

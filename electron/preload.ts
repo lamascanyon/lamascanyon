@@ -16,6 +16,7 @@ import type {
   ToolPackageOption,
   TunnelInfo,
   UpdateCheckResult,
+  AnnouncementInfo,
   VirtualHost,
 } from '../shared/types';
 
@@ -118,6 +119,7 @@ export interface LocalForgeApi {
   updates: {
     check: () => Promise<UpdateCheckResult>;
     install: (downloadUrl: string) => Promise<void>;
+    getAnnouncement: () => Promise<AnnouncementInfo | null>;
     onAvailable: (cb: (info: UpdateCheckResult) => void) => () => void;
     onChecked: (cb: (info: UpdateCheckResult) => void) => () => void;
     onProgress: (cb: (percent: number) => void) => () => void;
@@ -239,6 +241,7 @@ const api: LocalForgeApi = {
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),
     install: (downloadUrl) => ipcRenderer.invoke('updates:install', downloadUrl),
+    getAnnouncement: () => ipcRenderer.invoke('updates:getAnnouncement'),
     onAvailable: (cb) => {
       const listener = (_e: Electron.IpcRendererEvent, info: UpdateCheckResult) => cb(info);
       ipcRenderer.on('updates:available', listener);

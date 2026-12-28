@@ -2,7 +2,7 @@ import { app, Notification, shell } from 'electron';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { UpdateCheckResult } from '../../shared/types';
+import type { AnnouncementInfo, UpdateCheckResult } from '../../shared/types';
 import type { LogManager } from './LogManager';
 
 const GITHUB_OWNER = 'lamascanyon';
@@ -42,6 +42,36 @@ export class UpdateManager extends EventEmitter {
       if (av < bv) return false;
     }
     return false;
+  }
+
+  private isVersionAtMost(current: string, maxVer: string): boolean {
+    return !this.compareSemver(current, maxVer);
+  }
+
+  async fetchAnnouncement(): Promise<AnnouncementInfo | null> {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      const res = await fetch(`https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/announcements.json?t=${Date.now()}`, {
+        signal: controller.signal,
+        headers: { 'User-Agent': `LamasCanyon/${app.getVersion()}` },
+      });
+      clearTimeout(timeout);
+      if (!res.ok) return null;
+      const data = (await res.json()) as AnnouncementInfo;
+      if (!data || !data.active || !data.id) return null;
+
+      const currentVersion = app.getVersion();
+      if (data.minAffectedVersion && this.compareSemver(data.minAffectedVersion, currentVersion)) {
+        return null;
+      }
+      if (data.maxAffectedVersion && !this.isVersionAtMost(currentVersion, data.maxAffectedVersion)) {
+        return null;
+      }
+      return data;
+    } catch {
+      return null;
+    }
   }
 
   private async checkViaWebRedirect(currentVersion: string, fallbackUrl: string): Promise<{

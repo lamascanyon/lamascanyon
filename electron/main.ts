@@ -546,6 +546,7 @@ function registerIpcHandlers(): void {
     ) => packageManager.importLocalRuntime(category, sourcePath)
   );
   ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
+  ipcMain.handle('updates:getAnnouncement', () => updateManager.fetchAnnouncement());
   ipcMain.handle('updates:install', async (_e, downloadUrl: string) => {
     await updateManager.downloadAndInstall(downloadUrl, async () => {
       isQuitting = true;
