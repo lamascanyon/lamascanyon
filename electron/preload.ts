@@ -139,6 +139,7 @@ export interface LocalForgeApi {
     setOpacity: (opacity: number) => Promise<void>;
     setClickThrough: (flag: boolean) => Promise<void>;
     resize: (width: number, height: number) => Promise<void>;
+    toggleFullscreen: () => Promise<boolean>;
     snapCorner: (corner: 'tl' | 'tr' | 'bl' | 'br') => Promise<void>;
     focusTarget: (title: string) => Promise<void>;
     copySnapshot: (dataUrl: string) => Promise<boolean>;
@@ -286,6 +287,7 @@ const api: LocalForgeApi = {
     setOpacity: (opacity) => ipcRenderer.invoke('replica:setOpacity', opacity),
     setClickThrough: (flag) => ipcRenderer.invoke('replica:setClickThrough', flag),
     resize: (width, height) => ipcRenderer.invoke('replica:resize', width, height),
+    toggleFullscreen: () => ipcRenderer.invoke('replica:toggleFullscreen'),
     snapCorner: (corner) => ipcRenderer.invoke('replica:snapCorner', corner),
     focusTarget: (title) => ipcRenderer.invoke('replica:focusTarget', title),
     copySnapshot: (dataUrl) => ipcRenderer.invoke('replica:copySnapshot', dataUrl),

@@ -634,6 +634,14 @@ function registerIpcHandlers(): void {
     BrowserWindow.fromWebContents(e.sender)?.setSize(Math.round(width), Math.round(height));
   });
 
+  ipcMain.handle('replica:toggleFullscreen', (e) => {
+    const win = BrowserWindow.fromWebContents(e.sender);
+    if (!win) return false;
+    const next = !win.isFullScreen();
+    win.setFullScreen(next);
+    return next;
+  });
+
   ipcMain.handle('replica:snapCorner', (e, corner: 'tl' | 'tr' | 'bl' | 'br') => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win) return;

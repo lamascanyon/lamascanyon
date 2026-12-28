@@ -48,6 +48,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
   const [dragCur, setDragCur] = useState<{ x: number; y: number } | null>(null);
   const [showExtras, setShowExtras] = useState(false);
   const [copiedToast, setCopiedToast] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [savedRegions, setSavedRegions] = useState<SavedRegion[]>(() => {
     try {
       const raw = localStorage.getItem(SAVED_REGIONS_KEY);
@@ -137,6 +138,8 @@ export const ReplicaOverlayWindow: React.FC = () => {
         setCropMode(false);
         setDragStart(null);
         setDragCur(null);
+      } else if (e.key === 'Escape' && isFullscreen) {
+        void window.localforge.replica.toggleFullscreen().then(setIsFullscreen);
       } else if (e.ctrlKey && e.key.toLowerCase() === 'h') {
         e.preventDefault();
         setCompactMode((v) => !v);
@@ -150,7 +153,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cropMode, handleToggleTop, handleToggleClickThrough]);
+  }, [cropMode, isFullscreen, handleToggleTop, handleToggleClickThrough]);
 
   const handleOpacity = (val: number) => {
     setOpacity(val);
@@ -421,6 +424,10 @@ export const ReplicaOverlayWindow: React.FC = () => {
       {/* Live Video / Cropped Canvas Area */}
       <div
         ref={containerRef}
+        onDoubleClick={() => {
+          if (cropMode) return;
+          void window.localforge.replica.toggleFullscreen().then(setIsFullscreen);
+        }}
         onMouseDown={(e) => {
           if (!cropMode || !containerRef.current) return;
           const r = containerRef.current.getBoundingClientRect();
