@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { AppConfig, PhpIniSettings, QuickAppRequest, ServiceId, ToolPackageOption } from '../shared/types';
 import { BinaryManager } from './managers/BinaryManager';
@@ -249,6 +250,35 @@ function registerIpcHandlers(): void {
     });
     return res.canceled ? null : res.filePaths[0] ?? null;
   });
+  ipcMain.handle('config:listConfigFiles', () => {
+    const cfg = configManager.get();
+    const phpIni = phpIniManager.getPhpIniPath();
+    const candidates = [
+      { label: 'Apache (httpd.localforge.conf)', path: path.join(cfg.etcRoot, 'apache2', 'httpd.localforge.conf') },
+      { label: 'Nginx (nginx.localforge.conf)', path: path.join(cfg.etcRoot, 'nginx', 'nginx.localforge.conf') },
+      { label: 'MySQL (my.localforge.ini)', path: path.join(cfg.etcRoot, 'mysql', 'my.localforge.ini') },
+      ...(phpIni ? [{ label: 'PHP (php.ini)', path: phpIni }] : []),
+      { label: 'Windows Hosts', path: 'C:\\Windows\\System32\\drivers\\etc\\hosts' },
+    ];
+    return candidates.filter((c) => fs.existsSync(c.path));
+  });
+  ipcMain.handle('config:readTextFile', (_e, filePath: string) => {
+    return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
+  });
+  ipcMain.handle('config:writeTextFile', (_e, filePath: string, content: string) => {
+    fs.writeFileSync(filePath, content, 'utf8');
+  });
+  ipcMain.handle('network:getLanIp', () => {
+    const nets = os.networkInterfaces();
+    for (const ifaces of Object.values(nets)) {
+      for (const iface of ifaces ?? []) {
+        if (iface.family === 'IPv4' && !iface.internal) {
+          return iface.address;
+        }
+      }
+    }
+    return '127.0.0.1';
+  });
 
   ipcMain.handle('binaries:scanAll', () => binaryManager.scanAll());
 
@@ -261,7 +291,16 @@ function registerIpcHandlers(): void {
   ipcMain.handle('services:killPortOwner', (_e, pid: number) => serviceManager.killPortOwner(pid));
 
   ipcMain.handle('vhosts:list', () => vhostManager.listSites());
-  ipcMain.handle('vhosts:syncAll', (_e, updateHosts = true) => vhostManager.syncAll(updateHosts));
+  ipcMain.handle('vhosts:syncAll', async (_e, updateHosts = true) => {
+    const sites = await vhostManager.syncAll(updateHosts);
+    const cfg = configManager.get();
+    const statuses = await serviceManager.getStatuses();
+    const activeWeb = statuses.find((s) => s.id === cfg.webServer);
+    if (activeWeb?.status === 'running') {
+      await serviceManager.restartService(cfg.webServer);
+    }
+    return sites;
+  });
   ipcMain.handle('vhosts:readEnv', (_e, rootPath: string) => vhostManager.readSiteEnv(rootPath));
   ipcMain.handle('vhosts:writeEnv', (_e, rootPath: string, content: string) =>
     vhostManager.writeSiteEnv(rootPath, content)
@@ -310,7 +349,18 @@ function registerIpcHandlers(): void {
     return res.filePaths[0];
   });
 
-  ipcMain.handle('quickapp:create', (_e, req: QuickAppRequest) => quickAppManager.createApp(req));
+  ipcMain.handle('quickapp:create', async (_e, req: QuickAppRequest) => {
+    const result = await quickAppManager.createApp(req);
+    const cfg = configManager.get();
+    if (cfg.autoVhost) {
+      const statuses = await serviceManager.getStatuses();
+      const activeWeb = statuses.find((s) => s.id === cfg.webServer);
+      if (activeWeb?.status === 'running') {
+        await serviceManager.restartService(cfg.webServer);
+      }
+    }
+    return result;
+  });
 
   ipcMain.handle('terminal:openExternal', (_e, cwd?: string) =>
     terminalManager.openExternalTerminal(cwd)

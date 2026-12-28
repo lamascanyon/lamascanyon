@@ -87,16 +87,28 @@ export class QuickAppManager {
         `<?php\n// ${safeName} — Created by LamasCanyon\nphpinfo();\n`,
         'utf8'
       );
-    } else if (req.template === 'laravel') {
+    } else if (req.template === 'laravel' || req.template === 'symfony' || req.template === 'codeigniter') {
       const php = this.binaryManager.getActiveBinary('php');
       const composer = this.binaryManager.getActiveBinary('composer');
       if (!php) throw new Error('PHP kurulu değil. Önce PHP & Paketler sekmesinden PHP kurun.');
+      const pkgMap = {
+        laravel: 'laravel/laravel',
+        symfony: 'symfony/skeleton',
+        codeigniter: 'codeigniter4/appstarter',
+      } as const;
       const composerPhar = composer ? path.join(composer.dirPath, 'composer.phar') : '';
       const cmd =
         composerPhar && fs.existsSync(composerPhar)
-          ? `"${php.exePath}" "${composerPhar}" create-project laravel/laravel ${safeName} --no-interaction`
-          : `composer create-project laravel/laravel ${safeName} --no-interaction`;
+          ? `"${php.exePath}" "${composerPhar}" create-project ${pkgMap[req.template]} ${safeName} --no-interaction`
+          : `composer create-project ${pkgMap[req.template]} ${safeName} --no-interaction`;
       await this.runShell(cmd, config.wwwRoot);
+    } else if (req.template === 'tailwind-html') {
+      fs.mkdirSync(projectPath, { recursive: true });
+      fs.writeFileSync(
+        path.join(projectPath, 'index.html'),
+        `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${safeName}</title>\n  <script src="https://cdn.tailwindcss.com"></script>\n</head>\n<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">\n  <div class="text-center space-y-2">\n    <h1 class="text-3xl font-bold text-sky-400">${safeName}</h1>\n    <p class="text-slate-400">Created with LamasCanyon</p>\n  </div>\n</body>\n</html>\n`,
+        'utf8'
+      );
     } else if (req.template === 'wordpress') {
       const zipPath = path.join(tmpDir, 'wordpress-latest.zip');
       const extractDir = path.join(tmpDir, `wp-${Date.now()}`);

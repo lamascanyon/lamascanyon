@@ -27,6 +27,12 @@ export interface LocalForgeApi {
     update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
     pickDirectory: (title: string) => Promise<string | null>;
     pickZipFile: (title: string) => Promise<string | null>;
+    listConfigFiles: () => Promise<Array<{ label: string; path: string }>>;
+    readTextFile: (filePath: string) => Promise<string>;
+    writeTextFile: (filePath: string, content: string) => Promise<void>;
+  };
+  network: {
+    getLanIp: () => Promise<string>;
   };
   binaries: {
     scanAll: () => Promise<Record<BinaryCategory, BinaryVersion[]>>;
@@ -130,6 +136,12 @@ const api: LocalForgeApi = {
     update: (patch) => ipcRenderer.invoke('config:update', patch),
     pickDirectory: (title) => ipcRenderer.invoke('config:pickDirectory', title),
     pickZipFile: (title) => ipcRenderer.invoke('config:pickZipFile', title),
+    listConfigFiles: () => ipcRenderer.invoke('config:listConfigFiles'),
+    readTextFile: (filePath) => ipcRenderer.invoke('config:readTextFile', filePath),
+    writeTextFile: (filePath, content) => ipcRenderer.invoke('config:writeTextFile', filePath, content),
+  },
+  network: {
+    getLanIp: () => ipcRenderer.invoke('network:getLanIp'),
   },
   binaries: {
     scanAll: () => ipcRenderer.invoke('binaries:scanAll'),

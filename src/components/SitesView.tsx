@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import QRCode from 'qrcode';
 import {
   Globe,
   ShieldCheck,
@@ -17,6 +18,7 @@ import {
   Loader2,
   CheckCircle2,
   Search,
+  QrCode,
 } from 'lucide-react';
 import type { AppConfig, QuickAppRequest, TunnelInfo, VirtualHost } from '../../shared/types';
 import type { Translations } from '../i18n';
@@ -43,6 +45,9 @@ const TEMPLATES: Array<{
   { id: 'blank', name: 'Blank PHP', desc: 'Temiz index.php başlangıç projesi' },
   { id: 'laravel', name: 'Laravel', desc: 'Composer ile en güncel Laravel kurulumu' },
   { id: 'wordpress', name: 'WordPress', desc: 'WordPress son sürümü indirip kurar' },
+  { id: 'symfony', name: 'Symfony', desc: 'Composer ile Symfony Skeleton projesi' },
+  { id: 'codeigniter', name: 'CodeIgniter 4', desc: 'Hafif ve hızlı CodeIgniter 4 başlangıcı' },
+  { id: 'tailwind-html', name: 'Tailwind HTML', desc: 'Modern Tailwind CSS statik başlangıç sayfası' },
   { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript projesi' },
   { id: 'node-express', name: 'Node.js Express', desc: 'Hazır Express API başlangıç şablonu' },
 ];
@@ -79,6 +84,17 @@ export const SitesView: React.FC<SitesViewProps> = ({
   const [creating, setCreating] = useState(false);
   const [createResult, setCreateResult] = useState<{ projectPath: string; domain: string } | null>(null);
   const [createError, setCreateError] = useState<string | null>(null);
+
+  // Mobile QR modal state
+  const [qrModal, setQrModal] = useState<{ name: string; url: string; dataUrl: string } | null>(null);
+
+  const openMobileQr = async (site: VirtualHost) => {
+    const ip = await window.localforge.network.getLanIp();
+    const portSuffix = config.ports.http !== 80 ? `:${config.ports.http}` : '';
+    const url = `http://${ip}${portSuffix}/${site.name}`;
+    const dataUrl = await QRCode.toDataURL(url, { width: 220, margin: 2 });
+    setQrModal({ name: site.name, url, dataUrl });
+  };
 
   const handleSync = async () => {
     setSyncing(true);
@@ -387,6 +403,13 @@ export const SitesView: React.FC<SitesViewProps> = ({
                           <FileText className="h-3.5 w-3.5" />
                         </button>
                         <button
+                          onClick={() => void openMobileQr(site)}
+                          className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
+                          title="Mobil Test QR Kodu"
+                        >
+                          <QrCode className="h-3.5 w-3.5 text-sky-400" />
+                        </button>
+                        <button
                           onClick={() => onStartTunnel(config.ports.http, site.domain)}
                           className="rounded-lg border border-violet-500/40 bg-violet-500/10 p-1.5 text-violet-300 hover:bg-violet-500/20"
                           title="Ngrok ile Paylaş"
@@ -559,6 +582,33 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 )}
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile QR Modal */}
+      {qrModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div className="w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-5 text-center shadow-2xl">
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <QrCode className="h-4 w-4 text-sky-400" />
+                Mobil Test — {qrModal.name}
+              </div>
+              <button
+                onClick={() => setQrModal(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mx-auto my-3 inline-block rounded-xl bg-white p-2">
+              <img src={qrModal.dataUrl} alt="QR Code" className="h-48 w-48" />
+            </div>
+            <p className="mt-2 font-mono text-xs text-sky-400">{qrModal.url}</p>
+            <p className="mt-1 text-[11px] text-slate-400">
+              Telefonunuzla aynı Wi-Fi ağındayken kamerayı okutarak test edebilirsiniz.
+            </p>
           </div>
         </div>
       )}

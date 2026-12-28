@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FolderOpen, Save } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FolderOpen, Save, FileCode2 } from 'lucide-react';
 import type { AppConfig } from '../../shared/types';
 import type { Translations } from '../i18n';
 
@@ -10,9 +10,40 @@ interface SettingsViewProps {
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t }) => {
-  const [subTab, setSubTab] = useState<'general' | 'services'>('general');
+  const [subTab, setSubTab] = useState<'general' | 'services' | 'configs'>('general');
   const [form, setForm] = useState<AppConfig>(config);
   const [saved, setSaved] = useState(false);
+
+  // Config editor state
+  const [configFiles, setConfigFiles] = useState<Array<{ label: string; path: string }>>([]);
+  const [selectedConfigPath, setSelectedConfigPath] = useState('');
+  const [configContent, setConfigContent] = useState('');
+  const [configSaved, setConfigSaved] = useState(false);
+
+  useEffect(() => {
+    if (subTab === 'configs') {
+      void window.localforge.config.listConfigFiles().then(async (files) => {
+        setConfigFiles(files);
+        if (files.length > 0 && !selectedConfigPath) {
+          setSelectedConfigPath(files[0].path);
+          setConfigContent(await window.localforge.config.readTextFile(files[0].path));
+        }
+      });
+    }
+  }, [subTab]);
+
+  const handleSelectConfig = async (filePath: string) => {
+    setSelectedConfigPath(filePath);
+    setConfigSaved(false);
+    setConfigContent(await window.localforge.config.readTextFile(filePath));
+  };
+
+  const handleSaveConfigFile = async () => {
+    if (!selectedConfigPath) return;
+    await window.localforge.config.writeTextFile(selectedConfigPath, configContent);
+    setConfigSaved(true);
+    setTimeout(() => setConfigSaved(false), 2500);
+  };
 
   const pickDir = async (field: 'binRoot' | 'wwwRoot' | 'dataRoot' | 'etcRoot', label: string) => {
     const dir = await window.localforge.config.pickDirectory(label);
@@ -56,9 +87,54 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
           >
             {t.tabServices}
           </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('configs')}
+            className={`rounded-md px-3 py-1.5 font-medium transition ${
+              subTab === 'configs' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Config Editörü
+          </button>
         </div>
       </div>
 
+      {subTab === 'configs' ? (
+        <div className="flex min-h-0 flex-1 flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <FileCode2 className="h-4 w-4 text-sky-400" />
+              <select
+                value={selectedConfigPath}
+                onChange={(e) => void handleSelectConfig(e.target.value)}
+                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 outline-none"
+              >
+                {configFiles.map((f) => (
+                  <option key={f.path} value={f.path}>
+                    {f.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex items-center gap-2">
+              {configSaved && <span className="text-xs text-emerald-400">Kaydedildi ✓</span>}
+              <button
+                type="button"
+                onClick={() => void handleSaveConfigFile()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {t.save}
+              </button>
+            </div>
+          </div>
+          <textarea
+            value={configContent}
+            onChange={(e) => setConfigContent(e.target.value)}
+            className="min-h-0 flex-1 rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
+          />
+        </div>
+      ) : (
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-5 overflow-y-auto pr-1">
           {subTab === 'general' ? (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -245,6 +321,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
             </button>
           </div>
         </form>
+      )}
     </div>
   );
 };

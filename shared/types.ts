@@ -170,7 +170,15 @@ export interface TunnelInfo {
 
 export interface QuickAppRequest {
   projectName: string;
-  template: 'blank' | 'laravel' | 'wordpress' | 'vite-react' | 'node-express';
+  template:
+    | 'blank'
+    | 'laravel'
+    | 'wordpress'
+    | 'symfony'
+    | 'codeigniter'
+    | 'tailwind-html'
+    | 'vite-react'
+    | 'node-express';
   createDatabase: boolean;
 }
 
