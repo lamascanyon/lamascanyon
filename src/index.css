@@ -1,120 +1,130 @@
 @import "tailwindcss";
 
 @layer base {
-  /* === Akdeniz Gecesi (Premium Sharp Dark) === */
+  /* === Akdeniz Gecesi (Pastel Soft Dark) === */
   body {
-    background-color: #071322;
-    color: #f8fafc;
+    background-color: #111c2b;
+    color: #e6edf5;
   }
 
   .lamas-shell {
-    background-color: #071322;
-    color: #f8fafc;
+    background-color: #111c2b;
+    color: #e6edf5;
   }
 
   .lamas-sidebar {
-    background-color: #040c17;
-    border-color: #162c46;
+    background-color: #0d1624;
+    border-color: #23364f;
   }
 
   .lamas-sidebar-brand {
-    color: #facc15;
+    color: #ebd47a;
   }
 
   .lamas-sidebar-sub {
-    color: #38bdf8;
+    color: #7cc4e8;
   }
 
   .lamas-nav-active {
-    background-color: #0f2942;
-    border-color: #0284c7;
-    color: #facc15;
+    background-color: #1b2f47;
+    border-color: #4b8cb8;
+    color: #ebd47a;
   }
 
   .lamas-theme-btn {
-    background-color: #0b1d33;
-    border-color: #1b3554;
-    color: #e2e8f0;
+    background-color: #172538;
+    border-color: #273d59;
+    color: #d6e0ec;
   }
   .lamas-theme-btn:hover {
-    border-color: #0284c7;
+    border-color: #4b8cb8;
   }
 
   .lamas-update-banner {
-    background-color: #0f2942;
-    border-color: #eab308;
-    color: #fef08a;
+    background-color: #1d2d42;
+    border-color: #c7a955;
+    color: #f3e4a8;
   }
 
-  /* === Akdeniz Yazı (Premium Sharp Light) === */
+  /* === Akdeniz Yazı (Pastel Soft Light) === */
   html.summer body {
-    background-color: #f3f7fa;
-    color: #0f172a;
+    background-color: #f4f6f8;
+    color: #1e293b;
   }
 
   html.summer .lamas-shell {
-    background-color: #f3f7fa;
-    color: #0f172a;
+    background-color: #f4f6f8;
+    color: #1e293b;
   }
 
   html.summer .lamas-sidebar {
-    background-color: #ffffff;
-    border-color: #dce6ee;
+    background-color: #fafbfc;
+    border-color: #dfe6ee;
   }
 
   html.summer .lamas-sidebar-brand {
-    color: #0369a1;
+    color: #2c6a91;
   }
 
   html.summer .lamas-sidebar-sub {
-    color: #0284c7;
+    color: #4a8cb5;
   }
 
   html.summer .lamas-nav-active {
-    background-color: #e0f2fe;
-    border-color: #0284c7;
-    color: #0369a1;
+    background-color: #e4f0f7;
+    border-color: #6aa7cc;
+    color: #245b7d;
   }
 
   html.summer .lamas-theme-btn {
-    background-color: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #0f172a;
+    background-color: #eef3f7;
+    border-color: #d2dce6;
+    color: #1e293b;
   }
   html.summer .lamas-theme-btn:hover {
-    background-color: #e2e8f0;
+    background-color: #e2e9f0;
   }
 
   html.summer .lamas-update-banner {
-    background-color: #fef9c3;
-    border-color: #ca8a04;
-    color: #713f12;
+    background-color: #fbf5db;
+    border-color: #d1b25a;
+    color: #6b5317;
   }
 
-  /* Consistent surface overrides for Night */
+  /* Consistent pastel surface overrides for Night */
   html:not(.summer) .bg-slate-900\/70,
   html:not(.summer) .bg-slate-900\/60,
   html:not(.summer) .bg-slate-900\/50,
   html:not(.summer) .bg-slate-900 {
-    background-color: #0b1d33;
+    background-color: #172538;
   }
 
   html:not(.summer) .bg-slate-950\/70,
   html:not(.summer) .bg-slate-950\/60,
   html:not(.summer) .bg-slate-950 {
-    background-color: #06101e;
+    background-color: #111b2a;
   }
 
   html:not(.summer) .bg-slate-800,
   html:not(.summer) .bg-slate-800\/80 {
-    background-color: #132b47;
+    background-color: #1f324a;
   }
 
   html:not(.summer) .border-slate-800,
   html:not(.summer) .border-slate-800\/80,
   html:not(.summer) .border-slate-700 {
-    border-color: #1b3554;
+    border-color: #263c56;
   }
+
+  /* Softer pastel action button tones */
+  .bg-emerald-600 { background-color: #2f8566 !important; }
+  .hover\:bg-emerald-500:hover { background-color: #399674 !important; }
+  .bg-rose-600 { background-color: #b54d5d !important; }
+  .hover\:bg-rose-500:hover { background-color: #c45c6c !important; }
+  .bg-sky-600 { background-color: #357ca5 !important; }
+  .hover\:bg-sky-500:hover { background-color: #418ab5 !important; }
+  .bg-amber-500 { background-color: #d9ac4b !important; }
+  .hover\:bg-amber-400:hover { background-color: #e3b95d !important; }
 
   /* Consistent surface & contrast overrides for Summer */
   html.summer .bg-slate-900\/70,

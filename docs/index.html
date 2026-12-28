@@ -323,5 +323,25 @@
         </p>
       </div>
     </footer>
+
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Yukarı Çık"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      style="position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border-radius:10px;border:1px solid var(--azure);background:var(--card);color:var(--lemon);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity 0.2s ease;"
+    >
+      ↑ Yukarı Çık
+    </button>
+    <script>
+      (function () {
+        var btn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          var show = window.scrollY > 280;
+          btn.style.opacity = show ? '1' : '0';
+          btn.style.pointerEvents = show ? 'auto' : 'none';
+        }, { passive: true });
+      })();
+    </script>
   </body>
 </html>
