@@ -515,7 +515,7 @@ if (!gotSingleInstanceLock) {
     };
 
     setTimeout(() => void runBackgroundUpdateCheck(true), 2500);
-    setInterval(() => void runBackgroundUpdateCheck(false), 4 * 60 * 60 * 1000);
+    setInterval(() => void runBackgroundUpdateCheck(false), 30 * 60 * 1000);
   });
 }
 
