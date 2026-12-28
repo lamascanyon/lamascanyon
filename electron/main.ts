@@ -60,7 +60,16 @@ function getAssetPath(filename: string): string {
 
 type TrayDotColor = 'green' | 'yellow' | 'red';
 
+const trayIconCache = new Map<TrayDotColor, Electron.NativeImage>();
+let lastTrayDot: TrayDotColor | null = null;
+let lastTrayTooltip = '';
+
+// Keep Chromium / V8 memory footprint lean
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=256');
+
 function createTrayIcon(dot: TrayDotColor = 'red') {
+  const cached = trayIconCache.get(dot);
+  if (cached) return cached;
   const trayPath = getAssetPath('tray-icon.png');
   let baseImg: Electron.NativeImage;
   if (fs.existsSync(trayPath)) {
@@ -114,7 +123,9 @@ function createTrayIcon(dot: TrayDotColor = 'red') {
     }
   }
 
-  return nativeImage.createFromBitmap(buf, size);
+  const iconImg = nativeImage.createFromBitmap(buf, size);
+  trayIconCache.set(dot, iconImg);
+  return iconImg;
 }
 
 function createWindow(): void {
@@ -133,6 +144,8 @@ function createWindow(): void {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: true,
+      spellcheck: false,
     },
   });
 
@@ -576,8 +589,15 @@ function registerIpcHandlers(): void {
         tooltip = `LamasCanyon — ${running.length} servis aktif (${running.map((r) => r.name).join(', ')})`;
       }
 
-      tray.setImage(createTrayIcon(dot));
-      tray.setToolTip(tooltip.slice(0, 127));
+      const clippedTip = tooltip.slice(0, 127);
+      if (dot !== lastTrayDot) {
+        lastTrayDot = dot;
+        tray.setImage(createTrayIcon(dot));
+      }
+      if (clippedTip !== lastTrayTooltip) {
+        lastTrayTooltip = clippedTip;
+        tray.setToolTip(clippedTip);
+      }
     }
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('services:statusChanged', statuses);
@@ -585,7 +605,7 @@ function registerIpcHandlers(): void {
   });
 
   logManager.on('log', (entry) => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible()) {
       mainWindow.webContents.send('logs:entry', entry);
     }
   });

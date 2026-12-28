@@ -99,7 +99,7 @@ export class ServiceManager extends EventEmitter {
         const port = this.getPortForService(id);
         const binCat = id === 'php-cgi' ? 'php' : id;
         const bin = this.binaryManager.getActiveBinary(binCat);
-        const portOpen = await this.isPortOpen(port);
+        const portOpen = state.status === 'running' ? true : await this.isPortOpen(port);
         const portBusyByOther = state.status !== 'running' && portOpen;
         const portOwner = portBusyByOther ? await this.getPortOwner(port) : null;
 

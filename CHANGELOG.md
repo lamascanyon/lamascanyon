@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.0
+- **Resource & Memory Optimizations:** Cached tray icons (`trayIconCache`), capped V8 heap (`--max-old-space-size=256`), enabled `backgroundThrottling` and disabled Chromium `spellcheck`, skipped redundant log IPC when hidden, capped `LogManager.readFileTail` reads to 128 KB, and skipped redundant TCP port checks for already-running services.
+- **Clean Uninstaller (`build/installer.nsh`):** Stops all managed server processes, removes `# BEGIN LamasCanyon` hosts blocks, deletes `AppData`/`LocalAppData`/`Registry` entries, and prompts to remove `C:\LamasCanyon`.
+- **Factory Reset (`Settings -> Tüm Ayarları Sıfırla`):** Stops all services, resets config/SSL/vhosts and onboarding state with a clear confirmation modal while preserving user projects in `C:\LamasCanyon\www`.
+
 ## v1.5.10
 - Fixed in-app updater launch reliability by restoring `shell.openPath` (`ShellExecuteEx` with UAC) while preserving remembered installer language via `HKCU\Software\LamasCanyon\Installer Language`.
 

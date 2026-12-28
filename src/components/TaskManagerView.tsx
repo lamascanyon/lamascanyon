@@ -45,8 +45,10 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
   useEffect(() => {
     if (!autoRefresh) return;
     const timer = setInterval(() => {
-      void loadStats();
-    }, 2000);
+      if (!document.hidden) {
+        void loadStats();
+      }
+    }, 3000);
     return () => clearInterval(timer);
   }, [autoRefresh, loadStats]);
 
@@ -107,7 +109,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             }`}
           >
             <Zap className="h-3.5 w-3.5" />
-            {autoRefresh ? 'Canlı (2s)' : 'Duraklatıldı'}
+            {autoRefresh ? 'Canlı (3s)' : 'Duraklatıldı'}
           </button>
           <button
             onClick={() => void loadStats()}

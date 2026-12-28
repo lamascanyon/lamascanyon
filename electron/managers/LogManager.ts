@@ -5,7 +5,7 @@ import type { LogEntry } from '../../shared/types';
 
 export class LogManager extends EventEmitter {
   private entries: LogEntry[] = [];
-  private maxEntries = 600;
+  private maxEntries = 300;
   private counter = 0;
 
   add(source: string, level: 'info' | 'warn' | 'error', message: string): void {
@@ -36,9 +36,20 @@ export class LogManager extends EventEmitter {
   readFileTail(filePath: string, maxLines = 150): string {
     try {
       if (!fs.existsSync(filePath)) return '';
-      const content = fs.readFileSync(filePath, 'utf8');
-      const lines = content.split(/\r?\n/);
-      return lines.slice(-maxLines).join('\n');
+      const stat = fs.statSync(filePath);
+      const maxBytes = 131072; // 128 KB max read to prevent RAM spikes on huge logs
+      if (stat.size <= maxBytes) {
+        const content = fs.readFileSync(filePath, 'utf8');
+        return content.split(/\r?\n/).slice(-maxLines).join('\n');
+      }
+      const fd = fs.openSync(filePath, 'r');
+      try {
+        const buf = Buffer.allocUnsafe(maxBytes);
+        fs.readSync(fd, buf, 0, maxBytes, stat.size - maxBytes);
+        return buf.toString('utf8').split(/\r?\n/).slice(-maxLines).join('\n');
+      } finally {
+        fs.closeSync(fd);
+      }
     } catch {
       return '';
     }

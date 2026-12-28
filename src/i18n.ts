@@ -200,9 +200,9 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'İz bırakmayan temiz kaldırma (Uninstaller), Fabrika Ayarlarına Sıfırlama ve düşük RAM/CPU kaynak optimizasyonları eklendi.',
       'Uygulama ve tüm sunucu servislerinin anlık RAM, CPU ve PID kullanımını gösteren Görev Yöneticisi ekranı eklendi.',
       'PostgreSQL (v17.2) ve MongoDB (v8.0.4) tek tıkla kurulum/yönetim ile Python Flask Quick App şablonu eklendi.',
-      'Uygulama içi sessiz güncelleme (/S) ve hatırlanan kurulum dili ile güncellemede tekrar dil sorma sorunu çözüldü.',
       'Otomatik Tam Yedekleme Planlayıcı (Günlük/Haftalık/Aylık/Özel) ve tek tıkla yedekten geri yükleme (Restore) eklendi.',
     ],
     stackTitle: 'Teknoloji Yığını',
@@ -432,9 +432,9 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Added trace-free Clean Uninstaller, Factory Reset with warning, and low-footprint RAM/CPU optimizations.',
       'Added a live Task Manager & Resource Monitor showing real-time RAM, CPU, and PID usage for the app and all services.',
       'Added one-click PostgreSQL (v17.2) & MongoDB (v8.0.4) support plus Python Flask Quick App template.',
-      'Added silent in-app updates (/S) and remembered installer language so updates never prompt for language again.',
       'Added Scheduled Full Backup (Daily/Weekly/Monthly/Custom) and one-click Backup Restore (DB, www, etc).',
     ],
     stackTitle: 'Tech Stack',
@@ -558,9 +558,9 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Spurlose Deinstallation, Werkseinstellungen-Reset mit Warnung sowie RAM/CPU-Optimierungen hinzugefügt.',
       'Live-Task-Manager für RAM-, CPU- und PID-Auslastung der App und aller Dienste hinzugefügt.',
       'PostgreSQL (v17.2) & MongoDB (v8.0.4) Ein-Klick-Installation sowie Python Flask Quick-App-Vorlage hinzugefügt.',
-      'Stille In-App-Updates (/S) und gespeicherte Installationssprache für nahtlose Updates hinzugefügt.',
       'Geplante Komplettsicherung und Ein-Klick-Wiederherstellung (Datenbanken, www, etc) hinzugefügt.',
     ],
     supportDesc:
@@ -654,9 +654,9 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Desinstalación limpia sin rastros, Restablecimiento de fábrica con aviso y optimizaciones de RAM/CPU.',
       'Administrador de tareas en vivo con uso de RAM, CPU y PID de la aplicación y todos los servicios.',
       'Soporte en un clic para PostgreSQL (v17.2) y MongoDB (v8.0.4), además de plantilla Quick App Python Flask.',
-      'Actualizaciones silenciosas (/S) e idioma de instalador recordado sin volver a preguntar al actualizar.',
       'Copia de seguridad completa programada y restauración en un clic (BD, www, etc).',
     ],
     supportDesc:
@@ -751,9 +751,9 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Désinstallation propre sans traces, Réinitialisation d’usine avec avertissement et optimisations RAM/CPU.',
       'Gestionnaire de tâches en direct affichant RAM, CPU et PID de l’application et de tous les services.',
       'Ajout de PostgreSQL (v17.2), MongoDB (v8.0.4) en un clic et modèle Quick App Python Flask.',
-      'Mises à jour silencieuses (/S) et mémorisation de la langue d’installation lors des mises à jour.',
       'Sauvegarde complète planifiée et restauration en un clic (BDD, www, etc).',
     ],
     supportDesc:
@@ -850,9 +850,9 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Полное удаление без следов, сброс к заводским настройкам с предупреждением и оптимизация RAM/CPU.',
       'Добавлен живой Диспетчер задач с отображением RAM, CPU и PID приложения и всех сервисов.',
       'Добавлена поддержка PostgreSQL (v17.2) и MongoDB (v8.0.4) в один клик, а также шаблон Python Flask.',
-      'Тихое обновление внутри приложения (/S) и сохранение языка установщика без повторного запроса.',
       'Плановое полное резервное копирование и восстановление в один клик (БД, www, etc).',
     ],
     supportDesc:
