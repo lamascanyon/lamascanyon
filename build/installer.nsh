@@ -10,20 +10,20 @@
 
 !macro customUnInstall
   ; Stop LamasCanyon and all managed server processes so no background process remains
-  nsExec::ExecToLog 'taskkill /F /IM LamasCanyon.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM httpd.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM nginx.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM php-cgi.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM mysqld.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM postgres.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM mongod.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM redis-server.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM memcached.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM mailpit.exe /T'
-  nsExec::ExecToLog 'taskkill /F /IM ngrok.exe /T'
+  nsExec::Exec 'taskkill /F /IM LamasCanyon.exe /T'
+  nsExec::Exec 'taskkill /F /IM httpd.exe /T'
+  nsExec::Exec 'taskkill /F /IM nginx.exe /T'
+  nsExec::Exec 'taskkill /F /IM php-cgi.exe /T'
+  nsExec::Exec 'taskkill /F /IM mysqld.exe /T'
+  nsExec::Exec 'taskkill /F /IM postgres.exe /T'
+  nsExec::Exec 'taskkill /F /IM mongod.exe /T'
+  nsExec::Exec 'taskkill /F /IM redis-server.exe /T'
+  nsExec::Exec 'taskkill /F /IM memcached.exe /T'
+  nsExec::Exec 'taskkill /F /IM mailpit.exe /T'
+  nsExec::Exec 'taskkill /F /IM ngrok.exe /T'
 
   ; Clean LamasCanyon entries from Windows hosts file
-  nsExec::ExecToLog 'powershell.exe -NoProfile -WindowStyle Hidden -Command "$h = \"$env:SystemRoot\System32\drivers\etc\hosts\"; if (Test-Path $h) { $c = Get-Content $h -Raw; $c = [regex]::Replace($c, \"(?s)\r?\n?# BEGIN LamasCanyon.*?# END LamasCanyon\r?\n?\", \"\"); Set-Content -Path $h -Value $c -Encoding ASCII }"'
+  nsExec::Exec 'powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand JABoACAAPQAgACIAJABlAG4AdgA6AFMAeQBzAHQAZQBtAFIAbwBvAHQAXABTAHkAcwB0AGUAbQAzADIAXABkAHIAaQB2AGUAcgBzAFwAZQB0AGMAXABoAG8AcwB0AHMAIgA7ACAAaQBmACAAKABUAGUAcwB0AC0AUABhAHQAaAAgACQAaAApACAAewAgACQAYwAgAD0AIABHAGUAdAAtAEMAbwBuAHQAZQBuAHQAIAAkAGgAIAAtAFIAYQB3ADsAIAAkAGMAIAA9ACAAWwByAGUAZwBlAHgAXQA6ADoAUgBlAHAAbABhAGMAZQAoACQAYwAsACAAIgAoAD8AcwApAFwAcgA/AFwAbgA/ACMAIABCAEUARwBJAE4AIABMAGEAbQBhAHMAQwBhAG4AeQBvAG4ALgAqAD8AIwAgAEUATgBEACAATABhAG0AYQBzAEMAYQBuAHkAbwBuAFwAcgA/AFwAbgA/ACIALAAgACIAIgApADsAIABTAGUAdAAtAEMAbwBuAHQAZQBuAHQAIAAtAFAAYQB0AGgAIAAkAGgAIAAtAFYAYQBsAHUAZQAgACQAYwAgAC0ARQBuAGMAbwBkAGkAbgBnACAAQQBTAEMASQBJACAAfQA='
 
   ; Remove AppData, LocalAppData, and Registry traces
   RMDir /r "$APPDATA\LamasCanyon"

@@ -223,40 +223,31 @@
         </div>
 
         <div class="mockup">
-          <div class="mockup-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span style="margin-left:8px;">LamasCanyon — Akdeniz Localhost Stüdyosu</span>
-          </div>
-          <div class="mockup-body">
-            <div class="mockup-side">
-              <div class="m-item active">Servisler</div>
-              <div class="m-item">Siteler &amp; Projeler</div>
-              <div class="m-item">PHP &amp; Paketler</div>
-              <div class="m-item">Veritabanı &amp; Mail</div>
-              <div class="m-item">Terminal &amp; Loglar</div>
-              <div class="m-item">Görev Yöneticisi</div>
-              <div class="m-item">Ayarlar</div>
+          <div class="mockup-bar" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span style="margin-left:8px;">LamasCanyon v1.6.0 — Gerçek Uygulama Görüntüleri</span>
             </div>
-            <div class="mockup-main">
-              <div class="m-card">
-                <div class="m-card-top"><span>Apache HTTP</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">v2.4.68 · Port: 80 · 14m</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-top"><span>MySQL / PostgreSQL</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">3306 / 5432 · Hazır</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-top"><span>MongoDB &amp; Redis</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">27017 / 6379 · Aktif</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-top"><span>Mailpit</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">SMTP: 1025 · UI: 8025</div>
-              </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;border-color:var(--azure);color:var(--lemon);" onclick="showShot('dashboard', this)">Servisler</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('sites', this)">Siteler &amp; *.test</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('task-manager', this)">Görev Yöneticisi</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('about', this)">Hakkında</button>
             </div>
           </div>
+          <img id="hero-shot" src="./screenshots/dashboard.png" alt="LamasCanyon Ekran Görüntüsü" style="width:100%;display:block;" />
         </div>
+        <script>
+          function showShot(name, btn) {
+            document.getElementById('hero-shot').src = './screenshots/' + name + '.png';
+            btn.parentElement.querySelectorAll('button').forEach(function (b) {
+              b.style.borderColor = 'var(--border)';
+              b.style.color = 'var(--text)';
+            });
+            btn.style.borderColor = 'var(--azure)';
+            btn.style.color = 'var(--lemon)';
+          }
+        </script>
       </section>
 
       <section id="features">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass, MessageSquarePlus, X, Coffee } from 'lucide-react';
+import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass, MessageSquarePlus, X, Coffee, BookOpen, CheckCircle2, Layers } from 'lucide-react';
 import type { UpdateCheckResult } from '../../shared/types';
 import type { Translations } from '../i18n';
 
@@ -57,29 +57,37 @@ export const AboutView: React.FC<AboutViewProps> = ({
   };
   return (
     <div className="space-y-4">
-      {/* Hero & Actions Card */}
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-6 text-center">
-        <img src="./logo.png" alt="LamasCanyon" className="h-20 w-20 rounded-2xl shadow-lg" />
-        <div>
-          <div className="flex items-center justify-center gap-2">
-            <h1 className="lamas-sidebar-brand text-xl font-extrabold tracking-tight">
-              LamasCanyon
-            </h1>
-            <span className="rounded-full border border-sky-600/40 bg-sky-600/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
-              v{appVersion}
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-slate-300">{t.tagline}</p>
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-0.5 text-[11px] font-semibold text-emerald-300">
-            <Heart className="h-3 w-3" />
-            {t.freeBadge}
+      {/* Modern Split Hero Card */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
+        <div className="flex flex-col items-center gap-5 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:text-left">
+            <img
+              src="./logo.png"
+              alt="LamasCanyon"
+              className="h-20 w-20 shrink-0 rounded-2xl border border-slate-700/80 shadow-lg"
+            />
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                <h1 className="lamas-sidebar-brand text-2xl font-extrabold tracking-tight">
+                  LamasCanyon
+                </h1>
+                <span className="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-400">
+                  v{appVersion}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <Heart className="h-3 w-3" />
+                  {t.freeBadge}
+                </span>
+              </div>
+              <p className="text-xs font-medium text-slate-300">{t.tagline}</p>
+              <p className="max-w-2xl text-xs leading-relaxed text-slate-400">{t.story}</p>
+            </div>
           </div>
         </div>
 
-        <p className="max-w-2xl text-xs leading-relaxed text-slate-400">{t.story}</p>
-
-        <div className="flex flex-col items-center gap-2 pt-1">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        {/* Action Toolbar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={checking}
@@ -88,6 +96,14 @@ export const AboutView: React.FC<AboutViewProps> = ({
             >
               <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
               {checking ? t.checking : t.checkUpdates}
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenExternal('https://lamascanyon.github.io/lamascanyon/docs/')}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+              Dokümantasyon
             </button>
             <button
               type="button"
@@ -108,11 +124,11 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
 
           {updateResult && (
-            <div className="text-center text-xs">
+            <div className="text-xs">
               {updateResult.hasUpdate ? (
                 updateProgress !== null ? (
-                  <div className="mt-1 flex items-center justify-center gap-2">
-                    <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-800">
+                  <div className="flex items-center gap-2">
+                    <div className="h-2 w-36 overflow-hidden rounded-full bg-slate-800">
                       <div
                         className="h-full bg-amber-500 transition-all"
                         style={{ width: `${updateProgress}%` }}
@@ -134,7 +150,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   </button>
                 )
               ) : (
-                <span className="text-emerald-400">
+                <span className="font-medium text-emerald-400">
                   {updateResult.error
                     ? updateResult.error
                     : `${t.upToDate} (v${updateResult.currentVersion}) ✓`}
@@ -143,6 +159,37 @@ export const AboutView: React.FC<AboutViewProps> = ({
               {installError && <div className="mt-1 text-rose-400">{installError}</div>}
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Stack Highlights Strip */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-sky-400">
+            <Layers className="h-3.5 w-3.5" />
+            Web &amp; Veritabanı Yığını
+          </div>
+          <div className="mt-1.5 font-mono text-[11px] text-slate-300">
+            Apache · Nginx · PHP · MySQL · PostgreSQL · MongoDB
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
+            <Sparkles className="h-3.5 w-3.5" />
+            Geliştirici Araçları
+          </div>
+          <div className="mt-1.5 font-mono text-[11px] text-slate-300">
+            Redis · Memcached · Mailpit · Ngrok · Auto SSL · QR
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+            <Code2 className="h-3.5 w-3.5" />
+            {t.stackTitle}
+          </div>
+          <div className="mt-1.5 font-mono text-[11px] text-slate-300">
+            Electron · React 19 · TypeScript · Tailwind v4
+          </div>
         </div>
       </div>
 
@@ -203,9 +250,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <History className="h-4 w-4 text-sky-400" />
             v{appVersion} {t.changelogTitle}
           </div>
-          <ul className="list-disc space-y-1 pl-5 text-xs text-slate-300">
+          <ul className="space-y-2 text-xs text-slate-300">
             {t.changelogItems.map((item, idx) => (
-              <li key={idx}>{item}</li>
+              <li key={idx} className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span>{item}</span>
+              </li>
             ))}
           </ul>
           <div className="flex items-center gap-2 border-t border-slate-800 pt-2.5 text-[11px] text-slate-400">

@@ -35,6 +35,16 @@ Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve d�
 
 ---
 
+## 📸 Ekran Görüntüleri (Screenshots)
+
+| Servisler & Sürüm Yönetimi | Siteler, *.test & SSL |
+| :---: | :---: |
+| ![Servisler](docs/screenshots/dashboard.png) | ![Siteler](docs/screenshots/sites.png) |
+| **Canlı Görev Yöneticisi (RAM / CPU / PID)** | **Hakkında & Sürüm Notları** |
+| ![Görev Yöneticisi](docs/screenshots/task-manager.png) | ![Hakkında](docs/screenshots/about.png) |
+
+---
+
 ## ⚔️ LamasCanyon vs Laragon & XAMPP
 
 | Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
