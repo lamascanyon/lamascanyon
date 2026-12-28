@@ -8,6 +8,7 @@ import {
   Settings,
   Info,
   Activity,
+  PictureInPicture2,
   Sun,
   Moon,
   Download,
@@ -38,9 +39,11 @@ import { TerminalLogsView } from './components/TerminalLogsView';
 import { SettingsView } from './components/SettingsView';
 import { AboutView } from './components/AboutView';
 import { TaskManagerView } from './components/TaskManagerView';
+import { ReplicaView } from './components/ReplicaView';
+import { ReplicaOverlayWindow } from './components/ReplicaOverlayWindow';
 import { OnboardingTourModal } from './components/OnboardingTourModal';
 
-type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'taskmanager' | 'settings' | 'about';
+type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'taskmanager' | 'replica' | 'settings' | 'about';
 
 interface ToastItem {
   id: number;
@@ -49,6 +52,13 @@ interface ToastItem {
 }
 
 export function App() {
+  if (new URLSearchParams(window.location.search).get('replica') === '1') {
+    return <ReplicaOverlayWindow />;
+  }
+  return <MainApp />;
+}
+
+function MainApp() {
   const [tab, setTab] = useState<TabId>('dashboard');
   const [appVersion, setAppVersion] = useState('1.6.5');
   const [lang, setLang] = useState<Lang>(() => {
@@ -197,6 +207,7 @@ export function App() {
     { id: 'tools', label: t.nav.tools, icon: <Database className="h-4 w-4" /> },
     { id: 'terminal', label: t.nav.terminal, icon: <Terminal className="h-4 w-4" /> },
     { id: 'taskmanager', label: t.nav.taskManager, icon: <Activity className="h-4 w-4" /> },
+    { id: 'replica', label: t.nav.replica, icon: <PictureInPicture2 className="h-4 w-4" /> },
     { id: 'settings', label: t.nav.settings, icon: <Settings className="h-4 w-4" /> },
     { id: 'about', label: t.nav.about, icon: <Info className="h-4 w-4" /> },
   ];
@@ -690,6 +701,7 @@ export function App() {
             }}
           />
         )}
+        {tab === 'replica' && <ReplicaView />}
         </div>
       </main>
 

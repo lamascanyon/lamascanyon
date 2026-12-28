@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
+import { app, BrowserWindow, desktopCapturer, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,6 +30,7 @@ import { BackupManager } from './managers/BackupManager';
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let isQuitting = false;
+const replicaWindows = new Set<BrowserWindow>();
 
 const baseDataDir = path.join(app.getPath('appData'), 'LamasCanyon');
 const logManager = new LogManager();
@@ -559,6 +560,90 @@ function registerIpcHandlers(): void {
   );
   ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
   ipcMain.handle('updates:getAnnouncement', () => updateManager.fetchAnnouncement());
+
+  ipcMain.handle('replica:listSources', async () => {
+    const sources = await desktopCapturer.getSources({
+      types: ['window', 'screen'],
+      thumbnailSize: { width: 320, height: 180 },
+      fetchWindowIcons: false,
+    });
+    return sources
+      .filter((s) => s.name && !s.name.startsWith('LamasCanyon Replica'))
+      .map((s) => ({
+        id: s.id,
+        name: s.name,
+        thumbnailDataUrl: s.thumbnail.toDataURL(),
+        isScreen: s.id.startsWith('screen:'),
+      }));
+  });
+
+  ipcMain.handle('replica:open', (_e, opts: { sourceId: string; title: string; width?: number; height?: number; opacity?: number; alwaysOnTop?: boolean }) => {
+    const win = new BrowserWindow({
+      width: opts.width ?? 480,
+      height: opts.height ?? 300,
+      minWidth: 220,
+      minHeight: 150,
+      frame: false,
+      alwaysOnTop: opts.alwaysOnTop ?? true,
+      backgroundColor: '#0d1624',
+      title: `LamasCanyon Replica — ${opts.title}`,
+      icon: fs.existsSync(getAssetPath('icon.ico')) ? getAssetPath('icon.ico') : undefined,
+      webPreferences: {
+        preload: path.join(__dirname, 'preload.js'),
+        contextIsolation: true,
+        nodeIntegration: false,
+        backgroundThrottling: false,
+        spellcheck: false,
+      },
+    });
+
+    if (typeof opts.opacity === 'number') {
+      win.setOpacity(Math.min(1, Math.max(0.25, opts.opacity)));
+    }
+
+    replicaWindows.add(win);
+    win.on('closed', () => {
+      replicaWindows.delete(win);
+    });
+
+    const query = `replica=1&sourceId=${encodeURIComponent(opts.sourceId)}&title=${encodeURIComponent(opts.title)}`;
+    if (!app.isPackaged) {
+      const devUrl = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5173';
+      void win.loadURL(`${devUrl}/?${query}`);
+    } else {
+      void win.loadFile(path.join(__dirname, '..', '..', 'dist', 'index.html'), {
+        search: `?${query}`,
+      });
+    }
+    return true;
+  });
+
+  ipcMain.handle('replica:setAlwaysOnTop', (e, flag: boolean) => {
+    BrowserWindow.fromWebContents(e.sender)?.setAlwaysOnTop(flag, 'screen-saver');
+  });
+
+  ipcMain.handle('replica:setOpacity', (e, opacity: number) => {
+    BrowserWindow.fromWebContents(e.sender)?.setOpacity(Math.min(1, Math.max(0.25, opacity)));
+  });
+
+  ipcMain.handle('replica:setClickThrough', (e, flag: boolean) => {
+    BrowserWindow.fromWebContents(e.sender)?.setIgnoreMouseEvents(flag, { forward: true });
+  });
+
+  ipcMain.handle('replica:resize', (e, width: number, height: number) => {
+    BrowserWindow.fromWebContents(e.sender)?.setSize(Math.round(width), Math.round(height));
+  });
+
+  ipcMain.handle('replica:close', (e) => {
+    BrowserWindow.fromWebContents(e.sender)?.close();
+  });
+
+  ipcMain.handle('replica:closeAll', () => {
+    for (const w of replicaWindows) {
+      if (!w.isDestroyed()) w.close();
+    }
+    replicaWindows.clear();
+  });
   ipcMain.handle('updates:install', async (_e, downloadUrl: string) => {
     await updateManager.downloadAndInstall(downloadUrl, async () => {
       isQuitting = true;

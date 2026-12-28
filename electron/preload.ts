@@ -17,6 +17,8 @@ import type {
   TunnelInfo,
   UpdateCheckResult,
   AnnouncementInfo,
+  ReplicaSource,
+  ReplicaOpenOptions,
   VirtualHost,
 } from '../shared/types';
 
@@ -129,6 +131,16 @@ export interface LocalForgeApi {
     list: () => Promise<BackupFileInfo[]>;
     deleteFile: (filePath: string) => Promise<void>;
     restore: (filePath: string) => Promise<{ databasesRestored: number; wwwRestored: boolean; etcRestored: boolean }>;
+  };
+  replica: {
+    listSources: () => Promise<ReplicaSource[]>;
+    open: (opts: ReplicaOpenOptions) => Promise<boolean>;
+    setAlwaysOnTop: (flag: boolean) => Promise<void>;
+    setOpacity: (opacity: number) => Promise<void>;
+    setClickThrough: (flag: boolean) => Promise<void>;
+    resize: (width: number, height: number) => Promise<void>;
+    close: () => Promise<void>;
+    closeAll: () => Promise<void>;
   };
   shell: {
     openExternal: (url: string) => Promise<void>;
@@ -263,6 +275,16 @@ const api: LocalForgeApi = {
     list: () => ipcRenderer.invoke('backup:list'),
     deleteFile: (filePath) => ipcRenderer.invoke('backup:delete', filePath),
     restore: (filePath) => ipcRenderer.invoke('backup:restore', filePath),
+  },
+  replica: {
+    listSources: () => ipcRenderer.invoke('replica:listSources'),
+    open: (opts) => ipcRenderer.invoke('replica:open', opts),
+    setAlwaysOnTop: (flag) => ipcRenderer.invoke('replica:setAlwaysOnTop', flag),
+    setOpacity: (opacity) => ipcRenderer.invoke('replica:setOpacity', opacity),
+    setClickThrough: (flag) => ipcRenderer.invoke('replica:setClickThrough', flag),
+    resize: (width, height) => ipcRenderer.invoke('replica:resize', width, height),
+    close: () => ipcRenderer.invoke('replica:close'),
+    closeAll: () => ipcRenderer.invoke('replica:closeAll'),
   },
   shell: {
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),

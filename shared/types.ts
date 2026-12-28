@@ -268,3 +268,19 @@ export interface SystemResourceReport {
   appTotalCpuPercent: number;
   processes: SystemProcessStat[];
 }
+
+export interface ReplicaSource {
+  id: string;
+  name: string;
+  thumbnailDataUrl: string;
+  isScreen: boolean;
+}
+
+export interface ReplicaOpenOptions {
+  sourceId: string;
+  title: string;
+  width?: number;
+  height?: number;
+  opacity?: number;
+  alwaysOnTop?: boolean;
+}
