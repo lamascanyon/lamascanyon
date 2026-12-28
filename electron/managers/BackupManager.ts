@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { Notification } from 'electron';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { BackupFileInfo } from '../../shared/types';
 import type { ConfigManager } from './ConfigManager';
@@ -143,7 +144,7 @@ export class BackupManager {
       .toISOString()
       .replace(/[:T]/g, '-')
       .slice(0, 16);
-    const stagingDir = path.join(config.etcRoot, 'tmp', `backup-${Date.now()}`);
+    const stagingDir = path.join(os.tmpdir(), `lamascanyon-backup-${Date.now()}`);
     const outZip = path.join(backupDir, `lamascanyon-full-${stamp}.zip`);
 
     fs.mkdirSync(stagingDir, { recursive: true });
