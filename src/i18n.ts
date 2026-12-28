@@ -200,10 +200,10 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Güncelleme kontrolü ve canlı indirme yüzdesi (%) her sekmede sabit görünen sol menüye taşındı.',
+      'Göz yormayan pastel tema paleti (Akdeniz Gecesi & Akdeniz Yazı) ve modernize edilmiş Hakkında sayfası eklendi.',
       'İz bırakmayan temiz kaldırma (Uninstaller), Fabrika Ayarlarına Sıfırlama ve düşük RAM/CPU kaynak optimizasyonları eklendi.',
       'Uygulama ve tüm sunucu servislerinin anlık RAM, CPU ve PID kullanımını gösteren Görev Yöneticisi ekranı eklendi.',
-      'PostgreSQL (v17.2) ve MongoDB (v8.0.4) tek tıkla kurulum/yönetim ile Python Flask Quick App şablonu eklendi.',
-      'Otomatik Tam Yedekleme Planlayıcı (Günlük/Haftalık/Aylık/Özel) ve tek tıkla yedekten geri yükleme (Restore) eklendi.',
     ],
     stackTitle: 'Teknoloji Yığını',
     stackDesc:
@@ -432,10 +432,10 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Moved update checker and persistent download progress (%) to the global sidebar across all tabs.',
+      'Softened Night & Summer themes to a calm pastel palette and modernized the About view.',
       'Added trace-free Clean Uninstaller, Factory Reset with warning, and low-footprint RAM/CPU optimizations.',
       'Added a live Task Manager & Resource Monitor showing real-time RAM, CPU, and PID usage for the app and all services.',
-      'Added one-click PostgreSQL (v17.2) & MongoDB (v8.0.4) support plus Python Flask Quick App template.',
-      'Added Scheduled Full Backup (Daily/Weekly/Monthly/Custom) and one-click Backup Restore (DB, www, etc).',
     ],
     stackTitle: 'Tech Stack',
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
@@ -558,10 +558,10 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Update-Prüfung und dauerhafte Download-Fortschrittsanzeige (%) in die globale Seitenleiste verschoben.',
+      'Sanfte Pastell-Farbpalette für Nacht- & Sommerthema sowie modernisierte Über-Ansicht.',
       'Spurlose Deinstallation, Werkseinstellungen-Reset mit Warnung sowie RAM/CPU-Optimierungen hinzugefügt.',
       'Live-Task-Manager für RAM-, CPU- und PID-Auslastung der App und aller Dienste hinzugefügt.',
-      'PostgreSQL (v17.2) & MongoDB (v8.0.4) Ein-Klick-Installation sowie Python Flask Quick-App-Vorlage hinzugefügt.',
-      'Geplante Komplettsicherung und Ein-Klick-Wiederherstellung (Datenbanken, www, etc) hinzugefügt.',
     ],
     supportDesc:
       'LamasCanyon ist für immer kostenlos. Ihre Unterstützung hilft, das Projekt weiterzuentwickeln.',
@@ -654,10 +654,10 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Comprobador de actualizaciones y progreso (%) persistente movidos a la barra lateral global.',
+      'Paleta de colores pastel más suave para los temas y vista Acerca de modernizada.',
       'Desinstalación limpia sin rastros, Restablecimiento de fábrica con aviso y optimizaciones de RAM/CPU.',
       'Administrador de tareas en vivo con uso de RAM, CPU y PID de la aplicación y todos los servicios.',
-      'Soporte en un clic para PostgreSQL (v17.2) y MongoDB (v8.0.4), además de plantilla Quick App Python Flask.',
-      'Copia de seguridad completa programada y restauración en un clic (BD, www, etc).',
     ],
     supportDesc:
       'LamasCanyon es gratis para siempre. Tu apoyo ayuda a seguir desarrollando nuevas funciones.',
@@ -751,10 +751,10 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Vérification des mises à jour et progression (%) persistante déplacées dans la barre latérale globale.',
+      'Palette de couleurs pastel adoucie pour les thèmes et page À propos modernisée.',
       'Désinstallation propre sans traces, Réinitialisation d’usine avec avertissement et optimisations RAM/CPU.',
       'Gestionnaire de tâches en direct affichant RAM, CPU et PID de l’application et de tous les services.',
-      'Ajout de PostgreSQL (v17.2), MongoDB (v8.0.4) en un clic et modèle Quick App Python Flask.',
-      'Sauvegarde complète planifiée et restauration en un clic (BDD, www, etc).',
     ],
     supportDesc:
       'LamasCanyon est gratuit à vie. Votre soutien aide à faire évoluer le projet et ajouter des fonctionnalités.',
@@ -850,10 +850,10 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Проверка обновлений и индикатор загрузки (%) перенесены в постоянную боковую панель.',
+      'Смягчённая пастельная палитра тем и обновлённый раздел О программе.',
       'Полное удаление без следов, сброс к заводским настройкам с предупреждением и оптимизация RAM/CPU.',
       'Добавлен живой Диспетчер задач с отображением RAM, CPU и PID приложения и всех сервисов.',
-      'Добавлена поддержка PostgreSQL (v17.2) и MongoDB (v8.0.4) в один клик, а также шаблон Python Flask.',
-      'Плановое полное резервное копирование и восстановление в один клик (БД, www, etc).',
     ],
     supportDesc:
       'LamasCanyon бесплатен навсегда. Ваша поддержка помогает развивать проект и добавлять новые функции.',

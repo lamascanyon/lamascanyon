@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.1
+- **Global Persistent Update Bar:** Moved update checking and live download percentage (`%`) to the always-visible sidebar footer so switching tabs never hides download progress.
+- **Pastel Theme Palette:** Softened Night and Summer theme surfaces, borders, and action buttons for comfortable long sessions.
+- **Modernized About View & Real Screenshots:** Redesigned `AboutView` with stack summary cards and added real app screenshots + Back-to-Top button on the website and documentation pages.
+
 ## v1.6.0
 - **Resource & Memory Optimizations:** Cached tray icons (`trayIconCache`), capped V8 heap (`--max-old-space-size=256`), enabled `backgroundThrottling` and disabled Chromium `spellcheck`, skipped redundant log IPC when hidden, capped `LogManager.readFileTail` reads to 128 KB, and skipped redundant TCP port checks for already-running services.
 - **Clean Uninstaller (`build/installer.nsh`):** Stops all managed server processes, removes `# BEGIN LamasCanyon` hosts blocks, deletes `AppData`/`LocalAppData`/`Registry` entries, and prompts to remove `C:\LamasCanyon`.
