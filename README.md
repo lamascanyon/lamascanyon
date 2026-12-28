@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.6.7-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.7" />
+      <img src="https://img.shields.io/badge/version-v1.6.8-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.8" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -56,6 +56,8 @@ Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayac�
 | ![Servisler](docs/screenshots/dashboard.png) | ![Siteler](docs/screenshots/sites.png) |
 | **Canlı Görev Yöneticisi (RAM / CPU / PID)** | **Hakkında & Sürüm Notları** |
 | ![Görev Yöneticisi](docs/screenshots/task-manager.png) | ![Hakkında](docs/screenshots/about.png) |
+| **Pencere Replikası (Modern OnTopReplica)** | |
+| ![Pencere Replikası](docs/screenshots/replica.png) | |
 
 ---
 
@@ -69,6 +71,7 @@ Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayac�
 | **Tek Tıkla Resmi PHP Sürümü & phpMyAdmin İndirme** | ✅ | ❌ (Manuel ZIP) | ❌ |
 | **Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
 | **Canlı Görev Yöneticisi (RAM / CPU / PID)** | ✅ | ❌ | ❌ |
+| **Pencere Replikası (Modern OnTopReplica PiP)** | ✅ | ❌ | ❌ |
 | **Yönetici Yetkili (UAC) Dolu Port Çözücü** | ✅ | ❌ | ❌ |
 | **Görsel `.env` Editörü, Mobil QR & Ngrok Tüneli** | ✅ | Kısmi | ❌ |
 | **Uygulama İçi Sessiz Otomatik Güncelleme** | ✅ | ❌ | ❌ |
@@ -103,7 +106,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v1.6.7)
+## 📋 Son Sürüm Notları (v1.6.8)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
 - **Görev Yöneticisi & Kaynak İzleme:** Uygulamanın ve tüm aktif sunucu servislerinin anlık RAM, CPU ve PID kullanımını izleyin, servisleri tek tıkla sonlandırın.

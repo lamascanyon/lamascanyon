@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.8
+- **Replica Double-Click Fullscreen & Website Showcase:** Double-clicking the Window Replica preview now toggles fullscreen (`Escape` to exit), and Window Replica screenshots & full documentation were added to the website, docs, and GitHub READMEs.
+
 ## v1.6.7
 - **Full OnTopReplica Feature Parity:** Added Saved Crop Regions (`localStorage`), 4-Corner Screen Snap (`↖ ↗ ↙ ↘`), Size Presets (`S / M / L / 📱`), Compact/Borderless Mode (`Ctrl+H`), Snapshot to Clipboard (`📸`), Focus Source Window (`ExternalLink`), and keyboard shortcuts (`Ctrl+T`, `Ctrl+G`, `Esc`).
 
