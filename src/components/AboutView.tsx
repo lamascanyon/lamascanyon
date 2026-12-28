@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass, MessageSquarePlus, X, Coffee, BookOpen, CheckCircle2, Layers } from 'lucide-react';
-import type { UpdateCheckResult } from '../../shared/types';
+import { Globe, Mail, MapPin, Heart, Code2, Sparkles, GitBranch, History, Compass, MessageSquarePlus, X, Coffee, BookOpen, CheckCircle2, Layers } from 'lucide-react';
 import type { Translations } from '../i18n';
 
 interface AboutViewProps {
   appVersion: string;
   onOpenExternal: (url: string) => void;
   onOpenTour: () => void;
-  initialUpdateResult?: UpdateCheckResult | null;
-  updateProgress?: number | null;
   t: Translations['about'];
 }
 
@@ -16,45 +13,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
   appVersion,
   onOpenExternal,
   onOpenTour,
-  initialUpdateResult = null,
-  updateProgress = null,
   t,
 }) => {
-  const [checking, setChecking] = useState(false);
-  const [updateResult, setUpdateResult] = useState<UpdateCheckResult | null>(initialUpdateResult);
-  const [installing, setInstalling] = useState(false);
-  const [installError, setInstallError] = useState<string | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [fbType, setFbType] = useState<'bug' | 'feature' | 'other'>('bug');
   const [fbSubject, setFbSubject] = useState('');
   const [fbBody, setFbBody] = useState('');
-
-  const handleCheckUpdates = async () => {
-    setChecking(true);
-    setInstallError(null);
-    try {
-      const res = await window.localforge.updates.check();
-      setUpdateResult(res);
-    } finally {
-      setChecking(false);
-    }
-  };
-
-  const handleInstallUpdate = async () => {
-    if (!updateResult) return;
-    if (!updateResult.downloadUrl) {
-      onOpenExternal(updateResult.releaseUrl);
-      return;
-    }
-    setInstalling(true);
-    setInstallError(null);
-    try {
-      await window.localforge.updates.install(updateResult.downloadUrl);
-    } catch (err) {
-      setInstalling(false);
-      setInstallError(err instanceof Error ? err.message : String(err));
-    }
-  };
   return (
     <div className="space-y-4">
       {/* Modern Split Hero Card */}
@@ -86,79 +50,31 @@ export const AboutView: React.FC<AboutViewProps> = ({
         </div>
 
         {/* Action Toolbar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={checking}
-              onClick={handleCheckUpdates}
-              className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
-              {checking ? t.checking : t.checkUpdates}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenExternal('https://lamascanyon.github.io/lamascanyon/docs/')}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
-              Dokümantasyon
-            </button>
-            <button
-              type="button"
-              onClick={onOpenTour}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
-            >
-              <Compass className="h-3.5 w-3.5 text-amber-400" />
-              {t.showTour}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowFeedback(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
-            >
-              <MessageSquarePlus className="h-3.5 w-3.5 text-sky-400" />
-              {t.feedbackBtn}
-            </button>
-          </div>
-
-          {updateResult && (
-            <div className="text-xs">
-              {updateResult.hasUpdate ? (
-                updateProgress !== null ? (
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-36 overflow-hidden rounded-full bg-slate-800">
-                      <div
-                        className="h-full bg-amber-500 transition-all"
-                        style={{ width: `${updateProgress}%` }}
-                      />
-                    </div>
-                    <span className="font-mono font-semibold text-amber-400">
-                      {t.downloading} %{updateProgress}
-                    </span>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={installing}
-                    onClick={handleInstallUpdate}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    {installing ? `${t.downloading}...` : `v${updateResult.latestVersion}`}
-                  </button>
-                )
-              ) : (
-                <span className="font-medium text-emerald-400">
-                  {updateResult.error
-                    ? updateResult.error
-                    : `${t.upToDate} (v${updateResult.currentVersion}) ✓`}
-                </span>
-              )}
-              {installError && <div className="mt-1 text-rose-400">{installError}</div>}
-            </div>
-          )}
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4">
+          <button
+            type="button"
+            onClick={() => onOpenExternal('https://lamascanyon.github.io/lamascanyon/docs/')}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+            Dokümantasyon
+          </button>
+          <button
+            type="button"
+            onClick={onOpenTour}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+          >
+            <Compass className="h-3.5 w-3.5 text-amber-400" />
+            {t.showTour}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowFeedback(true)}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+          >
+            <MessageSquarePlus className="h-3.5 w-3.5 text-sky-400" />
+            {t.feedbackBtn}
+          </button>
         </div>
       </div>
 

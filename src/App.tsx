@@ -11,6 +11,7 @@ import {
   Sun,
   Moon,
   Download,
+  RefreshCw,
   CheckCircle2,
   X,
 } from 'lucide-react';
@@ -72,6 +73,7 @@ export function App() {
   const [upToDateBanner, setUpToDateBanner] = useState<string | null>(null);
   const [updateProgress, setUpdateProgress] = useState<number | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [summerMode, setSummerMode] = useState<boolean>(() => {
     return localStorage.getItem('lamas-theme') === 'summer';
   });
@@ -231,6 +233,39 @@ export function App() {
     setServices(await window.localforge.services.getStatuses());
   };
 
+  const handleManualCheckUpdates = async () => {
+    setCheckingUpdate(true);
+    setUpdateError(null);
+    try {
+      const res = await window.localforge.updates.check();
+      setUpdateInfo(res);
+      if (!res.hasUpdate && !res.error) {
+        setUpToDateBanner(`${t.about.upToDate} (v${res.currentVersion}) ✓`);
+        setTimeout(() => setUpToDateBanner(null), 5000);
+      } else if (res.error) {
+        addToast(res.error, 'error');
+      }
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    if (!updateInfo) return;
+    if (!updateInfo.downloadUrl) {
+      void window.localforge.shell.openExternal(updateInfo.releaseUrl);
+      return;
+    }
+    setUpdateError(null);
+    setUpdateProgress(0);
+    try {
+      await window.localforge.updates.install(updateInfo.downloadUrl);
+    } catch (err) {
+      setUpdateProgress(null);
+      setUpdateError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
   const handleWebServerChange = async (webServer: WebServerType) => {
     const next = await window.localforge.config.update({ webServer });
     setConfig(next);
@@ -319,6 +354,43 @@ export function App() {
           <div className="truncate font-mono">
             Web: {config.webServer.toUpperCase()} (:{config.ports.http})
           </div>
+
+          {/* Always-visible Update Control & Download Progress */}
+          <div className="pt-1">
+            {updateProgress !== null ? (
+              <div className="space-y-1 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-amber-300">
+                  <span>{t.about.downloading}</span>
+                  <span className="font-mono">%{updateProgress}</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="h-full bg-amber-400 transition-all"
+                    style={{ width: `${updateProgress}%` }}
+                  />
+                </div>
+              </div>
+            ) : updateInfo?.hasUpdate ? (
+              <button
+                type="button"
+                onClick={() => void handleInstallUpdate()}
+                className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-2.5 py-1.5 text-[11px] font-bold text-slate-950 transition hover:bg-amber-400"
+              >
+                <Download className="h-3.5 w-3.5" />
+                v{updateInfo.latestVersion} Güncelle
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={checkingUpdate}
+                onClick={() => void handleManualCheckUpdates()}
+                className="lamas-theme-btn flex w-full items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition disabled:opacity-50"
+              >
+                <RefreshCw className={`h-3 w-3 ${checkingUpdate ? 'animate-spin' : ''}`} />
+                {checkingUpdate ? t.about.checking : t.about.checkUpdates}
+              </button>
+            )}
+          </div>
         </div>
       </aside>
 
@@ -364,20 +436,7 @@ export function App() {
                 </div>
               ) : (
                 <button
-                  onClick={async () => {
-                    if (updateInfo.downloadUrl) {
-                      setUpdateError(null);
-                      setUpdateProgress(0);
-                      try {
-                        await window.localforge.updates.install(updateInfo.downloadUrl);
-                      } catch (err) {
-                        setUpdateProgress(null);
-                        setUpdateError(err instanceof Error ? err.message : String(err));
-                      }
-                    } else {
-                      void window.localforge.shell.openExternal(updateInfo.releaseUrl);
-                    }
-                  }}
+                  onClick={() => void handleInstallUpdate()}
                   className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
                 >
                   Şimdi Güncelle
@@ -533,8 +592,6 @@ export function App() {
           <div className="h-full overflow-y-auto pr-1">
             <AboutView
               appVersion={appVersion}
-              initialUpdateResult={updateInfo}
-              updateProgress={updateProgress}
               onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
               onOpenTour={() => setShowTour(true)}
               t={t.about}
