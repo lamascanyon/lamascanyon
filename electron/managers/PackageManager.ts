@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit';
+  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
@@ -224,6 +224,20 @@ export class PackageManager {
         version: '1.21.8',
         installed: this.binaryManager.scanCategory('mailpit').length > 0,
       },
+      {
+        id: 'postgresql',
+        name: 'PostgreSQL',
+        description: 'Kurumsal düzeyde açık kaynak ilişkisel veritabanı (Windows x64)',
+        version: '17.2',
+        installed: this.binaryManager.scanCategory('postgresql').length > 0,
+      },
+      {
+        id: 'mongodb',
+        name: 'MongoDB',
+        description: 'Modern NoSQL doküman tabanlı veritabanı (Windows x64)',
+        version: '8.0.4',
+        installed: this.binaryManager.scanCategory('mongodb').length > 0,
+      },
     ];
   }
 
@@ -281,6 +295,28 @@ export class PackageManager {
         'mailpit-1.21.8.zip'
       );
       this.logManager.add('package', 'info', 'Installed Mailpit 1.21.8');
+      return target;
+    }
+
+    if (id === 'postgresql') {
+      const target = path.join(binRoot, 'postgresql', '17.2');
+      await this.downloadAndExtract(
+        'https://get.enterprisedb.com/postgresql/postgresql-17.2-1-windows-x64-binaries.zip',
+        target,
+        'postgresql-17.2-win-x64.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed PostgreSQL 17.2');
+      return target;
+    }
+
+    if (id === 'mongodb') {
+      const target = path.join(binRoot, 'mongodb');
+      await this.downloadAndExtract(
+        'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.4.zip',
+        target,
+        'mongodb-8.0.4-win-x64.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed MongoDB 8.0.4');
       return target;
     }
 

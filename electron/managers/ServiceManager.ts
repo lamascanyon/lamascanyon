@@ -21,6 +21,8 @@ const SERVICE_NAMES: Record<ServiceId, string> = {
   nginx: 'Nginx',
   'php-cgi': 'PHP FastCGI',
   mysql: 'MySQL / MariaDB',
+  postgresql: 'PostgreSQL',
+  mongodb: 'MongoDB',
   redis: 'Redis',
   memcached: 'Memcached',
   mailpit: 'Mailpit',
@@ -56,6 +58,10 @@ export class ServiceManager extends EventEmitter {
         return ports.phpCgi;
       case 'mysql':
         return ports.mysql;
+      case 'postgresql':
+        return ports.postgresql;
+      case 'mongodb':
+        return ports.mongodb;
       case 'redis':
         return ports.redis;
       case 'memcached':
@@ -301,6 +307,12 @@ export class ServiceManager extends EventEmitter {
     if (config.enabledServices.mysql && this.binaryManager.getActiveBinary('mysql')) {
       toStart.push('mysql');
     }
+    if (config.enabledServices.postgresql && this.binaryManager.getActiveBinary('postgresql')) {
+      toStart.push('postgresql');
+    }
+    if (config.enabledServices.mongodb && this.binaryManager.getActiveBinary('mongodb')) {
+      toStart.push('mongodb');
+    }
     if (config.enabledServices.redis && this.binaryManager.getActiveBinary('redis')) {
       toStart.push('redis');
     }
@@ -390,6 +402,48 @@ export class ServiceManager extends EventEmitter {
         exePath: mysql.exePath,
         args: [`--defaults-file=${iniPath}`, '--console'],
         cwd: mysql.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'postgresql') {
+      const pg = this.binaryManager.getActiveBinary('postgresql');
+      if (!pg) throw new Error('PostgreSQL binary not found in binRoot/postgresql');
+      const pgBinDir = path.dirname(pg.exePath);
+      const pgDataDir = path.join(config.dataRoot, 'postgresql');
+      if (!fs.existsSync(pgDataDir)) {
+        fs.mkdirSync(pgDataDir, { recursive: true });
+      }
+      if (!fs.existsSync(path.join(pgDataDir, 'PG_VERSION'))) {
+        const initdbExe = path.join(pgBinDir, 'initdb.exe');
+        if (fs.existsSync(initdbExe)) {
+          this.logManager.add('postgresql', 'info', `Initializing PostgreSQL cluster in ${pgDataDir}...`);
+          execFileSync(
+            initdbExe,
+            ['-D', pgDataDir, '-U', 'postgres', '--encoding=UTF8', '--locale=C', '-A', 'trust'],
+            { cwd: pgBinDir, windowsHide: true, timeout: 60000 }
+          );
+        }
+      }
+      return {
+        exePath: pg.exePath,
+        args: ['-D', pgDataDir, '-p', String(config.ports.postgresql)],
+        cwd: pgBinDir,
+        env: {},
+      };
+    }
+
+    if (id === 'mongodb') {
+      const mongo = this.binaryManager.getActiveBinary('mongodb');
+      if (!mongo) throw new Error('MongoDB binary not found in binRoot/mongodb');
+      const mongoDataDir = path.join(config.dataRoot, 'mongodb');
+      if (!fs.existsSync(mongoDataDir)) {
+        fs.mkdirSync(mongoDataDir, { recursive: true });
+      }
+      return {
+        exePath: mongo.exePath,
+        args: ['--dbpath', mongoDataDir, '--port', String(config.ports.mongodb), '--bind_ip', '127.0.0.1'],
+        cwd: path.dirname(mongo.exePath),
         env: {},
       };
     }

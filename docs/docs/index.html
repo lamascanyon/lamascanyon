@@ -6,8 +6,14 @@
     <title>Dokümantasyon &amp; Başlangıç — LamasCanyon</title>
     <meta
       name="description"
-      content="LamasCanyon kurulum, servis yönetimi, otomatik *.test alan adları, SSL, PHP sürümleri, Ngrok tüneli ve yedekleme rehberi."
+      content="LamasCanyon kurulum, servis yönetimi, otomatik *.test alan adları, SSL, PHP sürümleri, PostgreSQL, MongoDB, Ngrok tüneli ve yedekleme rehberi."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lamascanyon.github.io/lamascanyon/docs/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Dokümantasyon & Başlangıç — LamasCanyon" />
+    <meta property="og:url" content="https://lamascanyon.github.io/lamascanyon/docs/" />
+    <meta property="og:image" content="https://lamascanyon.github.io/lamascanyon/logo.png" />
     <link rel="icon" type="image/png" href="../logo.png" />
     <style>
       :root {
@@ -309,6 +315,8 @@
             <tbody>
               <tr><td>Apache HTTP / Nginx</td><td><code>80</code> / <code>443</code></td><td>Web sunucusu (Ayarlar’dan ikisi arasında geçiş yapılabilir)</td></tr>
               <tr><td>MySQL / MariaDB</td><td><code>3306</code></td><td>İlişkisel veritabanı sunucusu</td></tr>
+              <tr><td>PostgreSQL</td><td><code>5432</code></td><td>Kurumsal ilişkisel veritabanı (otomatik cluster kurulumu)</td></tr>
+              <tr><td>MongoDB</td><td><code>27017</code></td><td>NoSQL doküman tabanlı veritabanı</td></tr>
               <tr><td>Redis</td><td><code>6379</code></td><td>Bellek içi önbellek ve kuyruk sunucusu</td></tr>
               <tr><td>Memcached</td><td><code>11211</code></td><td>Hafif dağıtık önbellek servisi</td></tr>
               <tr><td>Mailpit</td><td><code>1025</code> (SMTP) / <code>8025</code> (UI)</td><td>Yerel e-posta yakalama ve test arayüzü</td></tr>
@@ -358,7 +366,7 @@
             <li><strong>PHP / Static:</strong> Hazır başlangıç şablonu</li>
             <li><strong>Laravel:</strong> Composer ile otomatik kurulum</li>
             <li><strong>WordPress:</strong> Resmi son sürüm otomatik indirme ve kurulum</li>
-            <li><strong>Vite + React / Express:</strong> Modern JS/Node projeleri</li>
+            <li><strong>Vite + React / Express / Python Flask:</strong> Modern JS/Node ve Python web projeleri</li>
           </ul>
           <p>Proje satırındaki belge simgesine tıklayarak <strong>Görsel .env Editörü</strong> ile ortam değişkenlerini kolayca düzenleyebilirsiniz.</p>
         </section>

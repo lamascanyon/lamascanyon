@@ -146,6 +146,18 @@ export class QuickAppManager {
         `const express = require('express');\nconst app = express();\napp.get('/', (_req, res) => res.send('Hello from ${safeName}!'));\napp.listen(3000, () => console.log('Running on http://localhost:3000'));\n`,
         'utf8'
       );
+    } else if (req.template === 'python-flask') {
+      fs.mkdirSync(projectPath, { recursive: true });
+      fs.writeFileSync(
+        path.join(projectPath, 'requirements.txt'),
+        'flask>=3.0.0\n',
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(projectPath, 'app.py'),
+        `from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return '<h1>Hello from ${safeName} (LamasCanyon Python Flask)!</h1>'\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000, debug=True)\n`,
+        'utf8'
+      );
     }
 
     if (req.createDatabase) {

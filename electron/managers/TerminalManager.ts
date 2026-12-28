@@ -32,6 +32,12 @@ export class TerminalManager {
     const mysql = this.binaryManager.getActiveBinary('mysql');
     if (mysql) add(path.join(mysql.dirPath, 'bin'));
 
+    const postgresql = this.binaryManager.getActiveBinary('postgresql');
+    if (postgresql) add(path.dirname(postgresql.exePath));
+
+    const mongodb = this.binaryManager.getActiveBinary('mongodb');
+    if (mongodb) add(path.dirname(mongodb.exePath));
+
     const git = this.binaryManager.getActiveBinary('git');
     if (git) add(path.join(git.dirPath, 'cmd'));
 

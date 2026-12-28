@@ -238,6 +238,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                   {(
                     [
                       ['mysql', 'MySQL / MariaDB'],
+                      ['postgresql', 'PostgreSQL'],
+                      ['mongodb', 'MongoDB'],
                       ['redis', 'Redis'],
                       ['memcached', 'Memcached'],
                       ['mailpit', 'Mailpit (E-posta Yakalayıcı)'],
@@ -282,6 +284,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
                       ['https', 'HTTPS (SSL)'],
                       ['phpCgi', 'PHP FastCGI'],
                       ['mysql', 'MySQL'],
+                      ['postgresql', 'PostgreSQL'],
+                      ['mongodb', 'MongoDB'],
                       ['redis', 'Redis'],
                       ['memcached', 'Memcached'],
                       ['mailpitSmtp', 'Mailpit SMTP'],

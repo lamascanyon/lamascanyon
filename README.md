@@ -18,10 +18,12 @@
   </p>
 
   <p>
+    <a href="https://lamascanyon.github.io/lamascanyon/">Web Sitesi</a> •
+    <a href="https://lamascanyon.github.io/lamascanyon/docs/">Dokümantasyon</a> •
     <a href="#-indirme-download">İndir (.exe)</a> •
+    <a href="#-lamascanyon-vs-laragon--xampp">Karşılaştırma</a> •
     <a href="#-özellikler">Özellikler</a> •
-    <a href="#-geliştirici-kurulumu">Kurulum</a> •
-    <a href="#-geliştirici--yayımcı">Hakkında</a>
+    <a href="#-geliştirici-kurulumu">Kurulum</a>
   </p>
 </div>
 
@@ -29,7 +31,23 @@
 
 ## 🍋 LamasCanyon Nedir?
 
-Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**'ndan alan **LamasCanyon**; **Apache, Nginx, çoklu PHP (NTS & TS), MySQL/MariaDB, Redis, Memcached ve Mailpit** servislerini taşınabilir bir `bin/` dizini üzerinden yöneten açık kaynaklı Windows localhost geliştirme stüdyosudur.
+Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**'ndan alan **LamasCanyon**; **Apache, Nginx, çoklu PHP (NTS & TS), MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit** servislerini yöneten **ömür boyu %100 ücretsiz** ve açık kaynaklı Windows localhost geliştirme stüdyosudur (Laragon & XAMPP alternatifi).
+
+---
+
+## ⚔️ LamasCanyon vs Laragon & XAMPP
+
+| Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
+| :--- | :---: | :---: | :---: |
+| **Ömür Boyu %100 Ücretsiz & Açık Kaynak (MIT)** | ✅ | ❌ (Ticari Lisans) | ✅ |
+| **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Kısmi |
+| **PostgreSQL & MongoDB Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
+| **Tek Tıkla Resmi PHP Sürümü & phpMyAdmin İndirme** | ✅ | ❌ (Manuel ZIP) | ❌ |
+| **Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
+| **Yönetici Yetkili (UAC) Dolu Port Çözücü** | ✅ | ❌ | ❌ |
+| **Görsel `.env` Editörü, Mobil QR & Ngrok Tüneli** | ✅ | Kısmi | ❌ |
+| **Uygulama İçi Sessiz Otomatik Güncelleme** | ✅ | ❌ | ❌ |
+| **6 Dil Desteği (TR, EN, DE, ES, FR, RU)** | ✅ | Kısmi | ❌ |
 
 ---
 
@@ -50,7 +68,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 | **Port Çakışma Çözücü** | Dolu portları (`80`, `3306` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve tek tıkla sonlandırmanızı sağlar. |
 | **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **phpMyAdmin**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma. |
 | **Otomatik Virtual Host & SSL** | `www/` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller ve yerel Root CA ile HTTPS sertifikası üretir. |
-| **Quick App & `.env` Editörü** | Blank PHP, Laravel, WordPress, Vite + React ve Node Express projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü ve tek tıkla DB/Mailpit ayarı sunar. |
+| **Quick App & `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; görsel `.env` editörü sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
 | **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı. |
 | **Dinamik Terminal & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal ve yerel projeleri HTTPS üzerinden dışarıya paylaşan Ngrok tüneli ([dashboard.ngrok.com](https://dashboard.ngrok.com/get-started/your-authtoken) üzerinden ücretsiz Authtoken alıp uygulama içine yapıştırmanız yeterli). |

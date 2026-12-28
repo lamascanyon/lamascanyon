@@ -5,6 +5,8 @@ export type ServiceId =
   | 'nginx'
   | 'php-cgi'
   | 'mysql'
+  | 'postgresql'
+  | 'mongodb'
   | 'redis'
   | 'memcached'
   | 'mailpit';
@@ -16,6 +18,8 @@ export type BinaryCategory =
   | 'nginx'
   | 'php'
   | 'mysql'
+  | 'postgresql'
+  | 'mongodb'
   | 'redis'
   | 'memcached'
   | 'mailpit'
@@ -32,6 +36,8 @@ export interface ActiveVersions {
   nginx: string;
   php: string;
   mysql: string;
+  postgresql: string;
+  mongodb: string;
   redis: string;
   memcached: string;
   mailpit: string;
@@ -44,6 +50,8 @@ export interface ServicePorts {
   https: number;
   phpCgi: number;
   mysql: number;
+  postgresql: number;
+  mongodb: number;
   redis: number;
   memcached: number;
   mailpitSmtp: number;
@@ -54,6 +62,8 @@ export interface EnabledServices {
   apache: boolean;
   nginx: boolean;
   mysql: boolean;
+  postgresql: boolean;
+  mongodb: boolean;
   redis: boolean;
   memcached: boolean;
   mailpit: boolean;
@@ -178,7 +188,8 @@ export interface QuickAppRequest {
     | 'codeigniter'
     | 'tailwind-html'
     | 'vite-react'
-    | 'node-express';
+    | 'node-express'
+    | 'python-flask';
   createDatabase: boolean;
 }
 
@@ -192,7 +203,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit';
+  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;

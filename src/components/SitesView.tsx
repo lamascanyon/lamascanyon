@@ -50,6 +50,7 @@ const TEMPLATES: Array<{
   { id: 'tailwind-html', name: 'Tailwind HTML', desc: 'Modern Tailwind CSS statik başlangıç sayfası' },
   { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript projesi' },
   { id: 'node-express', name: 'Node.js Express', desc: 'Hazır Express API başlangıç şablonu' },
+  { id: 'python-flask', name: 'Python Flask', desc: 'Hafif Python Flask web & API şablonu' },
 ];
 
 export const SitesView: React.FC<SitesViewProps> = ({
