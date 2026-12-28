@@ -45,7 +45,7 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.5.7');
+  const [appVersion, setAppVersion] = useState('1.5.8');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });

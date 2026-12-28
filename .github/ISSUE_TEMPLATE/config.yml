@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Başlangıç Rehberi & Dokümantasyon
+    url: https://lamascanyon.github.io/lamascanyon/docs/
+    about: Kurulum, Ngrok, SSL, PHP ve yedekleme rehberine göz atın.
+  - name: 🌐 Resmi Web Sitesi
+    url: https://lamascanyon.github.io/lamascanyon/
+    about: LamasCanyon hakkında genel bilgiler ve son sürüm indirmeleri.

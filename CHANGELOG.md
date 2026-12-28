@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.8
+- Added **PostgreSQL (v17.2)** and **MongoDB (v8.0.4)** one-click installation, service management, automatic cluster initialization (`initdb`), port settings, and terminal `PATH` integration.
+- Added **Python Flask** Quick App template.
+- Added **Silent In-App Updates (`/S`)** with automatic relaunch and remembered NSIS installer language (`build/installer.nsh`) so updates never prompt for language again.
+- Added official **Documentation & Getting Started** site (`docs/docs/`), SEO structured data (`sitemap.xml`, `robots.txt`, JSON-LD), `1280x640` Social Preview, and GitHub Community files (`FUNDING.yml`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, Issue/PR templates).
+
 ## v1.5.7
 - Fixed and synchronized Release Notes & Changelog across the app (`AboutView` in all 6 languages), `README.md`, `docs/index.html`, and `CHANGELOG.md`.
 

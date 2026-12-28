@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.5.7-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.7" />
+      <img src="https://img.shields.io/badge/version-v1.5.8-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.8" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -77,14 +77,13 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v1.5.7)
+## 📋 Son Sürüm Notları (v1.5.8)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Planlı Tam Yedekleme & Geri Yükleme:** Veritabanları, projeler ve ayarlar için otomatik `.zip` yedekleme ve tek tıkla geri yükleme.
-- **30 Dakikada Bir Güncelleme Kontrolü:** Arka planda otomatik sürüm kontrolü ve uygulama içi UAC uyumlu kurulum.
-- **Standart Kurulum (`C:\LamasCanyon`):** Her bilgisayarda aynı dizin yapısı, tek dil seçimli NSIS Setup ve PowerShell UAC Port Çözücü.
-- **Mobil QR, Config Editörü & Ngrok Rehberi:** Dahili dosya editörü, mobil test QR kodu ve uygulama içi Ngrok Authtoken kurulumu.
-| **Akdeniz Teması** | **Akdeniz Gecesi & Limon Işıltısı** ile **Akdeniz Yazı (Gündüz)** tema desteği. |
+- **PostgreSQL (v17.2) & MongoDB (v8.0.4):** Tek tıkla kurulum, otomatik PostgreSQL cluster başlatma (`initdb`), port ayarları ve terminal `PATH` desteği.
+- **Python Flask Quick App:** Hazır Python Flask proje şablonu.
+- **Sessiz Güncelleme & Hatırlanan Dil:** Uygulama içi güncellemelerde (`/S`) tekrar dil ve kurulum sihirbazı sormadan sessizce günceller ve uygulamayı yeniden başlatır.
+- **Dokümantasyon & SEO:** Laragon tarzı [Başlangıç Rehberi](https://lamascanyon.github.io/lamascanyon/docs/), `sitemap.xml`, JSON-LD ve GitHub topluluk şablonları eklendi.
 
 ---
 
