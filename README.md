@@ -29,9 +29,15 @@
 
 ---
 
-## 🍋 LamasCanyon Nedir?
+## 🍋 LamasCanyon Nedir? & Hikayemiz
 
-Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**'ndan alan **LamasCanyon**; **Apache, Nginx, çoklu PHP (NTS & TS), MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit** servislerini yöneten **ömür boyu %100 ücretsiz** ve açık kaynaklı Windows localhost geliştirme stüdyosudur (Laragon & XAMPP alternatifi).
+Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’daki Yüğlük Dağı’ndan doğan **130 km’lik antik Lamos Nehri** ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**; **Apache, Nginx, çoklu PHP (NTS & TS), MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit** servislerini yöneten **ömür boyu %100 ücretsiz** ve açık kaynaklı Windows localhost geliştirme stüdyosudur.
+
+> **📜 İsim Hikayemiz — Toroslar'dan Kodlara:** MS 1. ve 2. yüzyıllarda inşa edilen yaklaşık **15 km’lik tarihi Lamas Su Kemerleri**, dağların içine oyulmuş **7 kaya tünelini** aşarak Lamos Nehri’nin suyunu antik *Elaiussa Sebaste* ve *Korikos* kentlerine kesintisiz ulaştırmıştır. Logomuzdaki sarı limon **Lamas Limonu**'nu, turkuaz dalga ise **Limonlu Çayı** ve Akdeniz’i simgeler; **LamasCanyon** da bu antik mühendislik akışını modern geliştiricilerin bilgisayarına taşır.
+
+<p align="center">
+  <img src="docs/lamas-kanyonu.jpg" alt="Lamas Kanyonu - Kayacı Vadisi, Erdemli, Mersin" width="680" />
+</p>
 
 ---
 

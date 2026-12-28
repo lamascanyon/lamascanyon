@@ -180,7 +180,7 @@ const tr = {
   about: {
     tagline: "Akdeniz'in İncisi Mersin & Erdemli'den İlham Alan Taşınabilir Localhost Stüdyosu",
     story:
-      "Adını Erdemli'nin doğal harikası Lamas Kanyonu, antik su kemerleri ve dünyaca ünlü coğrafi işaretli Lamas Limonu'ndan alan LamasCanyon; Apache, Nginx, çoklu PHP, MySQL/MariaDB, Redis, Memcached ve Mailpit servislerini tek bir modern arayüzde birleştirir.",
+      "Adını Mersin Erdemli'deki Lamas Kanyonu (Kayacı Vadisi), Toroslar'dan doğan 130 km'lik antik Lamos Nehri, 7 kaya tünelini aşarak Elaiussa Sebaste ve Korikos'a hayat taşıyan 15 km'lik Roma su kemerleri ve coğrafi işaretli Lamas Limonu'ndan alan LamasCanyon; su kemerlerinin kesintisiz akışını ilham alarak tüm yerel geliştirme servislerini tek pencerede buluşturur.",
     freeBadge: 'Ömür Boyu %100 Ücretsiz & Ücretsiz Güncellemeler (MIT)',
     checkUpdates: 'Güncellemeleri Kontrol Et',
     checking: 'Kontrol ediliyor...',
@@ -412,7 +412,7 @@ const en: Translations = {
   about: {
     tagline: 'Portable Windows Localhost Studio Inspired by Erdemli, Mersin — Pearl of the Mediterranean',
     story:
-      'Named after Lamas Canyon, its ancient aqueducts, and the world-famous Lamas Lemon of Erdemli, Mersin; LamasCanyon unifies Apache, Nginx, multi-version PHP, MySQL/MariaDB, Redis, Memcached, and Mailpit in a modern desktop studio.',
+      'Named after Lamas Canyon (Kayacı Valley) in Erdemli, Mersin, the 130 km ancient Lamos River, the 15 km Roman aqueducts carved through 7 rock tunnels to bring life to Elaiussa Sebaste & Korikos, and the GI-certified Lamas Lemon—LamasCanyon channels that timeless engineering flow into a unified local development studio.',
     freeBadge: '100% Free Forever & Free Updates (MIT)',
     checkUpdates: 'Check for Updates',
     checking: 'Checking...',
