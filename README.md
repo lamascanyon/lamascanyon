@@ -35,9 +35,10 @@ Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve d�
 
 ## 📥 İndirme (Download)
 
-Hazır Windows kurulum (`Setup`) ve taşınabilir (`Portable`) `.exe` dosyalarını **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından indirebilirsiniz.
+Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından indirebilirsiniz.
 
-> Uygulama açılışında yeni sürüm yayınlandığında otomatik bildirim alırsınız.
+> Uygulama açılışında yeni sürüm yayınlandığında otomatik bildirim alırsınız.  
+> Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 
 ---
 
