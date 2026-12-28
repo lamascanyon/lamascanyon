@@ -12,6 +12,7 @@ import type {
   QuickAppRequest,
   ServiceId,
   ServiceInfo,
+  SystemResourceReport,
   ToolPackageOption,
   TunnelInfo,
   UpdateCheckResult,
@@ -33,6 +34,9 @@ export interface LocalForgeApi {
   };
   network: {
     getLanIp: () => Promise<string>;
+  };
+  system: {
+    getResourceStats: () => Promise<SystemResourceReport>;
   };
   binaries: {
     scanAll: () => Promise<Record<BinaryCategory, BinaryVersion[]>>;
@@ -144,6 +148,9 @@ const api: LocalForgeApi = {
   },
   network: {
     getLanIp: () => ipcRenderer.invoke('network:getLanIp'),
+  },
+  system: {
+    getResourceStats: () => ipcRenderer.invoke('system:getResourceStats'),
   },
   binaries: {
     scanAll: () => ipcRenderer.invoke('binaries:scanAll'),

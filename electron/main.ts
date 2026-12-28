@@ -1,8 +1,17 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import type { AppConfig, PhpIniSettings, QuickAppRequest, ServiceId, ToolPackageOption } from '../shared/types';
+import type {
+  AppConfig,
+  PhpIniSettings,
+  QuickAppRequest,
+  ServiceId,
+  SystemProcessStat,
+  SystemResourceReport,
+  ToolPackageOption,
+} from '../shared/types';
 import { BinaryManager } from './managers/BinaryManager';
 import { ConfigManager } from './managers/ConfigManager';
 import { DatabaseManager } from './managers/DatabaseManager';
@@ -278,6 +287,110 @@ function registerIpcHandlers(): void {
       }
     }
     return '127.0.0.1';
+  });
+
+  ipcMain.handle('system:getResourceStats', async (): Promise<SystemResourceReport> => {
+    const metrics = app.getAppMetrics();
+    const processes: SystemProcessStat[] = [];
+
+    for (const m of metrics) {
+      const memMb = Math.round(((m.memory?.workingSetSize ?? 0) / 1024) * 10) / 10;
+      const cpuPct = Math.round((m.cpu?.percentCPUUsage ?? 0) * 10) / 10;
+      processes.push({
+        pid: m.pid,
+        name: `LamasCanyon (${m.type})`,
+        category: 'app',
+        role: m.name || m.type,
+        memoryMb: memMb,
+        cpuSeconds: Math.round((m.cpu?.cumulativeCPUUsage ?? 0) * 10) / 10,
+        cpuPercent: cpuPct,
+      });
+    }
+
+    const statuses = await serviceManager.getStatuses();
+    const pidToService = new Map<number, { id: ServiceId; name: string }>();
+    for (const s of statuses) {
+      if (s.status === 'running' && s.pid) {
+        pidToService.set(s.pid, { id: s.id, name: s.name });
+      }
+    }
+
+    const procNames = ['httpd', 'nginx', 'php-cgi', 'mysqld', 'postgres', 'mongod', 'redis-server', 'memcached', 'mailpit', 'ngrok'];
+    const psScript = `
+      $names = @(${procNames.map((n) => `'${n}'`).join(',')});
+      Get-Process -ErrorAction SilentlyContinue |
+        Where-Object { $names -contains $_.ProcessName } |
+        ForEach-Object {
+          $mem = [math]::Round($_.WorkingSet64 / 1MB, 1);
+          $cpu = if ($_.CPU) { [math]::Round($_.CPU, 1) } else { 0 };
+          "$($_.Id)|$($_.ProcessName)|$mem|$cpu"
+        }
+    `.trim();
+
+    const serviceRows = await new Promise<string[]>((resolve) => {
+      execFile('powershell.exe', ['-NoProfile', '-Command', psScript], { windowsHide: true, timeout: 4000 }, (err, stdout) => {
+        if (err || !stdout) return resolve([]);
+        resolve(
+          stdout
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean)
+        );
+      });
+    });
+
+    const procNameToServiceId: Record<string, ServiceId | 'ngrok'> = {
+      httpd: 'apache',
+      nginx: 'nginx',
+      'php-cgi': 'php-cgi',
+      mysqld: 'mysql',
+      postgres: 'postgresql',
+      mongod: 'mongodb',
+      'redis-server': 'redis',
+      memcached: 'memcached',
+      mailpit: 'mailpit',
+      ngrok: 'ngrok',
+    };
+
+    for (const line of serviceRows) {
+      const [pidStr, procName, memStr, cpuStr] = line.split('|');
+      const pid = Number(pidStr);
+      if (!pid || Number.isNaN(pid)) continue;
+      const matchedSvc = pidToService.get(pid);
+      const inferredId = matchedSvc?.id ?? procNameToServiceId[procName];
+      processes.push({
+        pid,
+        name: procName,
+        category: 'service',
+        serviceId: inferredId,
+        role: matchedSvc?.name ?? `${procName}.exe`,
+        memoryMb: Number(memStr) || 0,
+        cpuSeconds: Number(cpuStr) || 0,
+        cpuPercent: 0,
+      });
+    }
+
+    const totalMemMb = Math.round(os.totalmem() / 1024 / 1024);
+    const freeMemMb = Math.round(os.freemem() / 1024 / 1024);
+    const usedMemMb = Math.max(0, totalMemMb - freeMemMb);
+    const appTotalMemMb = Math.round(processes.reduce((sum, p) => sum + p.memoryMb, 0) * 10) / 10;
+    const appTotalCpuPercent = Math.round(processes.reduce((sum, p) => sum + p.cpuPercent, 0) * 10) / 10;
+    const cpus = os.cpus();
+
+    return {
+      timestamp: Date.now(),
+      system: {
+        totalMemMb,
+        freeMemMb,
+        usedMemMb,
+        cpuCount: cpus.length,
+        cpuModel: cpus[0]?.model?.trim() ?? 'CPU',
+        uptimeSec: Math.round(os.uptime()),
+      },
+      appTotalMemMb,
+      appTotalCpuPercent,
+      processes: processes.sort((a, b) => b.memoryMb - a.memoryMb),
+    };
   });
 
   ipcMain.handle('binaries:scanAll', () => binaryManager.scanAll());

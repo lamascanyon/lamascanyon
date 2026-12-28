@@ -230,3 +230,29 @@ export interface MailpitMessage {
   Read: boolean;
   Snippet: string;
 }
+
+export interface SystemProcessStat {
+  pid: number;
+  name: string;
+  category: 'app' | 'service';
+  serviceId?: ServiceId | 'ngrok';
+  role: string;
+  memoryMb: number;
+  cpuSeconds: number;
+  cpuPercent: number;
+}
+
+export interface SystemResourceReport {
+  timestamp: number;
+  system: {
+    totalMemMb: number;
+    freeMemMb: number;
+    usedMemMb: number;
+    cpuCount: number;
+    cpuModel: string;
+    uptimeSec: number;
+  };
+  appTotalMemMb: number;
+  appTotalCpuPercent: number;
+  processes: SystemProcessStat[];
+}
