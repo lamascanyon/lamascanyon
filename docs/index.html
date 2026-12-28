@@ -37,7 +37,7 @@
         "name": "LamasCanyon",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "DeveloperApplication",
-        "softwareVersion": "1.6.1",
+        "softwareVersion": "1.6.2",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://lamascanyon.github.io/lamascanyon/",
         "downloadUrl": "https://github.com/lamascanyon/lamascanyon/releases/latest",
@@ -408,11 +408,19 @@
           <span>LamasCanyon</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Özellikler</a>
-          <a href="./docs/">Dokümantasyon</a>
-          <a href="#free">Ücretsiz Lisans</a>
+          <a href="#features" data-i18n="navFeatures">Özellikler</a>
+          <a href="./docs/" data-i18n="navDocs">Dokümantasyon</a>
+          <a href="#free" data-i18n="navFree">Ücretsiz Lisans</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">İndir (Windows)</a>
+          <select id="lang-select" aria-label="Language" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
+            <option value="tr">🇹🇷 TR</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="de">🇩🇪 DE</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="fr">🇫🇷 FR</option>
+            <option value="ru">🇷🇺 RU</option>
+          </select>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir (Windows)</a>
         </div>
       </div>
     </header>
@@ -421,10 +429,10 @@
       <section class="hero">
         <div class="pill">
           <span class="pulse-dot"></span>
-          🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak
+          <span data-i18n="heroPill">🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</span>
         </div>
-        <h1>Windows İçin Modern <span>Localhost Stüdyosu</span></h1>
-        <p>
+        <h1 data-i18n-html="heroTitle">Windows İçin Modern <span>Localhost Stüdyosu</span></h1>
+        <p data-i18n-html="heroDesc">
           Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin.
           Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.
         </p>
@@ -432,13 +440,13 @@
           <span id="typed-text"></span><span class="cursor"></span>
         </div>
         <div class="hero-actions">
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
-            ⬇ Ücretsiz İndir (v1.6.1)
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="heroDownload">
+            ⬇ Ücretsiz İndir (v1.6.2)
           </a>
-          <a href="./docs/" class="btn btn-outline">
+          <a href="./docs/" class="btn btn-outline" data-i18n="heroDocs">
             📖 Başlangıç Rehberi
           </a>
-          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-outline">
+          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-outline" data-i18n="heroGithub">
             GitHub’da İncele
           </a>
         </div>
@@ -446,19 +454,19 @@
         <div class="stats-bar reveal">
           <div class="stat-item">
             <div class="stat-num" data-count="9" data-suffix="+">0</div>
-            <div class="stat-label">Sunucu &amp; Veritabanı</div>
+            <div class="stat-label" data-i18n="stat1">Sunucu &amp; Veritabanı</div>
           </div>
           <div class="stat-item">
             <div class="stat-num" data-count="9" data-suffix="">0</div>
-            <div class="stat-label">Quick App Şablonu</div>
+            <div class="stat-label" data-i18n="stat2">Quick App Şablonu</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" data-count="6" data-suffix=" Dil">0</div>
-            <div class="stat-label">Çoklu Dil Desteği</div>
+            <div class="stat-num" data-count="6" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stat3">Çoklu Dil Desteği</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" data-count="100" data-prefix="%" data-suffix=" Ücretsiz">0</div>
-            <div class="stat-label">MIT Açık Kaynak</div>
+            <div class="stat-num" data-count="100" data-prefix="%" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stat4">MIT Açık Kaynak</div>
           </div>
         </div>
 
@@ -466,13 +474,13 @@
           <div class="mockup-bar">
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span style="margin-left:8px;">LamasCanyon v1.6.1 — Gerçek Uygulama Görüntüleri</span>
+              <span style="margin-left:8px;" data-i18n="mockupTitle">LamasCanyon v1.6.2 — Gerçek Uygulama Görüntüleri</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;border-color:var(--azure);color:var(--lemon);" onclick="showShot('dashboard', this)">Servisler</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('sites', this)">Siteler &amp; *.test</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('task-manager', this)">Görev Yöneticisi</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('about', this)">Hakkında</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;border-color:var(--azure);color:var(--lemon);" onclick="showShot('dashboard', this)" data-i18n="shot1">Servisler</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('sites', this)" data-i18n="shot2">Siteler &amp; *.test</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('task-manager', this)" data-i18n="shot3">Görev Yöneticisi</button>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('about', this)" data-i18n="shot4">Hakkında</button>
             </div>
           </div>
           <img id="hero-shot" src="./screenshots/dashboard.png" alt="LamasCanyon Ekran Görüntüsü" />
@@ -481,7 +489,7 @@
     </main>
 
     <div class="marquee-section" aria-label="Desteklenen Teknolojiler">
-      <div class="marquee-heading">Tek Tıkla Hazır Teknoloji Ekosistemi</div>
+      <div class="marquee-heading" data-i18n="marqueeTitle">Tek Tıkla Hazır Teknoloji Ekosistemi</div>
       <div class="marquee-wrap">
         <div class="marquee-track">
           <span class="stack-chip">🌐 Apache 2.4</span>
@@ -519,56 +527,56 @@
 
     <main class="container">
       <section id="features">
-        <h2 class="section-title reveal">Neden LamasCanyon?</h2>
-        <p class="section-sub reveal">Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.</p>
+        <h2 class="section-title reveal" data-i18n="featTitle">Neden LamasCanyon?</h2>
+        <p class="section-sub reveal" data-i18n="featSub">Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.</p>
         <div class="grid">
           <div class="card reveal">
-            <h3>⚡ Çoklu Servis &amp; Port Çözücü</h3>
-            <p>Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.</p>
+            <h3 data-i18n="c1t">⚡ Çoklu Servis &amp; Port Çözücü</h3>
+            <p data-i18n="c1d">Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.</p>
           </div>
           <div class="card reveal">
-            <h3>🌐 Otomatik *.test, SSL &amp; Config Editörü</h3>
-            <p>Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve httpd/nginx/my.ini/php.ini dosyalarını arayüzden düzenler.</p>
+            <h3 data-i18n="c2t">🌐 Otomatik *.test, SSL &amp; Config Editörü</h3>
+            <p data-i18n="c2d">Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve httpd/nginx/my.ini/php.ini dosyalarını arayüzden düzenler.</p>
           </div>
           <div class="card reveal">
-            <h3>📦 Tek Tıkla PHP, DB &amp; Paket Merkezi</h3>
-            <p>Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP/klasör ekleyin.</p>
+            <h3 data-i18n="c3t">📦 Tek Tıkla PHP, DB &amp; Paket Merkezi</h3>
+            <p data-i18n="c3d">Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP/klasör ekleyin.</p>
           </div>
           <div class="card reveal">
-            <h3>🚀 Quick App &amp; Görsel .env Editörü</h3>
-            <p>Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.</p>
+            <h3 data-i18n="c4t">🚀 Quick App &amp; Görsel .env Editörü</h3>
+            <p data-i18n="c4d">Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.</p>
           </div>
           <div class="card reveal">
-            <h3>📊 Canlı Görev Yöneticisi</h3>
-            <p>LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.</p>
+            <h3 data-i18n="c5t">📊 Canlı Görev Yöneticisi</h3>
+            <p data-i18n="c5d">LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.</p>
           </div>
           <div class="card reveal">
-            <h3>💾 Planlı Tam Yedekleme &amp; Geri Yükleme</h3>
-            <p>Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.</p>
+            <h3 data-i18n="c6t">💾 Planlı Tam Yedekleme &amp; Geri Yükleme</h3>
+            <p data-i18n="c6d">Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.</p>
           </div>
           <div class="card reveal">
-            <h3>📱 Mobil QR &amp; Ngrok HTTPS Tüneli</h3>
-            <p>Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.</p>
+            <h3 data-i18n="c7t">📱 Mobil QR &amp; Ngrok HTTPS Tüneli</h3>
+            <p data-i18n="c7d">Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.</p>
           </div>
           <div class="card reveal">
-            <h3>💻 Dinamik Terminal, Loglar &amp; Xdebug</h3>
-            <p>PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).</p>
+            <h3 data-i18n="c8t">💻 Dinamik Terminal, Loglar &amp; Xdebug</h3>
+            <p data-i18n="c8d">PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).</p>
           </div>
           <div class="card reveal">
-            <h3>🌍 6 Dil, Tepsi &amp; Sessiz Güncelleme</h3>
-            <p>6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, sol menüde kalıcı indirme yüzdesi (%) ve 30 dakikada bir otomatik güncelleme kontrolü.</p>
+            <h3 data-i18n="c9t">🌍 6 Dil, Tepsi &amp; Sessiz Güncelleme</h3>
+            <p data-i18n="c9d">6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, sol menüde kalıcı indirme yüzdesi (%) ve 30 dakikada bir otomatik güncelleme kontrolü.</p>
           </div>
         </div>
       </section>
 
       <section id="free">
         <div class="free-box reveal">
-          <h2>Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</h2>
-          <p style="color: var(--muted); max-width: 640px; margin: 0 auto 20px;">
+          <h2 data-i18n="freeTitle">Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</h2>
+          <p style="color: var(--muted); max-width: 640px; margin: 0 auto 20px;" data-i18n="freeDesc">
             LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.
           </p>
           <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-outline">
+            <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-outline" data-i18n="freeBtn">
               Hata Bildir / Öneri Gönder
             </a>
             <a href="https://buymeacoffee.com/ugurarkn" target="_blank" class="btn btn-primary" style="background:#facc15;color:#0f172a;box-shadow:0 6px 20px rgba(250,204,21,0.28);">
@@ -596,6 +604,7 @@
       id="back-to-top"
       type="button"
       aria-label="Yukarı Çık"
+      data-i18n="backToTop"
       onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
       style="position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border-radius:10px;border:1px solid var(--azure);background:var(--card);color:var(--lemon);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity 0.2s ease, transform 0.2s ease;"
     >
@@ -603,6 +612,217 @@
     </button>
 
     <script>
+      // 0. 6-Language Website Localization (TR, EN, DE, ES, FR, RU)
+      (function () {
+        var I18N = {
+          tr: {
+            navFeatures: 'Özellikler', navDocs: 'Dokümantasyon', navFree: 'Ücretsiz Lisans', navDownload: 'İndir (Windows)',
+            heroPill: '🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz & Açık Kaynak',
+            heroTitle: 'Windows İçin Modern <span>Localhost Stüdyosu</span>',
+            heroDesc: 'Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.',
+            heroDownload: '⬇ Ücretsiz İndir (v1.6.2)', heroDocs: '📖 Başlangıç Rehberi', heroGithub: 'GitHub’da İncele',
+            stat1: 'Sunucu & Veritabanı', stat2: 'Quick App Şablonu', stat3: 'Çoklu Dil Desteği', stat4: 'MIT Açık Kaynak',
+            mockupTitle: 'LamasCanyon v1.6.2 — Gerçek Uygulama Görüntüleri',
+            shot1: 'Servisler', shot2: 'Siteler & *.test', shot3: 'Görev Yöneticisi', shot4: 'Hakkında',
+            marqueeTitle: 'Tek Tıkla Hazır Teknoloji Ekosistemi',
+            featTitle: 'Neden LamasCanyon?', featSub: 'Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.',
+            c1t: '⚡ Çoklu Servis & Port Çözücü', c1d: 'Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.',
+            c2t: '🌐 Otomatik *.test, SSL & Config Editörü', c2d: 'Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve config dosyalarını arayüzden düzenler.',
+            c3t: '📦 Tek Tıkla PHP, DB & Paket Merkezi', c3d: 'Resmi Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP ekleyin.',
+            c4t: '🚀 Quick App & Görsel .env Editörü', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.',
+            c5t: '📊 Canlı Görev Yöneticisi', c5d: 'LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.',
+            c6t: '💾 Planlı Tam Yedekleme & Geri Yükleme', c6d: 'Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.',
+            c7t: '📱 Mobil QR & Ngrok HTTPS Tüneli', c7d: 'Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.',
+            c8t: '💻 Dinamik Terminal, Loglar & Xdebug', c8d: 'PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).',
+            c9t: '🌍 6 Dil, Tepsi & Sessiz Güncelleme', c9d: '6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, sol menüde kalıcı indirme yüzdesi (%) ve 30 dakikada bir otomatik güncelleme kontrolü.',
+            freeTitle: 'Ömür Boyu %100 Ücretsiz & Açık Kaynak',
+            freeDesc: 'LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.',
+            freeBtn: 'Hata Bildir / Öneri Gönder', backToTop: '↑ Yukarı Çık',
+            typing: [
+              'https://projen.test  →  Otomatik SSL + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'Tek tıkla Laravel, WordPress, Symfony, Vite & Python Flask',
+              'Canlı Görev Yöneticisi & Planlı Tam Yedekleme'
+            ]
+          },
+          en: {
+            navFeatures: 'Features', navDocs: 'Documentation', navFree: 'Free License', navDownload: 'Download (Windows)',
+            heroPill: '🍋 Erdemli, Mersin · 100% Free Forever & Open Source',
+            heroTitle: 'Modern Windows <span>Localhost Studio</span>',
+            heroDesc: 'Manage Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one click. Automatic <strong>*.test</strong> domains, local SSL, live Task Manager, scheduled full backups, and 6 languages.',
+            heroDownload: '⬇ Free Download (v1.6.2)', heroDocs: '📖 Getting Started', heroGithub: 'View on GitHub',
+            stat1: 'Servers & Databases', stat2: 'Quick App Templates', stat3: 'UI Languages', stat4: 'MIT Open Source',
+            mockupTitle: 'LamasCanyon v1.6.2 — Real App Screenshots',
+            shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Task Manager', shot4: 'About',
+            marqueeTitle: 'One-Click Ready Technology Stack',
+            featTitle: 'Why LamasCanyon?', featSub: 'Everything that accelerates your daily local development workflow in one window.',
+            c1t: '⚡ Multi-Service & Port Killer', c1d: 'Manage Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit. Kill any process occupying a busy port in one click.',
+            c2t: '🌐 Auto *.test, SSL & Config Editor', c2d: 'Maps projects to *.test domains, updates Windows hosts automatically, issues local Root CA HTTPS certificates, and edits server configs visually.',
+            c3t: '📦 One-Click PHP, DB & Package Hub', c3d: 'Download official Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis, and Mailpit—or import custom ZIPs.',
+            c4t: '🚀 Quick App & Visual .env Editor', c4d: 'Scaffold Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express, and Python Flask apps in seconds with a visual .env editor.',
+            c5t: '📊 Live Task Manager', c5d: 'Monitor real-time RAM (MB), CPU, and PID usage of LamasCanyon and every running server process, and stop any service in one click.',
+            c6t: '💾 Scheduled Full Backup & Restore', c6d: 'Automate full .zip backups of databases, www/ projects, and etc/ configs daily, weekly, or monthly, and restore any archive in one click.',
+            c7t: '📱 Mobile QR & Ngrok HTTPS Tunnel', c7d: 'Generate a QR code to test on your phone over Wi-Fi or share your local site publicly via HTTPS using Ngrok.',
+            c8t: '💻 Dynamic Terminal, Logs & Xdebug', c8d: 'Built-in terminal with PHP, Composer, Node, Python, PostgreSQL, and MongoDB in PATH, live log viewer, and one-click Xdebug (port 9003).',
+            c9t: '🌍 6 Languages, Tray & Auto Updates', c9d: '6-language interface, color-coded system tray status dot, persistent download progress bar, and automatic 30-minute update checks.',
+            freeTitle: '100% Free Forever & Open Source',
+            freeDesc: 'LamasCanyon is released under the MIT License. Both the app and all future updates will remain completely free forever.',
+            freeBtn: 'Report Bug / Request Feature', backToTop: '↑ Back to Top',
+            typing: [
+              'https://yourapp.test  →  Auto SSL + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'One-click Laravel, WordPress, Symfony, Vite & Python Flask',
+              'Live Task Manager & Scheduled Full Backups'
+            ]
+          },
+          de: {
+            navFeatures: 'Funktionen', navDocs: 'Dokumentation', navFree: 'Kostenlose Lizenz', navDownload: 'Download (Windows)',
+            heroPill: '🍋 Erdemli, Mersin · Für immer 100% kostenlos & Open Source',
+            heroTitle: 'Modernes Windows <span>Localhost-Studio</span>',
+            heroDesc: 'Verwalten Sie Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit mit einem Klick. Automatische <strong>*.test</strong>-Domains, lokales SSL, Live-Task-Manager und 6 Sprachen.',
+            heroDownload: '⬇ Kostenlos laden (v1.6.2)', heroDocs: '📖 Erste Schritte', heroGithub: 'Auf GitHub ansehen',
+            stat1: 'Server & Datenbanken', stat2: 'Quick-App-Vorlagen', stat3: 'Sprachen', stat4: 'MIT Open Source',
+            mockupTitle: 'LamasCanyon v1.6.2 — Echte App-Screenshots',
+            shot1: 'Dienste', shot2: 'Sites & *.test', shot3: 'Task-Manager', shot4: 'Über',
+            marqueeTitle: 'Sofort einsatzbereiter Technologie-Stack',
+            featTitle: 'Warum LamasCanyon?', featSub: 'Alles, was Ihren lokalen Entwicklungs-Workflow beschleunigt, in einem Fenster.',
+            c1t: '⚡ Multi-Service & Port-Löser', c1d: 'Steuern Sie Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached und Mailpit. Beenden Sie blockierte Ports mit einem Klick.',
+            c2t: '🌐 Auto *.test, SSL & Config-Editor', c2d: 'Verknüpft Projekte automatisch mit *.test-Domains, aktualisiert Windows hosts, erstellt lokales HTTPS und bearbeitet Konfigurationsdateien direkt.',
+            c3t: '📦 Ein-Klick PHP, DB & Paketzentrum', c3d: 'Installieren Sie offizielles Windows-PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis und Mailpit direkt in der App.',
+            c4t: '🚀 Quick App & Visueller .env-Editor', c4d: 'Erstellen Sie Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express und Python Flask in Sekunden.',
+            c5t: '📊 Live-Task-Manager', c5d: 'Überwachen Sie RAM (MB), CPU und PID aller laufenden Serverprozesse in Echtzeit.',
+            c6t: '💾 Geplante Komplettsicherung', c6d: 'Automatische .zip-Backups von Datenbanken, Projekten und Einstellungen mit Ein-Klick-Wiederherstellung.',
+            c7t: '📱 Mobiler QR & Ngrok-Tunnel', c7d: 'Testen Sie lokale Websites per QR-Code am Smartphone oder teilen Sie sie per Ngrok-HTTPS.',
+            c8t: '💻 Terminal, Logs & Xdebug', c8d: 'Integriertes Terminal mit dynamischem PATH, Live-Logs und Ein-Klick-Xdebug (Port 9003).',
+            c9t: '🌍 6 Sprachen & Auto-Updates', c9d: '6-sprachige Oberfläche, System-Tray-Statuspunkt und automatische In-App-Updates.',
+            freeTitle: 'Für immer 100% kostenlos & Open Source',
+            freeDesc: 'LamasCanyon steht unter der MIT-Lizenz. Sowohl die App als auch alle zukünftigen Updates bleiben für immer kostenlos.',
+            freeBtn: 'Fehler melden / Vorschlag', backToTop: '↑ Nach oben',
+            typing: [
+              'https://projekt.test  →  Auto SSL + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'Ein-Klick Laravel, WordPress, Symfony, Vite & Python Flask',
+              'Live-Task-Manager & Geplante Komplettsicherung'
+            ]
+          },
+          es: {
+            navFeatures: 'Características', navDocs: 'Documentación', navFree: 'Licencia Gratuita', navDownload: 'Descargar (Windows)',
+            heroPill: '🍋 Erdemli, Mersin · 100% Gratis para siempre y Open Source',
+            heroTitle: 'Estudio <span>Localhost</span> Moderno para Windows',
+            heroDesc: 'Gestiona Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached y Mailpit en un clic. Dominios <strong>*.test</strong> automáticos, SSL local, Administrador de tareas en vivo y 6 idiomas.',
+            heroDownload: '⬇ Descarga Gratuita (v1.6.2)', heroDocs: '📖 Primeros Pasos', heroGithub: 'Ver en GitHub',
+            stat1: 'Servidores y BD', stat2: 'Plantillas Quick App', stat3: 'Idiomas', stat4: 'MIT Open Source',
+            mockupTitle: 'LamasCanyon v1.6.2 — Capturas Reales',
+            shot1: 'Servicios', shot2: 'Sitios y *.test', shot3: 'Tareas', shot4: 'Acerca de',
+            marqueeTitle: 'Ecosistema Tecnológico Listo en Un Clic',
+            featTitle: '¿Por qué LamasCanyon?', featSub: 'Todo lo que acelera tu flujo de desarrollo local en una sola ventana.',
+            c1t: '⚡ Multi-Servicio y Puertos', c1d: 'Controla Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached y Mailpit. Libera puertos ocupados al instante.',
+            c2t: '🌐 *.test Automático, SSL y Config', c2d: 'Asigna dominios *.test, actualiza el archivo hosts, genera certificados HTTPS locales y edita configuraciones.',
+            c3t: '📦 Centro de Paquetes en Un Clic', c3d: 'Instala PHP oficial, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis y Mailpit sin salir de la app.',
+            c4t: '🚀 Quick App y Editor .env Visual', c4d: 'Crea proyectos Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express y Python Flask en segundos.',
+            c5t: '📊 Administrador de Tareas en Vivo', c5d: 'Supervisa el consumo real de RAM (MB), CPU y PID de cada servicio y proceso.',
+            c6t: '💾 Copias Programadas y Restauración', c6d: 'Respalda automáticamente bases de datos, proyectos y configuraciones en .zip y restaura en un clic.',
+            c7t: '📱 QR Móvil y Túnel Ngrok HTTPS', c7d: 'Prueba tus sitios en el móvil por Wi-Fi con QR o compártelos por internet mediante Ngrok.',
+            c8t: '💻 Terminal, Logs y Xdebug', c8d: 'Terminal con PATH dinámico, visor de logs en vivo y Xdebug en un clic (puerto 9003).',
+            c9t: '🌍 6 Idiomas y Actualización Automática', c9d: 'Interfaz en 6 idiomas, indicador en la bandeja del sistema y actualizaciones automáticas.',
+            freeTitle: '100% Gratis para Siempre y Open Source',
+            freeDesc: 'LamasCanyon se publica bajo licencia MIT. Tanto la aplicación como todas sus actualizaciones serán gratuitas para siempre.',
+            freeBtn: 'Reportar Error / Sugerencia', backToTop: '↑ Subir',
+            typing: [
+              'https://tuapp.test  →  SSL Automático + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'Laravel, WordPress, Symfony, Vite y Python Flask en un clic',
+              'Administrador de Tareas y Copias de Seguridad'
+            ]
+          },
+          fr: {
+            navFeatures: 'Fonctionnalités', navDocs: 'Documentation', navFree: 'Licence Gratuite', navDownload: 'Télécharger (Windows)',
+            heroPill: '🍋 Erdemli, Mersin · 100% Gratuit à vie & Open Source',
+            heroTitle: 'Studio <span>Localhost</span> Moderne pour Windows',
+            heroDesc: 'Gérez Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached et Mailpit en un clic. Domaines <strong>*.test</strong> automatiques, SSL local, Gestionnaire de tâches et 6 langues.',
+            heroDownload: '⬇ Télécharger (v1.6.2)', heroDocs: '📖 Démarrage', heroGithub: 'Voir sur GitHub',
+            stat1: 'Serveurs & BDD', stat2: 'Modèles Quick App', stat3: 'Langues', stat4: 'Licence MIT',
+            mockupTitle: 'LamasCanyon v1.6.2 — Captures Réelles',
+            shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Tâches', shot4: 'À propos',
+            marqueeTitle: 'Écosystème Technologique Prêt en Un Clic',
+            featTitle: 'Pourquoi LamasCanyon ?', featSub: 'Tout ce qui accélère votre développement local dans une seule fenêtre.',
+            c1t: '⚡ Multi-Services & Ports', c1d: 'Pilotez Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached et Mailpit. Libérez les ports occupés en un clic.',
+            c2t: '🌐 *.test Auto, SSL & Configs', c2d: 'Associe vos projets en *.test, met à jour hosts, génère des certificats HTTPS locaux et édite les configurations.',
+            c3t: '📦 Centre de Paquets en Un Clic', c3d: 'Installez PHP officiel, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis et Mailpit.',
+            c4t: '🚀 Quick App & Éditeur .env Visuel', c4d: 'Créez des projets Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express et Python Flask en quelques secondes.',
+            c5t: '📊 Gestionnaire de Tâches en Direct', c5d: 'Surveillez la RAM (Mo), le CPU et le PID de chaque processus en temps réel.',
+            c6t: '💾 Sauvegardes Planifiées', c6d: 'Sauvegardez automatiquement vos bases, projets et configs en .zip et restaurez en un clic.',
+            c7t: '📱 QR Mobile & Tunnel Ngrok HTTPS', c7d: 'Testez sur mobile via Wi-Fi ou partagez votre site local en HTTPS avec Ngrok.',
+            c8t: '💻 Terminal, Logs & Xdebug', c8d: 'Terminal avec PATH dynamique, journaux en direct et Xdebug en un clic (port 9003).',
+            c9t: '🌍 6 Langues & Mises à jour Auto', c9d: 'Interface en 6 langues, icône système avec indicateur et mises à jour automatiques.',
+            freeTitle: '100% Gratuit à Vie & Open Source',
+            freeDesc: 'LamasCanyon est publié sous licence MIT. L’application et toutes ses futures mises à jour resteront gratuites à vie.',
+            freeBtn: 'Signaler un bug / Suggestion', backToTop: '↑ Haut',
+            typing: [
+              'https://projet.test  →  SSL Auto + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'Laravel, WordPress, Symfony, Vite & Python Flask en un clic',
+              'Gestionnaire de Tâches & Sauvegardes Planifiées'
+            ]
+          },
+          ru: {
+            navFeatures: 'Функции', navDocs: 'Документация', navFree: 'Бесплатная лицензия', navDownload: 'Скачать (Windows)',
+            heroPill: '🍋 Эрдемли, Мерсин · Навсегда 100% бесплатно и Open Source',
+            heroTitle: 'Современная <span>Localhost-студия</span> для Windows',
+            heroDesc: 'Управляйте Apache, Nginx, несколькими версиями PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в один клик. Авто-домены <strong>*.test</strong>, локальный SSL, Диспетчер задач и 6 языков.',
+            heroDownload: '⬇ Скачать бесплатно (v1.6.2)', heroDocs: '📖 Руководство', heroGithub: 'Открыть GitHub',
+            stat1: 'Серверы и БД', stat2: 'Шаблоны Quick App', stat3: 'Языки', stat4: 'MIT Open Source',
+            mockupTitle: 'LamasCanyon v1.6.2 — Реальные скриншоты',
+            shot1: 'Сервисы', shot2: 'Сайты и *.test', shot3: 'Диспетчер задач', shot4: 'О программе',
+            marqueeTitle: 'Готовая экосистема технологий в один клик',
+            featTitle: 'Почему LamasCanyon?', featSub: 'Всё необходимое для быстрой локальной разработки в одном окне.',
+            c1t: '⚡ Мульти-сервисы и порты', c1d: 'Управляйте Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached и Mailpit. Освобождайте занятые порты в один клик.',
+            c2t: '🌐 Авто *.test, SSL и конфиги', c2d: 'Автоматические домены *.test, обновление hosts, локальный Root CA HTTPS и встроенный редактор конфигов.',
+            c3t: '📦 Центр пакетов в один клик', c3d: 'Устанавливайте официальный PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis и Mailpit.',
+            c4t: '🚀 Quick App и редактор .env', c4d: 'Создавайте проекты Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express и Python Flask за секунды.',
+            c5t: '📊 Живой Диспетчер задач', c5d: 'Отслеживайте реальное потребление RAM (МБ), CPU и PID всех процессов приложения и сервисов.',
+            c6t: '💾 Резервное копирование по расписанию', c6d: 'Автоматические .zip-бэкапы баз данных, проектов и настроек с восстановлением в один клик.',
+            c7t: '📱 Мобильный QR и Ngrok HTTPS', c7d: 'Тестируйте сайты на телефоне по Wi-Fi или открывайте локальный проект через Ngrok HTTPS.',
+            c8t: '💻 Терминал, логи и Xdebug', c8d: 'Терминал с динамическим PATH, просмотр логов и Xdebug в один клик (порт 9003).',
+            c9t: '🌍 6 языков и автообновления', c9d: 'Интерфейс на 6 языках, индикатор статуса в трее и автоматическая проверка обновлений.',
+            freeTitle: '100% Бесплатно навсегда и Open Source',
+            freeDesc: 'LamasCanyon распространяется по лицензии MIT. Само приложение и все будущие обновления останутся полностью бесплатными навсегда.',
+            freeBtn: 'Сообщить об ошибке / Идея', backToTop: '↑ Наверх',
+            typing: [
+              'https://project.test  →  Авто SSL + VirtualHost',
+              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
+              'Laravel, WordPress, Symfony, Vite и Python Flask в 1 клик',
+              'Живой Диспетчер задач и автобэкапы'
+            ]
+          }
+        };
+
+        window._typingLines = I18N.tr.typing;
+        function applyLang(lang) {
+          var dict = I18N[lang] || I18N.tr;
+          document.documentElement.lang = lang;
+          localStorage.setItem('lamas-web-lang', lang);
+          document.getElementById('lang-select').value = lang;
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (dict[k]) el.textContent = dict[k];
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n-html');
+            if (dict[k]) el.innerHTML = dict[k];
+          });
+          window._typingLines = dict.typing;
+        }
+
+        var saved = localStorage.getItem('lamas-web-lang');
+        var navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+        var initial = (saved && I18N[saved]) ? saved : (I18N[navLang] ? navLang : 'tr');
+        applyLang(initial);
+        document.getElementById('lang-select').addEventListener('change', function (e) {
+          applyLang(e.target.value);
+        });
+      })();
+
       // 1. Screenshot switcher with smooth fade
       function showShot(name, btn) {
         var img = document.getElementById('hero-shot');
@@ -635,16 +855,11 @@
 
       // 3. Typing animation in Hero
       (function () {
-        var lines = [
-          'https://projen.test  →  Otomatik SSL + VirtualHost',
-          'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-          'Tek tıkla Laravel, WordPress, Symfony, Vite & Python Flask',
-          'Canlı Görev Yöneticisi & Planlı Tam Yedekleme'
-        ];
         var el = document.getElementById('typed-text');
         var li = 0, ci = 0, del = false;
         function tick() {
-          var cur = lines[li];
+          var lines = window._typingLines || [];
+          var cur = lines[li % lines.length] || '';
           if (!del) {
             ci++;
             el.textContent = cur.slice(0, ci);

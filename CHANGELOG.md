@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.6.2
+- **Updater HTTP 403 Bypass:** Added automatic `github.com/releases/latest` web-redirect fallback when `api.github.com` hits the 60/hr IP rate limit (`HTTP 403`).
+- **Multilingual Website (6 Languages):** Added Turkish, English, German, Spanish, French, and Russian translations with auto-detection to `docs/index.html`, plus polished technology marquee.
+
 ## v1.6.1
 - **Global Persistent Update Bar:** Moved update checking and live download percentage (`%`) to the always-visible sidebar footer so switching tabs never hides download progress.
 - **Pastel Theme Palette:** Softened Night and Summer theme surfaces, borders, and action buttons for comfortable long sessions.
