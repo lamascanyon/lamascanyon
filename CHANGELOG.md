@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.10
+- Fixed in-app updater launch reliability by restoring `shell.openPath` (`ShellExecuteEx` with UAC) while preserving remembered installer language via `HKCU\Software\LamasCanyon\Installer Language`.
+
 ## v1.5.9
 - Added **Task Manager & Resource Monitor** (`TaskManagerView` + `system:getResourceStats`) showing live RAM (MB), CPU, and PID usage for Electron processes and all running server services with one-click stop/kill actions.
 
