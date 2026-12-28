@@ -86,6 +86,7 @@ export interface LocalForgeApi {
     getStatus: () => Promise<TunnelInfo>;
     start: (port: number, domain: string) => Promise<TunnelInfo>;
     stop: () => Promise<void>;
+    setAuthtoken: (token: string) => Promise<void>;
   };
   logs: {
     getAll: () => Promise<LogEntry[]>;
@@ -199,6 +200,7 @@ const api: LocalForgeApi = {
     getStatus: () => ipcRenderer.invoke('tunnel:getStatus'),
     start: (port, domain) => ipcRenderer.invoke('tunnel:start', port, domain),
     stop: () => ipcRenderer.invoke('tunnel:stop'),
+    setAuthtoken: (token) => ipcRenderer.invoke('tunnel:setAuthtoken', token),
   },
   logs: {
     getAll: () => ipcRenderer.invoke('logs:getAll'),

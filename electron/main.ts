@@ -375,6 +375,7 @@ function registerIpcHandlers(): void {
     tunnelManager.start(port, domain)
   );
   ipcMain.handle('tunnel:stop', () => tunnelManager.stop());
+  ipcMain.handle('tunnel:setAuthtoken', (_e, token: string) => tunnelManager.setAuthtoken(token));
 
   ipcMain.handle('logs:getAll', () => logManager.getAll());
   ipcMain.handle('logs:clear', () => logManager.clear());

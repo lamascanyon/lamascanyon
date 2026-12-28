@@ -195,8 +195,9 @@
   }
 
   html.summer .text-violet-300,
-  html.summer .text-violet-400 {
-    color: #6d28d9 !important;
+  html.summer .text-violet-400,
+  html.summer .text-violet-200 {
+    color: #5b21b6 !important;
   }
 
   ::-webkit-scrollbar {

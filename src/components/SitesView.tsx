@@ -87,6 +87,8 @@ export const SitesView: React.FC<SitesViewProps> = ({
 
   // Mobile QR modal state
   const [qrModal, setQrModal] = useState<{ name: string; url: string; dataUrl: string } | null>(null);
+  const [ngrokToken, setNgrokToken] = useState('');
+  const [tokenSavedMsg, setTokenSavedMsg] = useState<string | null>(null);
 
   const openMobileQr = async (site: VirtualHost) => {
     const ip = await window.localforge.network.getLanIp();
@@ -271,41 +273,67 @@ export const SitesView: React.FC<SitesViewProps> = ({
       )}
 
       {tunnel.status !== 'stopped' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-500/40 bg-violet-500/10 p-3.5 text-xs">
-          <div className="flex items-center gap-2 text-violet-200">
-            <Share2 className="h-4 w-4 text-violet-400" />
-            <span>
-              Ngrok Tünel ({tunnel.domain}):{' '}
-              {tunnel.publicUrl ? (
+        <div className="space-y-2.5 rounded-xl border border-violet-500/40 bg-violet-500/10 p-3.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-violet-300">
+              <Share2 className="h-4 w-4 shrink-0 text-violet-400" />
+              <span>
+                Ngrok Tünel ({tunnel.domain}):{' '}
+                {tunnel.publicUrl ? (
+                  <button
+                    onClick={() => onOpenExternal(tunnel.publicUrl!)}
+                    className="font-mono font-semibold underline"
+                  >
+                    {tunnel.publicUrl}
+                  </button>
+                ) : (
+                  tunnel.error || 'Başlatılıyor...'
+                )}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {tunnel.publicUrl && (
                 <button
-                  onClick={() => onOpenExternal(tunnel.publicUrl!)}
-                  className="font-mono font-semibold underline"
+                  onClick={() => copyUrl(tunnel.publicUrl!)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-2.5 py-1 text-white hover:bg-violet-500"
                 >
-                  {tunnel.publicUrl}
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? 'Kopyalandı' : 'Kopyala'}
                 </button>
-              ) : (
-                tunnel.error || 'Başlatılıyor...'
               )}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            {tunnel.publicUrl && (
               <button
-                onClick={() => copyUrl(tunnel.publicUrl!)}
-                className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-2.5 py-1 text-white hover:bg-violet-500"
+                onClick={onStopTunnel}
+                className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-white hover:bg-rose-500"
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? 'Kopyalandı' : 'Kopyala'}
+                <Square className="h-3 w-3 fill-current" />
+                Tüneli Kapat
               </button>
-            )}
-            <button
-              onClick={onStopTunnel}
-              className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-white hover:bg-rose-500"
-            >
-              <Square className="h-3 w-3 fill-current" />
-              Tüneli Kapat
-            </button>
+            </div>
           </div>
+          {tunnel.status === 'error' && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-violet-500/20 pt-2">
+              <input
+                type="text"
+                value={ngrokToken}
+                onChange={(e) => setNgrokToken(e.target.value)}
+                placeholder="Ngrok Authtoken yapıştırın (dashboard.ngrok.com)..."
+                className="min-w-[240px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
+              />
+              <button
+                type="button"
+                disabled={!ngrokToken.trim()}
+                onClick={async () => {
+                  await window.localforge.tunnel.setAuthtoken(ngrokToken);
+                  setNgrokToken('');
+                  setTokenSavedMsg('Authtoken kaydedildi! Tekrar paylaş butonuna basın.');
+                }}
+                className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 disabled:opacity-40"
+              >
+                Token Kaydet
+              </button>
+              {tokenSavedMsg && <span className="text-emerald-400">{tokenSavedMsg}</span>}
+            </div>
+          )}
         </div>
       )}
 
