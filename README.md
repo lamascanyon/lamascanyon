@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.5.6-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.6" />
+      <img src="https://img.shields.io/badge/version-v1.5.7-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.7" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -54,6 +54,18 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
 | **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı. |
 | **Dinamik Terminal & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal ve yerel projeleri HTTPS üzerinden dışarıya paylaşan Ngrok tüneli ([dashboard.ngrok.com](https://dashboard.ngrok.com/get-started/your-authtoken) üzerinden ücretsiz Authtoken alıp uygulama içine yapıştırmanız yeterli). |
+| **Otomatik Tam Yedekleme & Geri Yükleme** | Günlük, haftalık, aylık veya özel planla tüm MySQL veritabanlarını, `www/` projelerini ve `etc/` ayarlarını `.zip` olarak yedekler ve tek tıkla geri yükler. |
+| **Mobil Test QR & Config Editörü** | Yerel Wi-Fi IP'si ile telefon testi için QR kod ve uygulama içi `httpd`/`nginx`/`my.ini`/`php.ini`/`hosts` düzenleyici. |
+
+---
+
+## 📋 Son Sürüm Notları (v1.5.7)
+
+Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
+- **Planlı Tam Yedekleme & Geri Yükleme:** Veritabanları, projeler ve ayarlar için otomatik `.zip` yedekleme ve tek tıkla geri yükleme.
+- **30 Dakikada Bir Güncelleme Kontrolü:** Arka planda otomatik sürüm kontrolü ve uygulama içi UAC uyumlu kurulum.
+- **Standart Kurulum (`C:\LamasCanyon`):** Her bilgisayarda aynı dizin yapısı, tek dil seçimli NSIS Setup ve PowerShell UAC Port Çözücü.
+- **Mobil QR, Config Editörü & Ngrok Rehberi:** Dahili dosya editörü, mobil test QR kodu ve uygulama içi Ngrok Authtoken kurulumu.
 | **Akdeniz Teması** | **Akdeniz Gecesi & Limon Işıltısı** ile **Akdeniz Yazı (Gündüz)** tema desteği. |
 
 ---
