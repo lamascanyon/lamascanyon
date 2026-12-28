@@ -1,32 +1,32 @@
 {
-  "id": "2026-12-http403-notice",
+  "id": "2026-12-v164-welcome",
   "active": true,
-  "level": "warning",
+  "level": "info",
   "minAffectedVersion": "1.0.0",
-  "maxAffectedVersion": "1.6.1",
+  "maxAffectedVersion": "1.6.4",
   "title": {
-    "tr": "Önemli Güncelleme Duyurusu",
-    "en": "Important Update Notice",
-    "de": "Wichtiger Update-Hinweis",
-    "es": "Aviso Importante de Actualización",
-    "fr": "Avis Important de Mise à Jour",
-    "ru": "Важное уведомление об обновлении"
+    "tr": "LamasCanyon v1.6.4 Duyurusu",
+    "en": "LamasCanyon v1.6.4 Announcement",
+    "de": "LamasCanyon v1.6.4 Ankündigung",
+    "es": "Anuncio de LamasCanyon v1.6.4",
+    "fr": "Annonce LamasCanyon v1.6.4",
+    "ru": "Объявление LamasCanyon v1.6.4"
   },
   "message": {
-    "tr": "Otomatik güncelleme sırasında HTTP 403 veya kurulum hatası alıyorsanız en güncel sürümü tek tıkla manuel indirip kurabilirsiniz.",
-    "en": "If you encounter HTTP 403 or an installer error during auto-update, please download and install the latest release manually.",
-    "de": "Falls beim Auto-Update ein HTTP-403- oder Installationsfehler auftritt, laden Sie bitte die neueste Version manuell herunter.",
-    "es": "Si encuentras un error HTTP 403 o de instalación al actualizar, descarga e instala manualmente la última versión.",
-    "fr": "Si vous rencontrez une erreur HTTP 403 ou d’installation, veuillez télécharger et installer la dernière version manuellement.",
-    "ru": "Если при автообновлении возникает ошибка HTTP 403 или сбой установки, скачайте и установите последнюю версию вручную."
+    "tr": "Yeni düşük RAM optimizasyonları, 6 dilli dokümantasyon ve Lamas Kanyonu isim hikayemiz web sitemizde yayında!",
+    "en": "Low-RAM optimizations, 6-language documentation, and our Lamas Canyon origin story are now live on our website!",
+    "de": "RAM-Optimierungen, 6-sprachige Dokumentation und unsere Lamas-Canyon-Geschichte sind jetzt online!",
+    "es": "¡Optimizaciones de RAM, documentación en 6 idiomas y nuestra historia ya están disponibles en la web!",
+    "fr": "Les optimisations RAM, la documentation en 6 langues et notre histoire sont désormais en ligne !",
+    "ru": "Оптимизация RAM, документация на 6 языках и история каньона Ламас уже на сайте!"
   },
   "actionLabel": {
-    "tr": "Manuel İndir",
-    "en": "Manual Download",
-    "de": "Manuell laden",
-    "es": "Descarga manual",
-    "fr": "Télécharger",
-    "ru": "Скачать вручную"
+    "tr": "Web Sitesini Aç",
+    "en": "Visit Website",
+    "de": "Webseite öffnen",
+    "es": "Abrir Web",
+    "fr": "Voir le site",
+    "ru": "Открыть сайт"
   },
-  "actionUrl": "https://github.com/lamascanyon/lamascanyon/releases/latest"
+  "actionUrl": "https://lamascanyon.github.io/lamascanyon/"
 }

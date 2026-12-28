@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.4
+- **Major RAM Reduction (~117 MB+ saved):** Disabled Electron hardware GPU process (`app.disableHardwareAcceleration()`), tuned `my.localforge.ini` (`performance_schema=OFF`, `innodb_buffer_pool_size=64M`, `table_open_cache=128`), and scoped Task Manager process tracking strictly to LamasCanyon's own managed PIDs and child processes.
+
 ## v1.6.3
 - **Remote Announcements System (`docs/announcements.json`):** Added an in-app announcement banner fetched from GitHub Pages (zero API rate limit) to notify specific version ranges and provide direct manual download links if needed.
 - **Manual Download Error Fallback:** Added a direct **Manuel İndir** button whenever an update check or install encounters an error.

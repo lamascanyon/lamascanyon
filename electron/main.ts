@@ -64,7 +64,8 @@ const trayIconCache = new Map<TrayDotColor, Electron.NativeImage>();
 let lastTrayDot: TrayDotColor | null = null;
 let lastTrayTooltip = '';
 
-// Keep Chromium / V8 memory footprint lean
+// Keep Chromium / V8 memory footprint lean (eliminates ~117MB GPU process)
+app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('js-flags', '--max-old-space-size=256');
 
 function createTrayIcon(dot: TrayDotColor = 'red') {
@@ -337,29 +338,36 @@ function registerIpcHandlers(): void {
       }
     }
 
-    const procNames = ['httpd', 'nginx', 'php-cgi', 'mysqld', 'postgres', 'mongod', 'redis-server', 'memcached', 'mailpit', 'ngrok'];
-    const psScript = `
-      $names = @(${procNames.map((n) => `'${n}'`).join(',')});
-      Get-Process -ErrorAction SilentlyContinue |
-        Where-Object { $names -contains $_.ProcessName } |
-        ForEach-Object {
-          $mem = [math]::Round($_.WorkingSet64 / 1MB, 1);
-          $cpu = if ($_.CPU) { [math]::Round($_.CPU, 1) } else { 0 };
-          "$($_.Id)|$($_.ProcessName)|$mem|$cpu"
+    const managedPids = [...pidToService.keys()];
+    let serviceRows: string[] = [];
+    if (managedPids.length > 0) {
+      const pidList = managedPids.join(',');
+      const psScript = `
+        $roots = @(${pidList});
+        $allPids = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+          Where-Object { $roots -contains $_.ProcessId -or $roots -contains $_.ParentProcessId } |
+          Select-Object -ExpandProperty ProcessId;
+        if ($allPids) {
+          Get-Process -Id $allPids -ErrorAction SilentlyContinue | ForEach-Object {
+            $mem = [math]::Round($_.WorkingSet64 / 1MB, 1);
+            $cpu = if ($_.CPU) { [math]::Round($_.CPU, 1) } else { 0 };
+            "$($_.Id)|$($_.ProcessName)|$mem|$cpu"
+          }
         }
-    `.trim();
+      `.trim();
 
-    const serviceRows = await new Promise<string[]>((resolve) => {
-      execFile('powershell.exe', ['-NoProfile', '-Command', psScript], { windowsHide: true, timeout: 4000 }, (err, stdout) => {
-        if (err || !stdout) return resolve([]);
-        resolve(
-          stdout
-            .split(/\r?\n/)
-            .map((l) => l.trim())
-            .filter(Boolean)
-        );
+      serviceRows = await new Promise<string[]>((resolve) => {
+        execFile('powershell.exe', ['-NoProfile', '-Command', psScript], { windowsHide: true, timeout: 4000 }, (err, stdout) => {
+          if (err || !stdout) return resolve([]);
+          resolve(
+            stdout
+              .split(/\r?\n/)
+              .map((l) => l.trim())
+              .filter(Boolean)
+          );
+        });
       });
-    });
+    }
 
     const procNameToServiceId: Record<string, ServiceId | 'ngrok'> = {
       httpd: 'apache',

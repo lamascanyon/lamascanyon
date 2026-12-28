@@ -200,10 +200,10 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Donanım GPU süreci kapatılarak (~117 MB RAM tasarrufu), MySQL hafif geliştirici ayarı ve doğru PID takibi eklendi.',
       'GitHub API HTTP 403 limiti için otomatik web yönlendirmesi ve uzaktan Duyuru Sistemi (announcements.json) eklendi.',
       'Hata durumlarında doğrudan Manuel İndir kısayolu ve Lamas Kanyonu isim hikayesi eklendi.',
       'Güncelleme kontrolü ve canlı indirme yüzdesi (%) her sekmede sabit görünen sol menüye taşındı.',
-      'Göz yormayan pastel tema paleti (Akdeniz Gecesi & Akdeniz Yazı) ve Görev Yöneticisi eklendi.',
     ],
     stackTitle: 'Teknoloji Yığını',
     stackDesc:
@@ -432,10 +432,10 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Disabled Electron hardware GPU process (~117 MB RAM saved), tuned MySQL dev defaults, and tracked only managed PIDs.',
       'Added automatic GitHub web-redirect fallback for HTTP 403 and remote Announcements system (announcements.json).',
       'Added direct Manual Download fallback on update errors and enriched the Lamas Canyon origin story.',
       'Moved update checker and persistent download progress (%) to the global sidebar across all tabs.',
-      'Softened Night & Summer themes to a calm pastel palette and added the live Task Manager.',
     ],
     stackTitle: 'Tech Stack',
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
@@ -558,10 +558,10 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'GPU-Prozess deaktiviert (~117 MB RAM gespart), MySQL optimiert und exaktes PID-Tracking im Task-Manager.',
       'Automatischer Web-Redirect-Fallback für HTTP 403 sowie Remote-Ankündigungssystem hinzugefügt.',
       'Direkter manueller Download-Hinweis bei Update-Fehlern und Lamas-Canyon-Geschichte ergänzt.',
       'Update-Prüfung und dauerhafte Download-Fortschrittsanzeige (%) in die globale Seitenleiste verschoben.',
-      'Sanfte Pastell-Farbpalette sowie Live-Task-Manager hinzugefügt.',
     ],
     supportDesc:
       'LamasCanyon ist für immer kostenlos. Ihre Unterstützung hilft, das Projekt weiterzuentwickeln.',
@@ -654,10 +654,10 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Proceso GPU desactivado (~117 MB RAM ahorrados), MySQL optimizado y seguimiento exacto de PIDs.',
       'Respaldo automático web para HTTP 403 y sistema remoto de anuncios (announcements.json).',
       'Botón de descarga manual ante errores de actualización e historia del Cañón de Lamas.',
       'Comprobador de actualizaciones y progreso (%) persistente movidos a la barra lateral global.',
-      'Paleta de colores pastel más suave y Administrador de tareas en vivo.',
     ],
     supportDesc:
       'LamasCanyon es gratis para siempre. Tu apoyo ayuda a seguir desarrollando nuevas funciones.',
@@ -751,10 +751,10 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Processus GPU désactivé (~117 Mo RAM économisés), MySQL optimisé et suivi exact des PIDs.',
       'Repli web automatique pour HTTP 403 et système d’annonces à distance (announcements.json).',
       'Bouton de téléchargement manuel en cas d’erreur et histoire du Canyon de Lamas.',
       'Vérification des mises à jour et progression (%) persistante déplacées dans la barre latérale globale.',
-      'Palette pastel adoucie et Gestionnaire de tâches en direct.',
     ],
     supportDesc:
       'LamasCanyon est gratuit à vie. Votre soutien aide à faire évoluer le projet et ajouter des fonctionnalités.',
@@ -850,10 +850,10 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Отключён процесс GPU (~117 МБ RAM экономии), оптимизирован MySQL и точный учёт PID.',
       'Автоматический веб-фолбэк при HTTP 403 и удалённая система объявлений (announcements.json).',
       'Кнопка ручной загрузки при ошибках обновления и история каньона Ламас.',
       'Проверка обновлений и индикатор загрузки (%) перенесены в постоянную боковую панель.',
-      'Смягчённая пастельная палитра и живой Диспетчер задач.',
     ],
     supportDesc:
       'LamasCanyon бесплатен навсегда. Ваша поддержка помогает развивать проект и добавлять новые функции.',

@@ -717,6 +717,9 @@ datadir=${this.toPosix(dataDir)}
 log-error=${this.toPosix(path.join(config.etcRoot, 'logs', 'mysql_error.log'))}
 character-set-server=utf8mb4
 collation-server=utf8mb4_unicode_ci
+performance_schema=OFF
+innodb_buffer_pool_size=64M
+table_open_cache=128
 `;
     fs.writeFileSync(iniPath, content, 'utf8');
     return iniPath;
