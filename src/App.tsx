@@ -45,7 +45,7 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.4.1');
+  const [appVersion, setAppVersion] = useState('1.4.2');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
@@ -408,9 +408,13 @@ export function App() {
             onOpenTerminal={() => window.localforge.terminal.openExternal()}
             onOpenHeidiSql={() => window.localforge.db.openHeidiSql()}
             onKillPortOwner={async (pid) => {
-              await window.localforge.services.killPortOwner(pid);
-              setServices(await window.localforge.services.getStatuses());
-              addToast(t.toasts.portKilled);
+              try {
+                await window.localforge.services.killPortOwner(pid);
+                setServices(await window.localforge.services.getStatuses());
+                addToast(t.toasts.portKilled);
+              } catch (err) {
+                addToast(err instanceof Error ? err.message : String(err), 'error');
+              }
             }}
             onGoToPackages={() => setTab('php')}
             onGoToLogs={() => setTab('terminal')}

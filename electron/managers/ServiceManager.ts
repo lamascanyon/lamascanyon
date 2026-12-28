@@ -115,25 +115,30 @@ export class ServiceManager extends EventEmitter {
 
   private getPortOwner(port: number): Promise<{ pid: number; name: string } | null> {
     return new Promise((resolve) => {
-      exec(`netstat -ano -p TCP | findstr LISTENING`, { windowsHide: true }, (err, stdout) => {
-        if (err || !stdout) {
-          resolve(null);
-          return;
-        }
-        const regex = new RegExp(`:${port}\\s+[^\\s]+\\s+LISTENING\\s+(\\d+)`, 'i');
-        const match = stdout.match(regex);
-        if (!match) {
-          resolve(null);
-          return;
-        }
-        const pid = Number(match[1]);
-        exec(`tasklist /FI "PID eq ${pid}" /FO CSV /NH`, { windowsHide: true }, (tErr, tOut) => {
-          if (tErr || !tOut) {
-            resolve({ pid, name: 'Unknown' });
+      const psCmd = `$c = Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if ($c) { $p = Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue; Write-Output "$($c.OwningProcess)|$($p.ProcessName)" }`;
+      exec(`powershell.exe -NoProfile -Command "${psCmd}"`, { windowsHide: true }, (err, stdout) => {
+        const line = stdout?.trim();
+        if (!err && line && line.includes('|')) {
+          const [pidStr, name] = line.split('|');
+          const pid = Number(pidStr);
+          if (pid > 0) {
+            resolve({ pid, name: name || 'System' });
             return;
           }
-          const csvMatch = tOut.trim().match(/^"([^"]+)"/);
-          resolve({ pid, name: csvMatch ? csvMatch[1] : 'Unknown' });
+        }
+        // Fallback to netstat
+        exec(`netstat -ano -p TCP`, { windowsHide: true }, (nErr, nOut) => {
+          if (nErr || !nOut) {
+            resolve(null);
+            return;
+          }
+          const regex = new RegExp(`:${port}\\s+[^\\s]+\\s+LISTENING\\s+(\\d+)`, 'i');
+          const match = nOut.match(regex);
+          if (!match) {
+            resolve(null);
+            return;
+          }
+          resolve({ pid: Number(match[1]), name: 'Process' });
         });
       });
     });
@@ -141,14 +146,36 @@ export class ServiceManager extends EventEmitter {
 
   killPortOwner(pid: number): Promise<void> {
     return new Promise((resolve, reject) => {
-      exec(`taskkill /F /PID ${pid}`, { windowsHide: true }, (err, _stdout, stderr) => {
-        if (err) {
-          reject(new Error(stderr || err.message));
+      exec(`taskkill /F /T /PID ${pid}`, { windowsHide: true }, (err) => {
+        if (!err) {
+          for (const s of this.processes.values()) {
+            if (s.status === 'error') {
+              s.status = 'stopped';
+              s.lastError = null;
+            }
+          }
+          this.logManager.add('port', 'info', `Killed process PID ${pid}`);
+          this.emitStatusChange();
+          resolve();
           return;
         }
-        this.logManager.add('port', 'info', `Killed process PID ${pid}`);
-        this.emitStatusChange();
-        resolve();
+        // Retry with UAC elevation for SYSTEM / Windows Service processes
+        const psCmd = `Start-Process cmd -Verb RunAs -Wait -ArgumentList '/c','taskkill /F /T /PID ${pid}'`;
+        exec(`powershell.exe -NoProfile -Command "${psCmd}"`, { windowsHide: true }, (elevErr, _o, elevStderr) => {
+          if (elevErr) {
+            reject(new Error(elevStderr || elevErr.message));
+            return;
+          }
+          for (const s of this.processes.values()) {
+            if (s.status === 'error') {
+              s.status = 'stopped';
+              s.lastError = null;
+            }
+          }
+          this.logManager.add('port', 'info', `Killed process PID ${pid} (elevated)`);
+          this.emitStatusChange();
+          resolve();
+        });
       });
     });
   }
