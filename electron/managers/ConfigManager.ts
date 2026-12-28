@@ -69,6 +69,21 @@ export class ConfigManager {
         mailpitSmtp: 1025,
         mailpitUi: 8025,
       },
+      backupSchedule: {
+        enabled: false,
+        frequency: 'daily',
+        time: '03:00',
+        daysOfWeek: [1, 3, 5],
+        dayOfMonth: 1,
+        intervalDays: 3,
+        backupDir: path.join(defaultDataRoot, 'backups'),
+        includeDatabases: true,
+        includeWww: true,
+        includeConfig: true,
+        keepLast: 7,
+        lastBackupAt: null,
+        lastBackupStatus: null,
+      },
     };
 
     if (fs.existsSync(this.configPath)) {
@@ -82,6 +97,7 @@ export class ConfigManager {
           enabledServices: { ...defaults.enabledServices, ...(parsed.enabledServices ?? {}) },
           activeVersions: { ...defaults.activeVersions, ...(parsed.activeVersions ?? {}) },
           ports: { ...defaults.ports, ...(parsed.ports ?? {}) },
+          backupSchedule: { ...defaults.backupSchedule, ...(parsed.backupSchedule ?? {}) },
         };
       } catch {
         // Fallback to defaults if corrupted
@@ -134,6 +150,10 @@ export class ConfigManager {
       ports: {
         ...this.config.ports,
         ...(patch.ports ?? {}),
+      },
+      backupSchedule: {
+        ...this.config.backupSchedule,
+        ...(patch.backupSchedule ?? {}),
       },
     };
     this.ensureDirectories();

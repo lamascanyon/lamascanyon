@@ -15,6 +15,7 @@ import { TunnelManager } from './managers/TunnelManager';
 import { VhostManager } from './managers/VhostManager';
 import { PackageManager } from './managers/PackageManager';
 import { UpdateManager } from './managers/UpdateManager';
+import { BackupManager } from './managers/BackupManager';
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -40,6 +41,7 @@ const terminalManager = new TerminalManager(configManager, binaryManager);
 const tunnelManager = new TunnelManager(binaryManager, logManager);
 const packageManager = new PackageManager(configManager, binaryManager, logManager);
 const updateManager = new UpdateManager(logManager);
+const backupManager = new BackupManager(configManager, databaseManager, logManager);
 
 function getAssetPath(filename: string): string {
   const candidate = path.join(__dirname, '..', '..', 'build', filename);
@@ -375,6 +377,9 @@ function registerIpcHandlers(): void {
       await serviceManager.stopAll();
     });
   });
+  ipcMain.handle('backup:runNow', () => backupManager.runFullBackup());
+  ipcMain.handle('backup:list', () => backupManager.listBackups());
+  ipcMain.handle('backup:delete', (_e, filePath: string) => backupManager.deleteBackup(filePath));
 
   ipcMain.handle('shell:openExternal', (_e, url: string) => shell.openExternal(url));
   ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));
@@ -448,6 +453,7 @@ if (!gotSingleInstanceLock) {
     registerIpcHandlers();
     createWindow();
     createTray();
+    backupManager.startScheduler();
 
     if (configManager.get().autoStartServices) {
       await serviceManager.startAll();
@@ -475,6 +481,7 @@ app.on('before-quit', async (e) => {
   if (!isQuitting) {
     isQuitting = true;
     e.preventDefault();
+    backupManager.stopScheduler();
     const shutdown = Promise.allSettled([tunnelManager.stop(), serviceManager.stopAll()]);
     const timeout = new Promise((resolve) => setTimeout(resolve, 4500));
     await Promise.race([shutdown, timeout]);

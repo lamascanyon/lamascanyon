@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type {
   AppConfig,
+  BackupFileInfo,
   BinaryCategory,
   BinaryVersion,
   LogEntry,
@@ -109,6 +110,11 @@ export interface LocalForgeApi {
     onAvailable: (cb: (info: UpdateCheckResult) => void) => () => void;
     onChecked: (cb: (info: UpdateCheckResult) => void) => () => void;
     onProgress: (cb: (percent: number) => void) => () => void;
+  };
+  backup: {
+    runNow: () => Promise<string>;
+    list: () => Promise<BackupFileInfo[]>;
+    deleteFile: (filePath: string) => Promise<void>;
   };
   shell: {
     openExternal: (url: string) => Promise<void>;
@@ -226,6 +232,11 @@ const api: LocalForgeApi = {
       ipcRenderer.on('updates:progress', listener);
       return () => ipcRenderer.removeListener('updates:progress', listener);
     },
+  },
+  backup: {
+    runNow: () => ipcRenderer.invoke('backup:runNow'),
+    list: () => ipcRenderer.invoke('backup:list'),
+    deleteFile: (filePath) => ipcRenderer.invoke('backup:delete', filePath),
   },
   shell: {
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),

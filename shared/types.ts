@@ -59,6 +59,31 @@ export interface EnabledServices {
   mailpit: boolean;
 }
 
+export type BackupFrequency = 'daily' | 'weekly' | 'monthly' | 'custom';
+
+export interface BackupSchedule {
+  enabled: boolean;
+  frequency: BackupFrequency;
+  time: string; // HH:mm
+  daysOfWeek: number[]; // 0=Sun..6=Sat
+  dayOfMonth: number; // 1..31
+  intervalDays: number; // for custom interval
+  backupDir: string;
+  includeDatabases: boolean;
+  includeWww: boolean;
+  includeConfig: boolean;
+  keepLast: number;
+  lastBackupAt: number | null;
+  lastBackupStatus: string | null;
+}
+
+export interface BackupFileInfo {
+  name: string;
+  path: string;
+  sizeBytes: number;
+  createdAt: number;
+}
+
 export interface AppConfig {
   binRoot: string;
   wwwRoot: string;
@@ -76,6 +101,7 @@ export interface AppConfig {
   enabledServices: EnabledServices;
   activeVersions: ActiveVersions;
   ports: ServicePorts;
+  backupSchedule: BackupSchedule;
 }
 
 export interface BinaryVersion {
