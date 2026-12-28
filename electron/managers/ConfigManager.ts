@@ -16,21 +16,25 @@ export class ConfigManager {
   }
 
   private loadOrCreate(baseDataDir: string): AppConfig {
-    const defaultBinRoot = fs.existsSync('C:\\laragon\\bin')
-      ? 'C:\\laragon\\bin'
-      : path.join(baseDataDir, 'bin');
-    const defaultWwwRoot = fs.existsSync('C:\\laragon\\www')
-      ? 'C:\\laragon\\www'
-      : path.join(baseDataDir, 'www');
-    const defaultDataRoot = fs.existsSync('C:\\laragon\\data')
-      ? 'C:\\laragon\\data'
-      : path.join(baseDataDir, 'data');
+    let fixedRoot = 'C:\\LamasCanyon';
+    try {
+      if (!fs.existsSync(fixedRoot)) {
+        fs.mkdirSync(fixedRoot, { recursive: true });
+      }
+    } catch {
+      fixedRoot = baseDataDir;
+    }
+
+    const defaultBinRoot = path.join(fixedRoot, 'bin');
+    const defaultWwwRoot = path.join(fixedRoot, 'www');
+    const defaultDataRoot = path.join(fixedRoot, 'data');
+    const defaultEtcRoot = path.join(fixedRoot, 'etc');
 
     const defaults: AppConfig = {
       binRoot: defaultBinRoot,
       wwwRoot: defaultWwwRoot,
       dataRoot: defaultDataRoot,
-      etcRoot: path.join(baseDataDir, 'etc'),
+      etcRoot: defaultEtcRoot,
       webServer: 'apache',
       domainSuffix: '.test',
       autoVhost: true,

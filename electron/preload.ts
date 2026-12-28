@@ -27,7 +27,6 @@ export interface LocalForgeApi {
     update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
     pickDirectory: (title: string) => Promise<string | null>;
     pickZipFile: (title: string) => Promise<string | null>;
-    applyPortableLayout: (baseDir?: string) => Promise<AppConfig>;
   };
   binaries: {
     scanAll: () => Promise<Record<BinaryCategory, BinaryVersion[]>>;
@@ -131,7 +130,6 @@ const api: LocalForgeApi = {
     update: (patch) => ipcRenderer.invoke('config:update', patch),
     pickDirectory: (title) => ipcRenderer.invoke('config:pickDirectory', title),
     pickZipFile: (title) => ipcRenderer.invoke('config:pickZipFile', title),
-    applyPortableLayout: (baseDir) => ipcRenderer.invoke('config:applyPortableLayout', baseDir),
   },
   binaries: {
     scanAll: () => ipcRenderer.invoke('binaries:scanAll'),

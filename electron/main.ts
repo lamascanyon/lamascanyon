@@ -249,16 +249,6 @@ function registerIpcHandlers(): void {
     });
     return res.canceled ? null : res.filePaths[0] ?? null;
   });
-  ipcMain.handle('config:applyPortableLayout', (_e, customDir?: string) => {
-    const exeDir = process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(app.getPath('exe'));
-    const base = customDir || path.join(exeDir, 'LamasCanyonData');
-    return configManager.update({
-      binRoot: path.join(base, 'bin'),
-      wwwRoot: path.join(base, 'www'),
-      dataRoot: path.join(base, 'data'),
-      etcRoot: path.join(base, 'etc'),
-    });
-  });
 
   ipcMain.handle('binaries:scanAll', () => binaryManager.scanAll());
 

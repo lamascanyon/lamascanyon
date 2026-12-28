@@ -45,7 +45,7 @@ interface ToastItem {
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
-  const [appVersion, setAppVersion] = useState('1.4.0');
+  const [appVersion, setAppVersion] = useState('1.4.1');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
@@ -525,13 +525,6 @@ export function App() {
           t={t.tour}
           lang={lang}
           onChangeLang={setLang}
-          onSelectPortable={async (customDir) => {
-            const next = await window.localforge.config.applyPortableLayout(customDir);
-            setConfig(next);
-            setBinaries(await window.localforge.binaries.scanAll());
-            setSites(await window.localforge.vhosts.list());
-            addToast(t.toasts.settingsSaved);
-          }}
           onClose={() => {
             localStorage.setItem('lamas-tour-done', '1');
             setShowTour(false);

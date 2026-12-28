@@ -77,14 +77,12 @@ export class UpdateManager extends EventEmitter {
       const hasUpdate = this.compareSemver(latestVersion, currentVersion);
       const releaseUrl = data.html_url || fallbackUrl;
 
-      const isPortable = Boolean(process.env.PORTABLE_EXECUTABLE_FILE);
       const exeAssets = (data.assets ?? []).filter(
         (a) => a.name?.toLowerCase().endsWith('.exe') && a.browser_download_url
       );
 
-      const preferredAsset = isPortable
-        ? exeAssets.find((a) => !a.name!.toLowerCase().includes('setup')) ?? exeAssets[0]
-        : exeAssets.find((a) => a.name!.toLowerCase().includes('setup')) ?? exeAssets[0];
+      const preferredAsset =
+        exeAssets.find((a) => a.name!.toLowerCase().includes('setup')) ?? exeAssets[0];
 
       const downloadUrl = preferredAsset?.browser_download_url ?? null;
 
@@ -172,26 +170,11 @@ export class UpdateManager extends EventEmitter {
 
     await onBeforeExit();
 
-    const portableExe = process.env.PORTABLE_EXECUTABLE_FILE;
-    if (portableExe) {
-      // Replace portable executable after current process exits, then relaunch
-      const psScript = `
-        Start-Sleep -Milliseconds 1200;
-        Copy-Item -Force '${tempFile}' '${portableExe}';
-        Remove-Item -Force '${tempFile}' -ErrorAction SilentlyContinue;
-        Start-Process '${portableExe}';
-      `.trim();
-      spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psScript], {
-        detached: true,
-        stdio: 'ignore',
-      }).unref();
-    } else {
-      // Launch one-click NSIS Setup installer
-      spawn(tempFile, [], {
-        detached: true,
-        stdio: 'ignore',
-      }).unref();
-    }
+    // Launch NSIS Setup installer
+    spawn(tempFile, [], {
+      detached: true,
+      stdio: 'ignore',
+    }).unref();
 
     app.exit(0);
   }
