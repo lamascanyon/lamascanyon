@@ -54,63 +54,70 @@
       }
     </script>
     <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #071322;
-        --bg-dark: #040c17;
-        --card: #0b1d33;
-        --border: #1b3554;
+        --bg: #050d1a;
+        --surface: #0a1628;
+        --surface-2: #0f2038;
+        --border: rgba(148, 163, 184, 0.14);
+        --border-strong: rgba(56, 189, 248, 0.35);
         --text: #f8fafc;
         --muted: #94a3b8;
         --azure: #0284c7;
-        --azure-hover: #0369a1;
+        --sky: #38bdf8;
         --lemon: #facc15;
         --emerald: #10b981;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: var(--bg);
         color: var(--text);
         line-height: 1.6;
         overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
       }
+      code, .mono { font-family: "JetBrains Mono", Consolas, monospace; }
       a { color: inherit; text-decoration: none; }
-      .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+      .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
-      /* Scroll progress bar */
-      #scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 3px;
-        width: 0%;
-        background: linear-gradient(90deg, var(--azure), var(--lemon), var(--emerald));
-        z-index: 60;
-        transition: width 0.08s linear;
-      }
-
-      /* HTML5 Canvas background */
-      #hero-canvas {
+      /* Ambient background grid + radial spotlights */
+      .bg-ambient {
         position: fixed;
         inset: 0;
-        width: 100%;
-        height: 100%;
         z-index: 0;
         pointer-events: none;
-        opacity: 0.55;
+        background-image:
+          radial-gradient(ellipse 75% 45% at 50% -10%, rgba(2, 132, 199, 0.24), transparent 70%),
+          radial-gradient(ellipse 45% 35% at 85% 20%, rgba(250, 204, 21, 0.08), transparent 70%),
+          radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 28px 28px;
+      }
+
+      #scroll-progress {
+        position: fixed;
+        top: 0; left: 0; height: 2.5px; width: 0%;
+        background: linear-gradient(90deg, var(--sky), var(--lemon), var(--emerald));
+        z-index: 60;
       }
 
       header, main, footer { position: relative; z-index: 1; }
 
+      /* Glass Header */
       header {
-        border-bottom: 1px solid rgba(27, 53, 84, 0.75);
-        background: rgba(4, 12, 23, 0.82);
-        backdrop-filter: blur(12px);
         position: sticky;
         top: 0;
-        z-index: 30;
+        z-index: 40;
+        background: rgba(5, 13, 26, 0.72);
+        backdrop-filter: blur(18px) saturate(160%);
+        border-bottom: 1px solid var(--border);
       }
       .nav {
         display: flex;
@@ -118,11 +125,23 @@
         justify-content: space-between;
         height: 68px;
       }
-      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; color: var(--lemon); }
-      .brand img { width: 38px; height: 38px; border-radius: 10px; transition: transform 0.3s ease; }
-      .brand:hover img { transform: rotate(-6deg) scale(1.06); }
-      .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
-      .nav-links a { transition: color 0.15s ease; }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+      .brand span { color: var(--lemon); }
+      .brand img {
+        width: 34px; height: 34px; border-radius: 9px;
+        box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+        transition: transform 0.25s ease;
+      }
+      .brand:hover img { transform: scale(1.06) rotate(-4deg); }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
       .nav-links a:hover { color: var(--text); }
 
       .btn {
@@ -132,284 +151,325 @@
         padding: 10px 18px;
         border-radius: 10px;
         font-weight: 600;
-        font-size: 14px;
+        font-size: 13.5px;
         cursor: pointer;
         border: 1px solid transparent;
         transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease, border-color 0.18s ease;
       }
-      .btn:hover { transform: translateY(-2px); }
+      .btn:hover { transform: translateY(-1px); }
       .btn-primary {
-        background: var(--azure);
+        background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
         color: #fff;
-        box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 8px 24px rgba(2, 132, 199, 0.38);
       }
-      .btn-primary:hover {
-        background: var(--azure-hover);
-        box-shadow: 0 10px 28px rgba(2, 132, 199, 0.5);
+      .btn-primary:hover { box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 12px 30px rgba(14, 165, 233, 0.5); }
+      .btn-ghost {
+        background: rgba(15, 32, 56, 0.65);
+        border: 1px solid var(--border);
+        color: var(--text);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset;
       }
-      .btn-outline { background: rgba(11, 29, 51, 0.85); border-color: var(--border); color: var(--text); }
-      .btn-outline:hover { border-color: var(--azure); background: #102a49; }
+      .btn-ghost:hover { border-color: var(--border-strong); background: rgba(15, 32, 56, 0.95); }
 
-      .hero { padding: 68px 0 40px; text-align: center; }
-      .pill {
+      /* Hero */
+      .hero { padding: 76px 0 44px; text-align: center; }
+      .hero-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 6px 15px;
+        padding: 6px 14px;
         border-radius: 999px;
-        background: rgba(15, 41, 66, 0.85);
-        border: 1px solid var(--azure);
-        color: var(--lemon);
+        background: rgba(15, 32, 56, 0.8);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
+        color: #e2e8f0;
         font-size: 12px;
-        font-weight: 700;
-        margin-bottom: 18px;
-        animation: floatSlow 4s ease-in-out infinite;
+        font-weight: 600;
+        margin-bottom: 22px;
       }
       .pulse-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--emerald);
+        width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
         animation: pulseRing 2s infinite;
       }
-      .hero h1 { font-size: clamp(34px, 5.2vw, 54px); font-weight: 800; line-height: 1.12; margin-bottom: 16px; letter-spacing: -0.02em; }
+      .hero h1 {
+        font-size: clamp(36px, 5.6vw, 60px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        margin-bottom: 18px;
+        color: #fff;
+      }
       .hero h1 span {
-        background: linear-gradient(90deg, #facc15, #38bdf8, #34d399, #facc15);
-        background-size: 250% auto;
+        background: linear-gradient(110deg, #fde047 10%, #38bdf8 55%, #34d399 95%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        animation: shineText 6s linear infinite;
       }
-      .hero p { max-width: 700px; margin: 0 auto 24px; color: var(--muted); font-size: 17px; }
-      .typing-line {
-        min-height: 28px;
-        margin-bottom: 24px;
-        font-family: "Cascadia Code", Consolas, monospace;
-        font-size: 13.5px;
+      .hero-sub {
+        max-width: 680px;
+        margin: 0 auto 22px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .typing-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(10, 22, 40, 0.9);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
         color: #7dd3fc;
+        margin-bottom: 28px;
       }
       .cursor {
-        display: inline-block;
-        width: 2px;
-        height: 15px;
-        background: var(--lemon);
-        vertical-align: middle;
-        margin-left: 3px;
+        display: inline-block; width: 2px; height: 14px; background: var(--lemon);
         animation: blink 0.9s steps(1) infinite;
       }
       .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-      /* Stats counter bar */
-      .stats-bar {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin: 38px auto 0;
-        max-width: 860px;
+      /* Glowing Bezel Showcase */
+      .showcase-bezel {
+        margin: 48px auto 0;
+        padding: 1.5px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(250, 204, 21, 0.22), rgba(255, 255, 255, 0.06));
+        box-shadow: 0 36px 90px -15px rgba(0, 0, 0, 0.75), 0 0 60px -15px rgba(2, 132, 199, 0.25);
       }
-      .stat-item {
-        background: rgba(11, 29, 51, 0.8);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 16px 12px;
-        backdrop-filter: blur(8px);
-        transition: transform 0.2s ease, border-color 0.2s ease;
-      }
-      .stat-item:hover { transform: translateY(-3px); border-color: var(--azure); }
-      .stat-num { font-size: 26px; font-weight: 800; color: var(--lemon); line-height: 1.1; }
-      .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-      /* Screenshot showcase with 3D perspective */
-      .mockup {
-        margin: 44px auto 0;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        background: var(--bg-dark);
+      .showcase-inner {
+        border-radius: 16.5px;
+        background: #060f1d;
         overflow: hidden;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.08);
-        text-align: left;
-        transition: transform 0.35s ease, box-shadow 0.35s ease;
       }
-      .mockup:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 36px 80px rgba(2, 132, 199, 0.18), 0 0 0 1px rgba(56, 189, 248, 0.25);
-      }
-      .mockup-bar {
+      .showcase-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 12px;
         padding: 12px 16px;
+        background: rgba(10, 22, 40, 0.95);
         border-bottom: 1px solid var(--border);
-        background: #06101e;
-        font-size: 12px;
-        color: var(--muted);
       }
-      .dot { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
+      .win-dots { display: flex; align-items: center; gap: 7px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; }
       .dot.r { background: #ef4444; }
       .dot.y { background: #eab308; }
       .dot.g { background: #10b981; }
-      #hero-shot {
-        width: 100%;
-        display: block;
-        transition: opacity 0.25s ease, transform 0.25s ease;
+      .seg-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 10px;
+        background: rgba(5, 13, 26, 0.85);
+        border: 1px solid var(--border);
       }
-      #hero-shot.switching { opacity: 0.25; transform: scale(0.992); }
+      .seg-btn {
+        padding: 5px 12px;
+        border-radius: 7px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s ease;
+      }
+      .seg-btn:hover { color: var(--text); }
+      .seg-btn.active {
+        background: rgba(2, 132, 199, 0.22);
+        color: var(--lemon);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35) inset;
+      }
+      #hero-shot { width: 100%; display: block; transition: opacity 0.22s ease, transform 0.22s ease; }
+      #hero-shot.switching { opacity: 0.3; transform: scale(0.994); }
 
-      /* Marquee stack strip */
+      /* Stats Strip */
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin: 44px auto 0;
+        max-width: 920px;
+      }
+      .stat-cell {
+        background: rgba(10, 22, 40, 0.88);
+        padding: 20px 14px;
+        text-align: center;
+      }
+      .stat-num { font-size: 28px; font-weight: 800; color: var(--lemon); letter-spacing: -0.02em; }
+      .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+      /* Marquee */
       .marquee-section {
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
-        background: rgba(4, 12, 23, 0.78);
+        background: rgba(7, 16, 30, 0.72);
         padding: 18px 0 22px;
-        margin: 24px 0 0;
+        margin-top: 56px;
       }
       .marquee-heading {
         text-align: center;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--lemon);
-        margin-bottom: 12px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin-bottom: 14px;
       }
       .marquee-wrap {
         overflow: hidden;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
       }
-      .marquee-track {
-        display: flex;
-        width: max-content;
-        gap: 14px;
-        animation: marqueeScroll 38s linear infinite;
-      }
+      .marquee-track { display: flex; width: max-content; gap: 12px; animation: marqueeScroll 40s linear infinite; }
       .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
       .stack-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: var(--card);
-        border: 1px solid #26486e;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #e2e8f0;
-        white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 7px 14px; border-radius: 999px;
+        background: rgba(15, 32, 56, 0.7);
+        border: 1px solid var(--border);
+        font-size: 13px; font-weight: 600; color: #cbd5e1; white-space: nowrap;
       }
 
-      section { padding: 72px 0; }
+      /* Sections */
+      section { padding: 84px 0; }
       .section-eyebrow {
-        text-align: center;
-        font-size: 11.5px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: #38bdf8;
-        margin-bottom: 8px;
+        text-align: center; font-size: 11.5px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.14em; color: var(--sky); margin-bottom: 10px;
       }
-      .section-title { text-align: center; font-size: clamp(26px, 3.5vw, 34px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
-      .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; font-size: 15.5px; max-width: 640px; margin-left: auto; margin-right: auto; }
+      .section-title {
+        text-align: center; font-size: clamp(28px, 3.8vw, 38px); font-weight: 800;
+        letter-spacing: -0.025em; margin-bottom: 12px;
+      }
+      .section-sub {
+        text-align: center; color: var(--muted); font-size: 16px;
+        max-width: 620px; margin: 0 auto 44px;
+      }
+
+      /* Asymmetrical Bento Grid */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .bento-card {
+        grid-column: span 4;
+        position: relative;
+        background: linear-gradient(180deg, rgba(15, 32, 56, 0.72) 0%, rgba(10, 22, 40, 0.85) 100%);
+        border: 1px solid var(--border);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+        border-radius: 16px;
+        padding: 24px;
+        overflow: hidden;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+      }
+      .bento-card.wide { grid-column: span 6; }
+      .bento-card::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.13), transparent 60%);
+        opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+      }
+      .bento-card:hover::before { opacity: 1; }
+      .bento-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+      .icon-box {
+        width: 40px; height: 40px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(2, 132, 199, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-size: 18px; margin-bottom: 14px;
+      }
+      .bento-card h3 { font-size: 16px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+      .bento-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+      .mini-pill {
+        display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 6px;
+        background: rgba(5, 13, 26, 0.75); border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--lemon);
+      }
+
+      /* Comparison Table */
       .compare-wrap {
         overflow-x: auto;
         border: 1px solid var(--border);
         border-radius: 16px;
-        background: rgba(11, 29, 51, 0.85);
+        background: rgba(10, 22, 40, 0.85);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       }
-      .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
-      .compare-table th, .compare-table td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--border); }
-      .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 600; color: var(--text); }
-      .compare-table th { background: rgba(4, 12, 23, 0.85); color: var(--lemon); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 580px; }
+      .compare-table th, .compare-table td { padding: 15px 20px; text-align: center; border-bottom: 1px solid var(--border); }
+      .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 500; color: #e2e8f0; }
+      .compare-table th { background: rgba(5, 13, 26, 0.9); color: var(--lemon); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .compare-table td:nth-child(2) { background: rgba(2, 132, 199, 0.06); font-weight: 700; }
       .compare-table tr:last-child td { border-bottom: none; }
-      .compare-table tr:hover td { background: rgba(2, 132, 199, 0.06); }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
 
-      /* Spotlight interactive cards */
-      .card {
-        position: relative;
-        background: rgba(11, 29, 51, 0.85);
+      /* Story Editorial Card */
+      .story-card {
+        display: grid;
+        grid-template-columns: 1.05fr 1.2fr;
+        gap: 32px;
+        align-items: center;
+        padding: 28px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(15, 32, 56, 0.75), rgba(10, 22, 40, 0.92));
         border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 22px;
-        overflow: hidden;
-        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       }
-      .card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
+      .story-img {
+        width: 100%; height: 290px; object-fit: cover; border-radius: 14px;
+        border: 1px solid var(--border);
       }
-      .card:hover::before { opacity: 1; }
-      .card:hover {
-        transform: translateY(-5px);
-        border-color: #38bdf8;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      }
-      .card h3 { font-size: 16px; margin-bottom: 8px; color: var(--lemon); position: relative; }
-      .card p { font-size: 13.5px; color: var(--muted); position: relative; }
-
-      /* Scroll reveal */
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .reveal.in {
-        opacity: 1;
-        transform: translateY(0);
+      .coord-tag {
+        display: inline-block; font-size: 11.5px; color: var(--lemon);
+        margin-bottom: 10px; letter-spacing: 0.04em;
       }
 
-      .free-box {
-        background: rgba(11, 29, 51, 0.88);
-        border: 1px solid var(--emerald);
-        border-radius: 16px;
-        padding: 36px;
+      /* Final CTA */
+      .cta-box {
+        position: relative;
+        border-radius: 22px;
+        padding: 48px 32px;
         text-align: center;
-        box-shadow: 0 0 40px rgba(16, 185, 129, 0.08);
+        background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), rgba(10, 22, 40, 0.92) 70%);
+        border: 1px solid rgba(16, 185, 129, 0.38);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
       }
-      .free-box h2 { color: #34d399; margin-bottom: 10px; }
+      .cta-box h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #34d399; margin-bottom: 12px; }
 
       footer {
         border-top: 1px solid var(--border);
-        background: var(--bg-dark);
-        padding: 32px 0;
+        background: rgba(5, 13, 26, 0.92);
+        padding: 34px 0;
         text-align: center;
         font-size: 13px;
         color: var(--muted);
       }
 
-      @keyframes floatSlow {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-4px); }
-      }
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+      .reveal.in { opacity: 1; transform: translateY(0); }
+
       @keyframes pulseRing {
         0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
         70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
         100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
       }
-      @keyframes shineText {
-        0% { background-position: 0% center; }
-        100% { background-position: 250% center; }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @keyframes marqueeScroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-      @media (max-width: 720px) {
-        .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 920px) {
+        .bento-card, .bento-card.wide { grid-column: span 6; }
+        .story-card { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 680px) {
+        .bento-card, .bento-card.wide { grid-column: span 12; }
+        .stats-strip { grid-template-columns: repeat(2, 1fr); }
         .nav-links a:not(.btn) { display: none; }
         .nav-links { gap: 8px; }
       }
@@ -421,13 +481,13 @@
   </head>
   <body>
     <div id="scroll-progress"></div>
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="bg-ambient" aria-hidden="true"></div>
 
     <header>
       <div class="container nav">
         <a href="#" class="brand">
           <img src="./logo.png" alt="LamasCanyon Logo" />
-          <span>LamasCanyon</span>
+          <span>Lamas<span>Canyon</span></span>
         </a>
         <div class="nav-links">
           <a href="#features" data-i18n="navFeatures">Özellikler</a>
@@ -435,7 +495,7 @@
           <a href="#story" data-i18n="navStory">Hikayemiz</a>
           <a href="./docs/" data-i18n="navDocs">Dokümantasyon</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
-          <select id="lang-select" aria-label="Language" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
+          <select id="lang-select" aria-label="Language" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
             <option value="tr">🇹🇷 TR</option>
             <option value="en">🇺🇸 EN</option>
             <option value="de">🇩🇪 DE</option>
@@ -443,71 +503,74 @@
             <option value="fr">🇫🇷 FR</option>
             <option value="ru">🇷🇺 RU</option>
           </select>
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir (Windows)</a>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir</a>
         </div>
       </div>
     </header>
 
     <main class="container">
       <section class="hero">
-        <div class="pill">
+        <div class="hero-badge">
           <span class="pulse-dot"></span>
           <span data-i18n="heroPill">🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</span>
         </div>
         <h1 data-i18n-html="heroTitle">Windows İçin Modern <span>Localhost Stüdyosu</span></h1>
-        <p data-i18n-html="heroDesc">
+        <p class="hero-sub" data-i18n-html="heroDesc">
           Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin.
-          Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.
+          Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi ve Pencere Replikası tek pencerede.
         </p>
-        <div class="typing-line">
+        <div class="typing-pill mono">
+          <span style="color:var(--emerald);">$</span>
           <span id="typed-text"></span><span class="cursor"></span>
         </div>
         <div class="hero-actions">
           <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="heroDownload">
             ⬇ Ücretsiz İndir (v1.6.8)
           </a>
-          <a href="./docs/" class="btn btn-outline" data-i18n="heroDocs">
+          <a href="./docs/" class="btn btn-ghost" data-i18n="heroDocs">
             📖 Başlangıç Rehberi
           </a>
-          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-outline" data-i18n="heroGithub">
+          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-ghost" data-i18n="heroGithub">
             GitHub’da İncele
           </a>
         </div>
 
-        <div class="stats-bar reveal">
-          <div class="stat-item">
-            <div class="stat-num" data-count="9" data-suffix="+">0</div>
-            <div class="stat-label" data-i18n="stat1">Sunucu &amp; Veritabanı</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-count="9" data-suffix="">0</div>
-            <div class="stat-label" data-i18n="stat2">Quick App Şablonu</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-count="6" data-suffix="">0</div>
-            <div class="stat-label" data-i18n="stat3">Çoklu Dil Desteği</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-count="100" data-prefix="%" data-suffix="">0</div>
-            <div class="stat-label" data-i18n="stat4">MIT Açık Kaynak</div>
+        <div class="showcase-bezel reveal">
+          <div class="showcase-inner">
+            <div class="showcase-bar">
+              <div class="win-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="mono" style="margin-left:8px;font-size:12px;color:var(--muted);" data-i18n="mockupTitle">LamasCanyon v1.6.8</span>
+              </div>
+              <div class="seg-tabs">
+                <button type="button" class="seg-btn active" onclick="showShot('dashboard', this)" data-i18n="shot1">Servisler</button>
+                <button type="button" class="seg-btn" onclick="showShot('sites', this)" data-i18n="shot2">Siteler &amp; *.test</button>
+                <button type="button" class="seg-btn" onclick="showShot('task-manager', this)" data-i18n="shot3">Görev Yöneticisi</button>
+                <button type="button" class="seg-btn" onclick="showShot('replica', this)" data-i18n="shot5">Pencere Replikası</button>
+                <button type="button" class="seg-btn" onclick="showShot('about', this)" data-i18n="shot4">Hakkında</button>
+              </div>
+            </div>
+            <img id="hero-shot" src="./screenshots/dashboard.png" alt="LamasCanyon Ekran Görüntüsü" />
           </div>
         </div>
 
-        <div class="mockup reveal">
-          <div class="mockup-bar">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span style="margin-left:8px;" data-i18n="mockupTitle">LamasCanyon v1.6.8 — Gerçek Uygulama Görüntüleri</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;border-color:var(--azure);color:var(--lemon);" onclick="showShot('dashboard', this)" data-i18n="shot1">Servisler</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('sites', this)" data-i18n="shot2">Siteler &amp; *.test</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('task-manager', this)" data-i18n="shot3">Görev Yöneticisi</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('replica', this)" data-i18n="shot5">Pencere Replikası</button>
-              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="showShot('about', this)" data-i18n="shot4">Hakkında</button>
-            </div>
+        <div class="stats-strip reveal">
+          <div class="stat-cell">
+            <div class="stat-num" data-count="9" data-suffix="+">0</div>
+            <div class="stat-label" data-i18n="stat1">Sunucu &amp; Veritabanı</div>
           </div>
-          <img id="hero-shot" src="./screenshots/dashboard.png" alt="LamasCanyon Ekran Görüntüsü" />
+          <div class="stat-cell">
+            <div class="stat-num" data-count="9" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stat2">Quick App Şablonu</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" data-count="6" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stat3">Çoklu Dil Desteği</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" data-count="100" data-prefix="%" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stat4">MIT Açık Kaynak</div>
+          </div>
         </div>
       </section>
     </main>
@@ -531,7 +594,6 @@
           <span class="stack-chip">🔒 Auto *.test &amp; SSL</span>
           <span class="stack-chip">📱 Ngrok &amp; Mobil QR</span>
           <span class="stack-chip">🪟 Pencere Replikası (PiP)</span>
-          <!-- duplicate for seamless infinite loop -->
           <span class="stack-chip">🌐 Apache 2.4</span>
           <span class="stack-chip">⚡ Nginx 1.26</span>
           <span class="stack-chip">🐘 PHP 8.x (NTS &amp; TS)</span>
@@ -555,47 +617,52 @@
       <section id="features">
         <div class="section-eyebrow reveal" data-i18n="featEyebrow">HEPSİ TEK PENCEREDE</div>
         <h2 class="section-title reveal" data-i18n="featTitle">Neden LamasCanyon?</h2>
-        <p class="section-sub reveal" data-i18n="featSub">Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.</p>
-        <div class="grid">
-          <div class="card reveal">
-            <h3 data-i18n="c1t">⚡ Çoklu Servis &amp; Port Çözücü</h3>
-            <p data-i18n="c1d">Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.</p>
+        <p class="section-sub reveal" data-i18n="featSub">Geliştiricilerin günlük iş akışını hızlandıran her şey modern bir stüdyoda.</p>
+
+        <div class="bento-grid">
+          <div class="bento-card wide reveal">
+            <div class="icon-box">⚡</div>
+            <h3 data-i18n="c1t">Çoklu Servis &amp; UAC Port Çözücü</h3>
+            <p data-i18n="c1d">Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Dolu portları tutan işlemi PID bazlı tespit edip yönetici yetkisiyle sonlandırın.</p>
+            <span class="mini-pill">:80 · :443 · :3306 · :5432 · :27017 · :6379</span>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c2t">🌐 Otomatik *.test, SSL &amp; Config Editörü</h3>
-            <p data-i18n="c2d">Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve httpd/nginx/my.ini/php.ini dosyalarını arayüzden düzenler.</p>
+          <div class="bento-card wide reveal">
+            <div class="icon-box">🪟</div>
+            <h3 data-i18n="c10t">Pencere Replikası (Modern OnTopReplica)</h3>
+            <p data-i18n="c10d">İstediğiniz açık pencereyi veya ekranı her zaman üstte kalan, saydam (%25–%100), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen, çift tıkla tam ekran olan ve tıklama geçirgen canlı önizlemeye dönüştürün.</p>
+            <span class="mini-pill">Ctrl+T Pin · Ctrl+G Ghost · Ctrl+H Compact · 📸</span>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c3t">📦 Tek Tıkla PHP, DB &amp; Paket Merkezi</h3>
-            <p data-i18n="c3d">Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP/klasör ekleyin.</p>
+
+          <div class="bento-card reveal">
+            <div class="icon-box">🌐</div>
+            <h3 data-i18n="c2t">Otomatik *.test, SSL &amp; Config</h3>
+            <p data-i18n="c2d">Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve config dosyalarını arayüzden düzenler.</p>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c4t">🚀 Quick App &amp; Görsel .env Editörü</h3>
-            <p data-i18n="c4d">Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.</p>
+          <div class="bento-card reveal">
+            <div class="icon-box">📦</div>
+            <h3 data-i18n="c3t">Tek Tıkla PHP, DB &amp; Paketler</h3>
+            <p data-i18n="c3d">Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP ekleyin.</p>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c5t">📊 Canlı Görev Yöneticisi</h3>
-            <p data-i18n="c5d">LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.</p>
+          <div class="bento-card reveal">
+            <div class="icon-box">🚀</div>
+            <h3 data-i18n="c4t">Quick App &amp; Görsel .env</h3>
+            <p data-i18n="c4d">Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel düzenleyin.</p>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c6t">💾 Planlı Tam Yedekleme &amp; Geri Yükleme</h3>
+
+          <div class="bento-card reveal">
+            <div class="icon-box">📊</div>
+            <h3 data-i18n="c5t">Canlı Görev Yöneticisi</h3>
+            <p data-i18n="c5d">Yalnızca LamasCanyon ve başlattığı sunucu servislerinin gerçek özel bellek (Private RAM), CPU ve PID kullanımını izleyin, tek tıkla sonlandırın.</p>
+          </div>
+          <div class="bento-card reveal">
+            <div class="icon-box">💾</div>
+            <h3 data-i18n="c6t">Planlı Yedekleme &amp; Geri Yükleme</h3>
             <p data-i18n="c6d">Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.</p>
           </div>
-          <div class="card reveal">
-            <h3 data-i18n="c7t">📱 Mobil QR &amp; Ngrok HTTPS Tüneli</h3>
-            <p data-i18n="c7d">Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.</p>
-          </div>
-          <div class="card reveal">
-            <h3 data-i18n="c8t">💻 Dinamik Terminal, Loglar &amp; Xdebug</h3>
-            <p data-i18n="c8d">PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).</p>
-          </div>
-          <div class="card reveal">
-            <h3 data-i18n="c9t">🌍 6 Dil, Tepsi &amp; Sessiz Güncelleme</h3>
-            <p data-i18n="c9d">6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, sol menüde kalıcı indirme yüzdesi (%) ve 30 dakikada bir otomatik güncelleme kontrolü.</p>
-          </div>
-          <div class="card reveal">
-            <h3 data-i18n="c10t">🪟 Pencere Replikası (Modern OnTopReplica)</h3>
-            <p data-i18n="c10d">İstediğiniz açık pencereyi her zaman üstte kalan, saydam (%30–%100), bölge kırpmalı ve tıklama geçirgen (hayalet mod) canlı önizlemeye dönüştürün.</p>
+          <div class="bento-card reveal">
+            <div class="icon-box">📱</div>
+            <h3 data-i18n="c7t">Mobil QR, Ngrok &amp; Terminal</h3>
+            <p data-i18n="c7d">Wi-Fi üzerinden mobil test için QR kod, Ngrok HTTPS tüneli, dinamik PATH’li terminal, canlı loglar, Xdebug (9003) ve sessiz otomatik güncelleme.</p>
           </div>
         </div>
       </section>
@@ -630,26 +697,30 @@
 
       <section id="story">
         <div class="section-eyebrow reveal" data-i18n="storyEyebrow">HİKAYEMİZ</div>
-        <h2 class="section-title reveal" data-i18n="storyTitle">Hikayemiz: Toroslar’dan Kodlara</h2>
+        <h2 class="section-title reveal" data-i18n="storyTitle">Toroslar’dan Kodlara Uzanan Akış</h2>
         <p class="section-sub reveal" data-i18n="storySub">Erdemli, Mersin’in binlerce yıllık su mühendisliği ve narenciye mirasından doğan isim.</p>
-        <div class="card reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;padding:26px;">
-          <img src="./lamas-kanyonu.jpg" alt="Lamas Kanyonu — Erdemli, Mersin" style="width:100%;border-radius:12px;border:1px solid var(--border);object-fit:cover;max-height:260px;" />
+        <div class="story-card reveal">
+          <img src="./lamas-kanyonu.jpg" alt="Lamas Kanyonu — Erdemli, Mersin" class="story-img" />
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <h3 data-i18n="storyHeading">🏞️ Lamas Kanyonu, Lamos Nehri &amp; Antik Su Kemerleri</h3>
-            <p data-i18n="storyP1">Toroslar’daki Yüğlük Dağı’ndan doğan 130 km’lik Lamos Nehri (Limonlu Çayı), binlerce yılda Kayacı Vadisi’ni (Lamas Kanyonu) şekillendirmiştir. MS 1.–2. yüzyıllarda inşa edilen 15 km’lik Roma su kemerleri ise 7 kaya tünelini aşarak bu berrak suyu Elaiussa Sebaste ve Korikos antik kentlerine kesintisiz taşımıştır.</p>
-            <p data-i18n="storyP2">Logomuzdaki sarı limon coğrafi işaretli Lamas Limonu’nu, turkuaz dalga ise Limonlu Çayı ve Akdeniz’i temsil eder. LamasCanyon, o antik mühendislik akışını modern localhost geliştirme stüdyosuna dönüştürür.</p>
+            <span class="coord-tag mono">36°33′N 34°14′E · Erdemli, Mersin</span>
+            <h3 style="font-size:20px;color:#fff;" data-i18n="storyHeading">Lamas Kanyonu, Lamos Nehri &amp; Antik Su Kemerleri</h3>
+            <p style="font-size:14.5px;color:var(--muted);" data-i18n="storyP1">Toroslar’daki Yüğlük Dağı’ndan doğan 130 km’lik Lamos Nehri (Limonlu Çayı), binlerce yılda Kayacı Vadisi’ni (Lamas Kanyonu) şekillendirmiştir. MS 1.–2. yüzyıllarda inşa edilen 15 km’lik Roma su kemerleri ise 7 kaya tünelini aşarak bu berrak suyu Elaiussa Sebaste ve Korikos antik kentlerine kesintisiz taşımıştır.</p>
+            <p style="font-size:14.5px;color:var(--muted);" data-i18n="storyP2">Logomuzdaki sarı limon coğrafi işaretli Lamas Limonu’nu, turkuaz dalga ise Limonlu Çayı ve Akdeniz’i temsil eder. LamasCanyon, o antik mühendislik akışını modern localhost geliştirme stüdyosuna dönüştürür.</p>
           </div>
         </div>
       </section>
 
       <section id="free">
-        <div class="free-box reveal">
+        <div class="cta-box reveal">
           <h2 data-i18n="freeTitle">Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</h2>
-          <p style="color: var(--muted); max-width: 640px; margin: 0 auto 20px;" data-i18n="freeDesc">
+          <p style="color: var(--muted); max-width: 620px; margin: 0 auto 24px; font-size: 15.5px;" data-i18n="freeDesc">
             LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.
           </p>
           <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-outline" data-i18n="freeBtn">
+            <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="heroDownload">
+              ⬇ Ücretsiz İndir (v1.6.8)
+            </a>
+            <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-ghost" data-i18n="freeBtn">
               Hata Bildir / Öneri Gönder
             </a>
             <a href="https://buymeacoffee.com/ugurarkn" target="_blank" class="btn btn-primary" style="background:#facc15;color:#0f172a;box-shadow:0 6px 20px rgba(250,204,21,0.28);">
@@ -665,10 +736,10 @@
         <p>
           <strong>LamasCanyon</strong> — <span data-i18n="footerDev">Geliştirici &amp; Yayımcı</span>: <strong>Uğur ARIKAN</strong> (Erdemli, Mersin) ·
           <a href="https://www.ugurarikan.com.tr" target="_blank" style="color: var(--lemon);">www.ugurarikan.com.tr</a> ·
-          <a href="mailto:mektup@ugurarikan.com.tr" style="color: #38bdf8;">mektup@ugurarikan.com.tr</a>
+          <a href="mailto:mektup@ugurarikan.com.tr" style="color: var(--sky);">mektup@ugurarikan.com.tr</a>
         </p>
         <p style="margin-top: 8px; font-size: 12px;">
-          Free code signing provided by <a href="https://signpath.io" target="_blank" style="color: #38bdf8;">SignPath.io</a>, using a certificate by <a href="https://signpath.org" target="_blank" style="color: #38bdf8;">SignPath Foundation</a>.
+          Free code signing provided by <a href="https://signpath.io" target="_blank" style="color: var(--sky);">SignPath.io</a>, using a certificate by <a href="https://signpath.org" target="_blank" style="color: var(--sky);">SignPath Foundation</a>.
         </p>
       </div>
     </footer>
@@ -679,248 +750,219 @@
       aria-label="Yukarı Çık"
       data-i18n="backToTop"
       onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-      style="position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border-radius:10px;border:1px solid var(--azure);background:var(--card);color:var(--lemon);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity 0.2s ease, transform 0.2s ease;"
+      style="position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--lemon);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:opacity 0.2s ease;"
     >
       ↑ Yukarı Çık
     </button>
 
     <script>
-      // 0. 6-Language Website Localization (TR, EN, DE, ES, FR, RU)
       (function () {
         var I18N = {
           tr: {
-            navFeatures: 'Özellikler', navCompare: 'Karşılaştırma', navStory: 'Hikayemiz', navDocs: 'Dokümantasyon', navFree: 'Ücretsiz Lisans', navDownload: 'İndir (Windows)',
-            featEyebrow: 'HEPSİ TEK PENCEREDE', cmpEyebrow: 'KARŞILAŞTIRMA', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Modern geliştiricilerin ihtiyaç duyduğu tüm araçlar ücretsiz ve tek kurulumda.', cmpColFeat: 'Özellik',
-            cmpR1: '%100 Ömür Boyu Ücretsiz & Açık Kaynak (MIT)', cmpR2: 'PostgreSQL 17 & MongoDB 8 Tek Tıkla Kurulum', cmpR3: 'Tek Tıkla Resmi PHP & phpMyAdmin Kurulumu', cmpR4: 'Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme', cmpR5: 'Canlı Görev Yöneticisi (Private RAM / CPU / PID)', cmpR6: 'Pencere Replikası (Modern OnTopReplica PiP)', cmpR7: 'Yönetici Yetkili (UAC) Dolu Port Çözücü', cmpR8: 'Görsel .env Editörü, Mobil QR & Ngrok Tüneli',
-            storyEyebrow: 'HİKAYEMİZ',
+            pageTitle: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
+            navFeatures: 'Özellikler', navCompare: 'Karşılaştırma', navStory: 'Hikayemiz', navDocs: 'Dokümantasyon', navDownload: 'İndir',
             heroPill: '🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz & Açık Kaynak',
             heroTitle: 'Windows İçin Modern <span>Localhost Stüdyosu</span>',
-            heroDesc: 'Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.',
+            heroDesc: 'Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi ve Pencere Replikası tek pencerede.',
             heroDownload: '⬇ Ücretsiz İndir (v1.6.8)', heroDocs: '📖 Başlangıç Rehberi', heroGithub: 'GitHub’da İncele',
-            stat1: 'Sunucu & Veritabanı', stat2: 'Quick App Şablonu', stat3: 'Çoklu Dil Desteği', stat4: 'MIT Açık Kaynak',
-            mockupTitle: 'LamasCanyon v1.6.8 — Gerçek Uygulama Görüntüleri',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Servisler', shot2: 'Siteler & *.test', shot3: 'Görev Yöneticisi', shot4: 'Hakkında', shot5: 'Pencere Replikası',
+            stat1: 'Sunucu & Veritabanı', stat2: 'Quick App Şablonu', stat3: 'Çoklu Dil Desteği', stat4: 'MIT Açık Kaynak',
             marqueeTitle: 'Tek Tıkla Hazır Teknoloji Ekosistemi',
-            featTitle: 'Neden LamasCanyon?', featSub: 'Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.',
-            c1t: '⚡ Çoklu Servis & Port Çözücü', c1d: 'Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.',
-            c2t: '🌐 Otomatik *.test, SSL & Config Editörü', c2d: 'Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve config dosyalarını arayüzden düzenler.',
-            c3t: '📦 Tek Tıkla PHP, DB & Paket Merkezi', c3d: 'Resmi Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP ekleyin.',
-            c4t: '🚀 Quick App & Görsel .env Editörü', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.',
-            c5t: '📊 Canlı Görev Yöneticisi', c5d: 'LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.',
-            c6t: '💾 Planlı Tam Yedekleme & Geri Yükleme', c6d: 'Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.',
-            c7t: '📱 Mobil QR & Ngrok HTTPS Tüneli', c7d: 'Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.',
-            c8t: '💻 Dinamik Terminal, Loglar & Xdebug', c8d: 'PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).',
-            c9t: '🌍 6 Dil, Tepsi & Sessiz Güncelleme', c9d: '6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, sol menüde kalıcı indirme yüzdesi (%) ve 30 dakikada bir otomatik güncelleme kontrolü.',
-            c10t: '🪟 Pencere Replikası (Modern OnTopReplica)', c10d: 'İstediğiniz açık pencereyi her zaman üstte kalan, saydam (%25–%100), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen, çift tıkla tam ekran olan ve tıklama geçirgen canlı önizlemeye dönüştürün.',
-            freeTitle: 'Ömür Boyu %100 Ücretsiz & Açık Kaynak',
-            storyTitle: 'Hikayemiz: Toroslar’dan Kodlara',
-            storySub: 'Erdemli, Mersin’in binlerce yıllık su mühendisliği ve narenciye mirasından doğan isim.',
-            storyHeading: '🏞️ Lamas Kanyonu, Lamos Nehri & Antik Su Kemerleri',
+            featEyebrow: 'HEPSİ TEK PENCEREDE', featTitle: 'Neden LamasCanyon?', featSub: 'Geliştiricilerin günlük iş akışını hızlandıran her şey modern bir stüdyoda.',
+            c1t: 'Çoklu Servis & UAC Port Çözücü', c1d: 'Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Dolu portları tutan işlemi PID bazlı tespit edip yönetici yetkisiyle sonlandırın.',
+            c10t: 'Pencere Replikası (Modern OnTopReplica)', c10d: 'İstediğiniz açık pencereyi veya ekranı her zaman üstte kalan, saydam (%25–%100), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen, çift tıkla tam ekran olan ve tıklama geçirgen canlı önizlemeye dönüştürün.',
+            c2t: 'Otomatik *.test, SSL & Config', c2d: 'Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve config dosyalarını arayüzden düzenler.',
+            c3t: 'Tek Tıkla PHP, DB & Paketler', c3d: 'Resmi Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP ekleyin.',
+            c4t: 'Quick App & Görsel .env', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel düzenleyin.',
+            c5t: 'Canlı Görev Yöneticisi', c5d: 'Yalnızca LamasCanyon ve başlattığı sunucu servislerinin gerçek özel bellek (Private RAM), CPU ve PID kullanımını izleyin, tek tıkla sonlandırın.',
+            c6t: 'Planlı Yedekleme & Geri Yükleme', c6d: 'Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.',
+            c7t: 'Mobil QR, Ngrok & Terminal', c7d: 'Wi-Fi üzerinden mobil test için QR kod, Ngrok HTTPS tüneli, dinamik PATH’li terminal, canlı loglar, Xdebug (9003) ve sessiz otomatik güncelleme.',
+            cmpEyebrow: 'KARŞILAŞTIRMA', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Modern geliştiricilerin ihtiyaç duyduğu tüm araçlar ücretsiz ve tek kurulumda.', cmpColFeat: 'Özellik',
+            cmpR1: '%100 Ömür Boyu Ücretsiz & Açık Kaynak (MIT)', cmpR2: 'PostgreSQL 17 & MongoDB 8 Tek Tıkla Kurulum', cmpR3: 'Tek Tıkla Resmi PHP & phpMyAdmin Kurulumu', cmpR4: 'Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme', cmpR5: 'Canlı Görev Yöneticisi (Private RAM / CPU / PID)', cmpR6: 'Pencere Replikası (Modern OnTopReplica PiP)', cmpR7: 'Yönetici Yetkili (UAC) Dolu Port Çözücü', cmpR8: 'Görsel .env Editörü, Mobil QR & Ngrok Tüneli',
+            storyEyebrow: 'HİKAYEMİZ', storyTitle: 'Toroslar’dan Kodlara Uzanan Akış', storySub: 'Erdemli, Mersin’in binlerce yıllık su mühendisliği ve narenciye mirasından doğan isim.',
+            storyHeading: 'Lamas Kanyonu, Lamos Nehri & Antik Su Kemerleri',
             storyP1: 'Toroslar’daki Yüğlük Dağı’ndan doğan 130 km’lik Lamos Nehri (Limonlu Çayı), binlerce yılda Kayacı Vadisi’ni (Lamas Kanyonu) şekillendirmiştir. MS 1.–2. yüzyıllarda inşa edilen 15 km’lik Roma su kemerleri ise 7 kaya tünelini aşarak bu berrak suyu Elaiussa Sebaste ve Korikos antik kentlerine kesintisiz taşımıştır.',
             storyP2: 'Logomuzdaki sarı limon coğrafi işaretli Lamas Limonu’nu, turkuaz dalga ise Limonlu Çayı ve Akdeniz’i temsil eder. LamasCanyon, o antik mühendislik akışını modern localhost geliştirme stüdyosuna dönüştürür.',
+            freeTitle: 'Ömür Boyu %100 Ücretsiz & Açık Kaynak',
             freeDesc: 'LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.',
-            freeBtn: 'Hata Bildir / Öneri Gönder', backToTop: '↑ Yukarı Çık', footerDev: 'Geliştirici & Yayımcı',
-            pageTitle: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
-            typing: [
-              'https://projen.test  →  Otomatik SSL + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'Tek tıkla Laravel, WordPress, Symfony, Vite & Python Flask',
-              'Canlı Görev Yöneticisi & Planlı Tam Yedekleme'
-            ]
+            freeBtn: 'Hata Bildir / Öneri Gönder', footerDev: 'Geliştirici & Yayımcı', backToTop: '↑ Yukarı Çık',
+            typing: ['https://projen.test  →  Otomatik SSL + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Pencere Replikası (OnTopReplica) + Canlı Görev Yöneticisi', 'Tek tıkla Laravel, WordPress, Symfony, Vite & Python Flask']
           },
           en: {
-            navFeatures: 'Features', navCompare: 'Comparison', navStory: 'Our Story', navDocs: 'Documentation', navFree: 'Free License', navDownload: 'Download (Windows)',
-            featEyebrow: 'ALL IN ONE WINDOW', cmpEyebrow: 'COMPARISON', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Everything modern developers need—free forever in a single setup.', cmpColFeat: 'Feature',
-            cmpR1: '100% Free Forever & Open Source (MIT)', cmpR2: 'One-Click PostgreSQL 17 & MongoDB 8 Install', cmpR3: 'One-Click Official PHP & phpMyAdmin', cmpR4: 'Scheduled Full Backup & One-Click Restore', cmpR5: 'Live Task Manager (Private RAM / CPU / PID)', cmpR6: 'Window Replica (Modern OnTopReplica PiP)', cmpR7: 'UAC-Elevated Port Conflict Killer', cmpR8: 'Visual .env Editor, Mobile QR & Ngrok Tunnel',
-            storyEyebrow: 'OUR STORY',
+            pageTitle: 'LamasCanyon — Windows Localhost Studio',
+            navFeatures: 'Features', navCompare: 'Comparison', navStory: 'Our Story', navDocs: 'Documentation', navDownload: 'Download',
             heroPill: '🍋 Erdemli, Mersin · 100% Free Forever & Open Source',
             heroTitle: 'Modern Windows <span>Localhost Studio</span>',
-            heroDesc: 'Manage Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one click. Automatic <strong>*.test</strong> domains, local SSL, live Task Manager, scheduled full backups, and 6 languages.',
+            heroDesc: 'Manage Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one click. Auto <strong>*.test</strong> domains, local SSL, live Task Manager, and Window Replica in one studio.',
             heroDownload: '⬇ Free Download (v1.6.8)', heroDocs: '📖 Getting Started', heroGithub: 'View on GitHub',
-            stat1: 'Servers & Databases', stat2: 'Quick App Templates', stat3: 'UI Languages', stat4: 'MIT Open Source',
-            mockupTitle: 'LamasCanyon v1.6.8 — Real App Screenshots',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Task Manager', shot4: 'About', shot5: 'Window Replica',
+            stat1: 'Servers & Databases', stat2: 'Quick App Templates', stat3: 'UI Languages', stat4: 'MIT Open Source',
             marqueeTitle: 'One-Click Ready Technology Stack',
-            featTitle: 'Why LamasCanyon?', featSub: 'Everything that accelerates your daily local development workflow in one window.',
-            c1t: '⚡ Multi-Service & Port Killer', c1d: 'Manage Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit. Kill any process occupying a busy port in one click.',
-            c2t: '🌐 Auto *.test, SSL & Config Editor', c2d: 'Maps projects to *.test domains, updates Windows hosts automatically, issues local Root CA HTTPS certificates, and edits server configs visually.',
-            c3t: '📦 One-Click PHP, DB & Package Hub', c3d: 'Download official Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis, and Mailpit—or import custom ZIPs.',
-            c4t: '🚀 Quick App & Visual .env Editor', c4d: 'Scaffold Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express, and Python Flask apps in seconds with a visual .env editor.',
-            c5t: '📊 Live Task Manager', c5d: 'Monitor real-time RAM (MB), CPU, and PID usage of LamasCanyon and every running server process, and stop any service in one click.',
-            c6t: '💾 Scheduled Full Backup & Restore', c6d: 'Automate full .zip backups of databases, www/ projects, and etc/ configs daily, weekly, or monthly, and restore any archive in one click.',
-            c7t: '📱 Mobile QR & Ngrok HTTPS Tunnel', c7d: 'Generate a QR code to test on your phone over Wi-Fi or share your local site publicly via HTTPS using Ngrok.',
-            c8t: '💻 Dynamic Terminal, Logs & Xdebug', c8d: 'Built-in terminal with PHP, Composer, Node, Python, PostgreSQL, and MongoDB in PATH, live log viewer, and one-click Xdebug (port 9003).',
-            c9t: '🌍 6 Languages, Tray & Auto Updates', c9d: '6-language interface, color-coded system tray status dot, persistent download progress bar, and automatic 30-minute update checks.',
-            c10t: '🪟 Window Replica (Modern OnTopReplica)', c10d: 'Float any open window always-on-top with live 30–100% opacity, interactive region crop, mobile size preset, and hover-safe click-through mode.',
-            freeTitle: '100% Free Forever & Open Source',
-            storyTitle: 'Our Story: From the Taurus Mountains to Code',
-            storySub: 'Born from the ancient water engineering and citrus heritage of Erdemli, Mersin.',
-            storyHeading: '🏞️ Lamas Canyon, Lamos River & Roman Aqueducts',
+            featEyebrow: 'ALL IN ONE STUDIO', featTitle: 'Why LamasCanyon?', featSub: 'Everything that accelerates your daily local development workflow in one modern window.',
+            c1t: 'Multi-Service & UAC Port Killer', c1d: 'Manage Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit. Detect and kill any process holding a busy port with UAC elevation.',
+            c10t: 'Window Replica (Modern OnTopReplica)', c10d: 'Float any open window or screen always-on-top with 25–100% opacity, interactive region crop + saved regions, 4-corner snap, double-click fullscreen, and hover-safe click-through.',
+            c2t: 'Auto *.test, SSL & Config Editor', c2d: 'Maps projects to *.test domains, updates Windows hosts automatically, issues local Root CA HTTPS certificates, and edits server configs visually.',
+            c3t: 'One-Click PHP, DB & Package Hub', c3d: 'Download official Windows PHP (NTS & TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis, and Mailpit—or import custom ZIPs.',
+            c4t: 'Quick App & Visual .env Editor', c4d: 'Scaffold Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express, and Python Flask apps in seconds with a visual .env editor.',
+            c5t: 'Live Task Manager (Private RAM)', c5d: 'Monitor real unshared memory (Private RAM), CPU, and PID usage of LamasCanyon and its managed server processes, and stop any service in one click.',
+            c6t: 'Scheduled Backup & Restore', c6d: 'Automate full .zip backups of databases, www/ projects, and etc/ configs daily, weekly, or monthly, and restore any archive in one click.',
+            c7t: 'Mobile QR, Ngrok & Terminal', c7d: 'LAN QR code preview, Ngrok HTTPS tunnel, dynamic-PATH terminal, live log viewer, Xdebug (9003), and silent auto updates.',
+            cmpEyebrow: 'COMPARISON', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Everything modern developers need—free forever in a single setup.', cmpColFeat: 'Feature',
+            cmpR1: '100% Free Forever & Open Source (MIT)', cmpR2: 'One-Click PostgreSQL 17 & MongoDB 8 Install', cmpR3: 'One-Click Official PHP & phpMyAdmin', cmpR4: 'Scheduled Full Backup & One-Click Restore', cmpR5: 'Live Task Manager (Private RAM / CPU / PID)', cmpR6: 'Window Replica (Modern OnTopReplica PiP)', cmpR7: 'UAC-Elevated Port Conflict Killer', cmpR8: 'Visual .env Editor, Mobile QR & Ngrok Tunnel',
+            storyEyebrow: 'OUR STORY', storyTitle: 'From the Taurus Mountains to Code', storySub: 'Born from the ancient water engineering and citrus heritage of Erdemli, Mersin.',
+            storyHeading: 'Lamas Canyon, Lamos River & Roman Aqueducts',
             storyP1: 'Originating in the Taurus Mountains, the 130 km Lamos River carved Kayacı Valley (Lamas Canyon) over millennia. In the 1st–2nd centuries AD, a 15 km Roman aqueduct system—passing through 7 rock-cut tunnels—carried its clear waters continuously to Elaiussa Sebaste and Korikos.',
             storyP2: 'The golden lemon in our logo honors the GI-certified Lamas Lemon, while the turquoise wave evokes the river and the Mediterranean. LamasCanyon brings that timeless flow to modern local development.',
+            freeTitle: '100% Free Forever & Open Source',
             freeDesc: 'LamasCanyon is released under the MIT License. Both the app and all future updates will remain completely free forever.',
-            freeBtn: 'Report Bug / Request Feature', backToTop: '↑ Back to Top', footerDev: 'Developer & Publisher',
-            pageTitle: 'LamasCanyon — Windows Localhost Studio',
-            typing: [
-              'https://yourapp.test  →  Auto SSL + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'One-click Laravel, WordPress, Symfony, Vite & Python Flask',
-              'Live Task Manager & Scheduled Full Backups'
-            ]
+            freeBtn: 'Report Bug / Request Feature', footerDev: 'Developer & Publisher', backToTop: '↑ Back to Top',
+            typing: ['https://yourapp.test  →  Auto SSL + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Window Replica (OnTopReplica) + Live Task Manager', 'One-click Laravel, WordPress, Symfony, Vite & Python Flask']
           },
           de: {
-            navFeatures: 'Funktionen', navDocs: 'Dokumentation', navFree: 'Kostenlose Lizenz', navDownload: 'Download (Windows)',
+            pageTitle: 'LamasCanyon — Modernes Windows Localhost-Studio',
+            navFeatures: 'Funktionen', navCompare: 'Vergleich', navStory: 'Geschichte', navDocs: 'Dokumentation', navDownload: 'Download',
             heroPill: '🍋 Erdemli, Mersin · Für immer 100% kostenlos & Open Source',
             heroTitle: 'Modernes Windows <span>Localhost-Studio</span>',
-            heroDesc: 'Verwalten Sie Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit mit einem Klick. Automatische <strong>*.test</strong>-Domains, lokales SSL, Live-Task-Manager und 6 Sprachen.',
+            heroDesc: 'Verwalten Sie Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit mit einem Klick. Auto <strong>*.test</strong>-Domains, lokales SSL, Task-Manager und Fenster-Replik.',
             heroDownload: '⬇ Kostenlos laden (v1.6.8)', heroDocs: '📖 Erste Schritte', heroGithub: 'Auf GitHub ansehen',
-            stat1: 'Server & Datenbanken', stat2: 'Quick-App-Vorlagen', stat3: 'Sprachen', stat4: 'MIT Open Source',
-            mockupTitle: 'LamasCanyon v1.6.8 — Echte App-Screenshots',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Dienste', shot2: 'Sites & *.test', shot3: 'Task-Manager', shot4: 'Über', shot5: 'Fenster-Replik',
+            stat1: 'Server & Datenbanken', stat2: 'Quick-App-Vorlagen', stat3: 'Sprachen', stat4: 'MIT Open Source',
             marqueeTitle: 'Sofort einsatzbereiter Technologie-Stack',
-            featTitle: 'Warum LamasCanyon?', featSub: 'Alles, was Ihren lokalen Entwicklungs-Workflow beschleunigt, in einem Fenster.',
-            c1t: '⚡ Multi-Service & Port-Löser', c1d: 'Steuern Sie Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached und Mailpit. Beenden Sie blockierte Ports mit einem Klick.',
-            c2t: '🌐 Auto *.test, SSL & Config-Editor', c2d: 'Verknüpft Projekte automatisch mit *.test-Domains, aktualisiert Windows hosts, erstellt lokales HTTPS und bearbeitet Konfigurationsdateien direkt.',
-            c3t: '📦 Ein-Klick PHP, DB & Paketzentrum', c3d: 'Installieren Sie offizielles Windows-PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis und Mailpit direkt in der App.',
-            c4t: '🚀 Quick App & Visueller .env-Editor', c4d: 'Erstellen Sie Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express und Python Flask in Sekunden.',
-            c5t: '📊 Live-Task-Manager', c5d: 'Überwachen Sie RAM (MB), CPU und PID aller laufenden Serverprozesse in Echtzeit.',
-            c6t: '💾 Geplante Komplettsicherung', c6d: 'Automatische .zip-Backups von Datenbanken, Projekten und Einstellungen mit Ein-Klick-Wiederherstellung.',
-            c7t: '📱 Mobiler QR & Ngrok-Tunnel', c7d: 'Testen Sie lokale Websites per QR-Code am Smartphone oder teilen Sie sie per Ngrok-HTTPS.',
-            c8t: '💻 Terminal, Logs & Xdebug', c8d: 'Integriertes Terminal mit dynamischem PATH, Live-Logs und Ein-Klick-Xdebug (Port 9003).',
-            c9t: '🌍 6 Sprachen & Auto-Updates', c9d: '6-sprachige Oberfläche, System-Tray-Statuspunkt und automatische In-App-Updates.',
-            c10t: '🪟 Fenster-Replik (Modernes OnTopReplica)', c10d: 'Halten Sie jedes Fenster immer im Vordergrund – mit Transparenz, Bereichs-Zuschnitt und Klick-Durchlässigkeit.',
+            featEyebrow: 'ALLES IN EINEM FENSTER', featTitle: 'Warum LamasCanyon?', featSub: 'Alles, was Ihren lokalen Entwicklungs-Workflow beschleunigt.',
+            c1t: 'Multi-Service & UAC Port-Löser', c1d: 'Steuern Sie Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached und Mailpit.',
+            c10t: 'Fenster-Replik (OnTopReplica)', c10d: 'Immer im Vordergrund, Transparenz (25–100%), Bereichs-Zuschnitt, 4-Ecken-Snap, Doppelklick-Vollbild & Klick-Durchlässigkeit.',
+            c2t: 'Auto *.test, SSL & Config-Editor', c2d: 'Automatische *.test-Domains, Windows hosts, lokales HTTPS und direkter Config-Editor.',
+            c3t: 'Ein-Klick PHP, DB & Pakete', c3d: 'Installieren Sie offizielles PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis und Mailpit.',
+            c4t: 'Quick App & Visueller .env-Editor', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express und Python Flask in Sekunden.',
+            c5t: 'Live-Task-Manager', c5d: 'Echtzeit-Überwachung von Private RAM, CPU und PID aller laufenden Prozesse.',
+            c6t: 'Geplante Backups & Restore', c6d: 'Automatische .zip-Backups mit Ein-Klick-Wiederherstellung.',
+            c7t: 'Mobiler QR, Ngrok & Terminal', c7d: 'WLAN-QR-Code, Ngrok-HTTPS-Tunnel, Terminal mit dynamischem PATH, Logs & Xdebug.',
+            cmpEyebrow: 'VERGLEICH', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Alles kostenlos in einem modernen Setup.', cmpColFeat: 'Funktion',
+            cmpR1: '100% kostenlos & Open Source (MIT)', cmpR2: 'PostgreSQL 17 & MongoDB 8 Ein-Klick', cmpR3: 'Ein-Klick PHP & phpMyAdmin', cmpR4: 'Geplante Backups & Restore', cmpR5: 'Live-Task-Manager', cmpR6: 'Fenster-Replik (OnTopReplica)', cmpR7: 'UAC Port-Konfliktlöser', cmpR8: '.env-Editor, QR & Ngrok',
+            storyEyebrow: 'UNSERE GESCHICHTE', storyTitle: 'Vom Taurusgebirge zum Code', storySub: 'Inspiriert von antiker Wasserbaukunst in Erdemli, Mersin.',
+            storyHeading: 'Lamas-Canyon, Lamos-Fluss & Römische Aquädukte',
+            storyP1: 'Der 130 km lange Lamos-Fluss formte den Lamas-Canyon. Ein 15 km langes römisches Aquädukt mit 7 Felstunneln leitete sein Wasser bis nach Elaiussa Sebaste und Korikos.',
+            storyP2: 'Die Zitrone im Logo ehrt die Lamas-Zitrone, die türkisfarbene Welle steht für Fluss und Mittelmeer.',
             freeTitle: 'Für immer 100% kostenlos & Open Source',
-            storyTitle: 'Unsere Geschichte: Vom Taurusgebirge zum Code',
-            storySub: 'Inspiriert von antiker Wasserbaukunst und der Zitrustradition in Erdemli, Mersin.',
-            storyHeading: '🏞️ Lamas-Canyon, Lamos-Fluss & Römische Aquädukte',
-            storyP1: 'Der 130 km lange Lamos-Fluss formte den Lamas-Canyon im Taurusgebirge. Ein 15 km langes römisches Aquäduktsystem mit 7 Felstunneln leitete sein Wasser bis nach Elaiussa Sebaste und Korikos.',
-            storyP2: 'Die Zitrone im Logo ehrt die berühmte Lamas-Zitrone, die türkisfarbene Welle steht für Fluss und Mittelmeer.',
-            freeDesc: 'LamasCanyon steht unter der MIT-Lizenz. Sowohl die App als auch alle zukünftigen Updates bleiben für immer kostenlos.',
-            freeBtn: 'Fehler melden / Vorschlag', backToTop: '↑ Nach oben', footerDev: 'Entwickler & Herausgeber',
-            pageTitle: 'LamasCanyon — Modernes Windows Localhost-Studio',
-            typing: [
-              'https://projekt.test  →  Auto SSL + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'Ein-Klick Laravel, WordPress, Symfony, Vite & Python Flask',
-              'Live-Task-Manager & Geplante Komplettsicherung'
-            ]
+            freeDesc: 'LamasCanyon steht unter der MIT-Lizenz und bleibt für immer kostenlos.',
+            freeBtn: 'Fehler melden / Vorschlag', footerDev: 'Entwickler & Herausgeber', backToTop: '↑ Nach oben',
+            typing: ['https://projekt.test  →  Auto SSL + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Fenster-Replik (OnTopReplica) + Live-Task-Manager', 'Ein-Klick Laravel, WordPress, Symfony, Vite & Python Flask']
           },
           es: {
-            navFeatures: 'Características', navDocs: 'Documentación', navFree: 'Licencia Gratuita', navDownload: 'Descargar (Windows)',
+            pageTitle: 'LamasCanyon — Estudio Localhost para Windows',
+            navFeatures: 'Características', navCompare: 'Comparación', navStory: 'Historia', navDocs: 'Documentación', navDownload: 'Descargar',
             heroPill: '🍋 Erdemli, Mersin · 100% Gratis para siempre y Open Source',
             heroTitle: 'Estudio <span>Localhost</span> Moderno para Windows',
-            heroDesc: 'Gestiona Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached y Mailpit en un clic. Dominios <strong>*.test</strong> automáticos, SSL local, Administrador de tareas en vivo y 6 idiomas.',
+            heroDesc: 'Gestiona Apache, Nginx, multi-PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached y Mailpit en un clic. Dominios <strong>*.test</strong>, SSL local, Administrador de tareas y Réplica de Ventana.',
             heroDownload: '⬇ Descarga Gratuita (v1.6.8)', heroDocs: '📖 Primeros Pasos', heroGithub: 'Ver en GitHub',
-            stat1: 'Servidores y BD', stat2: 'Plantillas Quick App', stat3: 'Idiomas', stat4: 'MIT Open Source',
-            mockupTitle: 'LamasCanyon v1.6.8 — Capturas Reales',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Servicios', shot2: 'Sitios y *.test', shot3: 'Tareas', shot4: 'Acerca de', shot5: 'Réplica',
+            stat1: 'Servidores y BD', stat2: 'Plantillas Quick App', stat3: 'Idiomas', stat4: 'MIT Open Source',
             marqueeTitle: 'Ecosistema Tecnológico Listo en Un Clic',
-            featTitle: '¿Por qué LamasCanyon?', featSub: 'Todo lo que acelera tu flujo de desarrollo local en una sola ventana.',
-            c1t: '⚡ Multi-Servicio y Puertos', c1d: 'Controla Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached y Mailpit. Libera puertos ocupados al instante.',
-            c2t: '🌐 *.test Automático, SSL y Config', c2d: 'Asigna dominios *.test, actualiza el archivo hosts, genera certificados HTTPS locales y edita configuraciones.',
-            c3t: '📦 Centro de Paquetes en Un Clic', c3d: 'Instala PHP oficial, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis y Mailpit sin salir de la app.',
-            c4t: '🚀 Quick App y Editor .env Visual', c4d: 'Crea proyectos Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express y Python Flask en segundos.',
-            c5t: '📊 Administrador de Tareas en Vivo', c5d: 'Supervisa el consumo real de RAM (MB), CPU y PID de cada servicio y proceso.',
-            c6t: '💾 Copias Programadas y Restauración', c6d: 'Respalda automáticamente bases de datos, proyectos y configuraciones en .zip y restaura en un clic.',
-            c7t: '📱 QR Móvil y Túnel Ngrok HTTPS', c7d: 'Prueba tus sitios en el móvil por Wi-Fi con QR o compártelos por internet mediante Ngrok.',
-            c8t: '💻 Terminal, Logs y Xdebug', c8d: 'Terminal con PATH dinámico, visor de logs en vivo y Xdebug en un clic (puerto 9003).',
-            c9t: '🌍 6 Idiomas y Actualización Automática', c9d: 'Interfaz en 6 idiomas, indicador en la bandeja del sistema y actualizaciones automáticas.',
-            c10t: '🪟 Réplica de Ventana (OnTopReplica)', c10d: 'Mantén cualquier ventana siempre visible con opacidad ajustable, recorte de región y modo fantasma.',
-            freeTitle: '100% Gratis para Siempre y Open Source',
-            storyTitle: 'Nuestra Historia: De los Montes Tauro al Código',
-            storySub: 'Inspirado en la ingeniería hidráulica antigua y el limón de Erdemli, Mersin.',
-            storyHeading: '🏞️ Cañón de Lamas, Río Lamos y Acueductos Romanos',
-            storyP1: 'El río Lamos (130 km) esculpió el Cañón de Lamas. En los siglos I-II d.C., un acueducto romano de 15 km atravesó 7 túneles en la roca para llevar agua continua a Elaiussa Sebaste y Korikos.',
+            featEyebrow: 'TODO EN UNA VENTANA', featTitle: '¿Por qué LamasCanyon?', featSub: 'Todo lo que acelera tu flujo de desarrollo local.',
+            c1t: 'Multi-Servicio y Puertos UAC', c1d: 'Controla Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached y Mailpit.',
+            c10t: 'Réplica de Ventana (OnTopReplica)', c10d: 'Siempre visible, opacidad (25–100%), recorte de región, ajuste a esquinas, doble clic pantalla completa y modo fantasma.',
+            c2t: '*.test Automático, SSL y Config', c2d: 'Dominios *.test, hosts automático, HTTPS local y editor de configuración.',
+            c3t: 'Centro de Paquetes en Un Clic', c3d: 'Instala PHP oficial, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis y Mailpit.',
+            c4t: 'Quick App y Editor .env', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express y Python Flask en segundos.',
+            c5t: 'Administrador de Tareas en Vivo', c5d: 'Supervisa el consumo real de Private RAM, CPU y PID de cada servicio.',
+            c6t: 'Copias Programadas y Restauración', c6d: 'Respaldos automáticos en .zip con restauración en un clic.',
+            c7t: 'QR Móvil, Ngrok y Terminal', c7d: 'Prueba en móvil por Wi-Fi, túnel Ngrok HTTPS, terminal, logs y Xdebug.',
+            cmpEyebrow: 'COMPARACIÓN', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Todo gratis para siempre en una sola instalación.', cmpColFeat: 'Característica',
+            cmpR1: '100% Gratis y Open Source (MIT)', cmpR2: 'PostgreSQL 17 y MongoDB 8 en 1 clic', cmpR3: 'PHP y phpMyAdmin en 1 clic', cmpR4: 'Copias programadas y restauración', cmpR5: 'Administrador de tareas en vivo', cmpR6: 'Réplica de ventana (OnTopReplica)', cmpR7: 'Solucionador de puertos UAC', cmpR8: 'Editor .env, QR y Ngrok',
+            storyEyebrow: 'NUESTRA HISTORIA', storyTitle: 'De los Montes Tauro al Código', storySub: 'Inspirado en la ingeniería hidráulica de Erdemli, Mersin.',
+            storyHeading: 'Cañón de Lamas, Río Lamos y Acueductos Romanos',
+            storyP1: 'El río Lamos (130 km) esculpió el Cañón de Lamas. Un acueducto romano de 15 km atravesó 7 túneles en la roca para llevar agua continua a Elaiussa Sebaste y Korikos.',
             storyP2: 'El limón del logotipo rinde homenaje al Limón de Lamas y la ola turquesa al Mediterráneo.',
-            freeDesc: 'LamasCanyon se publica bajo licencia MIT. Tanto la aplicación como todas sus actualizaciones serán gratuitas para siempre.',
-            freeBtn: 'Reportar Error / Sugerencia', backToTop: '↑ Subir', footerDev: 'Desarrollador y Editor',
-            pageTitle: 'LamasCanyon — Estudio Localhost para Windows',
-            typing: [
-              'https://tuapp.test  →  SSL Automático + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'Laravel, WordPress, Symfony, Vite y Python Flask en un clic',
-              'Administrador de Tareas y Copias de Seguridad'
-            ]
+            freeTitle: '100% Gratis para Siempre y Open Source',
+            freeDesc: 'LamasCanyon se publica bajo licencia MIT y será gratuito para siempre.',
+            freeBtn: 'Reportar Error / Sugerencia', footerDev: 'Desarrollador y Editor', backToTop: '↑ Subir',
+            typing: ['https://tuapp.test  →  SSL Automático + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Réplica de Ventana (OnTopReplica) + Tareas en Vivo', 'Laravel, WordPress, Symfony, Vite y Python Flask en 1 clic']
           },
           fr: {
-            navFeatures: 'Fonctionnalités', navDocs: 'Documentation', navFree: 'Licence Gratuite', navDownload: 'Télécharger (Windows)',
+            pageTitle: 'LamasCanyon — Studio Localhost pour Windows',
+            navFeatures: 'Fonctionnalités', navCompare: 'Comparaison', navStory: 'Histoire', navDocs: 'Documentation', navDownload: 'Télécharger',
             heroPill: '🍋 Erdemli, Mersin · 100% Gratuit à vie & Open Source',
             heroTitle: 'Studio <span>Localhost</span> Moderne pour Windows',
-            heroDesc: 'Gérez Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached et Mailpit en un clic. Domaines <strong>*.test</strong> automatiques, SSL local, Gestionnaire de tâches et 6 langues.',
+            heroDesc: 'Gérez Apache, Nginx, multi-PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached et Mailpit en un clic. Domaines <strong>*.test</strong>, SSL local, Gestionnaire de tâches et Réplique de Fenêtre.',
             heroDownload: '⬇ Télécharger (v1.6.8)', heroDocs: '📖 Démarrage', heroGithub: 'Voir sur GitHub',
-            stat1: 'Serveurs & BDD', stat2: 'Modèles Quick App', stat3: 'Langues', stat4: 'Licence MIT',
-            mockupTitle: 'LamasCanyon v1.6.8 — Captures Réelles',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Tâches', shot4: 'À propos', shot5: 'Réplique',
+            stat1: 'Serveurs & BDD', stat2: 'Modèles Quick App', stat3: 'Langues', stat4: 'Licence MIT',
             marqueeTitle: 'Écosystème Technologique Prêt en Un Clic',
-            featTitle: 'Pourquoi LamasCanyon ?', featSub: 'Tout ce qui accélère votre développement local dans une seule fenêtre.',
-            c1t: '⚡ Multi-Services & Ports', c1d: 'Pilotez Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached et Mailpit. Libérez les ports occupés en un clic.',
-            c2t: '🌐 *.test Auto, SSL & Configs', c2d: 'Associe vos projets en *.test, met à jour hosts, génère des certificats HTTPS locaux et édite les configurations.',
-            c3t: '📦 Centre de Paquets en Un Clic', c3d: 'Installez PHP officiel, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis et Mailpit.',
-            c4t: '🚀 Quick App & Éditeur .env Visuel', c4d: 'Créez des projets Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express et Python Flask en quelques secondes.',
-            c5t: '📊 Gestionnaire de Tâches en Direct', c5d: 'Surveillez la RAM (Mo), le CPU et le PID de chaque processus en temps réel.',
-            c6t: '💾 Sauvegardes Planifiées', c6d: 'Sauvegardez automatiquement vos bases, projets et configs en .zip et restaurez en un clic.',
-            c7t: '📱 QR Mobile & Tunnel Ngrok HTTPS', c7d: 'Testez sur mobile via Wi-Fi ou partagez votre site local en HTTPS avec Ngrok.',
-            c8t: '💻 Terminal, Logs & Xdebug', c8d: 'Terminal avec PATH dynamique, journaux en direct et Xdebug en un clic (port 9003).',
-            c9t: '🌍 6 Langues & Mises à jour Auto', c9d: 'Interface en 6 langues, icône système avec indicateur et mises à jour automatiques.',
-            c10t: '🪟 Réplique de Fenêtre (OnTopReplica)', c10d: 'Gardez n’importe quelle fenêtre toujours au premier plan avec opacité, recadrage et mode fantôme.',
+            featEyebrow: 'TOUT EN UNE FENÊTRE', featTitle: 'Pourquoi LamasCanyon ?', featSub: 'Tout ce qui accélère votre développement local.',
+            c1t: 'Multi-Services & Ports UAC', c1d: 'Pilotez Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached et Mailpit.',
+            c10t: 'Réplique de Fenêtre (OnTopReplica)', c10d: 'Toujours au premier plan, opacité (25–100%), recadrage, ancrage aux 4 coins, plein écran au double-clic et mode fantôme.',
+            c2t: '*.test Auto, SSL & Configs', c2d: 'Domaines *.test, mise à jour hosts, HTTPS local et éditeur de configuration.',
+            c3t: 'Centre de Paquets en Un Clic', c3d: 'Installez PHP officiel, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis et Mailpit.',
+            c4t: 'Quick App & Éditeur .env', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express et Python Flask en secondes.',
+            c5t: 'Gestionnaire de Tâches en Direct', c5d: 'Surveillez la RAM privée, le CPU et le PID de chaque processus en temps réel.',
+            c6t: 'Sauvegardes Planifiées', c6d: 'Sauvegardes .zip automatiques avec restauration en un clic.',
+            c7t: 'QR Mobile, Ngrok & Terminal', c7d: 'Test mobile Wi-Fi, tunnel Ngrok HTTPS, terminal dynamique, journaux et Xdebug.',
+            cmpEyebrow: 'COMPARAISON', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Tout gratuit à vie dans un seul installateur.', cmpColFeat: 'Fonctionnalité',
+            cmpR1: '100% Gratuit à vie & Open Source (MIT)', cmpR2: 'PostgreSQL 17 & MongoDB 8 en 1 clic', cmpR3: 'PHP & phpMyAdmin en 1 clic', cmpR4: 'Sauvegardes planifiées & restauration', cmpR5: 'Gestionnaire de tâches en direct', cmpR6: 'Réplique de fenêtre (OnTopReplica)', cmpR7: 'Résolution des ports UAC', cmpR8: 'Éditeur .env, QR & Ngrok',
+            storyEyebrow: 'NOTRE HISTOIRE', storyTitle: 'Des Monts Taurus au Code', storySub: 'Né du génie hydraulique antique d’Erdemli, Mersin.',
+            storyHeading: 'Canyon de Lamas, Fleuve Lamos & Aqueducs Romains',
+            storyP1: 'Le fleuve Lamos (130 km) a sculpté le canyon de Lamas. Un aqueduc romain de 15 km traversant 7 tunnels rocheux alimentait Elaiussa Sebaste et Korikos.',
+            storyP2: 'Le citron du logo célèbre le citron de Lamas et la vague turquoise représente la Méditerranée.',
             freeTitle: '100% Gratuit à Vie & Open Source',
-            storyTitle: 'Notre Histoire : Des Monts Taurus au Code',
-            storySub: 'Né du génie hydraulique antique et de l’héritage d’Erdemli, Mersin.',
-            storyHeading: '🏞️ Canyon de Lamas, Fleuve Lamos & Aqueducs Romains',
-            storyP1: 'Long de 130 km, le fleuve Lamos a sculpté le canyon de Lamas. Aux Ier–IIe siècles, un aqueduc romain de 15 km traversant 7 tunnels rocheux alimentait Elaiussa Sebaste et Korikos.',
-            storyP2: 'Le citron du logo célèbre le citron de Lamas et la vague turquoise représente la rivière et la Méditerranée.',
-            freeDesc: 'LamasCanyon est publié sous licence MIT. L’application et toutes ses futures mises à jour resteront gratuites à vie.',
-            freeBtn: 'Signaler un bug / Suggestion', backToTop: '↑ Haut', footerDev: 'Développeur & Éditeur',
-            pageTitle: 'LamasCanyon — Studio Localhost pour Windows',
-            typing: [
-              'https://projet.test  →  SSL Auto + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'Laravel, WordPress, Symfony, Vite & Python Flask en un clic',
-              'Gestionnaire de Tâches & Sauvegardes Planifiées'
-            ]
+            freeDesc: 'LamasCanyon est publié sous licence MIT et restera gratuit à vie.',
+            freeBtn: 'Signaler un bug / Suggestion', footerDev: 'Développeur & Éditeur', backToTop: '↑ Haut',
+            typing: ['https://projet.test  →  SSL Auto + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Réplique de Fenêtre (OnTopReplica) + Tâches en Direct', 'Laravel, WordPress, Symfony, Vite & Python Flask en 1 clic']
           },
           ru: {
-            navFeatures: 'Функции', navDocs: 'Документация', navFree: 'Бесплатная лицензия', navDownload: 'Скачать (Windows)',
+            pageTitle: 'LamasCanyon — Localhost-студия для Windows',
+            navFeatures: 'Функции', navCompare: 'Сравнение', navStory: 'История', navDocs: 'Документация', navDownload: 'Скачать',
             heroPill: '🍋 Эрдемли, Мерсин · Навсегда 100% бесплатно и Open Source',
             heroTitle: 'Современная <span>Localhost-студия</span> для Windows',
-            heroDesc: 'Управляйте Apache, Nginx, несколькими версиями PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в один клик. Авто-домены <strong>*.test</strong>, локальный SSL, Диспетчер задач и 6 языков.',
+            heroDesc: 'Управляйте Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в один клик. Авто-домены <strong>*.test</strong>, локальный SSL, Диспетчер задач и Окно-реплика.',
             heroDownload: '⬇ Скачать бесплатно (v1.6.8)', heroDocs: '📖 Руководство', heroGithub: 'Открыть GitHub',
-            stat1: 'Серверы и БД', stat2: 'Шаблоны Quick App', stat3: 'Языки', stat4: 'MIT Open Source',
-            mockupTitle: 'LamasCanyon v1.6.8 — Реальные скриншоты',
+            mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Сервисы', shot2: 'Сайты и *.test', shot3: 'Диспетчер задач', shot4: 'О программе', shot5: 'Окно-реплика',
+            stat1: 'Серверы и БД', stat2: 'Шаблоны Quick App', stat3: 'Языки', stat4: 'MIT Open Source',
             marqueeTitle: 'Готовая экосистема технологий в один клик',
-            featTitle: 'Почему LamasCanyon?', featSub: 'Всё необходимое для быстрой локальной разработки в одном окне.',
-            c1t: '⚡ Мульти-сервисы и порты', c1d: 'Управляйте Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached и Mailpit. Освобождайте занятые порты в один клик.',
-            c2t: '🌐 Авто *.test, SSL и конфиги', c2d: 'Автоматические домены *.test, обновление hosts, локальный Root CA HTTPS и встроенный редактор конфигов.',
-            c3t: '📦 Центр пакетов в один клик', c3d: 'Устанавливайте официальный PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis и Mailpit.',
-            c4t: '🚀 Quick App и редактор .env', c4d: 'Создавайте проекты Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express и Python Flask за секунды.',
-            c5t: '📊 Живой Диспетчер задач', c5d: 'Отслеживайте реальное потребление RAM (МБ), CPU и PID всех процессов приложения и сервисов.',
-            c6t: '💾 Резервное копирование по расписанию', c6d: 'Автоматические .zip-бэкапы баз данных, проектов и настроек с восстановлением в один клик.',
-            c7t: '📱 Мобильный QR и Ngrok HTTPS', c7d: 'Тестируйте сайты на телефоне по Wi-Fi или открывайте локальный проект через Ngrok HTTPS.',
-            c8t: '💻 Терминал, логи и Xdebug', c8d: 'Терминал с динамическим PATH, просмотр логов и Xdebug в один клик (порт 9003).',
-            c9t: '🌍 6 языков и автообновления', c9d: 'Интерфейс на 6 языках, индикатор статуса в трее и автоматическая проверка обновлений.',
-            c10t: '🪟 Окно-реплика (OnTopReplica)', c10d: 'Закрепляйте любое окно поверх всех с прозрачностью, обрезкой области и режимом сквозных кликов.',
+            featEyebrow: 'ВСЁ В ОДНОМ ОКНЕ', featTitle: 'Почему LamasCanyon?', featSub: 'Всё необходимое для быстрой локальной разработки.',
+            c1t: 'Мульти-сервисы и порты UAC', c1d: 'Управляйте Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached и Mailpit.',
+            c10t: 'Окно-реплика (OnTopReplica)', c10d: 'Поверх всех окон, прозрачность (25–100%), обрезка области, привязка к углам, полный экран по двойному клику и сквозные клики.',
+            c2t: 'Авто *.test, SSL и конфиги', c2d: 'Авто-домены *.test, обновление hosts, локальный HTTPS и редактор конфигов.',
+            c3t: 'Центр пакетов в один клик', c3d: 'Устанавливайте официальный PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis и Mailpit.',
+            c4t: 'Quick App и редактор .env', c4d: 'Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Express и Python Flask за секунды.',
+            c5t: 'Живой Диспетчер задач', c5d: 'Отслеживайте реальную Private RAM, CPU и PID всех процессов приложения и сервисов.',
+            c6t: 'Автобэкапы и восстановление', c6d: 'Автоматические .zip-бэкапы с восстановлением в один клик.',
+            c7t: 'Мобильный QR, Ngrok и терминал', c7d: 'Тестирование по Wi-Fi, туннель Ngrok HTTPS, терминал с PATH, логи и Xdebug.',
+            cmpEyebrow: 'СРАВНЕНИЕ', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Всё бесплатно навсегда в одном установщике.', cmpColFeat: 'Функция',
+            cmpR1: '100% Бесплатно навсегда и Open Source (MIT)', cmpR2: 'PostgreSQL 17 и MongoDB 8 в 1 клик', cmpR3: 'PHP и phpMyAdmin в 1 клик', cmpR4: 'Автобэкапы и восстановление', cmpR5: 'Живой Диспетчер задач', cmpR6: 'Окно-реплика (OnTopReplica)', cmpR7: 'Освобождение портов через UAC', cmpR8: 'Редактор .env, QR и Ngrok',
+            storyEyebrow: 'НАША ИСТОРИЯ', storyTitle: 'От гор Тавра к коду', storySub: 'Вдохновлено древней водной инженерией Эрдемли, Мерсин.',
+            storyHeading: 'Каньон Ламас, река Ламос и римские акведуки',
+            storyP1: 'Река Ламос длиной 130 км создала каньон Ламас. 15-километровый римский акведук через 7 скальных тоннелей нёс её воды к Элайуссе Себасте и Корику.',
+            storyP2: 'Лимон на логотипе символизирует лимон Ламас, а бирюзовая волна — реку и Средиземное море.',
             freeTitle: '100% Бесплатно навсегда и Open Source',
-            storyTitle: 'Наша история: от гор Тавра к коду',
-            storySub: 'Вдохновлено древней водной инженерией и наследием Эрдемли, Мерсин.',
-            storyHeading: '🏞️ Каньон Ламас, река Ламос и римские акведуки',
-            storyP1: 'Река Ламос длиной 130 км за тысячелетия создала каньон Ламас. В I–II веках н.э. 15-километровый римский акведук через 7 скальных тоннелей непрерывно нёс её воды к Элайуссе Себасте и Корику.',
-            storyP2: 'Лимон на логотипе символизирует знаменитый лимон Ламас, а бирюзовая волна — реку и Средиземное море.',
-            freeDesc: 'LamasCanyon распространяется по лицензии MIT. Само приложение и все будущие обновления останутся полностью бесплатными навсегда.',
-            freeBtn: 'Сообщить об ошибке / Идея', backToTop: '↑ Наверх', footerDev: 'Разработчик и издатель',
-            pageTitle: 'LamasCanyon — Localhost-студия для Windows',
-            typing: [
-              'https://project.test  →  Авто SSL + VirtualHost',
-              'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit',
-              'Laravel, WordPress, Symfony, Vite и Python Flask в 1 клик',
-              'Живой Диспетчер задач и автобэкапы'
-            ]
+            freeDesc: 'LamasCanyon распространяется по лицензии MIT и останется бесплатным навсегда.',
+            freeBtn: 'Сообщить об ошибке / Идея', footerDev: 'Разработчик и издатель', backToTop: '↑ Наверх',
+            typing: ['https://project.test  →  Авто SSL + VirtualHost', 'PostgreSQL 17 · MongoDB 8 · MySQL 8.4 · Redis · Mailpit', 'Окно-реплика (OnTopReplica) + Диспетчер задач', 'Laravel, WordPress, Symfony, Vite и Python Flask в 1 клик']
           }
         };
 
         window._currentLang = 'tr';
         window._currentShot = 'dashboard';
         window._typingLines = I18N.tr.typing;
+
+        window.showShot = function (name, btn) {
+          window._currentShot = name;
+          var img = document.getElementById('hero-shot');
+          var folder = window._currentLang === 'tr' ? './screenshots/' : './screenshots/en/';
+          img.classList.add('switching');
+          setTimeout(function () {
+            img.src = folder + name + '.png';
+            img.onload = function () { img.classList.remove('switching'); };
+          }, 130);
+          btn.parentElement.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        };
+
         function applyLang(lang) {
           var dict = I18N[lang] || I18N.tr;
           window._currentLang = lang;
@@ -946,47 +988,22 @@
 
         var saved = localStorage.getItem('lamas-web-lang');
         var navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-        var initial = (saved && I18N[saved]) ? saved : (I18N[navLang] ? navLang : 'tr');
-        applyLang(initial);
-        document.getElementById('lang-select').addEventListener('change', function (e) {
-          applyLang(e.target.value);
-        });
-      })();
+        applyLang((saved && I18N[saved]) ? saved : (I18N[navLang] ? navLang : 'tr'));
+        document.getElementById('lang-select').addEventListener('change', function (e) { applyLang(e.target.value); });
 
-      // 1. Screenshot switcher with smooth fade
-      function showShot(name, btn) {
-        window._currentShot = name;
-        var img = document.getElementById('hero-shot');
-        var folder = window._currentLang === 'tr' ? './screenshots/' : './screenshots/en/';
-        img.classList.add('switching');
-        setTimeout(function () {
-          img.src = folder + name + '.png';
-          img.onload = function () { img.classList.remove('switching'); };
-        }, 140);
-        btn.parentElement.querySelectorAll('button').forEach(function (b) {
-          b.style.borderColor = 'var(--border)';
-          b.style.color = 'var(--text)';
-        });
-        btn.style.borderColor = 'var(--azure)';
-        btn.style.color = 'var(--lemon)';
-      }
-
-      // 2. Scroll progress & Back-to-top visibility
-      (function () {
+        // Scroll progress + Back to top
         var topBtn = document.getElementById('back-to-top');
         var bar = document.getElementById('scroll-progress');
         window.addEventListener('scroll', function () {
-          var scrollTop = window.scrollY;
-          var docH = document.documentElement.scrollHeight - window.innerHeight;
-          if (docH > 0) bar.style.width = Math.min(100, (scrollTop / docH) * 100) + '%';
-          var show = scrollTop > 280;
+          var st = window.scrollY;
+          var dh = document.documentElement.scrollHeight - window.innerHeight;
+          if (dh > 0) bar.style.width = Math.min(100, (st / dh) * 100) + '%';
+          var show = st > 300;
           topBtn.style.opacity = show ? '1' : '0';
           topBtn.style.pointerEvents = show ? 'auto' : 'none';
         }, { passive: true });
-      })();
 
-      // 3. Typing animation in Hero
-      (function () {
+        // Typing
         var el = document.getElementById('typed-text');
         var li = 0, ci = 0, del = false;
         function tick() {
@@ -996,20 +1013,17 @@
             ci++;
             el.textContent = cur.slice(0, ci);
             if (ci === cur.length) { del = true; setTimeout(tick, 1800); return; }
-            setTimeout(tick, 38);
+            setTimeout(tick, 34);
           } else {
             ci--;
             el.textContent = cur.slice(0, ci);
-            if (ci === 0) { del = false; li = (li + 1) % lines.length; setTimeout(tick, 320); return; }
-            setTimeout(tick, 20);
+            if (ci === 0) { del = false; li = (li + 1) % lines.length; setTimeout(tick, 300); return; }
+            setTimeout(tick, 18);
           }
         }
         tick();
-      })();
 
-      // 4. Scroll Reveal + Animated Counters
-      (function () {
-        var reveals = document.querySelectorAll('.reveal');
+        // Scroll reveal + counters
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
@@ -1022,91 +1036,28 @@
               var suffix = numEl.dataset.suffix || '';
               var start = performance.now();
               function step(t) {
-                var p = Math.min(1, (t - start) / 900);
-                var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
-                numEl.textContent = prefix + val + suffix;
+                var p = Math.min(1, (t - start) / 850);
+                numEl.textContent = prefix + Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
                 if (p < 1) requestAnimationFrame(step);
               }
               requestAnimationFrame(step);
             });
             obs.unobserve(entry.target);
           });
-        }, { threshold: 0.12 });
-        reveals.forEach(function (el, idx) {
-          el.style.transitionDelay = (idx % 3) * 70 + 'ms';
-          obs.observe(el);
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(function (r, idx) {
+          r.style.transitionDelay = (idx % 3) * 60 + 'ms';
+          obs.observe(r);
         });
-      })();
 
-      // 5. Card mouse spotlight
-      document.querySelectorAll('.card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-
-      // 6. HTML5 Canvas Mediterranean particle constellation
-      (function () {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var canvas = document.getElementById('hero-canvas');
-        var ctx = canvas.getContext('2d');
-        var w = 0, h = 0, mouse = { x: -9999, y: -9999 };
-        var pts = [];
-        function resize() {
-          w = canvas.width = window.innerWidth;
-          h = canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener('resize', resize);
-        window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-        var count = Math.min(48, Math.floor(window.innerWidth / 28));
-        for (var i = 0; i < count; i++) {
-          pts.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            r: Math.random() * 2 + 1.2,
-            lemon: i % 4 === 0
+        // Bento spotlight
+        document.querySelectorAll('.bento-card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
           });
-        }
-        function draw() {
-          ctx.clearRect(0, 0, w, h);
-          for (var i = 0; i < pts.length; i++) {
-            var p = pts[i];
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > w) p.vx *= -1;
-            if (p.y < 0 || p.y > h) p.vy *= -1;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.lemon ? 'rgba(250, 204, 21, 0.7)' : 'rgba(56, 189, 248, 0.65)';
-            ctx.fill();
-            for (var j = i + 1; j < pts.length; j++) {
-              var q = pts[j];
-              var dx = p.x - q.x, dy = p.y - q.y;
-              var d = Math.hypot(dx, dy);
-              if (d < 130) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = 'rgba(56, 189, 248,' + (0.14 * (1 - d / 130)) + ')';
-                ctx.stroke();
-              }
-            }
-            var md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-            if (md < 160) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = 'rgba(250, 204, 21,' + (0.22 * (1 - md / 160)) + ')';
-              ctx.stroke();
-            }
-          }
-          requestAnimationFrame(draw);
-        }
-        draw();
+        });
       })();
     </script>
   </body>
