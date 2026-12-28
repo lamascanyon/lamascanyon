@@ -302,9 +302,30 @@
         white-space: nowrap;
       }
 
-      section { padding: 64px 0; }
-      .section-title { text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 10px; }
-      .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; font-size: 15px; }
+      section { padding: 72px 0; }
+      .section-eyebrow {
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #38bdf8;
+        margin-bottom: 8px;
+      }
+      .section-title { text-align: center; font-size: clamp(26px, 3.5vw, 34px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+      .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; font-size: 15.5px; max-width: 640px; margin-left: auto; margin-right: auto; }
+      .compare-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: rgba(11, 29, 51, 0.85);
+      }
+      .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+      .compare-table th, .compare-table td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--border); }
+      .compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 600; color: var(--text); }
+      .compare-table th { background: rgba(4, 12, 23, 0.85); color: var(--lemon); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .compare-table tr:last-child td { border-bottom: none; }
+      .compare-table tr:hover td { background: rgba(2, 132, 199, 0.06); }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
 
       /* Spotlight interactive cards */
@@ -389,7 +410,8 @@
 
       @media (max-width: 720px) {
         .stats-bar { grid-template-columns: repeat(2, 1fr); }
-        .nav-links { display: none; }
+        .nav-links a:not(.btn) { display: none; }
+        .nav-links { gap: 8px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -409,8 +431,9 @@
         </a>
         <div class="nav-links">
           <a href="#features" data-i18n="navFeatures">Özellikler</a>
+          <a href="#compare" data-i18n="navCompare">Karşılaştırma</a>
+          <a href="#story" data-i18n="navStory">Hikayemiz</a>
           <a href="./docs/" data-i18n="navDocs">Dokümantasyon</a>
-          <a href="#free" data-i18n="navFree">Ücretsiz Lisans</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
           <select id="lang-select" aria-label="Language" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
             <option value="tr">🇹🇷 TR</option>
@@ -530,6 +553,7 @@
 
     <main class="container">
       <section id="features">
+        <div class="section-eyebrow reveal" data-i18n="featEyebrow">HEPSİ TEK PENCEREDE</div>
         <h2 class="section-title reveal" data-i18n="featTitle">Neden LamasCanyon?</h2>
         <p class="section-sub reveal" data-i18n="featSub">Geliştiricilerin günlük iş akışını hızlandıran her şey tek pencerede.</p>
         <div class="grid">
@@ -576,7 +600,36 @@
         </div>
       </section>
 
+      <section id="compare">
+        <div class="section-eyebrow reveal" data-i18n="cmpEyebrow">KARŞILAŞTIRMA</div>
+        <h2 class="section-title reveal" data-i18n="cmpTitle">LamasCanyon vs Laragon &amp; XAMPP</h2>
+        <p class="section-sub reveal" data-i18n="cmpSub">Modern geliştiricilerin ihtiyaç duyduğu tüm araçlar ücretsiz ve tek kurulumda.</p>
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmpColFeat">Özellik</th>
+                <th>LamasCanyon</th>
+                <th>Laragon (v7+)</th>
+                <th>XAMPP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="cmpR1">%100 Ömür Boyu Ücretsiz &amp; Açık Kaynak (MIT)</td><td>✅</td><td>❌</td><td>✅</td></tr>
+              <tr><td data-i18n="cmpR2">PostgreSQL 17 &amp; MongoDB 8 Tek Tıkla Kurulum</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR3">Tek Tıkla Resmi PHP &amp; phpMyAdmin Kurulumu</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR4">Planlı Tam Yedekleme &amp; Tek Tıkla Geri Yükleme</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR5">Canlı Görev Yöneticisi (Private RAM / CPU / PID)</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR6">Pencere Replikası (Modern OnTopReplica PiP)</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR7">Yönetici Yetkili (UAC) Dolu Port Çözücü</td><td>✅</td><td>❌</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR8">Görsel .env Editörü, Mobil QR &amp; Ngrok Tüneli</td><td>✅</td><td>Kısmi</td><td>❌</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="story">
+        <div class="section-eyebrow reveal" data-i18n="storyEyebrow">HİKAYEMİZ</div>
         <h2 class="section-title reveal" data-i18n="storyTitle">Hikayemiz: Toroslar’dan Kodlara</h2>
         <p class="section-sub reveal" data-i18n="storySub">Erdemli, Mersin’in binlerce yıllık su mühendisliği ve narenciye mirasından doğan isim.</p>
         <div class="card reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;padding:26px;">
@@ -636,7 +689,10 @@
       (function () {
         var I18N = {
           tr: {
-            navFeatures: 'Özellikler', navDocs: 'Dokümantasyon', navFree: 'Ücretsiz Lisans', navDownload: 'İndir (Windows)',
+            navFeatures: 'Özellikler', navCompare: 'Karşılaştırma', navStory: 'Hikayemiz', navDocs: 'Dokümantasyon', navFree: 'Ücretsiz Lisans', navDownload: 'İndir (Windows)',
+            featEyebrow: 'HEPSİ TEK PENCEREDE', cmpEyebrow: 'KARŞILAŞTIRMA', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Modern geliştiricilerin ihtiyaç duyduğu tüm araçlar ücretsiz ve tek kurulumda.', cmpColFeat: 'Özellik',
+            cmpR1: '%100 Ömür Boyu Ücretsiz & Açık Kaynak (MIT)', cmpR2: 'PostgreSQL 17 & MongoDB 8 Tek Tıkla Kurulum', cmpR3: 'Tek Tıkla Resmi PHP & phpMyAdmin Kurulumu', cmpR4: 'Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme', cmpR5: 'Canlı Görev Yöneticisi (Private RAM / CPU / PID)', cmpR6: 'Pencere Replikası (Modern OnTopReplica PiP)', cmpR7: 'Yönetici Yetkili (UAC) Dolu Port Çözücü', cmpR8: 'Görsel .env Editörü, Mobil QR & Ngrok Tüneli',
+            storyEyebrow: 'HİKAYEMİZ',
             heroPill: '🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz & Açık Kaynak',
             heroTitle: 'Windows İçin Modern <span>Localhost Stüdyosu</span>',
             heroDesc: 'Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.',
@@ -673,7 +729,10 @@
             ]
           },
           en: {
-            navFeatures: 'Features', navDocs: 'Documentation', navFree: 'Free License', navDownload: 'Download (Windows)',
+            navFeatures: 'Features', navCompare: 'Comparison', navStory: 'Our Story', navDocs: 'Documentation', navFree: 'Free License', navDownload: 'Download (Windows)',
+            featEyebrow: 'ALL IN ONE WINDOW', cmpEyebrow: 'COMPARISON', cmpTitle: 'LamasCanyon vs Laragon & XAMPP', cmpSub: 'Everything modern developers need—free forever in a single setup.', cmpColFeat: 'Feature',
+            cmpR1: '100% Free Forever & Open Source (MIT)', cmpR2: 'One-Click PostgreSQL 17 & MongoDB 8 Install', cmpR3: 'One-Click Official PHP & phpMyAdmin', cmpR4: 'Scheduled Full Backup & One-Click Restore', cmpR5: 'Live Task Manager (Private RAM / CPU / PID)', cmpR6: 'Window Replica (Modern OnTopReplica PiP)', cmpR7: 'UAC-Elevated Port Conflict Killer', cmpR8: 'Visual .env Editor, Mobile QR & Ngrok Tunnel',
+            storyEyebrow: 'OUR STORY',
             heroPill: '🍋 Erdemli, Mersin · 100% Free Forever & Open Source',
             heroTitle: 'Modern Windows <span>Localhost Studio</span>',
             heroDesc: 'Manage Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one click. Automatic <strong>*.test</strong> domains, local SSL, live Task Manager, scheduled full backups, and 6 languages.',

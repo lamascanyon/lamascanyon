@@ -233,8 +233,35 @@
       @media (max-width: 860px) {
         .docs-layout { grid-template-columns: 1fr; }
         .sidebar { position: static; }
-        .nav-links { display: none; }
+        .nav-links a:not(.btn) { display: none; }
+        .nav-links { gap: 8px; }
       }
+      .toc-search {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-dark);
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+      }
+      .toc-search:focus { border-color: var(--azure); }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { color: var(--lemon); border-color: var(--azure); }
+      pre { position: relative; }
     </style>
   </head>
   <body>
@@ -264,6 +291,7 @@
     <div class="container docs-layout">
       <aside class="sidebar">
         <div class="sidebar-title" data-i18n="tocTitle">İçindekiler</div>
+        <input id="toc-search" class="toc-search" type="search" placeholder="Bölüm ara..." aria-label="Bölüm ara" />
         <nav class="side-nav">
           <a href="#getting-started" class="active" data-i18n="toc1">1. Başlangıç &amp; Kurulum</a>
           <a href="#services" data-i18n="toc2">2. Servisler &amp; Port Çözücü</a>
@@ -756,7 +784,39 @@
         applyDocLang(initial);
         document.getElementById('lang-select').addEventListener('change', function (e) {
           applyDocLang(e.target.value);
+          attachCopyButtons();
         });
+
+        // Quick TOC filter
+        var tocInput = document.getElementById('toc-search');
+        if (tocInput) {
+          tocInput.addEventListener('input', function () {
+            var q = tocInput.value.trim().toLowerCase();
+            document.querySelectorAll('.side-nav a').forEach(function (a) {
+              a.style.display = !q || a.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+            });
+          });
+        }
+
+        // Copy button on all code blocks
+        function attachCopyButtons() {
+          document.querySelectorAll('main.content pre').forEach(function (pre) {
+            if (pre.querySelector('.copy-btn')) return;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = '📋 Kopyala';
+            btn.addEventListener('click', function () {
+              var code = pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent;
+              navigator.clipboard.writeText(code.trim()).then(function () {
+                btn.textContent = '✓';
+                setTimeout(function () { btn.textContent = '📋 Kopyala'; }, 1500);
+              });
+            });
+            pre.appendChild(btn);
+          });
+        }
+        attachCopyButtons();
       })();
     </script>
 
