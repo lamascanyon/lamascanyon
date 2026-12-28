@@ -199,12 +199,23 @@
         letter-spacing: -0.035em;
         margin-bottom: 18px;
         color: #fff;
+        animation: heroReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .hero h1 span {
-        background: linear-gradient(110deg, #fde047 10%, #38bdf8 55%, #34d399 95%);
+        background: linear-gradient(110deg, #fde047 0%, #38bdf8 35%, #34d399 68%, #fde047 100%);
+        background-size: 220% auto;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        animation: shimmerFlow 6s linear infinite;
+      }
+      @keyframes heroReveal {
+        0% { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+        100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+      }
+      @keyframes shimmerFlow {
+        0% { background-position: 0% center; }
+        100% { background-position: 220% center; }
       }
       .hero-sub {
         max-width: 680px;
@@ -496,14 +507,17 @@
           <a href="./docs/" data-i18n="navDocs">Dokümantasyon</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
           <select id="lang-select" aria-label="Language" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
-            <option value="tr">🇹🇷 TR</option>
-            <option value="en">🇺🇸 EN</option>
-            <option value="de">🇩🇪 DE</option>
-            <option value="es">🇪🇸 ES</option>
-            <option value="fr">🇫🇷 FR</option>
-            <option value="ru">🇷🇺 RU</option>
+            <option value="tr">TR</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="ru">RU</option>
           </select>
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir</a>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="navDownload">İndir</span>
+          </a>
         </div>
       </div>
     </header>
@@ -512,7 +526,7 @@
       <section class="hero">
         <div class="hero-badge">
           <span class="pulse-dot"></span>
-          <span data-i18n="heroPill">🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</span>
+          <span data-i18n="heroPill">Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</span>
         </div>
         <h1 data-i18n-html="heroTitle">Windows İçin Modern <span>Localhost Stüdyosu</span></h1>
         <p class="hero-sub" data-i18n-html="heroDesc">
@@ -524,14 +538,17 @@
           <span id="typed-text"></span><span class="cursor"></span>
         </div>
         <div class="hero-actions">
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="heroDownload">
-            ⬇ Ücretsiz İndir (v1.6.8)
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="heroDownload">Ücretsiz İndir (v1.6.8)</span>
           </a>
-          <a href="./docs/" class="btn btn-ghost" data-i18n="heroDocs">
-            📖 Başlangıç Rehberi
+          <a href="./docs/" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="heroDocs">Başlangıç Rehberi</span>
           </a>
-          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-ghost" data-i18n="heroGithub">
-            GitHub’da İncele
+          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            <span data-i18n="heroGithub">GitHub’da İncele</span>
           </a>
         </div>
 
@@ -579,36 +596,36 @@
       <div class="marquee-heading" data-i18n="marqueeTitle">Tek Tıkla Hazır Teknoloji Ekosistemi</div>
       <div class="marquee-wrap">
         <div class="marquee-track">
-          <span class="stack-chip">🌐 Apache 2.4</span>
-          <span class="stack-chip">⚡ Nginx 1.26</span>
-          <span class="stack-chip">🐘 PHP 8.x (NTS &amp; TS)</span>
-          <span class="stack-chip">🗄️ MySQL 8.4 / MariaDB</span>
-          <span class="stack-chip">🐘 PostgreSQL 17</span>
-          <span class="stack-chip">🍃 MongoDB 8</span>
-          <span class="stack-chip">🔴 Redis</span>
-          <span class="stack-chip">⚙️ Memcached</span>
-          <span class="stack-chip">✉️ Mailpit SMTP</span>
-          <span class="stack-chip">🚀 Laravel &amp; WordPress</span>
-          <span class="stack-chip">🧩 Symfony &amp; CodeIgniter</span>
-          <span class="stack-chip">🐍 Python Flask &amp; Vite</span>
-          <span class="stack-chip">🔒 Auto *.test &amp; SSL</span>
-          <span class="stack-chip">📱 Ngrok &amp; Mobil QR</span>
-          <span class="stack-chip">🪟 Pencere Replikası (PiP)</span>
-          <span class="stack-chip">🌐 Apache 2.4</span>
-          <span class="stack-chip">⚡ Nginx 1.26</span>
-          <span class="stack-chip">🐘 PHP 8.x (NTS &amp; TS)</span>
-          <span class="stack-chip">🗄️ MySQL 8.4 / MariaDB</span>
-          <span class="stack-chip">🐘 PostgreSQL 17</span>
-          <span class="stack-chip">🍃 MongoDB 8</span>
-          <span class="stack-chip">🔴 Redis</span>
-          <span class="stack-chip">⚙️ Memcached</span>
-          <span class="stack-chip">✉️ Mailpit SMTP</span>
-          <span class="stack-chip">🚀 Laravel &amp; WordPress</span>
-          <span class="stack-chip">🧩 Symfony &amp; CodeIgniter</span>
-          <span class="stack-chip">🐍 Python Flask &amp; Vite</span>
-          <span class="stack-chip">🔒 Auto *.test &amp; SSL</span>
-          <span class="stack-chip">📱 Ngrok &amp; Mobil QR</span>
-          <span class="stack-chip">🪟 Pencere Replikası (PiP)</span>
+          <span class="stack-chip">Apache 2.4</span>
+          <span class="stack-chip">Nginx 1.26</span>
+          <span class="stack-chip">PHP 8.x (NTS &amp; TS)</span>
+          <span class="stack-chip">MySQL 8.4 / MariaDB</span>
+          <span class="stack-chip">PostgreSQL 17</span>
+          <span class="stack-chip">MongoDB 8</span>
+          <span class="stack-chip">Redis</span>
+          <span class="stack-chip">Memcached</span>
+          <span class="stack-chip">Mailpit SMTP</span>
+          <span class="stack-chip">Laravel &amp; WordPress</span>
+          <span class="stack-chip">Symfony &amp; CodeIgniter</span>
+          <span class="stack-chip">Python Flask &amp; Vite</span>
+          <span class="stack-chip">Auto *.test &amp; SSL</span>
+          <span class="stack-chip">Ngrok &amp; Mobile QR</span>
+          <span class="stack-chip">Window Replica (PiP)</span>
+          <span class="stack-chip">Apache 2.4</span>
+          <span class="stack-chip">Nginx 1.26</span>
+          <span class="stack-chip">PHP 8.x (NTS &amp; TS)</span>
+          <span class="stack-chip">MySQL 8.4 / MariaDB</span>
+          <span class="stack-chip">PostgreSQL 17</span>
+          <span class="stack-chip">MongoDB 8</span>
+          <span class="stack-chip">Redis</span>
+          <span class="stack-chip">Memcached</span>
+          <span class="stack-chip">Mailpit SMTP</span>
+          <span class="stack-chip">Laravel &amp; WordPress</span>
+          <span class="stack-chip">Symfony &amp; CodeIgniter</span>
+          <span class="stack-chip">Python Flask &amp; Vite</span>
+          <span class="stack-chip">Auto *.test &amp; SSL</span>
+          <span class="stack-chip">Ngrok &amp; Mobile QR</span>
+          <span class="stack-chip">Window Replica (PiP)</span>
         </div>
       </div>
     </div>
@@ -621,46 +638,46 @@
 
         <div class="bento-grid">
           <div class="bento-card wide reveal">
-            <div class="icon-box">⚡</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
             <h3 data-i18n="c1t">Çoklu Servis &amp; UAC Port Çözücü</h3>
             <p data-i18n="c1d">Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Dolu portları tutan işlemi PID bazlı tespit edip yönetici yetkisiyle sonlandırın.</p>
             <span class="mini-pill">:80 · :443 · :3306 · :5432 · :27017 · :6379</span>
           </div>
           <div class="bento-card wide reveal">
-            <div class="icon-box">🪟</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="9" width="8" height="6" rx="1"/></svg></div>
             <h3 data-i18n="c10t">Pencere Replikası (Modern OnTopReplica)</h3>
             <p data-i18n="c10d">İstediğiniz açık pencereyi veya ekranı her zaman üstte kalan, saydam (%25–%100), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen, çift tıkla tam ekran olan ve tıklama geçirgen canlı önizlemeye dönüştürün.</p>
-            <span class="mini-pill">Ctrl+T Pin · Ctrl+G Ghost · Ctrl+H Compact · 📸</span>
+            <span class="mini-pill">Ctrl+T Pin · Ctrl+G Ghost · Ctrl+H Compact</span>
           </div>
 
           <div class="bento-card reveal">
-            <div class="icon-box">🌐</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
             <h3 data-i18n="c2t">Otomatik *.test, SSL &amp; Config</h3>
             <p data-i18n="c2d">Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve config dosyalarını arayüzden düzenler.</p>
           </div>
           <div class="bento-card reveal">
-            <div class="icon-box">📦</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
             <h3 data-i18n="c3t">Tek Tıkla PHP, DB &amp; Paketler</h3>
             <p data-i18n="c3d">Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP ekleyin.</p>
           </div>
           <div class="bento-card reveal">
-            <div class="icon-box">🚀</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
             <h3 data-i18n="c4t">Quick App &amp; Görsel .env</h3>
             <p data-i18n="c4d">Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel düzenleyin.</p>
           </div>
 
           <div class="bento-card reveal">
-            <div class="icon-box">📊</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
             <h3 data-i18n="c5t">Canlı Görev Yöneticisi</h3>
             <p data-i18n="c5d">Yalnızca LamasCanyon ve başlattığı sunucu servislerinin gerçek özel bellek (Private RAM), CPU ve PID kullanımını izleyin, tek tıkla sonlandırın.</p>
           </div>
           <div class="bento-card reveal">
-            <div class="icon-box">💾</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></div>
             <h3 data-i18n="c6t">Planlı Yedekleme &amp; Geri Yükleme</h3>
             <p data-i18n="c6d">Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.</p>
           </div>
           <div class="bento-card reveal">
-            <div class="icon-box">📱</div>
+            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
             <h3 data-i18n="c7t">Mobil QR, Ngrok &amp; Terminal</h3>
             <p data-i18n="c7d">Wi-Fi üzerinden mobil test için QR kod, Ngrok HTTPS tüneli, dinamik PATH’li terminal, canlı loglar, Xdebug (9003) ve sessiz otomatik güncelleme.</p>
           </div>
@@ -682,14 +699,14 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td data-i18n="cmpR1">%100 Ömür Boyu Ücretsiz &amp; Açık Kaynak (MIT)</td><td>✅</td><td>❌</td><td>✅</td></tr>
-              <tr><td data-i18n="cmpR2">PostgreSQL 17 &amp; MongoDB 8 Tek Tıkla Kurulum</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR3">Tek Tıkla Resmi PHP &amp; phpMyAdmin Kurulumu</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR4">Planlı Tam Yedekleme &amp; Tek Tıkla Geri Yükleme</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR5">Canlı Görev Yöneticisi (Private RAM / CPU / PID)</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR6">Pencere Replikası (Modern OnTopReplica PiP)</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR7">Yönetici Yetkili (UAC) Dolu Port Çözücü</td><td>✅</td><td>❌</td><td>❌</td></tr>
-              <tr><td data-i18n="cmpR8">Görsel .env Editörü, Mobil QR &amp; Ngrok Tüneli</td><td>✅</td><td>Kısmi</td><td>❌</td></tr>
+              <tr><td data-i18n="cmpR1">%100 Ömür Boyu Ücretsiz &amp; Açık Kaynak (MIT)</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:var(--emerald);">✓</td></tr>
+              <tr><td data-i18n="cmpR2">PostgreSQL 17 &amp; MongoDB 8 Tek Tıkla Kurulum</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR3">Tek Tıkla Resmi PHP &amp; phpMyAdmin Kurulumu</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR4">Planlı Tam Yedekleme &amp; Tek Tıkla Geri Yükleme</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR5">Canlı Görev Yöneticisi (Private RAM / CPU / PID)</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR6">Pencere Replikası (Modern OnTopReplica PiP)</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR7">Yönetici Yetkili (UAC) Dolu Port Çözücü</td><td style="color:var(--emerald);">✓</td><td style="color:#f43f5e;">✕</td><td style="color:#f43f5e;">✕</td></tr>
+              <tr><td data-i18n="cmpR8">Görsel .env Editörü, Mobil QR &amp; Ngrok Tüneli</td><td style="color:var(--emerald);">✓</td><td style="color:var(--muted);">~</td><td style="color:#f43f5e;">✕</td></tr>
             </tbody>
           </table>
         </div>
@@ -717,14 +734,16 @@
             LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.
           </p>
           <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="heroDownload">
-              ⬇ Ücretsiz İndir (v1.6.8)
+            <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="heroDownload">Ücretsiz İndir (v1.6.8)</span>
             </a>
             <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-ghost" data-i18n="freeBtn">
               Hata Bildir / Öneri Gönder
             </a>
             <a href="https://buymeacoffee.com/ugurarkn" target="_blank" class="btn btn-primary" style="background:#facc15;color:#0f172a;box-shadow:0 6px 20px rgba(250,204,21,0.28);">
-              ☕ Buy Me a Coffee
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <span>Buy Me a Coffee</span>
             </a>
           </div>
         </div>
@@ -761,10 +780,10 @@
           tr: {
             pageTitle: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
             navFeatures: 'Özellikler', navCompare: 'Karşılaştırma', navStory: 'Hikayemiz', navDocs: 'Dokümantasyon', navDownload: 'İndir',
-            heroPill: '🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz & Açık Kaynak',
+            heroPill: 'Erdemli, Mersin · Ömür Boyu %100 Ücretsiz & Açık Kaynak',
             heroTitle: 'Windows İçin Modern <span>Localhost Stüdyosu</span>',
             heroDesc: 'Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin. Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi ve Pencere Replikası tek pencerede.',
-            heroDownload: '⬇ Ücretsiz İndir (v1.6.8)', heroDocs: '📖 Başlangıç Rehberi', heroGithub: 'GitHub’da İncele',
+            heroDownload: 'Ücretsiz İndir (v1.6.8)', heroDocs: 'Başlangıç Rehberi', heroGithub: 'GitHub’da İncele',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Servisler', shot2: 'Siteler & *.test', shot3: 'Görev Yöneticisi', shot4: 'Hakkında', shot5: 'Pencere Replikası',
             stat1: 'Sunucu & Veritabanı', stat2: 'Quick App Şablonu', stat3: 'Çoklu Dil Desteği', stat4: 'MIT Açık Kaynak',
@@ -792,10 +811,10 @@
           en: {
             pageTitle: 'LamasCanyon — Windows Localhost Studio',
             navFeatures: 'Features', navCompare: 'Comparison', navStory: 'Our Story', navDocs: 'Documentation', navDownload: 'Download',
-            heroPill: '🍋 Erdemli, Mersin · 100% Free Forever & Open Source',
+            heroPill: 'Erdemli, Mersin · 100% Free Forever & Open Source',
             heroTitle: 'Modern Windows <span>Localhost Studio</span>',
             heroDesc: 'Manage Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one click. Auto <strong>*.test</strong> domains, local SSL, live Task Manager, and Window Replica in one studio.',
-            heroDownload: '⬇ Free Download (v1.6.8)', heroDocs: '📖 Getting Started', heroGithub: 'View on GitHub',
+            heroDownload: 'Free Download (v1.6.8)', heroDocs: 'Getting Started', heroGithub: 'View on GitHub',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Task Manager', shot4: 'About', shot5: 'Window Replica',
             stat1: 'Servers & Databases', stat2: 'Quick App Templates', stat3: 'UI Languages', stat4: 'MIT Open Source',
@@ -823,10 +842,10 @@
           de: {
             pageTitle: 'LamasCanyon — Modernes Windows Localhost-Studio',
             navFeatures: 'Funktionen', navCompare: 'Vergleich', navStory: 'Geschichte', navDocs: 'Dokumentation', navDownload: 'Download',
-            heroPill: '🍋 Erdemli, Mersin · Für immer 100% kostenlos & Open Source',
+            heroPill: 'Erdemli, Mersin · Für immer 100% kostenlos & Open Source',
             heroTitle: 'Modernes Windows <span>Localhost-Studio</span>',
             heroDesc: 'Verwalten Sie Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit mit einem Klick. Auto <strong>*.test</strong>-Domains, lokales SSL, Task-Manager und Fenster-Replik.',
-            heroDownload: '⬇ Kostenlos laden (v1.6.8)', heroDocs: '📖 Erste Schritte', heroGithub: 'Auf GitHub ansehen',
+            heroDownload: 'Kostenlos laden (v1.6.8)', heroDocs: 'Erste Schritte', heroGithub: 'Auf GitHub ansehen',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Dienste', shot2: 'Sites & *.test', shot3: 'Task-Manager', shot4: 'Über', shot5: 'Fenster-Replik',
             stat1: 'Server & Datenbanken', stat2: 'Quick-App-Vorlagen', stat3: 'Sprachen', stat4: 'MIT Open Source',
@@ -854,10 +873,10 @@
           es: {
             pageTitle: 'LamasCanyon — Estudio Localhost para Windows',
             navFeatures: 'Características', navCompare: 'Comparación', navStory: 'Historia', navDocs: 'Documentación', navDownload: 'Descargar',
-            heroPill: '🍋 Erdemli, Mersin · 100% Gratis para siempre y Open Source',
+            heroPill: 'Erdemli, Mersin · 100% Gratis para siempre y Open Source',
             heroTitle: 'Estudio <span>Localhost</span> Moderno para Windows',
             heroDesc: 'Gestiona Apache, Nginx, multi-PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached y Mailpit en un clic. Dominios <strong>*.test</strong>, SSL local, Administrador de tareas y Réplica de Ventana.',
-            heroDownload: '⬇ Descarga Gratuita (v1.6.8)', heroDocs: '📖 Primeros Pasos', heroGithub: 'Ver en GitHub',
+            heroDownload: 'Descarga Gratuita (v1.6.8)', heroDocs: 'Primeros Pasos', heroGithub: 'Ver en GitHub',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Servicios', shot2: 'Sitios y *.test', shot3: 'Tareas', shot4: 'Acerca de', shot5: 'Réplica',
             stat1: 'Servidores y BD', stat2: 'Plantillas Quick App', stat3: 'Idiomas', stat4: 'MIT Open Source',
@@ -885,10 +904,10 @@
           fr: {
             pageTitle: 'LamasCanyon — Studio Localhost pour Windows',
             navFeatures: 'Fonctionnalités', navCompare: 'Comparaison', navStory: 'Histoire', navDocs: 'Documentation', navDownload: 'Télécharger',
-            heroPill: '🍋 Erdemli, Mersin · 100% Gratuit à vie & Open Source',
+            heroPill: 'Erdemli, Mersin · 100% Gratuit à vie & Open Source',
             heroTitle: 'Studio <span>Localhost</span> Moderne pour Windows',
             heroDesc: 'Gérez Apache, Nginx, multi-PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached et Mailpit en un clic. Domaines <strong>*.test</strong>, SSL local, Gestionnaire de tâches et Réplique de Fenêtre.',
-            heroDownload: '⬇ Télécharger (v1.6.8)', heroDocs: '📖 Démarrage', heroGithub: 'Voir sur GitHub',
+            heroDownload: 'Télécharger (v1.6.8)', heroDocs: 'Démarrage', heroGithub: 'Voir sur GitHub',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Services', shot2: 'Sites & *.test', shot3: 'Tâches', shot4: 'À propos', shot5: 'Réplique',
             stat1: 'Serveurs & BDD', stat2: 'Modèles Quick App', stat3: 'Langues', stat4: 'Licence MIT',
@@ -916,10 +935,10 @@
           ru: {
             pageTitle: 'LamasCanyon — Localhost-студия для Windows',
             navFeatures: 'Функции', navCompare: 'Сравнение', navStory: 'История', navDocs: 'Документация', navDownload: 'Скачать',
-            heroPill: '🍋 Эрдемли, Мерсин · Навсегда 100% бесплатно и Open Source',
+            heroPill: 'Эрдемли, Мерсин · Навсегда 100% бесплатно и Open Source',
             heroTitle: 'Современная <span>Localhost-студия</span> для Windows',
             heroDesc: 'Управляйте Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в один клик. Авто-домены <strong>*.test</strong>, локальный SSL, Диспетчер задач и Окно-реплика.',
-            heroDownload: '⬇ Скачать бесплатно (v1.6.8)', heroDocs: '📖 Руководство', heroGithub: 'Открыть GitHub',
+            heroDownload: 'Скачать бесплатно (v1.6.8)', heroDocs: 'Руководство', heroGithub: 'Открыть GitHub',
             mockupTitle: 'LamasCanyon v1.6.8',
             shot1: 'Сервисы', shot2: 'Сайты и *.test', shot3: 'Диспетчер задач', shot4: 'О программе', shot5: 'Окно-реплика',
             stat1: 'Серверы и БД', stat2: 'Шаблоны Quick App', stat3: 'Языки', stat4: 'MIT Open Source',

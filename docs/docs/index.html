@@ -15,17 +15,25 @@
     <meta property="og:url" content="https://lamascanyon.github.io/lamascanyon/docs/" />
     <meta property="og:image" content="https://lamascanyon.github.io/lamascanyon/social-preview.png" />
     <link rel="icon" type="image/png" href="../logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #071322;
+        --bg: #050d1a;
         --bg-dark: #040c17;
-        --card: #0b1d33;
-        --card-alt: #0f2540;
-        --border: #1b3554;
+        --card: rgba(15, 32, 56, 0.72);
+        --card-alt: rgba(15, 32, 56, 0.95);
+        --border: rgba(148, 163, 184, 0.14);
+        --border-strong: rgba(56, 189, 248, 0.35);
         --text: #f8fafc;
         --muted: #94a3b8;
         --azure: #0284c7;
-        --azure-hover: #0369a1;
+        --azure-hover: #0ea5e9;
+        --sky: #38bdf8;
         --lemon: #facc15;
         --emerald: #10b981;
         --amber: #f59e0b;
@@ -33,29 +41,42 @@
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
       }
+      .bg-ambient {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(ellipse 75% 45% at 50% -10%, rgba(2, 132, 199, 0.22), transparent 70%),
+          radial-gradient(ellipse 45% 35% at 85% 20%, rgba(250, 204, 21, 0.06), transparent 70%),
+          radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 28px 28px;
+      }
+      header, .docs-layout, footer { position: relative; z-index: 1; }
       a { color: inherit; text-decoration: none; }
       code {
-        font-family: "Cascadia Code", Consolas, Monaco, monospace;
-        font-size: 0.88em;
-        background: #06101e;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 0.86em;
+        background: rgba(5, 13, 26, 0.85);
         border: 1px solid var(--border);
         color: #7dd3fc;
         padding: 2px 6px;
         border-radius: 6px;
       }
       pre {
-        background: #040c17;
+        background: rgba(5, 13, 26, 0.9);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 12px;
         padding: 14px 16px;
         overflow-x: auto;
         margin: 12px 0 16px;
-        font-family: "Cascadia Code", Consolas, Monaco, monospace;
+        font-family: "JetBrains Mono", Consolas, monospace;
         font-size: 13px;
         color: #e2e8f0;
       }
@@ -65,13 +86,14 @@
         padding: 0;
         color: inherit;
       }
-      .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+      .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
       header {
         border-bottom: 1px solid var(--border);
-        background: var(--bg-dark);
+        background: rgba(5, 13, 26, 0.72);
+        backdrop-filter: blur(18px) saturate(160%);
         position: sticky;
         top: 0;
-        z-index: 30;
+        z-index: 40;
       }
       .nav {
         display: flex;
@@ -79,9 +101,10 @@
         justify-content: space-between;
         height: 68px;
       }
-      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; color: var(--lemon); }
-      .brand img { width: 36px; height: 36px; border-radius: 10px; }
-      .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+      .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--text); }
+      .brand span { color: var(--lemon); }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12); }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
       .nav-links a:hover, .nav-links a.active { color: var(--text); }
       .btn {
         display: inline-flex;
@@ -93,10 +116,14 @@
         font-size: 13.5px;
         cursor: pointer;
         border: 1px solid transparent;
-        transition: 0.15s ease;
+        transition: transform 0.18s ease, box-shadow 0.2s ease;
       }
-      .btn-primary { background: var(--azure); color: #fff; }
-      .btn-primary:hover { background: var(--azure-hover); }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary {
+        background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+        color: #fff;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 8px 24px rgba(2, 132, 199, 0.35);
+      }
 
       .docs-layout {
         display: grid;
@@ -265,25 +292,29 @@
     </style>
   </head>
   <body>
+    <div class="bg-ambient" aria-hidden="true"></div>
     <header>
       <div class="container nav">
         <a href="../index.html" class="brand">
           <img src="../logo.png" alt="LamasCanyon Logo" />
-          <span>LamasCanyon</span>
+          <span>Lamas<span>Canyon</span></span>
         </a>
         <div class="nav-links">
           <a href="../index.html" data-i18n="navHome">Ana Sayfa</a>
           <a href="./" class="active" data-i18n="navDocs">Dokümantasyon</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
-          <select id="lang-select" aria-label="Language" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
-            <option value="tr">🇹🇷 TR</option>
-            <option value="en">🇺🇸 EN</option>
-            <option value="de">🇩🇪 DE</option>
-            <option value="es">🇪🇸 ES</option>
-            <option value="fr">🇫🇷 FR</option>
-            <option value="ru">🇷🇺 RU</option>
+          <select id="lang-select" aria-label="Language" style="background:rgba(15,32,56,0.9);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
+            <option value="tr">TR</option>
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="ru">RU</option>
           </select>
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir (Windows)</a>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="navDownload">İndir</span>
+          </a>
         </div>
       </div>
     </header>
@@ -309,7 +340,7 @@
 
       <main class="content">
         <div class="doc-hero">
-          <div class="pill" data-i18n="heroPill">🍋 Başlangıç Rehberi · v1.6.8</div>
+          <div class="pill" data-i18n="heroPill">Başlangıç Rehberi · v1.6.8</div>
           <h1 data-i18n="heroTitle">LamasCanyon Dokümantasyonu</h1>
           <p data-i18n="heroDesc">
             LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i
@@ -338,7 +369,7 @@
             </li>
           </ol>
           <div class="callout tip">
-            <strong>💡 İpucu: İlk Kurulum Rehberi</strong>
+            <strong>İpucu: İlk Kurulum Rehberi</strong>
             Programı ilk kez açtığınızda karşınıza çıkan kısa tanıtım turu temel sekmeleri özetler. Bu turu istediğiniz zaman Hakkında / Ayarlar bölümünden tekrar başlatabilirsiniz.
           </div>
         </section>
@@ -381,12 +412,12 @@
 
         <section id="ngrok" class="doc-section">
           <h2 data-i18n="s4Title">4. Ngrok Tüneli &amp; Mobil QR Önizleme</h2>
-          <h3>📱 Mobil QR Kod</h3>
+          <h3>Mobil QR Kod</h3>
           <p>Aynı Wi-Fi ağındaki telefon veya tabletinizden yerel sitenizi test etmek için proje satırındaki <strong>QR Kod</strong> butonuna tıklayın.</p>
-          <h3>🌐 Ngrok ile İnternete Açma</h3>
+          <h3>Ngrok ile İnternete Açma</h3>
           <p>Yerel sitenizi müşterinize veya ekibinize anlık bir HTTPS bağlantısıyla göstermek için <strong>Paylaş (Ngrok)</strong> butonunu kullanabilirsiniz.</p>
           <div class="callout warn">
-            <strong>⚠️ Ngrok Authtoken Gereksinimi (ERR_NGROK_4018)</strong>
+            <strong>Ngrok Authtoken Gereksinimi (ERR_NGROK_4018)</strong>
             Ngrok’un güncel sürümleri ücretsiz de olsa bir hesap ve Authtoken gerektirir. Eğer <em>"check ngrok authtoken"</em> uyarısı alırsanız:
             <ol style="margin-top:8px;">
               <li><a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> üzerinden ücretsiz hesap oluşturun.</li>
@@ -458,7 +489,7 @@
             <li><strong>Anlık Görüntü (📸) &amp; Hedefi Öne Getir:</strong> Kırpılmış veya tam görüntüyü panoya PNG olarak kopyalayın ya da asıl kaynak pencereyi tek tıkla öne çıkarın.</li>
           </ul>
           <div class="callout tip">
-            <strong>💡 İpucu: Tam Ekran Oyunlar</strong>
+            <strong>İpucu: Tam Ekran Oyunlar</strong>
             Tam ekran (Exclusive Fullscreen) çalışan oyunlar Windows pencere listesinde görünmüyorsa, oyunu <em>Pencereli Tam Ekran (Borderless)</em> moda alabilir veya listedeki <strong>Ekran</strong> kartını seçerek yakalayabilirsiniz.
           </div>
         </section>
@@ -513,7 +544,7 @@
             toc1: '1. Başlangıç & Kurulum', toc2: '2. Servisler & Port Çözücü', toc3: '3. Siteler, *.test & SSL',
             toc4: '4. Ngrok & Mobil QR', toc5: '5. Quick App & .env Editörü', toc6: '6. PHP & Paket Merkezi',
             toc7: '7. Veritabanı, Mailpit & Yedek', toc8: '8. Terminal, Loglar & Ayarlar', toc9: '9. Görev Yöneticisi', toc10: '10. Pencere Replikası', toc11: '11. Sıkça Sorulan Sorular',
-            heroPill: '🍋 Başlangıç Rehberi · v1.6.8', heroTitle: 'LamasCanyon Dokümantasyonu',
+            heroPill: 'Başlangıç Rehberi · v1.6.8', heroTitle: 'LamasCanyon Dokümantasyonu',
             heroDesc: 'LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek pencerede yönetmenizi sağlayan modern, açık kaynaklı ve ömür boyu ücretsiz bir localhost stüdyosudur.',
             s1Title: '1. Başlangıç & Kurulum', s1Desc: 'LamasCanyon her bilgisayarda aynı standart dizin yapısını kullanır; böylece ekipler arasında ve güncellemelerde ayarlarınız bozulmaz.',
             s2Title: '2. Servisler & Port Çözücü', s2Desc: 'Servisler sekmesinden tüm sunucu bileşenlerini tek tıkla başlatabilir, durdurabilir veya yeniden başlatabilirsiniz.',
@@ -528,7 +559,7 @@
             toc1: '1. Getting Started', toc2: '2. Services & Port Killer', toc3: '3. Sites, *.test & SSL',
             toc4: '4. Ngrok & Mobile QR', toc5: '5. Quick App & .env Editor', toc6: '6. PHP & Package Hub',
             toc7: '7. Database, Mailpit & Backup', toc8: '8. Terminal, Logs & Settings', toc9: '9. Task Manager', toc10: '10. Window Replica', toc11: '11. FAQ',
-            heroPill: '🍋 Getting Started · v1.6.8', heroTitle: 'LamasCanyon Documentation',
+            heroPill: 'Getting Started · v1.6.8', heroTitle: 'LamasCanyon Documentation',
             heroDesc: 'LamasCanyon is a modern, open-source, free-forever Windows localhost studio for managing Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one window.',
             s1Title: '1. Getting Started & Installation', s1Desc: 'LamasCanyon uses the exact same C:\\LamasCanyon folder layout on every PC so team setups and updates stay consistent.',
             s2Title: '2. Services & Port Conflict Killer', s2Desc: 'Start, stop, or restart every server component in one click from the Services tab.',
@@ -543,7 +574,7 @@
             toc1: '1. Erste Schritte', toc2: '2. Dienste & Port-Löser', toc3: '3. Sites, *.test & SSL',
             toc4: '4. Ngrok & Mobile QR', toc5: '5. Quick App & .env-Editor', toc6: '6. PHP & Paketzentrum',
             toc7: '7. Datenbank, Mailpit & Backup', toc8: '8. Terminal, Logs & Einstellungen', toc9: '9. Task-Manager', toc10: '10. Häufige Fragen',
-            heroPill: '🍋 Erste Schritte · v1.6.8', heroTitle: 'LamasCanyon Dokumentation',
+            heroPill: 'Erste Schritte · v1.6.8', heroTitle: 'LamasCanyon Dokumentation',
             heroDesc: 'LamasCanyon ist ein modernes, kostenloses Open-Source-Localhost-Studio für Windows zur Verwaltung von Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit.',
             s1Title: '1. Erste Schritte & Installation', s1Desc: 'LamasCanyon nutzt auf jedem PC die einheitliche C:\\LamasCanyon-Struktur.',
             s2Title: '2. Dienste & Port-Konfliktlöser', s2Desc: 'Starten, stoppen oder starten Sie alle Serverkomponenten mit einem Klick neu.',
@@ -558,7 +589,7 @@
             toc1: '1. Primeros Pasos', toc2: '2. Servicios y Puertos', toc3: '3. Sitios, *.test y SSL',
             toc4: '4. Ngrok y QR Móvil', toc5: '5. Quick App y .env', toc6: '6. PHP y Paquetes',
             toc7: '7. BD, Mailpit y Copias', toc8: '8. Terminal, Logs y Ajustes', toc9: '9. Administrador de Tareas', toc10: '10. Preguntas Frecuentes',
-            heroPill: '🍋 Primeros Pasos · v1.6.8', heroTitle: 'Documentación de LamasCanyon',
+            heroPill: 'Primeros Pasos · v1.6.8', heroTitle: 'Documentación de LamasCanyon',
             heroDesc: 'LamasCanyon es un estudio localhost moderno, gratuito y de código abierto para Windows que unifica Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached y Mailpit.',
             s1Title: '1. Primeros Pasos e Instalación', s1Desc: 'LamasCanyon utiliza la misma estructura estándar en cada PC para evitar problemas entre equipos.',
             s2Title: '2. Servicios y Puertos', s2Desc: 'Inicia, detén o reinicia cualquier servicio en un clic desde la pestaña Servicios.',
@@ -573,7 +604,7 @@
             toc1: '1. Démarrage', toc2: '2. Services & Ports', toc3: '3. Sites, *.test & SSL',
             toc4: '4. Ngrok & QR Mobile', toc5: '5. Quick App & .env', toc6: '6. PHP & Paquets',
             toc7: '7. BDD, Mailpit & Sauvegarde', toc8: '8. Terminal, Logs & Paramètres', toc9: '9. Gestionnaire de tâches', toc10: '10. FAQ',
-            heroPill: '🍋 Démarrage · v1.6.8', heroTitle: 'Documentation LamasCanyon',
+            heroPill: 'Démarrage · v1.6.8', heroTitle: 'Documentation LamasCanyon',
             heroDesc: 'LamasCanyon est un studio localhost Windows moderne, open-source et gratuit à vie pour gérer Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached et Mailpit.',
             s1Title: '1. Démarrage & Installation', s1Desc: 'LamasCanyon utilise la même structure standard C:\\LamasCanyon sur chaque PC.',
             s2Title: '2. Services & Conflits de ports', s2Desc: 'Démarrez, arrêtez ou redémarrez chaque composant serveur en un clic.',
@@ -588,7 +619,7 @@
             toc1: '1. Начало работы', toc2: '2. Сервисы и порты', toc3: '3. Сайты, *.test и SSL',
             toc4: '4. Ngrok и мобильный QR', toc5: '5. Quick App и .env', toc6: '6. PHP и Центр пакетов',
             toc7: '7. БД, Mailpit и Бэкапы', toc8: '8. Терминал, логи и настройки', toc9: '9. Диспетчер задач', toc10: '10. Частые вопросы',
-            heroPill: '🍋 Начало работы · v1.6.8', heroTitle: 'Документация LamasCanyon',
+            heroPill: 'Начало работы · v1.6.8', heroTitle: 'Документация LamasCanyon',
             heroDesc: 'LamasCanyon — современная бесплатная Open Source localhost-студия для Windows: Apache, Nginx, PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в одном окне.',
             s1Title: '1. Начало работы и установка', s1Desc: 'LamasCanyon использует единую структуру C:\\LamasCanyon на каждом компьютере.',
             s2Title: '2. Сервисы и разрешение портов', s2Desc: 'Запускайте и останавливайте все серверные компоненты в один клик.',
@@ -614,7 +645,7 @@
               dir1: '<code>C:\\LamasCanyon\\www</code> — All your web projects',
               dir2: '<code>C:\\LamasCanyon\\bin</code> — Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Mailpit',
               dir3: '<code>C:\\LamasCanyon\\data</code> — Databases and backups',
-              tip1t: '💡 Tip: Guided Onboarding Tour', tip1d: 'On first launch, an interactive tour introduces the core tabs. You can reopen it anytime from the About tab.',
+              tip1t: 'Tip: Guided Onboarding Tour', tip1d: 'On first launch, an interactive tour introduces the core tabs. You can reopen it anytime from the About tab.',
               thSvc: 'Service', thPort: 'Default Port', thDesc: 'Description',
               svc1: 'Web server (switch anytime in Settings)', svc2: 'Relational SQL database', svc3: 'Enterprise SQL database (auto cluster init)', svc4: 'NoSQL document database', svc5: 'In-memory cache & queue', svc6: 'Distributed memory cache', svc7: 'Local SMTP capture & web UI',
               portKillTitle: 'Port Conflict Killer', portKillDesc: 'If a service fails due to an occupied port, click <strong>Kill</strong> directly on the card (uses UAC elevation if needed).',
@@ -622,9 +653,9 @@
               s3l1: '<strong>Sync Vhosts & Hosts:</strong> Updates Apache/Nginx virtual hosts and Windows <code>hosts</code> in one click.',
               s3l2: '<strong>SSL Root CA:</strong> Trusts a local Root CA so every <code>*.test</code> site runs over <code>https://</code> without warnings.',
               s3l3: '<strong>Config Editor:</strong> Edit Apache, Nginx, PHP, and MySQL configs directly inside the app.',
-              qrTitle: '📱 Mobile QR Preview', qrDesc: 'Click the <strong>QR Code</strong> icon on any site row to test instantly from your phone over Wi-Fi.',
-              ngTitle: '🌐 Ngrok Public HTTPS Tunnel', ngDesc: 'Share any local site with clients over HTTPS in one click.',
-              ngWarnT: '⚠️ Ngrok Authtoken Requirement (ERR_NGROK_4018)', ngWarnD: 'Create a free account at <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a>, copy your Authtoken, and run once in the Terminal tab:',
+              qrTitle: 'Mobile QR Preview', qrDesc: 'Click the <strong>QR Code</strong> icon on any site row to test instantly from your phone over Wi-Fi.',
+              ngTitle: 'Ngrok Public HTTPS Tunnel', ngDesc: 'Share any local site with clients over HTTPS in one click.',
+              ngWarnT: 'Ngrok Authtoken Requirement (ERR_NGROK_4018)', ngWarnD: 'Create a free account at <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a>, copy your Authtoken, and run once in the Terminal tab:',
               qaDesc: 'Create ready-to-run projects from <strong>Sites & Projects → + New Project (Quick App)</strong>: Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask, plus a visual <strong>.env Editor</strong>.',
               pkgDesc: 'Switch installed PHP versions instantly or install PHP 8.x (NTS & TS), PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit, and Ngrok in one click—or import custom ZIPs/folders.',
               dbDesc: 'One-click phpMyAdmin & Adminer, Mailpit SMTP testing (<code>127.0.0.1:1025</code> / <code>:8025</code>), and <strong>Scheduled Full Backups & One-Click Restore</strong> (Daily/Weekly/Monthly/Custom).',
@@ -640,15 +671,15 @@
               step2: 'Wählen Sie Ihre Sprache im Setup-Assistenten. (Bei Updates wird die Sprache automatisch gespeichert.)',
               step3: 'Beim Start richtet LamasCanyon das Standardverzeichnis <strong>C:\\LamasCanyon</strong> ein:',
               dir1: '<code>C:\\LamasCanyon\\www</code> — Ihre Webprojekte', dir2: '<code>C:\\LamasCanyon\\bin</code> — Server- & PHP-Pakete', dir3: '<code>C:\\LamasCanyon\\data</code> — Datenbanken & Backups',
-              tip1t: '💡 Tipp: Geführte Tour', tip1d: 'Beim ersten Start führt Sie eine Tour durch alle Bereiche. Sie können sie jederzeit unter Über erneut öffnen.',
+              tip1t: 'Tipp: Geführte Tour', tip1d: 'Beim ersten Start führt Sie eine Tour durch alle Bereiche. Sie können sie jederzeit unter Über erneut öffnen.',
               thSvc: 'Dienst', thPort: 'Standard-Port', thDesc: 'Beschreibung',
               svc1: 'Webserver (jederzeit in den Einstellungen wechselbar)', svc2: 'Relationale SQL-Datenbank', svc3: 'Enterprise-SQL-Datenbank (Auto-Cluster)', svc4: 'NoSQL-Dokumentendatenbank', svc5: 'In-Memory-Cache & Queue', svc6: 'Verteilter Cache', svc7: 'Lokaler SMTP-Server & Web-UI',
               portKillTitle: 'Port-Konfliktlöser', portKillDesc: 'Wenn ein Port belegt ist, beenden Sie den Prozess mit einem Klick direkt auf der Dienstkarte.',
               s3Desc: 'Jeder Ordner in <code>C:\\LamasCanyon\\www</code> wird automatisch auf <code>projekt.test</code> abgebildet.',
               s3l1: '<strong>Vhosts & Hosts syncen:</strong> Aktualisiert Apache/Nginx und Windows <code>hosts</code>.', s3l2: '<strong>SSL Root CA:</strong> Erstellt vertrauenswürdiges lokales <code>https://</code>.', s3l3: '<strong>Config-Editor:</strong> Server-Konfigurationen direkt bearbeiten.',
-              qrTitle: '📱 Mobiler QR-Code', qrDesc: 'Testen Sie lokale Sites per QR-Code direkt auf dem Smartphone im selben WLAN.',
-              ngTitle: '🌐 Ngrok HTTPS-Tunnel', ngDesc: 'Teilen Sie Ihre lokale Website mit einem Klick sicher über HTTPS.',
-              ngWarnT: '⚠️ Ngrok Authtoken (ERR_NGROK_4018)', ngWarnD: 'Erstellen Sie ein kostenloses Konto auf <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> und führen Sie einmalig im Terminal aus:',
+              qrTitle: 'Mobiler QR-Code', qrDesc: 'Testen Sie lokale Sites per QR-Code direkt auf dem Smartphone im selben WLAN.',
+              ngTitle: 'Ngrok HTTPS-Tunnel', ngDesc: 'Teilen Sie Ihre lokale Website mit einem Klick sicher über HTTPS.',
+              ngWarnT: 'Ngrok Authtoken (ERR_NGROK_4018)', ngWarnD: 'Erstellen Sie ein kostenloses Konto auf <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> und führen Sie einmalig im Terminal aus:',
               qaDesc: 'Erstellen Sie Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express und Python Flask in Sekunden inkl. visuellem <strong>.env-Editor</strong>.',
               pkgDesc: 'Installieren Sie PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit und Ngrok mit einem Klick.',
               dbDesc: 'phpMyAdmin & Adminer, Mailpit SMTP-Tester und <strong>Geplante Komplettsicherung & Ein-Klick-Wiederherstellung</strong>.',
@@ -664,15 +695,15 @@
               step2: 'Elige tu idioma al instalar (se recordará automáticamente en futuras actualizaciones).',
               step3: 'Se creará el directorio estándar <strong>C:\\LamasCanyon</strong>:',
               dir1: '<code>C:\\LamasCanyon\\www</code> — Tus proyectos web', dir2: '<code>C:\\LamasCanyon\\bin</code> — Servidores y PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Bases de datos y copias',
-              tip1t: '💡 Consejo: Tour inicial', tip1d: 'Puedes volver a abrir el tour guiado desde la pestaña Acerca de.',
+              tip1t: 'Consejo: Tour inicial', tip1d: 'Puedes volver a abrir el tour guiado desde la pestaña Acerca de.',
               thSvc: 'Servicio', thPort: 'Puerto', thDesc: 'Descripción',
               svc1: 'Servidor web (Apache o Nginx)', svc2: 'Base de datos SQL', svc3: 'Base de datos SQL avanzada', svc4: 'Base de datos NoSQL', svc5: 'Caché en memoria', svc6: 'Caché distribuida', svc7: 'Captura SMTP local',
               portKillTitle: 'Solucionador de puertos', portKillDesc: 'Libera cualquier puerto ocupado con un clic desde la tarjeta del servicio.',
               s3Desc: 'Cada carpeta en <code>C:\\LamasCanyon\\www</code> se asigna a <code>proyecto.test</code>.',
               s3l1: '<strong>Sincronizar Vhosts & Hosts</strong>', s3l2: '<strong>SSL Root CA local (HTTPS)</strong>', s3l3: '<strong>Editor de configuración integrado</strong>',
-              qrTitle: '📱 QR Móvil', qrDesc: 'Prueba tu sitio desde el móvil en la misma red Wi-Fi.',
-              ngTitle: '🌐 Túnel Ngrok HTTPS', ngDesc: 'Comparte tu proyecto local en internet mediante HTTPS.',
-              ngWarnT: '⚠️ Token de Ngrok (ERR_NGROK_4018)', ngWarnD: 'Regístrate gratis en <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> y ejecuta en la terminal:',
+              qrTitle: 'QR Móvil', qrDesc: 'Prueba tu sitio desde el móvil en la misma red Wi-Fi.',
+              ngTitle: 'Túnel Ngrok HTTPS', ngDesc: 'Comparte tu proyecto local en internet mediante HTTPS.',
+              ngWarnT: 'Token de Ngrok (ERR_NGROK_4018)', ngWarnD: 'Regístrate gratis en <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> y ejecuta en la terminal:',
               qaDesc: 'Crea proyectos Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express y Python Flask con editor visual de <strong>.env</strong>.',
               pkgDesc: 'Instala PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis y Mailpit en un clic.',
               dbDesc: 'phpMyAdmin, Adminer, Mailpit y <strong>Copias de seguridad programadas con restauración en un clic</strong>.',
@@ -688,15 +719,15 @@
               step2: 'Choisissez votre langue (elle sera mémorisée pour les mises à jour).',
               step3: 'Le dossier standard <strong>C:\\LamasCanyon</strong> est créé :',
               dir1: '<code>C:\\LamasCanyon\\www</code> — Vos projets web', dir2: '<code>C:\\LamasCanyon\\bin</code> — Serveurs et PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Bases de données et sauvegardes',
-              tip1t: '💡 Astuce : Visite guidée', tip1d: 'Rouvrez le guide à tout moment depuis l’onglet À propos.',
+              tip1t: 'Astuce : Visite guidée', tip1d: 'Rouvrez le guide à tout moment depuis l’onglet À propos.',
               thSvc: 'Service', thPort: 'Port', thDesc: 'Description',
               svc1: 'Serveur Web (Apache ou Nginx)', svc2: 'Base de données SQL', svc3: 'Base SQL avancée', svc4: 'Base NoSQL', svc5: 'Cache en mémoire', svc6: 'Cache distribué', svc7: 'Capture SMTP locale',
               portKillTitle: 'Résolution des ports', portKillDesc: 'Libérez tout port occupé en un clic depuis la carte du service.',
               s3Desc: 'Chaque dossier dans <code>C:\\LamasCanyon\\www</code> obtient automatiquement <code>projet.test</code>.',
               s3l1: '<strong>Sync Vhosts & Hosts</strong>', s3l2: '<strong>SSL Root CA local (HTTPS)</strong>', s3l3: '<strong>Éditeur de configuration intégré</strong>',
-              qrTitle: '📱 QR Mobile', qrDesc: 'Testez votre site sur téléphone en Wi-Fi.',
-              ngTitle: '🌐 Tunnel Ngrok HTTPS', ngDesc: 'Partagez votre site local en HTTPS en un clic.',
-              ngWarnT: '⚠️ Jeton Ngrok (ERR_NGROK_4018)', ngWarnD: 'Créez un compte gratuit sur <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> et exécutez dans le terminal :',
+              qrTitle: 'QR Mobile', qrDesc: 'Testez votre site sur téléphone en Wi-Fi.',
+              ngTitle: 'Tunnel Ngrok HTTPS', ngDesc: 'Partagez votre site local en HTTPS en un clic.',
+              ngWarnT: 'Jeton Ngrok (ERR_NGROK_4018)', ngWarnD: 'Créez un compte gratuit sur <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> et exécutez dans le terminal :',
               qaDesc: 'Créez des projets Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express et Python Flask avec éditeur <strong>.env</strong>.',
               pkgDesc: 'Installez PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis et Mailpit en un clic.',
               dbDesc: 'phpMyAdmin, Adminer, Mailpit et <strong>Sauvegardes planifiées avec restauration en un clic</strong>.',
@@ -712,15 +743,15 @@
               step2: 'Выберите язык при установке (при обновлениях он сохранится автоматически).',
               step3: 'Создаётся стандартная папка <strong>C:\\LamasCanyon</strong>:',
               dir1: '<code>C:\\LamasCanyon\\www</code> — Ваши веб-проекты', dir2: '<code>C:\\LamasCanyon\\bin</code> — Серверы и PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Базы данных и бэкапы',
-              tip1t: '💡 Совет: Обзорный тур', tip1d: 'Вы всегда можете открыть тур снова во вкладке О программе.',
+              tip1t: 'Совет: Обзорный тур', tip1d: 'Вы всегда можете открыть тур снова во вкладке О программе.',
               thSvc: 'Сервис', thPort: 'Порт', thDesc: 'Описание',
               svc1: 'Веб-сервер (Apache или Nginx)', svc2: 'Реляционная БД SQL', svc3: 'Корпоративная БД SQL', svc4: 'NoSQL-база данных', svc5: 'Кэш в памяти', svc6: 'Распределённый кэш', svc7: 'Локальный SMTP-перехватчик',
               portKillTitle: 'Освобождение портов', portKillDesc: 'Завершите процесс, занимающий порт, в один клик прямо с карточки.',
               s3Desc: 'Каждая папка в <code>C:\\LamasCanyon\\www</code> автоматически получает домен <code>project.test</code>.',
               s3l1: '<strong>Синхронизация Vhosts и Hosts</strong>', s3l2: '<strong>Локальный SSL Root CA (HTTPS)</strong>', s3l3: '<strong>Встроенный редактор конфигов</strong>',
-              qrTitle: '📱 Мобильный QR', qrDesc: 'Тестируйте сайт с телефона по Wi-Fi.',
-              ngTitle: '🌐 Туннель Ngrok HTTPS', ngDesc: 'Откройте локальный сайт по HTTPS в один клик.',
-              ngWarnT: '⚠️ Токен Ngrok (ERR_NGROK_4018)', ngWarnD: 'Зарегистрируйтесь бесплатно на <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> и выполните в терминале:',
+              qrTitle: 'Мобильный QR', qrDesc: 'Тестируйте сайт с телефона по Wi-Fi.',
+              ngTitle: 'Туннель Ngrok HTTPS', ngDesc: 'Откройте локальный сайт по HTTPS в один клик.',
+              ngWarnT: 'Токен Ngrok (ERR_NGROK_4018)', ngWarnD: 'Зарегистрируйтесь бесплатно на <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> и выполните в терминале:',
               qaDesc: 'Создавайте Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express и Python Flask за секунды с визуальным редактором <strong>.env</strong>.',
               pkgDesc: 'Устанавливайте PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis и Mailpit в один клик.',
               dbDesc: 'phpMyAdmin, Adminer, Mailpit и <strong>Автобэкапы по расписанию с восстановлением в один клик</strong>.',
@@ -805,12 +836,12 @@
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'copy-btn';
-            btn.textContent = '📋 Kopyala';
+            btn.textContent = 'Kopyala';
             btn.addEventListener('click', function () {
               var code = pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent;
               navigator.clipboard.writeText(code.trim()).then(function () {
                 btn.textContent = '✓';
-                setTimeout(function () { btn.textContent = '📋 Kopyala'; }, 1500);
+                setTimeout(function () { btn.textContent = 'Kopyala'; }, 1500);
               });
             });
             pre.appendChild(btn);
