@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.7
+- **Full OnTopReplica Feature Parity:** Added Saved Crop Regions (`localStorage`), 4-Corner Screen Snap (`↖ ↗ ↙ ↘`), Size Presets (`S / M / L / 📱`), Compact/Borderless Mode (`Ctrl+H`), Snapshot to Clipboard (`📸`), Focus Source Window (`ExternalLink`), and keyboard shortcuts (`Ctrl+T`, `Ctrl+G`, `Esc`).
+
 ## v1.6.6
 - **Modern Window Replica (OnTopReplica Integration):** Added a native Electron `desktopCapturer` live floating preview (`ReplicaView` + `ReplicaOverlayWindow`) with Always-on-Top (`Pin`), Opacity slider (`30%–100%`), interactive Region Crop (`Crop`), hover-safe Click-Through mode (`EyeOff`), and quick mobile resize (`375×667`).
 

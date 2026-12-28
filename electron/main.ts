@@ -1,4 +1,4 @@
-import { app, BrowserWindow, desktopCapturer, dialog, ipcMain, Menu, nativeImage, Notification, shell, Tray } from 'electron';
+import { app, BrowserWindow, clipboard, desktopCapturer, dialog, ipcMain, Menu, nativeImage, Notification, screen, shell, Tray } from 'electron';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -632,6 +632,32 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('replica:resize', (e, width: number, height: number) => {
     BrowserWindow.fromWebContents(e.sender)?.setSize(Math.round(width), Math.round(height));
+  });
+
+  ipcMain.handle('replica:snapCorner', (e, corner: 'tl' | 'tr' | 'bl' | 'br') => {
+    const win = BrowserWindow.fromWebContents(e.sender);
+    if (!win) return;
+    const bounds = win.getBounds();
+    const { workArea } = screen.getDisplayMatching(bounds);
+    const pad = 16;
+    const x = corner === 'tl' || corner === 'bl' ? workArea.x + pad : workArea.x + workArea.width - bounds.width - pad;
+    const y = corner === 'tl' || corner === 'tr' ? workArea.y + pad : workArea.y + workArea.height - bounds.height - pad;
+    win.setPosition(Math.round(x), Math.round(y));
+  });
+
+  ipcMain.handle('replica:focusTarget', (_e, targetTitle: string) => {
+    const escaped = targetTitle.replace(/'/g, "''");
+    const cmd = `(New-Object -ComObject WScript.Shell).AppActivate('${escaped}') | Out-Null`;
+    execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], { windowsHide: true });
+  });
+
+  ipcMain.handle('replica:copySnapshot', (_e, dataUrl: string) => {
+    const img = nativeImage.createFromDataURL(dataUrl);
+    if (!img.isEmpty()) {
+      clipboard.writeImage(img);
+      return true;
+    }
+    return false;
   });
 
   ipcMain.handle('replica:close', (e) => {

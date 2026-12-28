@@ -1,5 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Crop, EyeOff, Pin, RotateCcw, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Bookmark,
+  Camera,
+  Crop,
+  ExternalLink,
+  EyeOff,
+  Maximize2,
+  Minimize2,
+  Pin,
+  RotateCcw,
+  Trash2,
+  X,
+} from 'lucide-react';
 
 interface CropRect {
   x: number;
@@ -7,6 +19,14 @@ interface CropRect {
   w: number;
   h: number;
 }
+
+interface SavedRegion {
+  id: string;
+  name: string;
+  rect: CropRect;
+}
+
+const SAVED_REGIONS_KEY = 'lamas-replica-regions';
 
 export const ReplicaOverlayWindow: React.FC = () => {
   const params = new URLSearchParams(window.location.search);
@@ -20,11 +40,27 @@ export const ReplicaOverlayWindow: React.FC = () => {
   const [alwaysOnTop, setAlwaysOnTop] = useState(true);
   const [opacity, setOpacity] = useState(95);
   const [clickThrough, setClickThrough] = useState(false);
+  const [compactMode, setCompactMode] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [cropMode, setCropMode] = useState(false);
   const [cropRect, setCropRect] = useState<CropRect | null>(null);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [dragCur, setDragCur] = useState<{ x: number; y: number } | null>(null);
+  const [showExtras, setShowExtras] = useState(false);
+  const [copiedToast, setCopiedToast] = useState(false);
+  const [savedRegions, setSavedRegions] = useState<SavedRegion[]>(() => {
+    try {
+      const raw = localStorage.getItem(SAVED_REGIONS_KEY);
+      return raw ? (JSON.parse(raw) as SavedRegion[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem(SAVED_REGIONS_KEY, JSON.stringify(savedRegions));
+  }, [savedRegions]);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -79,21 +115,79 @@ export const ReplicaOverlayWindow: React.FC = () => {
     return () => cancelAnimationFrame(raf);
   }, [cropRect]);
 
-  const handleToggleTop = () => {
-    const next = !alwaysOnTop;
-    setAlwaysOnTop(next);
-    void window.localforge.replica.setAlwaysOnTop(next);
-  };
+  const handleToggleTop = useCallback(() => {
+    setAlwaysOnTop((prev) => {
+      const next = !prev;
+      void window.localforge.replica.setAlwaysOnTop(next);
+      return next;
+    });
+  }, []);
+
+  const handleToggleClickThrough = useCallback(() => {
+    setClickThrough((prev) => {
+      const next = !prev;
+      void window.localforge.replica.setClickThrough(next);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && cropMode) {
+        setCropMode(false);
+        setDragStart(null);
+        setDragCur(null);
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        setCompactMode((v) => !v);
+      } else if (e.ctrlKey && e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        handleToggleTop();
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'g') {
+        e.preventDefault();
+        handleToggleClickThrough();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [cropMode, handleToggleTop, handleToggleClickThrough]);
 
   const handleOpacity = (val: number) => {
     setOpacity(val);
     void window.localforge.replica.setOpacity(val / 100);
   };
 
-  const handleToggleClickThrough = () => {
-    const next = !clickThrough;
-    setClickThrough(next);
-    void window.localforge.replica.setClickThrough(next);
+  const handleCopySnapshot = async () => {
+    const video = videoRef.current;
+    if (!video || video.videoWidth === 0) return;
+    const off = document.createElement('canvas');
+    if (cropRect) {
+      const sx = Math.floor(cropRect.x * video.videoWidth);
+      const sy = Math.floor(cropRect.y * video.videoHeight);
+      const sw = Math.max(16, Math.floor(cropRect.w * video.videoWidth));
+      const sh = Math.max(16, Math.floor(cropRect.h * video.videoHeight));
+      off.width = sw;
+      off.height = sh;
+      off.getContext('2d')?.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+    } else {
+      off.width = video.videoWidth;
+      off.height = video.videoHeight;
+      off.getContext('2d')?.drawImage(video, 0, 0);
+    }
+    const ok = await window.localforge.replica.copySnapshot(off.toDataURL('image/png'));
+    if (ok) {
+      setCopiedToast(true);
+      setTimeout(() => setCopiedToast(false), 1800);
+    }
+  };
+
+  const handleSaveRegion = () => {
+    if (!cropRect) return;
+    const label = `${title.slice(0, 18)} (${Math.round(cropRect.w * 100)}%×${Math.round(cropRect.h * 100)}%)`;
+    setSavedRegions((prev) => [
+      { id: String(Date.now()), name: label, rect: cropRect },
+      ...prev.slice(0, 7),
+    ]);
   };
 
   const finishCropDrag = (endX: number, endY: number) => {
@@ -125,87 +219,204 @@ export const ReplicaOverlayWindow: React.FC = () => {
         }
       : null;
 
+  const showToolbar = !compactMode || hovered || showExtras;
+
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden border border-slate-700 bg-slate-950 text-slate-100 select-none">
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative flex h-screen w-screen flex-col overflow-hidden border border-slate-700 bg-slate-950 text-slate-100 select-none"
+    >
       {/* Floating Control Bar (Hover-safe even in Click-Through mode) */}
-      <div
-        onMouseEnter={() => {
-          if (clickThrough) void window.localforge.replica.setClickThrough(false);
-        }}
-        onMouseLeave={() => {
-          if (clickThrough) void window.localforge.replica.setClickThrough(true);
-        }}
-        style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
-        className="flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/95 px-2.5 py-1.5 text-[11px]"
-      >
-        <div className="min-w-0 truncate font-semibold text-amber-300" title={title}>
-          {title}
-        </div>
+      {showToolbar && (
         <div
-          style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
-          className="flex shrink-0 items-center gap-1"
+          onMouseEnter={() => {
+            if (clickThrough) void window.localforge.replica.setClickThrough(false);
+          }}
+          onMouseLeave={() => {
+            if (clickThrough) void window.localforge.replica.setClickThrough(true);
+          }}
+          style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
+          className="z-20 flex items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/95 px-2.5 py-1.5 text-[11px]"
         >
-          <input
-            type="range"
-            min={30}
-            max={100}
-            value={opacity}
-            onChange={(e) => handleOpacity(Number(e.target.value))}
-            title={`Saydamlık: %${opacity}`}
-            className="w-14 accent-sky-500"
-          />
-          <button
-            type="button"
-            onClick={handleToggleTop}
-            title="Her Zaman Üstte"
-            className={`rounded p-1 transition ${alwaysOnTop ? 'bg-sky-600 text-white' : 'text-slate-400 hover:bg-slate-800'}`}
+          <div className="min-w-0 truncate font-semibold text-amber-300" title={title}>
+            {title}
+          </div>
+          <div
+            style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+            className="flex shrink-0 items-center gap-1"
           >
-            <Pin className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setCropMode((v) => !v)}
-            title="Bölge Kırp"
-            className={`rounded p-1 transition ${cropMode ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'}`}
-          >
-            <Crop className="h-3.5 w-3.5" />
-          </button>
-          {cropRect && (
+            <input
+              type="range"
+              min={25}
+              max={100}
+              value={opacity}
+              onChange={(e) => handleOpacity(Number(e.target.value))}
+              title={`Saydamlık: %${opacity}`}
+              className="w-14 accent-sky-500"
+            />
             <button
               type="button"
-              onClick={() => setCropRect(null)}
-              title="Kırpmayı Sıfırla"
-              className="rounded p-1 text-emerald-300 hover:bg-slate-800"
+              onClick={handleToggleTop}
+              title="Her Zaman Üstte (Ctrl+T)"
+              className={`rounded p-1 transition ${alwaysOnTop ? 'bg-sky-600 text-white' : 'text-slate-400 hover:bg-slate-800'}`}
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <Pin className="h-3.5 w-3.5" />
             </button>
-          )}
-          <button
-            type="button"
-            onClick={handleToggleClickThrough}
-            title="Tıklama Geçirgenliği (Hayalet Mod)"
-            className={`rounded p-1 transition ${clickThrough ? 'bg-purple-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
-          >
-            <EyeOff className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => void window.localforge.replica.resize(375, 667)}
-            title="Mobil Boyut (375x667)"
-            className="rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-800"
-          >
-            📱
-          </button>
-          <button
-            type="button"
-            onClick={() => void window.localforge.replica.close()}
-            title="Kapat"
-            className="rounded p-1 text-rose-400 hover:bg-rose-500/20"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setCropMode((v) => !v)}
+              title="Bölge Kırp"
+              className={`rounded p-1 transition ${cropMode ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'}`}
+            >
+              <Crop className="h-3.5 w-3.5" />
+            </button>
+            {cropRect && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleSaveRegion}
+                  title="Bölgeyi Kaydet"
+                  className="rounded p-1 text-amber-300 hover:bg-slate-800"
+                >
+                  <Bookmark className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCropRect(null)}
+                  title="Kırpmayı Sıfırla"
+                  className="rounded p-1 text-emerald-300 hover:bg-slate-800"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleClickThrough}
+              title="Tıklama Geçirgenliği (Ctrl+G)"
+              className={`rounded p-1 transition ${clickThrough ? 'bg-purple-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+            >
+              <EyeOff className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleCopySnapshot()}
+              title="Anlık Görüntü Kopyala"
+              className="rounded p-1 text-slate-300 hover:bg-slate-800"
+            >
+              <Camera className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => void window.localforge.replica.focusTarget(title)}
+              title="Hedef Pencereyi Öne Getir"
+              className="rounded p-1 text-slate-300 hover:bg-slate-800"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompactMode((v) => !v)}
+              title="Çerçevesiz / Kompakt Mod (Ctrl+H)"
+              className={`rounded p-1 transition ${compactMode ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+            >
+              {compactMode ? <Maximize2 className="h-3.5 w-3.5" /> : <Minimize2 className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowExtras((v) => !v)}
+              title="Boyut, Köşe Yaslama & Kayıtlı Bölgeler"
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${showExtras ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
+            >
+              ⚙
+            </button>
+            <button
+              type="button"
+              onClick={() => void window.localforge.replica.close()}
+              title="Kapat"
+              className="rounded p-1 text-rose-400 hover:bg-rose-500/20"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Extras Drawer: Corners, Size Presets & Saved Regions */}
+      {showExtras && showToolbar && (
+        <div
+          onMouseEnter={() => {
+            if (clickThrough) void window.localforge.replica.setClickThrough(false);
+          }}
+          className="z-20 space-y-2 border-b border-slate-800 bg-slate-900/95 px-3 py-2 text-[11px]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1">
+              <span className="text-slate-400">Köşe:</span>
+              {(
+                [
+                  ['tl', '↖'],
+                  ['tr', '↗'],
+                  ['bl', '↙'],
+                  ['br', '↘'],
+                ] as const
+              ).map(([corner, icon]) => (
+                <button
+                  key={corner}
+                  type="button"
+                  onClick={() => void window.localforge.replica.snapCorner(corner)}
+                  className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-bold hover:border-sky-500"
+                >
+                  {icon}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-slate-400">Boyut:</span>
+              {[
+                ['S', 320, 200],
+                ['M', 480, 300],
+                ['L', 640, 400],
+                ['📱', 375, 667],
+              ].map(([label, w, h]) => (
+                <button
+                  key={String(label)}
+                  type="button"
+                  onClick={() => void window.localforge.replica.resize(Number(w), Number(h))}
+                  className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-semibold hover:border-sky-500"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {savedRegions.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-1.5">
+              <span className="text-slate-400">Kayıtlı Bölgeler:</span>
+              {savedRegions.map((reg) => (
+                <div key={reg.id} className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setCropRect(reg.rect)}
+                    className="text-sky-300 hover:underline"
+                  >
+                    {reg.name}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSavedRegions((prev) => prev.filter((r) => r.id !== reg.id))}
+                    className="text-rose-400 hover:text-rose-300"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Live Video / Cropped Canvas Area */}
       <div
@@ -239,7 +450,12 @@ export const ReplicaOverlayWindow: React.FC = () => {
         {cropRect && <canvas ref={canvasRef} className="block h-full w-full" />}
         {cropMode && (
           <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 px-3 py-0.5 text-[11px] font-bold text-slate-950 shadow">
-            Kırpmak istediğiniz alanı sürükleyip seçin
+            Kırpmak istediğiniz alanı sürükleyip seçin (ESC ile iptal)
+          </div>
+        )}
+        {copiedToast && (
+          <div className="pointer-events-none absolute right-2 bottom-2 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow">
+            Panoya kopyalandı ✓
           </div>
         )}
         {previewBox && (
