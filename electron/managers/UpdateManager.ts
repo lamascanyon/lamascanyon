@@ -1,6 +1,5 @@
 import { app, Notification, shell } from 'electron';
 import { EventEmitter } from 'node:events';
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { UpdateCheckResult } from '../../shared/types';
@@ -170,11 +169,11 @@ export class UpdateManager extends EventEmitter {
 
     await onBeforeExit();
 
-    // Launch NSIS Setup installer
-    spawn(tempFile, [], {
-      detached: true,
-      stdio: 'ignore',
-    }).unref();
+    // Use shell.openPath (ShellExecuteEx) so UAC elevation works without EACCES
+    const openErr = await shell.openPath(tempFile);
+    if (openErr) {
+      throw new Error(`Kurulum başlatılamadı: ${openErr}`);
+    }
 
     app.exit(0);
   }
