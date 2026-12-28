@@ -26,6 +26,7 @@ export interface LocalForgeApi {
   config: {
     get: () => Promise<AppConfig>;
     update: (patch: Partial<AppConfig>) => Promise<AppConfig>;
+    resetAll: () => Promise<AppConfig>;
     pickDirectory: (title: string) => Promise<string | null>;
     pickZipFile: (title: string) => Promise<string | null>;
     listConfigFiles: () => Promise<Array<{ label: string; path: string }>>;
@@ -140,6 +141,7 @@ const api: LocalForgeApi = {
   config: {
     get: () => ipcRenderer.invoke('config:get'),
     update: (patch) => ipcRenderer.invoke('config:update', patch),
+    resetAll: () => ipcRenderer.invoke('config:resetAll'),
     pickDirectory: (title) => ipcRenderer.invoke('config:pickDirectory', title),
     pickZipFile: (title) => ipcRenderer.invoke('config:pickZipFile', title),
     listConfigFiles: () => ipcRenderer.invoke('config:listConfigFiles'),

@@ -509,7 +509,24 @@ export function App() {
         )}
 
         {tab === 'settings' && (
-          <SettingsView config={config} onSave={handleSaveSettings} t={t.settings} />
+          <SettingsView
+            config={config}
+            onSave={handleSaveSettings}
+            onResetAll={async () => {
+              const fresh = await window.localforge.config.resetAll();
+              localStorage.removeItem('lamas-tour-done');
+              localStorage.removeItem('lamas-lang');
+              localStorage.removeItem('lamas-theme');
+              setConfig(fresh);
+              setLang('tr');
+              setSummerMode(false);
+              setServices(await window.localforge.services.getStatuses());
+              setBinaries(await window.localforge.binaries.scanAll());
+              setShowTour(true);
+              addToast('Tüm ayarlar fabrika varsayılanlarına sıfırlandı.');
+            }}
+            t={t.settings}
+          />
         )}
 
         {tab === 'about' && (

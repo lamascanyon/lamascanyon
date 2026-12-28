@@ -3,10 +3,12 @@ import path from 'node:path';
 import type { AppConfig } from '../../shared/types';
 
 export class ConfigManager {
+  private baseDataDir: string;
   private configPath: string;
   private config: AppConfig;
 
   constructor(baseDataDir: string) {
+    this.baseDataDir = baseDataDir;
     if (!fs.existsSync(baseDataDir)) {
       fs.mkdirSync(baseDataDir, { recursive: true });
     }
@@ -166,6 +168,23 @@ export class ConfigManager {
         ...(patch.backupSchedule ?? {}),
       },
     };
+    this.ensureDirectories();
+    fs.writeFileSync(this.configPath, JSON.stringify(this.config, null, 2), 'utf8');
+    return this.get();
+  }
+
+  resetToDefaults(): AppConfig {
+    if (fs.existsSync(this.configPath)) {
+      fs.unlinkSync(this.configPath);
+    }
+    const cleanDirs = ['apache2', 'nginx', 'mysql', 'ssl', 'tmp'];
+    for (const sub of cleanDirs) {
+      const target = path.join(this.config.etcRoot, sub);
+      if (fs.existsSync(target)) {
+        fs.rmSync(target, { recursive: true, force: true });
+      }
+    }
+    this.config = this.loadOrCreate(this.baseDataDir);
     this.ensureDirectories();
     fs.writeFileSync(this.configPath, JSON.stringify(this.config, null, 2), 'utf8');
     return this.get();

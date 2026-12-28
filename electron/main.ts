@@ -244,6 +244,15 @@ function registerIpcHandlers(): void {
     }
     return updated;
   });
+  ipcMain.handle('config:resetAll', async () => {
+    await serviceManager.stopAll();
+    if (app.isPackaged) {
+      app.setLoginItemSettings({ openAtLogin: false });
+    }
+    configManager.resetToDefaults();
+    binaryManager.scanAll();
+    return configManager.get();
+  });
   ipcMain.handle('config:pickDirectory', async (_e, title: string) => {
     const res = await dialog.showOpenDialog({
       title,

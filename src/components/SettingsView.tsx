@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { FolderOpen, Save, FileCode2 } from 'lucide-react';
+import { FolderOpen, Save, FileCode2, RotateCcw, AlertTriangle } from 'lucide-react';
 import type { AppConfig } from '../../shared/types';
 import type { Translations } from '../i18n';
 
 interface SettingsViewProps {
   config: AppConfig;
   onSave: (patch: Partial<AppConfig>) => Promise<void>;
+  onResetAll: () => Promise<void>;
   t: Translations['settings'];
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t }) => {
+export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onResetAll, t }) => {
   const [subTab, setSubTab] = useState<'general' | 'services' | 'configs'>('general');
   const [form, setForm] = useState<AppConfig>(config);
   const [saved, setSaved] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   // Config editor state
   const [configFiles, setConfigFiles] = useState<Array<{ label: string; path: string }>>([]);
@@ -324,7 +327,74 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, t })
               {t.save}
             </button>
           </div>
+
+          {/* Danger Zone: Factory Reset */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-500/30 bg-rose-500/5 p-4">
+            <div>
+              <h3 className="flex items-center gap-1.5 text-xs font-bold text-rose-300">
+                <AlertTriangle className="h-4 w-4" />
+                Tüm Ayarları Sıfırla (Fabrika Ayarları)
+              </h3>
+              <p className="mt-1 text-[11px] text-slate-400">
+                Uygulama ilk kez kurulmuş gibi tüm ayarları, portları, servis tercihlerini ve tanıtım turunu sıfırlar.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowResetModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Tüm Ayarları Sıfırla
+            </button>
+          </div>
         </form>
+      )}
+
+      {showResetModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-rose-500/40 bg-slate-900 p-6 shadow-2xl">
+            <div className="flex items-center gap-2.5 text-base font-bold text-rose-300">
+              <AlertTriangle className="h-5 w-5 shrink-0" />
+              <span>Tüm Ayarları Sıfırlamak İstediğinize Emin Misiniz?</span>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-slate-300">
+              Bu işlem geri alınamaz. Devam ettiğinizde:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-400">
+              <li>Çalışan tüm sunucu servisleri durdurulur.</li>
+              <li>Portlar, aktif sürüm seçimleri, otomatik yedekleme planları, dil ve tema tercihleri sıfırlanır.</li>
+              <li>Oluşturulmuş Apache/Nginx/SSL yapılandırmaları temizlenir ve ilk kurulum tanıtım turu yeniden başlatılır.</li>
+              <li className="text-emerald-300">C:\LamasCanyon\www altındaki projeleriniz ve veritabanı dosyalarınız korunur.</li>
+            </ul>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={resetting}
+                onClick={() => setShowResetModal(false)}
+                className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+              >
+                Vazgeç
+              </button>
+              <button
+                type="button"
+                disabled={resetting}
+                onClick={async () => {
+                  setResetting(true);
+                  try {
+                    await onResetAll();
+                    setShowResetModal(false);
+                  } finally {
+                    setResetting(false);
+                  }
+                }}
+                className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+              >
+                {resetting ? 'Sıfırlanıyor...' : 'Evet, Tüm Ayarları Sıfırla'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
