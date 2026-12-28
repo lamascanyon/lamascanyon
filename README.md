@@ -2,6 +2,14 @@
   <img src="public/logo.png" alt="LamasCanyon Logo" width="110" />
   <h1>LamasCanyon</h1>
   <p>
+    <strong>🇹🇷 Türkçe</strong> |
+    <a href="README.en.md">🇺🇸 English</a> |
+    <a href="README.de.md">🇩🇪 Deutsch</a> |
+    <a href="README.es.md">🇪🇸 Español</a> |
+    <a href="README.fr.md">🇫🇷 Français</a> |
+    <a href="README.ru.md">🇷🇺 Русский</a>
+  </p>
+  <p>
     <strong>Akdeniz'in İncisi Mersin & Erdemli'den ilham alan, Limon ve Yaz temalı taşınabilir Windows localhost stüdyosu.</strong><br />
     <em>Modern, portable Windows localhost development studio — inspired by Erdemli, Mersin.</em>
   </p>
