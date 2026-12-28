@@ -311,27 +311,44 @@ export const SitesView: React.FC<SitesViewProps> = ({
             </div>
           </div>
           {tunnel.status === 'error' && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-violet-500/20 pt-2">
-              <input
-                type="text"
-                value={ngrokToken}
-                onChange={(e) => setNgrokToken(e.target.value)}
-                placeholder="Ngrok Authtoken yapıştırın (dashboard.ngrok.com)..."
-                className="min-w-[240px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
-              />
-              <button
-                type="button"
-                disabled={!ngrokToken.trim()}
-                onClick={async () => {
-                  await window.localforge.tunnel.setAuthtoken(ngrokToken);
-                  setNgrokToken('');
-                  setTokenSavedMsg('Authtoken kaydedildi! Tekrar paylaş butonuna basın.');
-                }}
-                className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 disabled:opacity-40"
-              >
-                Token Kaydet
-              </button>
-              {tokenSavedMsg && <span className="text-emerald-400">{tokenSavedMsg}</span>}
+            <div className="space-y-2 border-t border-violet-500/20 pt-2.5">
+              <div className="rounded-lg border border-slate-700/70 bg-slate-950/60 p-2.5 text-[11px] text-slate-300">
+                <strong className="text-slate-100">Ngrok Nasıl Kullanılır? (Tek Seferlik):</strong>{' '}
+                1){' '}
+                <button
+                  type="button"
+                  onClick={() => onOpenExternal('https://dashboard.ngrok.com/get-started/your-authtoken')}
+                  className="font-semibold text-sky-400 underline"
+                >
+                  dashboard.ngrok.com
+                </button>{' '}
+                üzerinden ücretsiz giriş yapıp <strong>Authtoken</strong> kodunuzu kopyalayın. · 2)
+                Aşağıya yapıştırıp <strong>Token Kaydet</strong>&apos;e basın. · 3) Tekrar{' '}
+                <strong>Paylaş</strong> butonuna tıklayın; oluşan HTTPS linki ile sitenizi
+                dünyayla paylaşabilirsiniz.
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  value={ngrokToken}
+                  onChange={(e) => setNgrokToken(e.target.value)}
+                  placeholder="Ngrok Authtoken yapıştırın..."
+                  className="min-w-[240px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
+                />
+                <button
+                  type="button"
+                  disabled={!ngrokToken.trim()}
+                  onClick={async () => {
+                    await window.localforge.tunnel.setAuthtoken(ngrokToken);
+                    setNgrokToken('');
+                    setTokenSavedMsg('Authtoken kaydedildi! Tekrar paylaş butonuna basın.');
+                  }}
+                  className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 disabled:opacity-40"
+                >
+                  Token Kaydet
+                </button>
+                {tokenSavedMsg && <span className="text-emerald-400">{tokenSavedMsg}</span>}
+              </div>
             </div>
           )}
         </div>

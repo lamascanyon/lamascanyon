@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.5.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.1" />
+      <img src="https://img.shields.io/badge/version-v1.5.2-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.2" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -53,7 +53,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 | **Quick App & `.env` Editörü** | Blank PHP, Laravel, WordPress, Vite + React ve Node Express projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü ve tek tıkla DB/Mailpit ayarı sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
 | **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı. |
-| **Dinamik Terminal & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal ve yerel projeleri HTTPS üzerinden dışarıya paylaşan Ngrok tüneli. |
+| **Dinamik Terminal & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal ve yerel projeleri HTTPS üzerinden dışarıya paylaşan Ngrok tüneli ([dashboard.ngrok.com](https://dashboard.ngrok.com/get-started/your-authtoken) üzerinden ücretsiz Authtoken alıp uygulama içine yapıştırmanız yeterli). |
 | **Akdeniz Teması** | **Akdeniz Gecesi & Limon Işıltısı** ile **Akdeniz Yazı (Gündüz)** tema desteği. |
 
 ---
