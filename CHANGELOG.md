@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.3
+- **Remote Announcements System (`docs/announcements.json`):** Added an in-app announcement banner fetched from GitHub Pages (zero API rate limit) to notify specific version ranges and provide direct manual download links if needed.
+- **Manual Download Error Fallback:** Added a direct **Manuel İndir** button whenever an update check or install encounters an error.
+- **Lamas Canyon Origin Story:** Added the full story of Lamas Canyon (Kayacı Valley), the 130 km Lamos River, 15 km Roman aqueducts (7 rock tunnels), and Lamas Lemon across the app, README, and 6-language website.
+
 ## v1.6.2
 - **Updater HTTP 403 Bypass:** Added automatic `github.com/releases/latest` web-redirect fallback when `api.github.com` hits the 60/hr IP rate limit (`HTTP 403`).
 - **Multilingual Website (6 Languages):** Added Turkish, English, German, Spanish, French, and Russian translations with auto-detection to `docs/index.html`, plus polished technology marquee.

@@ -200,10 +200,10 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'GitHub API HTTP 403 limiti için otomatik web yönlendirmesi ve uzaktan Duyuru Sistemi (announcements.json) eklendi.',
+      'Hata durumlarında doğrudan Manuel İndir kısayolu ve Lamas Kanyonu isim hikayesi eklendi.',
       'Güncelleme kontrolü ve canlı indirme yüzdesi (%) her sekmede sabit görünen sol menüye taşındı.',
-      'Göz yormayan pastel tema paleti (Akdeniz Gecesi & Akdeniz Yazı) ve modernize edilmiş Hakkında sayfası eklendi.',
-      'İz bırakmayan temiz kaldırma (Uninstaller), Fabrika Ayarlarına Sıfırlama ve düşük RAM/CPU kaynak optimizasyonları eklendi.',
-      'Uygulama ve tüm sunucu servislerinin anlık RAM, CPU ve PID kullanımını gösteren Görev Yöneticisi ekranı eklendi.',
+      'Göz yormayan pastel tema paleti (Akdeniz Gecesi & Akdeniz Yazı) ve Görev Yöneticisi eklendi.',
     ],
     stackTitle: 'Teknoloji Yığını',
     stackDesc:
@@ -432,10 +432,10 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Added automatic GitHub web-redirect fallback for HTTP 403 and remote Announcements system (announcements.json).',
+      'Added direct Manual Download fallback on update errors and enriched the Lamas Canyon origin story.',
       'Moved update checker and persistent download progress (%) to the global sidebar across all tabs.',
-      'Softened Night & Summer themes to a calm pastel palette and modernized the About view.',
-      'Added trace-free Clean Uninstaller, Factory Reset with warning, and low-footprint RAM/CPU optimizations.',
-      'Added a live Task Manager & Resource Monitor showing real-time RAM, CPU, and PID usage for the app and all services.',
+      'Softened Night & Summer themes to a calm pastel palette and added the live Task Manager.',
     ],
     stackTitle: 'Tech Stack',
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
@@ -558,10 +558,10 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Automatischer Web-Redirect-Fallback für HTTP 403 sowie Remote-Ankündigungssystem hinzugefügt.',
+      'Direkter manueller Download-Hinweis bei Update-Fehlern und Lamas-Canyon-Geschichte ergänzt.',
       'Update-Prüfung und dauerhafte Download-Fortschrittsanzeige (%) in die globale Seitenleiste verschoben.',
-      'Sanfte Pastell-Farbpalette für Nacht- & Sommerthema sowie modernisierte Über-Ansicht.',
-      'Spurlose Deinstallation, Werkseinstellungen-Reset mit Warnung sowie RAM/CPU-Optimierungen hinzugefügt.',
-      'Live-Task-Manager für RAM-, CPU- und PID-Auslastung der App und aller Dienste hinzugefügt.',
+      'Sanfte Pastell-Farbpalette sowie Live-Task-Manager hinzugefügt.',
     ],
     supportDesc:
       'LamasCanyon ist für immer kostenlos. Ihre Unterstützung hilft, das Projekt weiterzuentwickeln.',
@@ -654,10 +654,10 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Respaldo automático web para HTTP 403 y sistema remoto de anuncios (announcements.json).',
+      'Botón de descarga manual ante errores de actualización e historia del Cañón de Lamas.',
       'Comprobador de actualizaciones y progreso (%) persistente movidos a la barra lateral global.',
-      'Paleta de colores pastel más suave para los temas y vista Acerca de modernizada.',
-      'Desinstalación limpia sin rastros, Restablecimiento de fábrica con aviso y optimizaciones de RAM/CPU.',
-      'Administrador de tareas en vivo con uso de RAM, CPU y PID de la aplicación y todos los servicios.',
+      'Paleta de colores pastel más suave y Administrador de tareas en vivo.',
     ],
     supportDesc:
       'LamasCanyon es gratis para siempre. Tu apoyo ayuda a seguir desarrollando nuevas funciones.',
@@ -751,10 +751,10 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Repli web automatique pour HTTP 403 et système d’annonces à distance (announcements.json).',
+      'Bouton de téléchargement manuel en cas d’erreur et histoire du Canyon de Lamas.',
       'Vérification des mises à jour et progression (%) persistante déplacées dans la barre latérale globale.',
-      'Palette de couleurs pastel adoucie pour les thèmes et page À propos modernisée.',
-      'Désinstallation propre sans traces, Réinitialisation d’usine avec avertissement et optimisations RAM/CPU.',
-      'Gestionnaire de tâches en direct affichant RAM, CPU et PID de l’application et de tous les services.',
+      'Palette pastel adoucie et Gestionnaire de tâches en direct.',
     ],
     supportDesc:
       'LamasCanyon est gratuit à vie. Votre soutien aide à faire évoluer le projet et ajouter des fonctionnalités.',
@@ -850,10 +850,10 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Автоматический веб-фолбэк при HTTP 403 и удалённая система объявлений (announcements.json).',
+      'Кнопка ручной загрузки при ошибках обновления и история каньона Ламас.',
       'Проверка обновлений и индикатор загрузки (%) перенесены в постоянную боковую панель.',
-      'Смягчённая пастельная палитра тем и обновлённый раздел О программе.',
-      'Полное удаление без следов, сброс к заводским настройкам с предупреждением и оптимизация RAM/CPU.',
-      'Добавлен живой Диспетчер задач с отображением RAM, CPU и PID приложения и всех сервисов.',
+      'Смягчённая пастельная палитра и живой Диспетчер задач.',
     ],
     supportDesc:
       'LamasCanyon бесплатен навсегда. Ваша поддержка помогает развивать проект и добавлять новые функции.',
