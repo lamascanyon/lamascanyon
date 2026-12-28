@@ -245,44 +245,52 @@
           <span>LamasCanyon</span>
         </a>
         <div class="nav-links">
-          <a href="../index.html">Ana Sayfa</a>
-          <a href="./" class="active">Dokümantasyon</a>
+          <a href="../index.html" data-i18n="navHome">Ana Sayfa</a>
+          <a href="./" class="active" data-i18n="navDocs">Dokümantasyon</a>
           <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
-          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">İndir (Windows)</a>
+          <select id="lang-select" aria-label="Language" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;">
+            <option value="tr">🇹🇷 TR</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="de">🇩🇪 DE</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="fr">🇫🇷 FR</option>
+            <option value="ru">🇷🇺 RU</option>
+          </select>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary" data-i18n="navDownload">İndir (Windows)</a>
         </div>
       </div>
     </header>
 
     <div class="container docs-layout">
       <aside class="sidebar">
-        <div class="sidebar-title">İçindekiler</div>
+        <div class="sidebar-title" data-i18n="tocTitle">İçindekiler</div>
         <nav class="side-nav">
-          <a href="#getting-started" class="active">1. Başlangıç &amp; Kurulum</a>
-          <a href="#services">2. Servisler &amp; Port Çözücü</a>
-          <a href="#sites-ssl">3. Siteler, *.test &amp; SSL</a>
-          <a href="#ngrok">4. Ngrok &amp; Mobil QR</a>
-          <a href="#quick-app">5. Quick App &amp; .env Editörü</a>
-          <a href="#php-packages">6. PHP &amp; Paket Merkezi</a>
-          <a href="#database-mail">7. Veritabanı, Mailpit &amp; Yedek</a>
-          <a href="#terminal-logs">8. Terminal, Loglar &amp; Ayarlar</a>
-          <a href="#task-manager">9. Görev Yöneticisi</a>
-          <a href="#faq">10. Sıkça Sorulan Sorular</a>
+          <a href="#getting-started" class="active" data-i18n="toc1">1. Başlangıç &amp; Kurulum</a>
+          <a href="#services" data-i18n="toc2">2. Servisler &amp; Port Çözücü</a>
+          <a href="#sites-ssl" data-i18n="toc3">3. Siteler, *.test &amp; SSL</a>
+          <a href="#ngrok" data-i18n="toc4">4. Ngrok &amp; Mobil QR</a>
+          <a href="#quick-app" data-i18n="toc5">5. Quick App &amp; .env Editörü</a>
+          <a href="#php-packages" data-i18n="toc6">6. PHP &amp; Paket Merkezi</a>
+          <a href="#database-mail" data-i18n="toc7">7. Veritabanı, Mailpit &amp; Yedek</a>
+          <a href="#terminal-logs" data-i18n="toc8">8. Terminal, Loglar &amp; Ayarlar</a>
+          <a href="#task-manager" data-i18n="toc9">9. Görev Yöneticisi</a>
+          <a href="#faq" data-i18n="toc10">10. Sıkça Sorulan Sorular</a>
         </nav>
       </aside>
 
       <main class="content">
         <div class="doc-hero">
-          <div class="pill">🍋 Başlangıç Rehberi · v1.6.2</div>
-          <h1>LamasCanyon Dokümantasyonu</h1>
-          <p>
-            LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, Redis, Memcached ve Mailpit’i
+          <div class="pill" data-i18n="heroPill">🍋 Başlangıç Rehberi · v1.6.2</div>
+          <h1 data-i18n="heroTitle">LamasCanyon Dokümantasyonu</h1>
+          <p data-i18n="heroDesc">
+            LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i
             tek pencerede yönetmenizi sağlayan modern, açık kaynaklı ve ömür boyu ücretsiz bir localhost stüdyosudur.
           </p>
         </div>
 
         <section id="getting-started" class="doc-section">
-          <h2>1. Başlangıç &amp; Kurulum</h2>
-          <p>LamasCanyon her bilgisayarda aynı standart dizin yapısını kullanır; böylece ekipler arasında ve güncellemelerde ayarlarınız bozulmaz.</p>
+          <h2 data-i18n="s1Title">1. Başlangıç &amp; Kurulum</h2>
+          <p data-i18n="s1Desc">LamasCanyon her bilgisayarda aynı standart dizin yapısını kullanır; böylece ekipler arasında ve güncellemelerde ayarlarınız bozulmaz.</p>
           <h3>Sistem Gereksinimleri</h3>
           <ul>
             <li>Windows 10 veya Windows 11 (64-bit)</li>
@@ -307,8 +315,8 @@
         </section>
 
         <section id="services" class="doc-section">
-          <h2>2. Servisler &amp; Port Çözücü</h2>
-          <p><strong>Servisler</strong> sekmesinden tüm sunucu bileşenlerini tek tıkla başlatabilir, durdurabilir veya yeniden başlatabilirsiniz.</p>
+          <h2 data-i18n="s2Title">2. Servisler &amp; Port Çözücü</h2>
+          <p data-i18n="s2Desc"><strong>Servisler</strong> sekmesinden tüm sunucu bileşenlerini tek tıkla başlatabilir, durdurabilir veya yeniden başlatabilirsiniz.</p>
           <table>
             <thead>
               <tr><th>Servis</th><th>Varsayılan Port</th><th>Açıklama</th></tr>
@@ -331,7 +339,7 @@
         </section>
 
         <section id="sites-ssl" class="doc-section">
-          <h2>3. Siteler, *.test Alan Adları &amp; Yerel SSL</h2>
+          <h2 data-i18n="s3Title">3. Siteler, *.test Alan Adları &amp; Yerel SSL</h2>
           <p>
             <code>C:\LamasCanyon\www</code> klasörüne eklediğiniz her proje otomatik olarak <code>proje-adi.test</code> alan adıyla eşlenir.
           </p>
@@ -343,7 +351,7 @@
         </section>
 
         <section id="ngrok" class="doc-section">
-          <h2>4. Ngrok Tüneli &amp; Mobil QR Önizleme</h2>
+          <h2 data-i18n="s4Title">4. Ngrok Tüneli &amp; Mobil QR Önizleme</h2>
           <h3>📱 Mobil QR Kod</h3>
           <p>Aynı Wi-Fi ağındaki telefon veya tabletinizden yerel sitenizi test etmek için proje satırındaki <strong>QR Kod</strong> butonuna tıklayın.</p>
           <h3>🌐 Ngrok ile İnternete Açma</h3>
@@ -361,7 +369,7 @@
         </section>
 
         <section id="quick-app" class="doc-section">
-          <h2>5. Quick App &amp; .env Editörü</h2>
+          <h2 data-i18n="s5Title">5. Quick App &amp; .env Editörü</h2>
           <p><strong>Siteler &amp; Projeler &rarr; + Yeni Proje (Quick App)</strong> butonuyla saniyeler içinde yeni proje oluşturabilirsiniz:</p>
           <ul>
             <li><strong>PHP / Static:</strong> Hazır başlangıç şablonu</li>
@@ -373,7 +381,7 @@
         </section>
 
         <section id="php-packages" class="doc-section">
-          <h2>6. PHP &amp; Paket Merkezi</h2>
+          <h2 data-i18n="s6Title">6. PHP &amp; Paket Merkezi</h2>
           <p><strong>PHP &amp; Paketler</strong> sekmesinden sisteminizde kurulu PHP sürümleri arasında anında geçiş yapabilir veya resmi Windows PHP sürümlerini tek tıkla indirebilirsiniz.</p>
           <ul>
             <li><strong>Tek Tıkla Kurulum:</strong> PHP 8.x (NTS &amp; TS), PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit ve Ngrok.</li>
@@ -382,7 +390,7 @@
         </section>
 
         <section id="database-mail" class="doc-section">
-          <h2>7. Veritabanı, Mailpit &amp; Planlı Yedekleme</h2>
+          <h2 data-i18n="s7Title">7. Veritabanı, Mailpit &amp; Planlı Yedekleme</h2>
           <ul>
             <li><strong>Veritabanı:</strong> phpMyAdmin ve Adminer’a tek tıkla erişin; hızlı veritabanı oluşturma ve SQL içe/dışa aktarma yapın.</li>
             <li><strong>Mailpit:</strong> Uygulamalarınızdan <code>127.0.0.1:1025</code> SMTP portuna gönderilen tüm e-postaları <code>http://127.0.0.1:8025</code> üzerinden yakalayıp inceleyin.</li>
@@ -391,7 +399,7 @@
         </section>
 
         <section id="terminal-logs" class="doc-section">
-          <h2>8. Terminal, Loglar &amp; Ayarlar</h2>
+          <h2 data-i18n="s8Title">8. Terminal, Loglar &amp; Ayarlar</h2>
           <ul>
             <li><strong>Gömülü Terminal:</strong> PHP, Composer ve Node araçlarının PATH’e eklendiği hazır geliştirici terminali.</li>
             <li><strong>Log Görüntüleyici:</strong> <code>error_log</code>, <code>php_errors.log</code> ve <code>mysqld.log</code> dosyalarını uygulama içinden canlı izleyin veya harici editörde açın.</li>
@@ -401,7 +409,7 @@
         </section>
 
         <section id="task-manager" class="doc-section">
-          <h2>9. Görev Yöneticisi &amp; Kaynak İzleme</h2>
+          <h2 data-i18n="s9Title">9. Görev Yöneticisi &amp; Kaynak İzleme</h2>
           <p><strong>Görev Yöneticisi</strong> sekmesi üzerinden LamasCanyon’un ve arka planda çalışan tüm sunucu servislerinin bilgisayarınızda ne kadar kaynak tükettiğini canlı olarak takip edebilirsiniz.</p>
           <ul>
             <li><strong>Anlık RAM &amp; CPU Takibi:</strong> Electron çekirdek süreçleri ile Apache, Nginx, PHP-CGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached, Mailpit ve Ngrok süreçlerinin belleğini (MB) ve CPU kullanımını 2 saniyede bir günceller.</li>
@@ -411,7 +419,7 @@
         </section>
 
         <section id="faq" class="doc-section">
-          <h2>10. Sıkça Sorulan Sorular</h2>
+          <h2 data-i18n="s10Title">10. Sıkça Sorulan Sorular</h2>
           <h3>Windows SmartScreen "Kişisel Bilgisayarınızı Korudu" uyarısı verirse?</h3>
           <p>
             Açık kaynak kod imzalama sertifikası süreci tamamlanana kadar yeni sürümlerde Windows SmartScreen uyarısı çıkabilir.
@@ -444,11 +452,128 @@
       id="back-to-top"
       type="button"
       aria-label="Yukarı Çık"
+      data-i18n="backToTop"
       onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
       style="position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border-radius:10px;border:1px solid var(--azure);background:var(--card);color:var(--lemon);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity 0.2s ease;"
     >
       ↑ Yukarı Çık
     </button>
+
+    <script>
+      (function () {
+        var DOC_I18N = {
+          tr: {
+            navHome: 'Ana Sayfa', navDocs: 'Dokümantasyon', navDownload: 'İndir (Windows)',
+            tocTitle: 'İçindekiler',
+            toc1: '1. Başlangıç & Kurulum', toc2: '2. Servisler & Port Çözücü', toc3: '3. Siteler, *.test & SSL',
+            toc4: '4. Ngrok & Mobil QR', toc5: '5. Quick App & .env Editörü', toc6: '6. PHP & Paket Merkezi',
+            toc7: '7. Veritabanı, Mailpit & Yedek', toc8: '8. Terminal, Loglar & Ayarlar', toc9: '9. Görev Yöneticisi', toc10: '10. Sıkça Sorulan Sorular',
+            heroPill: '🍋 Başlangıç Rehberi · v1.6.2', heroTitle: 'LamasCanyon Dokümantasyonu',
+            heroDesc: 'LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek pencerede yönetmenizi sağlayan modern, açık kaynaklı ve ömür boyu ücretsiz bir localhost stüdyosudur.',
+            s1Title: '1. Başlangıç & Kurulum', s1Desc: 'LamasCanyon her bilgisayarda aynı standart dizin yapısını kullanır; böylece ekipler arasında ve güncellemelerde ayarlarınız bozulmaz.',
+            s2Title: '2. Servisler & Port Çözücü', s2Desc: 'Servisler sekmesinden tüm sunucu bileşenlerini tek tıkla başlatabilir, durdurabilir veya yeniden başlatabilirsiniz.',
+            s3Title: '3. Siteler, *.test Alan Adları & Yerel SSL', s4Title: '4. Ngrok Tüneli & Mobil QR Önizleme',
+            s5Title: '5. Quick App & .env Editörü', s6Title: '6. PHP & Paket Merkezi',
+            s7Title: '7. Veritabanı, Mailpit & Planlı Yedekleme', s8Title: '8. Terminal, Loglar & Ayarlar',
+            s9Title: '9. Görev Yöneticisi & Kaynak İzleme', s10Title: '10. Sıkça Sorulan Sorular', backToTop: '↑ Yukarı Çık'
+          },
+          en: {
+            navHome: 'Home', navDocs: 'Documentation', navDownload: 'Download (Windows)',
+            tocTitle: 'Contents',
+            toc1: '1. Getting Started', toc2: '2. Services & Port Killer', toc3: '3. Sites, *.test & SSL',
+            toc4: '4. Ngrok & Mobile QR', toc5: '5. Quick App & .env Editor', toc6: '6. PHP & Package Hub',
+            toc7: '7. Database, Mailpit & Backup', toc8: '8. Terminal, Logs & Settings', toc9: '9. Task Manager', toc10: '10. FAQ',
+            heroPill: '🍋 Getting Started · v1.6.2', heroTitle: 'LamasCanyon Documentation',
+            heroDesc: 'LamasCanyon is a modern, open-source, free-forever Windows localhost studio for managing Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit in one window.',
+            s1Title: '1. Getting Started & Installation', s1Desc: 'LamasCanyon uses the exact same C:\\LamasCanyon folder layout on every PC so team setups and updates stay consistent.',
+            s2Title: '2. Services & Port Conflict Killer', s2Desc: 'Start, stop, or restart every server component in one click from the Services tab.',
+            s3Title: '3. Sites, *.test Domains & Local SSL', s4Title: '4. Ngrok Tunnel & Mobile QR Preview',
+            s5Title: '5. Quick App & .env Editor', s6Title: '6. PHP & Package Hub',
+            s7Title: '7. Database, Mailpit & Scheduled Backup', s8Title: '8. Terminal, Logs & Settings',
+            s9Title: '9. Task Manager & Resource Monitor', s10Title: '10. Frequently Asked Questions', backToTop: '↑ Back to Top'
+          },
+          de: {
+            navHome: 'Startseite', navDocs: 'Dokumentation', navDownload: 'Download (Windows)',
+            tocTitle: 'Inhalt',
+            toc1: '1. Erste Schritte', toc2: '2. Dienste & Port-Löser', toc3: '3. Sites, *.test & SSL',
+            toc4: '4. Ngrok & Mobile QR', toc5: '5. Quick App & .env-Editor', toc6: '6. PHP & Paketzentrum',
+            toc7: '7. Datenbank, Mailpit & Backup', toc8: '8. Terminal, Logs & Einstellungen', toc9: '9. Task-Manager', toc10: '10. Häufige Fragen',
+            heroPill: '🍋 Erste Schritte · v1.6.2', heroTitle: 'LamasCanyon Dokumentation',
+            heroDesc: 'LamasCanyon ist ein modernes, kostenloses Open-Source-Localhost-Studio für Windows zur Verwaltung von Apache, Nginx, Multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached und Mailpit.',
+            s1Title: '1. Erste Schritte & Installation', s1Desc: 'LamasCanyon nutzt auf jedem PC die einheitliche C:\\LamasCanyon-Struktur.',
+            s2Title: '2. Dienste & Port-Konfliktlöser', s2Desc: 'Starten, stoppen oder starten Sie alle Serverkomponenten mit einem Klick neu.',
+            s3Title: '3. Sites, *.test-Domains & Lokales SSL', s4Title: '4. Ngrok-Tunnel & Mobiler QR',
+            s5Title: '5. Quick App & .env-Editor', s6Title: '6. PHP & Paketzentrum',
+            s7Title: '7. Datenbank, Mailpit & Backup', s8Title: '8. Terminal, Logs & Einstellungen',
+            s9Title: '9. Task-Manager & Ressourcenmonitor', s10Title: '10. Häufig gestellte Fragen', backToTop: '↑ Nach oben'
+          },
+          es: {
+            navHome: 'Inicio', navDocs: 'Documentación', navDownload: 'Descargar (Windows)',
+            tocTitle: 'Contenido',
+            toc1: '1. Primeros Pasos', toc2: '2. Servicios y Puertos', toc3: '3. Sitios, *.test y SSL',
+            toc4: '4. Ngrok y QR Móvil', toc5: '5. Quick App y .env', toc6: '6. PHP y Paquetes',
+            toc7: '7. BD, Mailpit y Copias', toc8: '8. Terminal, Logs y Ajustes', toc9: '9. Administrador de Tareas', toc10: '10. Preguntas Frecuentes',
+            heroPill: '🍋 Primeros Pasos · v1.6.2', heroTitle: 'Documentación de LamasCanyon',
+            heroDesc: 'LamasCanyon es un estudio localhost moderno, gratuito y de código abierto para Windows que unifica Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached y Mailpit.',
+            s1Title: '1. Primeros Pasos e Instalación', s1Desc: 'LamasCanyon utiliza la misma estructura estándar en cada PC para evitar problemas entre equipos.',
+            s2Title: '2. Servicios y Puertos', s2Desc: 'Inicia, detén o reinicia cualquier servicio en un clic desde la pestaña Servicios.',
+            s3Title: '3. Sitios, Dominios *.test y SSL', s4Title: '4. Túnel Ngrok y QR Móvil',
+            s5Title: '5. Quick App y Editor .env', s6Title: '6. PHP y Centro de Paquetes',
+            s7Title: '7. Base de Datos, Mailpit y Copias', s8Title: '8. Terminal, Logs y Ajustes',
+            s9Title: '9. Administrador de Tareas', s10Title: '10. Preguntas Frecuentes', backToTop: '↑ Subir'
+          },
+          fr: {
+            navHome: 'Accueil', navDocs: 'Documentation', navDownload: 'Télécharger (Windows)',
+            tocTitle: 'Sommaire',
+            toc1: '1. Démarrage', toc2: '2. Services & Ports', toc3: '3. Sites, *.test & SSL',
+            toc4: '4. Ngrok & QR Mobile', toc5: '5. Quick App & .env', toc6: '6. PHP & Paquets',
+            toc7: '7. BDD, Mailpit & Sauvegarde', toc8: '8. Terminal, Logs & Paramètres', toc9: '9. Gestionnaire de tâches', toc10: '10. FAQ',
+            heroPill: '🍋 Démarrage · v1.6.2', heroTitle: 'Documentation LamasCanyon',
+            heroDesc: 'LamasCanyon est un studio localhost Windows moderne, open-source et gratuit à vie pour gérer Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached et Mailpit.',
+            s1Title: '1. Démarrage & Installation', s1Desc: 'LamasCanyon utilise la même structure standard C:\\LamasCanyon sur chaque PC.',
+            s2Title: '2. Services & Conflits de ports', s2Desc: 'Démarrez, arrêtez ou redémarrez chaque composant serveur en un clic.',
+            s3Title: '3. Sites, *.test & SSL Local', s4Title: '4. Tunnel Ngrok & QR Mobile',
+            s5Title: '5. Quick App & Éditeur .env', s6Title: '6. PHP & Centre de paquets',
+            s7Title: '7. Base de données, Mailpit & Sauvegarde', s8Title: '8. Terminal, Logs & Paramètres',
+            s9Title: '9. Gestionnaire de tâches', s10Title: '10. Foire aux questions', backToTop: '↑ Haut'
+          },
+          ru: {
+            navHome: 'Главная', navDocs: 'Документация', navDownload: 'Скачать (Windows)',
+            tocTitle: 'Содержание',
+            toc1: '1. Начало работы', toc2: '2. Сервисы и порты', toc3: '3. Сайты, *.test и SSL',
+            toc4: '4. Ngrok и мобильный QR', toc5: '5. Quick App и .env', toc6: '6. PHP и Центр пакетов',
+            toc7: '7. БД, Mailpit и Бэкапы', toc8: '8. Терминал, логи и настройки', toc9: '9. Диспетчер задач', toc10: '10. Частые вопросы',
+            heroPill: '🍋 Начало работы · v1.6.2', heroTitle: 'Документация LamasCanyon',
+            heroDesc: 'LamasCanyon — современная бесплатная Open Source localhost-студия для Windows: Apache, Nginx, PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached и Mailpit в одном окне.',
+            s1Title: '1. Начало работы и установка', s1Desc: 'LamasCanyon использует единую структуру C:\\LamasCanyon на каждом компьютере.',
+            s2Title: '2. Сервисы и разрешение портов', s2Desc: 'Запускайте и останавливайте все серверные компоненты в один клик.',
+            s3Title: '3. Сайты, домены *.test и SSL', s4Title: '4. Ngrok и мобильный QR',
+            s5Title: '5. Quick App и редактор .env', s6Title: '6. PHP и Центр пакетов',
+            s7Title: '7. Базы данных, Mailpit и бэкапы', s8Title: '8. Терминал, логи и настройки',
+            s9Title: '9. Диспетчер задач', s10Title: '10. Частые вопросы', backToTop: '↑ Наверх'
+          }
+        };
+
+        function applyDocLang(lang) {
+          var dict = DOC_I18N[lang] || DOC_I18N.tr;
+          document.documentElement.lang = lang;
+          localStorage.setItem('lamas-web-lang', lang);
+          document.getElementById('lang-select').value = lang;
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (dict[k]) el.textContent = dict[k];
+          });
+        }
+
+        var saved = localStorage.getItem('lamas-web-lang');
+        var navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+        var initial = (saved && DOC_I18N[saved]) ? saved : (DOC_I18N[navLang] ? navLang : 'tr');
+        applyDocLang(initial);
+        document.getElementById('lang-select').addEventListener('change', function (e) {
+          applyDocLang(e.target.value);
+        });
+      })();
+    </script>
 
     <script>
       (function () {
