@@ -44,6 +44,7 @@ Adını Erdemli'nin doğal harikası **Lamas Kanyonu**, antik su kemerleri ve d�
 | **PostgreSQL & MongoDB Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
 | **Tek Tıkla Resmi PHP Sürümü & phpMyAdmin İndirme** | ✅ | ❌ (Manuel ZIP) | ❌ |
 | **Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
+| **Canlı Görev Yöneticisi (RAM / CPU / PID)** | ✅ | ❌ | ❌ |
 | **Yönetici Yetkili (UAC) Dolu Port Çözücü** | ✅ | ❌ | ❌ |
 | **Görsel `.env` Editörü, Mobil QR & Ngrok Tüneli** | ✅ | Kısmi | ❌ |
 | **Uygulama İçi Sessiz Otomatik Güncelleme** | ✅ | ❌ | ❌ |
@@ -64,9 +65,10 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 | Modül | Açıklama |
 | :--- | :--- |
-| **Servis Orkestrasyonu** | Apache, Nginx, PHP FastCGI, MySQL/MariaDB, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
-| **Port Çakışma Çözücü** | Dolu portları (`80`, `3306` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve tek tıkla sonlandırmanızı sağlar. |
-| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **phpMyAdmin**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma. |
+| **Servis Orkestrasyonu** | Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
+| **Canlı Görev Yöneticisi** | Uygulama çekirdeği ve tüm aktif sunucu süreçlerinin anlık RAM (MB), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
+| **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve tek tıkla sonlandırmanızı sağlar. |
+| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
 | **Otomatik Virtual Host & SSL** | `www/` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller ve yerel Root CA ile HTTPS sertifikası üretir. |
 | **Quick App & `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; görsel `.env` editörü sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |

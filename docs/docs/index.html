@@ -265,7 +265,8 @@
           <a href="#php-packages">6. PHP &amp; Paket Merkezi</a>
           <a href="#database-mail">7. Veritabanı, Mailpit &amp; Yedek</a>
           <a href="#terminal-logs">8. Terminal, Loglar &amp; Ayarlar</a>
-          <a href="#faq">9. Sıkça Sorulan Sorular</a>
+          <a href="#task-manager">9. Görev Yöneticisi</a>
+          <a href="#faq">10. Sıkça Sorulan Sorular</a>
         </nav>
       </aside>
 
@@ -375,7 +376,7 @@
           <h2>6. PHP &amp; Paket Merkezi</h2>
           <p><strong>PHP &amp; Paketler</strong> sekmesinden sisteminizde kurulu PHP sürümleri arasında anında geçiş yapabilir veya resmi Windows PHP sürümlerini tek tıkla indirebilirsiniz.</p>
           <ul>
-            <li><strong>Tek Tıkla Kurulum:</strong> PHP 8.x, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit ve Ngrok.</li>
+            <li><strong>Tek Tıkla Kurulum:</strong> PHP 8.x (NTS &amp; TS), PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit ve Ngrok.</li>
             <li><strong>Özel Sürüm Ekleme:</strong> Elinizdeki bir <code>.zip</code> arşivini veya mevcut bir klasörü kendi servisiniz olarak da sisteme ekleyebilirsiniz.</li>
           </ul>
         </section>
@@ -399,8 +400,18 @@
           </ul>
         </section>
 
+        <section id="task-manager" class="doc-section">
+          <h2>9. Görev Yöneticisi &amp; Kaynak İzleme</h2>
+          <p><strong>Görev Yöneticisi</strong> sekmesi üzerinden LamasCanyon’un ve arka planda çalışan tüm sunucu servislerinin bilgisayarınızda ne kadar kaynak tükettiğini canlı olarak takip edebilirsiniz.</p>
+          <ul>
+            <li><strong>Anlık RAM &amp; CPU Takibi:</strong> Electron çekirdek süreçleri ile Apache, Nginx, PHP-CGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached, Mailpit ve Ngrok süreçlerinin belleğini (MB) ve CPU kullanımını 2 saniyede bir günceller.</li>
+            <li><strong>Filtreleme &amp; Sıralama:</strong> Yalnızca sunucu servislerini veya uygulama süreçlerini filtreleyin; RAM, CPU ya da PID’ye göre sıralayın.</li>
+            <li><strong>Tek Tıkla Sonlandırma:</strong> Gereksiz çalışan bir servisi doğrudan Görev Yöneticisi tablosundan durdurabilirsiniz.</li>
+          </ul>
+        </section>
+
         <section id="faq" class="doc-section">
-          <h2>9. Sıkça Sorulan Sorular</h2>
+          <h2>10. Sıkça Sorulan Sorular</h2>
           <h3>Windows SmartScreen "Kişisel Bilgisayarınızı Korudu" uyarısı verirse?</h3>
           <p>
             Açık kaynak kod imzalama sertifikası süreci tamamlanana kadar yeni sürümlerde Windows SmartScreen uyarısı çıkabilir.

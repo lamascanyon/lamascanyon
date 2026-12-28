@@ -207,8 +207,8 @@
         <div class="pill">🍋 Erdemli, Mersin · Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</div>
         <h1>Windows İçin Modern <span>Localhost Stüdyosu</span></h1>
         <p>
-          Apache, Nginx, çoklu PHP, MySQL/MariaDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin.
-          Otomatik <strong>*.test</strong> alan adları, yerel SSL, tek tıkla paket kurulumu ve 6 dil desteği.
+          Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i tek tıkla yönetin.
+          Otomatik <strong>*.test</strong> alan adları, yerel SSL, canlı Görev Yöneticisi, planlı tam yedekleme ve 6 dil desteği.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">
@@ -234,6 +234,7 @@
               <div class="m-item">PHP &amp; Paketler</div>
               <div class="m-item">Veritabanı &amp; Mail</div>
               <div class="m-item">Terminal &amp; Loglar</div>
+              <div class="m-item">Görev Yöneticisi</div>
               <div class="m-item">Ayarlar</div>
             </div>
             <div class="mockup-main">
@@ -242,12 +243,12 @@
                 <div class="m-meta">v2.4.68 · Port: 80 · 14m</div>
               </div>
               <div class="m-card">
-                <div class="m-card-top"><span>MySQL 8.4</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">v8.4.3 · Port: 3306 · 14m</div>
+                <div class="m-card-top"><span>MySQL / PostgreSQL</span><span class="m-badge">Çalışıyor</span></div>
+                <div class="m-meta">3306 / 5432 · Hazır</div>
               </div>
               <div class="m-card">
-                <div class="m-card-top"><span>Redis</span><span class="m-badge">Çalışıyor</span></div>
-                <div class="m-meta">v5.0.14 · Port: 6379 · 14m</div>
+                <div class="m-card-top"><span>MongoDB &amp; Redis</span><span class="m-badge">Çalışıyor</span></div>
+                <div class="m-meta">27017 / 6379 · Aktif</div>
               </div>
               <div class="m-card">
                 <div class="m-card-top"><span>Mailpit</span><span class="m-badge">Çalışıyor</span></div>
@@ -267,24 +268,36 @@
             <p>Apache, Nginx, PHP FastCGI, MySQL, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit’i yönetin. Dolu portları tutan işlemi tek tıkla sonlandırın.</p>
           </div>
           <div class="card">
-            <h3>🌐 Otomatik *.test &amp; SSL</h3>
-            <p>Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller ve yerel Root CA ile HTTPS sertifikası üretir.</p>
+            <h3>🌐 Otomatik *.test, SSL &amp; Config Editörü</h3>
+            <p>Projelerinizi otomatik *.test alan adına bağlar, Windows hosts dosyasını günceller, yerel Root CA ile HTTPS üretir ve httpd/nginx/my.ini/php.ini dosyalarını arayüzden düzenler.</p>
           </div>
           <div class="card">
-            <h3>📦 Tek Tıkla PHP &amp; Paket Merkezi</h3>
-            <p>Resmi Windows PHP sürümlerini, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i doğrudan uygulama içinden indirin.</p>
+            <h3>📦 Tek Tıkla PHP, DB &amp; Paket Merkezi</h3>
+            <p>Resmi Windows PHP (NTS &amp; TS), PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis ve Mailpit’i tek tıkla kurun veya özel ZIP/klasör ekleyin.</p>
           </div>
           <div class="card">
-            <h3>🚀 Quick App &amp; .env Editörü</h3>
+            <h3>🚀 Quick App &amp; Görsel .env Editörü</h3>
             <p>Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini saniyeler içinde kurun; .env dosyalarını görsel olarak düzenleyin.</p>
           </div>
           <div class="card">
-            <h3>🌍 6 Dilli Arayüz</h3>
-            <p>Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça arayüz desteğiyle dünya genelindeki geliştiricilere hazır.</p>
+            <h3>📊 Canlı Görev Yöneticisi</h3>
+            <p>LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık RAM (MB), CPU ve PID kullanımını izleyin, dilediğiniz servisi tek tıkla sonlandırın.</p>
           </div>
           <div class="card">
-            <h3>🔄 Uygulama İçi Otomatik Güncelleme</h3>
-            <p>Arka planda yeni sürümleri kontrol eder ve tarayıcıya gitmeden uygulama içinden otomatik güncellenir.</p>
+            <h3>💾 Planlı Tam Yedekleme &amp; Geri Yükleme</h3>
+            <p>Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, www/ projelerini ve etc/ ayarlarını .zip olarak yedekleyin; tek tıkla geri yükleyin.</p>
+          </div>
+          <div class="card">
+            <h3>📱 Mobil QR &amp; Ngrok HTTPS Tüneli</h3>
+            <p>Aynı Wi-Fi’daki telefondan anında test için QR kod üretin veya Ngrok tüneliyle yerel sitenizi HTTPS üzerinden dış dünyaya açın.</p>
+          </div>
+          <div class="card">
+            <h3>💻 Dinamik Terminal, Loglar &amp; Xdebug</h3>
+            <p>PHP, Composer, Node, Python, PostgreSQL ve MongoDB PATH’e ekli terminal; canlı error_log/mysqld.log izleme ve tek tıkla Xdebug (port 9003).</p>
+          </div>
+          <div class="card">
+            <h3>🌍 6 Dil, Tepsi &amp; Sessiz Güncelleme</h3>
+            <p>6 dilli arayüz, servis durumunu gösteren renkli sistem tepsisi ikonu, 30 dakikada bir güncelleme kontrolü ve sihirbazsız sessiz (/S) otomatik güncelleme.</p>
           </div>
         </div>
       </section>
@@ -295,9 +308,14 @@
           <p style="color: var(--muted); max-width: 640px; margin: 0 auto 20px;">
             LamasCanyon MIT Lisansı ile yayınlanmıştır. Hem kendisi hem de gelecekteki tüm sürümleri ve güncellemeleri ömür boyu tamamen ücretsiz kalacaktır.
           </p>
-          <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-outline">
-            Hata Bildir / Öneri Gönder
-          </a>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+            <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" class="btn btn-outline">
+              Hata Bildir / Öneri Gönder
+            </a>
+            <a href="https://buymeacoffee.com/ugurarkn" target="_blank" class="btn btn-primary" style="background:#facc15;color:#0f172a;">
+              ☕ Buy Me a Coffee
+            </a>
+          </div>
         </div>
       </section>
     </main>
