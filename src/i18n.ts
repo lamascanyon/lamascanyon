@@ -201,9 +201,9 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Modern Pencere Replikası (OnTopReplica): Her zaman üstte, saydam, bölge kırpmalı ve tıklama geçirgen canlı pencere önizleme eklendi.',
       'Donanım GPU süreci kapatılarak (~117 MB RAM tasarrufu), MySQL hafif geliştirici ayarı ve doğru PID takibi eklendi.',
       'GitHub API HTTP 403 limiti için otomatik web yönlendirmesi ve uzaktan Duyuru Sistemi (announcements.json) eklendi.',
-      'Hata durumlarında doğrudan Manuel İndir kısayolu ve Lamas Kanyonu isim hikayesi eklendi.',
       'Güncelleme kontrolü ve canlı indirme yüzdesi (%) her sekmede sabit görünen sol menüye taşındı.',
     ],
     stackTitle: 'Teknoloji Yığını',
@@ -434,9 +434,9 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Modern Window Replica (OnTopReplica): Always-on-top live window mirror with opacity, region crop, and click-through.',
       'Disabled Electron hardware GPU process (~117 MB RAM saved), tuned MySQL dev defaults, and tracked only managed PIDs.',
       'Added automatic GitHub web-redirect fallback for HTTP 403 and remote Announcements system (announcements.json).',
-      'Added direct Manual Download fallback on update errors and enriched the Lamas Canyon origin story.',
       'Moved update checker and persistent download progress (%) to the global sidebar across all tabs.',
     ],
     stackTitle: 'Tech Stack',
@@ -561,9 +561,9 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Moderne Fenster-Replik (OnTopReplica): Immer im Vordergrund, Transparenz, Bereichs-Zuschnitt & Klick-Durchlässigkeit.',
       'GPU-Prozess deaktiviert (~117 MB RAM gespart), MySQL optimiert und exaktes PID-Tracking im Task-Manager.',
       'Automatischer Web-Redirect-Fallback für HTTP 403 sowie Remote-Ankündigungssystem hinzugefügt.',
-      'Direkter manueller Download-Hinweis bei Update-Fehlern und Lamas-Canyon-Geschichte ergänzt.',
       'Update-Prüfung und dauerhafte Download-Fortschrittsanzeige (%) in die globale Seitenleiste verschoben.',
     ],
     supportDesc:
@@ -658,9 +658,9 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Réplica de Ventana moderna (OnTopReplica): Siempre visible, opacidad, recorte de región y modo fantasma.',
       'Proceso GPU desactivado (~117 MB RAM ahorrados), MySQL optimizado y seguimiento exacto de PIDs.',
       'Respaldo automático web para HTTP 403 y sistema remoto de anuncios (announcements.json).',
-      'Botón de descarga manual ante errores de actualización e historia del Cañón de Lamas.',
       'Comprobador de actualizaciones y progreso (%) persistente movidos a la barra lateral global.',
     ],
     supportDesc:
@@ -756,9 +756,9 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Réplique de Fenêtre moderne (OnTopReplica) : Toujours au premier plan, opacité, recadrage et mode fantôme.',
       'Processus GPU désactivé (~117 Mo RAM économisés), MySQL optimisé et suivi exact des PIDs.',
       'Repli web automatique pour HTTP 403 et système d’annonces à distance (announcements.json).',
-      'Bouton de téléchargement manuel en cas d’erreur et histoire du Canyon de Lamas.',
       'Vérification des mises à jour et progression (%) persistante déplacées dans la barre latérale globale.',
     ],
     supportDesc:
@@ -856,9 +856,9 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Современное Окно-реплика (OnTopReplica): поверх всех окон, прозрачность, обрезка области и сквозные клики.',
       'Отключён процесс GPU (~117 МБ RAM экономии), оптимизирован MySQL и точный учёт PID.',
       'Автоматический веб-фолбэк при HTTP 403 и удалённая система объявлений (announcements.json).',
-      'Кнопка ручной загрузки при ошибках обновления и история каньона Ламас.',
       'Проверка обновлений и индикатор загрузки (%) перенесены в постоянную боковую панель.',
     ],
     supportDesc:

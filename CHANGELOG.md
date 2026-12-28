@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.6
+- **Modern Window Replica (OnTopReplica Integration):** Added a native Electron `desktopCapturer` live floating preview (`ReplicaView` + `ReplicaOverlayWindow`) with Always-on-Top (`Pin`), Opacity slider (`30%–100%`), interactive Region Crop (`Crop`), hover-safe Click-Through mode (`EyeOff`), and quick mobile resize (`375×667`).
+
 ## v1.6.5
 - **Ultra-Low RAM Optimization & Accurate Reporting:** Added `in-process-gpu`, capped disk cache (`10 MB`) and V8 heap (`192 MB`), and switched Task Manager metrics to true `privateBytes` / `PrivateMemorySize64` so shared Windows/Chromium DLLs are not double-counted.
 
