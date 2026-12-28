@@ -1,5 +1,6 @@
 import { app, Notification, shell } from 'electron';
 import { EventEmitter } from 'node:events';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { UpdateCheckResult } from '../../shared/types';
@@ -169,11 +170,19 @@ export class UpdateManager extends EventEmitter {
 
     await onBeforeExit();
 
-    // Use shell.openPath (ShellExecuteEx) so UAC elevation works without EACCES
-    const openErr = await shell.openPath(tempFile);
-    if (openErr) {
-      throw new Error(`Kurulum başlatılamadı: ${openErr}`);
-    }
+    const exePath = app.getPath('exe');
+    const escapedInstaller = tempFile.replace(/'/g, "''");
+    const escapedExe = exePath.replace(/'/g, "''");
+
+    // Run NSIS installer silently (/S) with UAC elevation so language/directory prompts are skipped,
+    // then automatically relaunch the updated application.
+    const psCommand = `Start-Sleep -Milliseconds 500; try { $p = Start-Process -FilePath '${escapedInstaller}' -ArgumentList '/S' -Verb RunAs -Wait -PassThru; if ($p -and $p.ExitCode -eq 0) { Start-Process -FilePath '${escapedExe}' } } catch {}`;
+
+    const child = spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psCommand], {
+      detached: true,
+      stdio: 'ignore',
+    });
+    child.unref();
 
     app.exit(0);
   }

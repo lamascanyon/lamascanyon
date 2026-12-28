@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokümantasyon &amp; Başlangıç — LamasCanyon</title>
+    <meta
+      name="description"
+      content="LamasCanyon kurulum, servis yönetimi, otomatik *.test alan adları, SSL, PHP sürümleri, Ngrok tüneli ve yedekleme rehberi."
+    />
+    <link rel="icon" type="image/png" href="../logo.png" />
+    <style>
+      :root {
+        --bg: #071322;
+        --bg-dark: #040c17;
+        --card: #0b1d33;
+        --card-alt: #0f2540;
+        --border: #1b3554;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --azure: #0284c7;
+        --azure-hover: #0369a1;
+        --lemon: #facc15;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      code {
+        font-family: "Cascadia Code", Consolas, Monaco, monospace;
+        font-size: 0.88em;
+        background: #06101e;
+        border: 1px solid var(--border);
+        color: #7dd3fc;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      pre {
+        background: #040c17;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        margin: 12px 0 16px;
+        font-family: "Cascadia Code", Consolas, Monaco, monospace;
+        font-size: 13px;
+        color: #e2e8f0;
+      }
+      pre code {
+        background: none;
+        border: none;
+        padding: 0;
+        color: inherit;
+      }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-dark);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; color: var(--lemon); }
+      .brand img { width: 36px; height: 36px; border-radius: 10px; }
+      .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+      .nav-links a:hover, .nav-links a.active { color: var(--text); }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13.5px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: 0.15s ease;
+      }
+      .btn-primary { background: var(--azure); color: #fff; }
+      .btn-primary:hover { background: var(--azure-hover); }
+
+      .docs-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 36px;
+        padding: 36px 0 72px;
+        align-items: start;
+      }
+      .sidebar {
+        position: sticky;
+        top: 92px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 14px;
+      }
+      .sidebar-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--lemon);
+        font-weight: 700;
+        padding: 0 10px 10px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+      .side-nav { display: flex; flex-direction: column; gap: 4px; }
+      .side-nav a {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        color: var(--muted);
+        transition: 0.15s ease;
+      }
+      .side-nav a:hover {
+        background: var(--card-alt);
+        color: var(--text);
+      }
+      .side-nav a.active {
+        background: #0f2942;
+        color: var(--lemon);
+        font-weight: 600;
+        border-left: 3px solid var(--azure);
+      }
+
+      .content { min-width: 0; }
+      .doc-hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 30px;
+        margin-bottom: 28px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #0f2942;
+        border: 1px solid var(--azure);
+        color: var(--lemon);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .doc-hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+      .doc-hero p { color: var(--muted); font-size: 15.5px; }
+
+      .doc-section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 30px;
+        margin-bottom: 24px;
+      }
+      .doc-section h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--lemon);
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .doc-section h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin: 20px 0 8px;
+      }
+      .doc-section p { color: var(--muted); margin-bottom: 12px; font-size: 14.5px; }
+      .doc-section ul, .doc-section ol {
+        margin: 8px 0 16px 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      .doc-section li { margin-bottom: 6px; }
+      .doc-section strong { color: var(--text); }
+
+      .callout {
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 14px 0;
+        font-size: 14px;
+        border-left: 4px solid var(--azure);
+        background: #08182b;
+        color: #cbd5e1;
+      }
+      .callout.tip { border-left-color: var(--emerald); background: #07201c; }
+      .callout.warn { border-left-color: var(--amber); background: #1f1707; }
+      .callout strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 18px;
+        font-size: 13.5px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      th { color: var(--lemon); font-weight: 700; background: #08182b; }
+      td { color: var(--muted); }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--bg-dark);
+        padding: 28px 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 860px) {
+        .docs-layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="../index.html" class="brand">
+          <img src="../logo.png" alt="LamasCanyon Logo" />
+          <span>LamasCanyon</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Ana Sayfa</a>
+          <a href="./" class="active">Dokümantasyon</a>
+          <a href="https://github.com/lamascanyon/lamascanyon" target="_blank">GitHub</a>
+          <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" class="btn btn-primary">İndir (Windows)</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container docs-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">İçindekiler</div>
+        <nav class="side-nav">
+          <a href="#getting-started" class="active">1. Başlangıç &amp; Kurulum</a>
+          <a href="#services">2. Servisler &amp; Port Çözücü</a>
+          <a href="#sites-ssl">3. Siteler, *.test &amp; SSL</a>
+          <a href="#ngrok">4. Ngrok &amp; Mobil QR</a>
+          <a href="#quick-app">5. Quick App &amp; .env Editörü</a>
+          <a href="#php-packages">6. PHP &amp; Paket Merkezi</a>
+          <a href="#database-mail">7. Veritabanı, Mailpit &amp; Yedek</a>
+          <a href="#terminal-logs">8. Terminal, Loglar &amp; Ayarlar</a>
+          <a href="#faq">9. Sıkça Sorulan Sorular</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="doc-hero">
+          <div class="pill">🍋 Başlangıç Rehberi · v1.5.7</div>
+          <h1>LamasCanyon Dokümantasyonu</h1>
+          <p>
+            LamasCanyon; Windows üzerinde Apache, Nginx, çoklu PHP, MySQL/MariaDB, Redis, Memcached ve Mailpit’i
+            tek pencerede yönetmenizi sağlayan modern, açık kaynaklı ve ömür boyu ücretsiz bir localhost stüdyosudur.
+          </p>
+        </div>
+
+        <section id="getting-started" class="doc-section">
+          <h2>1. Başlangıç &amp; Kurulum</h2>
+          <p>LamasCanyon her bilgisayarda aynı standart dizin yapısını kullanır; böylece ekipler arasında ve güncellemelerde ayarlarınız bozulmaz.</p>
+          <h3>Sistem Gereksinimleri</h3>
+          <ul>
+            <li>Windows 10 veya Windows 11 (64-bit)</li>
+            <li>Yönetici yetkisi (hosts dosyası, yerel SSL sertifikası ve port çakışması çözümü için)</li>
+          </ul>
+          <h3>Adım Adım İlk Kurulum</h3>
+          <ol>
+            <li><a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a> sayfasından en güncel <code>LamasCanyon.Setup.*.exe</code> dosyasını indirin.</li>
+            <li>Kurulum sihirbazında dilinizi seçip kurulumu tamamlayın. (Sonraki güncellemelerde dil tekrar sorulmaz.)</li>
+            <li>Uygulama açıldığında <strong>C:\LamasCanyon</strong> standart çalışma dizini hazırlanır:
+              <ul>
+                <li><code>C:\LamasCanyon\www</code> — Tüm web projelerinizin klasörü</li>
+                <li><code>C:\LamasCanyon\bin</code> — Apache, Nginx, PHP, MySQL, Redis, Mailpit paketleri</li>
+                <li><code>C:\LamasCanyon\data</code> — Veritabanı veri dosyaları ve yedekler</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout tip">
+            <strong>💡 İpucu: İlk Kurulum Rehberi</strong>
+            Programı ilk kez açtığınızda karşınıza çıkan kısa tanıtım turu temel sekmeleri özetler. Bu turu istediğiniz zaman Hakkında / Ayarlar bölümünden tekrar başlatabilirsiniz.
+          </div>
+        </section>
+
+        <section id="services" class="doc-section">
+          <h2>2. Servisler &amp; Port Çözücü</h2>
+          <p><strong>Servisler</strong> sekmesinden tüm sunucu bileşenlerini tek tıkla başlatabilir, durdurabilir veya yeniden başlatabilirsiniz.</p>
+          <table>
+            <thead>
+              <tr><th>Servis</th><th>Varsayılan Port</th><th>Açıklama</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Apache HTTP / Nginx</td><td><code>80</code> / <code>443</code></td><td>Web sunucusu (Ayarlar’dan ikisi arasında geçiş yapılabilir)</td></tr>
+              <tr><td>MySQL / MariaDB</td><td><code>3306</code></td><td>İlişkisel veritabanı sunucusu</td></tr>
+              <tr><td>Redis</td><td><code>6379</code></td><td>Bellek içi önbellek ve kuyruk sunucusu</td></tr>
+              <tr><td>Memcached</td><td><code>11211</code></td><td>Hafif dağıtık önbellek servisi</td></tr>
+              <tr><td>Mailpit</td><td><code>1025</code> (SMTP) / <code>8025</code> (UI)</td><td>Yerel e-posta yakalama ve test arayüzü</td></tr>
+            </tbody>
+          </table>
+          <h3>Dolu Portları Sonlandırma</h3>
+          <p>
+            Bir servis port çakışması nedeniyle başlayamıyorsa kart üzerinde <strong>Port Dolu</strong> uyarısı ve <strong>Sonlandır</strong> butonu görünür.
+            Tek tıkla Windows’ta ilgili süreci (gerekirse yönetici yetkisi / UAC ile) güvenli şekilde sonlandırabilirsiniz.
+          </p>
+        </section>
+
+        <section id="sites-ssl" class="doc-section">
+          <h2>3. Siteler, *.test Alan Adları &amp; Yerel SSL</h2>
+          <p>
+            <code>C:\LamasCanyon\www</code> klasörüne eklediğiniz her proje otomatik olarak <code>proje-adi.test</code> alan adıyla eşlenir.
+          </p>
+          <ul>
+            <li><strong>Vhosts &amp; Hosts Eşitle:</strong> Apache/Nginx sanal sunucu yapılandırmalarını ve Windows <code>hosts</code> dosyasını tek tıkla günceller.</li>
+            <li><strong>SSL Root CA:</strong> Yerel kök sertifika otoritesi oluşturarak tüm <code>*.test</code> sitelerinizde tarayıcı uyarısı olmadan <code>https://</code> kullanmanızı sağlar.</li>
+            <li><strong>Config Editör:</strong> Apache, Nginx, PHP ve MySQL yapılandırma dosyalarını doğrudan arayüzden düzenleyebilirsiniz.</li>
+          </ul>
+        </section>
+
+        <section id="ngrok" class="doc-section">
+          <h2>4. Ngrok Tüneli &amp; Mobil QR Önizleme</h2>
+          <h3>📱 Mobil QR Kod</h3>
+          <p>Aynı Wi-Fi ağındaki telefon veya tabletinizden yerel sitenizi test etmek için proje satırındaki <strong>QR Kod</strong> butonuna tıklayın.</p>
+          <h3>🌐 Ngrok ile İnternete Açma</h3>
+          <p>Yerel sitenizi müşterinize veya ekibinize anlık bir HTTPS bağlantısıyla göstermek için <strong>Paylaş (Ngrok)</strong> butonunu kullanabilirsiniz.</p>
+          <div class="callout warn">
+            <strong>⚠️ Ngrok Authtoken Gereksinimi (ERR_NGROK_4018)</strong>
+            Ngrok’un güncel sürümleri ücretsiz de olsa bir hesap ve Authtoken gerektirir. Eğer <em>"check ngrok authtoken"</em> uyarısı alırsanız:
+            <ol style="margin-top:8px;">
+              <li><a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> üzerinden ücretsiz hesap oluşturun.</li>
+              <li><strong>Your Authtoken</strong> sayfasından token’ınızı kopyalayın.</li>
+              <li>LamasCanyon içindeki <strong>Terminal</strong> sekmesini açıp şu komutu bir kez çalıştırın:</li>
+            </ol>
+            <pre><code>ngrok config add-authtoken SIZIN_TOKENINIZ</code></pre>
+          </div>
+        </section>
+
+        <section id="quick-app" class="doc-section">
+          <h2>5. Quick App &amp; .env Editörü</h2>
+          <p><strong>Siteler &amp; Projeler &rarr; + Yeni Proje (Quick App)</strong> butonuyla saniyeler içinde yeni proje oluşturabilirsiniz:</p>
+          <ul>
+            <li><strong>PHP / Static:</strong> Hazır başlangıç şablonu</li>
+            <li><strong>Laravel:</strong> Composer ile otomatik kurulum</li>
+            <li><strong>WordPress:</strong> Resmi son sürüm otomatik indirme ve kurulum</li>
+            <li><strong>Vite + React / Express:</strong> Modern JS/Node projeleri</li>
+          </ul>
+          <p>Proje satırındaki belge simgesine tıklayarak <strong>Görsel .env Editörü</strong> ile ortam değişkenlerini kolayca düzenleyebilirsiniz.</p>
+        </section>
+
+        <section id="php-packages" class="doc-section">
+          <h2>6. PHP &amp; Paket Merkezi</h2>
+          <p><strong>PHP &amp; Paketler</strong> sekmesinden sisteminizde kurulu PHP sürümleri arasında anında geçiş yapabilir veya resmi Windows PHP sürümlerini tek tıkla indirebilirsiniz.</p>
+          <ul>
+            <li><strong>Tek Tıkla Kurulum:</strong> PHP 8.x, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit ve Ngrok.</li>
+            <li><strong>Özel Sürüm Ekleme:</strong> Elinizdeki bir <code>.zip</code> arşivini veya mevcut bir klasörü kendi servisiniz olarak da sisteme ekleyebilirsiniz.</li>
+          </ul>
+        </section>
+
+        <section id="database-mail" class="doc-section">
+          <h2>7. Veritabanı, Mailpit &amp; Planlı Yedekleme</h2>
+          <ul>
+            <li><strong>Veritabanı:</strong> phpMyAdmin ve Adminer’a tek tıkla erişin; hızlı veritabanı oluşturma ve SQL içe/dışa aktarma yapın.</li>
+            <li><strong>Mailpit:</strong> Uygulamalarınızdan <code>127.0.0.1:1025</code> SMTP portuna gönderilen tüm e-postaları <code>http://127.0.0.1:8025</code> üzerinden yakalayıp inceleyin.</li>
+            <li><strong>Planlı Tam Yedekleme &amp; Geri Yükleme:</strong> Günlük, haftalık veya seçtiğiniz gün/saatlerde tüm sitelerinizi, veritabanlarınızı ve ayarlarınızı otomatik yedekleyin; istediğiniz yedeğe tek tıkla geri dönün.</li>
+          </ul>
+        </section>
+
+        <section id="terminal-logs" class="doc-section">
+          <h2>8. Terminal, Loglar &amp; Ayarlar</h2>
+          <ul>
+            <li><strong>Gömülü Terminal:</strong> PHP, Composer ve Node araçlarının PATH’e eklendiği hazır geliştirici terminali.</li>
+            <li><strong>Log Görüntüleyici:</strong> <code>error_log</code>, <code>php_errors.log</code> ve <code>mysqld.log</code> dosyalarını uygulama içinden canlı izleyin veya harici editörde açın.</li>
+            <li><strong>6 Dil &amp; Otomatik Güncelleme:</strong> Türkçe, İngilizce, Almanca, İspanyolca, Fransızca ve Rusça desteklenir. Güncellemeler arka planda 30 dakikada bir kontrol edilir ve uygulama içinden sessizce kurulur.</li>
+            <li><strong>Sistem Tepsisi:</strong> Sağ alt tepsi ikonu servislerin durumunu renkli bildirim noktasıyla (yeşil/sarı/kırmızı) gösterir.</li>
+          </ul>
+        </section>
+
+        <section id="faq" class="doc-section">
+          <h2>9. Sıkça Sorulan Sorular</h2>
+          <h3>Windows SmartScreen "Kişisel Bilgisayarınızı Korudu" uyarısı verirse?</h3>
+          <p>
+            Açık kaynak kod imzalama sertifikası süreci tamamlanana kadar yeni sürümlerde Windows SmartScreen uyarısı çıkabilir.
+            <strong>Ek bilgi &rarr; Yine de çalıştır</strong> seçeneğiyle güvenle kurabilirsiniz.
+          </p>
+          <h3>Hata bildirimi veya öneri nasıl gönderebilirim?</h3>
+          <p>
+            Uygulama içindeki geri bildirim butonunu veya <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> sayfasını kullanabilirsiniz.
+          </p>
+          <h3>Projeye nasıl destek olabilirim?</h3>
+          <p>
+            LamasCanyon ömür boyu ücretsizdir. Geliştirilmesine katkıda bulunmak isterseniz GitHub’da yıldız verebilir veya
+            <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a> üzerinden destek olabilirsiniz.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          <strong>LamasCanyon</strong> — Geliştirici &amp; Yayımcı: <strong>Uğur ARIKAN</strong> (Erdemli, Mersin) ·
+          <a href="https://www.ugurarikan.com.tr" target="_blank" style="color: var(--lemon);">www.ugurarikan.com.tr</a> ·
+          <a href="mailto:mektup@ugurarikan.com.tr" style="color: #38bdf8;">mektup@ugurarikan.com.tr</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const links = document.querySelectorAll('.side-nav a');
+      const sections = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 120;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.offsetTop <= y) current = sec.id;
+        }
+        links.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      });
+    </script>
+  </body>
+</html>
