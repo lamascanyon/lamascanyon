@@ -441,18 +441,40 @@
     </footer>
 
     <script>
-      const links = document.querySelectorAll('.side-nav a');
-      const sections = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY + 120;
-        let current = sections[0]?.id;
-        for (const sec of sections) {
-          if (sec.offsetTop <= y) current = sec.id;
-        }
+      const links = [...document.querySelectorAll('.side-nav a')];
+      const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      function setActive(id) {
         links.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+
+      links.forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href');
+          const target = href ? document.querySelector(href) : null;
+          if (!target) return;
+          e.preventDefault();
+          setActive(target.id);
+          const top = target.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          history.replaceState(null, '', href);
         });
       });
+
+      window.addEventListener('scroll', () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          const last = sections[sections.length - 1];
+          if (last) setActive(last.id);
+          return;
+        }
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 140) current = sec.id;
+        }
+        if (current) setActive(current);
+      }, { passive: true });
     </script>
   </body>
 </html>
