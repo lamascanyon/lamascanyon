@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.9
+- Added **Task Manager & Resource Monitor** (`TaskManagerView` + `system:getResourceStats`) showing live RAM (MB), CPU, and PID usage for Electron processes and all running server services with one-click stop/kill actions.
+
 ## v1.5.8
 - Added **PostgreSQL (v17.2)** and **MongoDB (v8.0.4)** one-click installation, service management, automatic cluster initialization (`initdb`), port settings, and terminal `PATH` integration.
 - Added **Python Flask** Quick App template.

@@ -200,10 +200,10 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Uygulama ve tüm sunucu servislerinin anlık RAM, CPU ve PID kullanımını gösteren Görev Yöneticisi ekranı eklendi.',
       'PostgreSQL (v17.2) ve MongoDB (v8.0.4) tek tıkla kurulum/yönetim ile Python Flask Quick App şablonu eklendi.',
       'Uygulama içi sessiz güncelleme (/S) ve hatırlanan kurulum dili ile güncellemede tekrar dil sorma sorunu çözüldü.',
       'Otomatik Tam Yedekleme Planlayıcı (Günlük/Haftalık/Aylık/Özel) ve tek tıkla yedekten geri yükleme (Restore) eklendi.',
-      'Arka plan güncelleme kontrolü 30 dakikaya düşürüldü; Mobil QR, Config Editörü ve Ngrok rehberi eklendi.',
     ],
     stackTitle: 'Teknoloji Yığını',
     stackDesc:
@@ -432,10 +432,10 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Added a live Task Manager & Resource Monitor showing real-time RAM, CPU, and PID usage for the app and all services.',
       'Added one-click PostgreSQL (v17.2) & MongoDB (v8.0.4) support plus Python Flask Quick App template.',
       'Added silent in-app updates (/S) and remembered installer language so updates never prompt for language again.',
       'Added Scheduled Full Backup (Daily/Weekly/Monthly/Custom) and one-click Backup Restore (DB, www, etc).',
-      'Shortened update polling to 30 minutes; added Mobile QR, Config Editor, Ngrok guide, and Buy Me a Coffee.',
     ],
     stackTitle: 'Tech Stack',
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
@@ -558,10 +558,10 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Live-Task-Manager für RAM-, CPU- und PID-Auslastung der App und aller Dienste hinzugefügt.',
       'PostgreSQL (v17.2) & MongoDB (v8.0.4) Ein-Klick-Installation sowie Python Flask Quick-App-Vorlage hinzugefügt.',
       'Stille In-App-Updates (/S) und gespeicherte Installationssprache für nahtlose Updates hinzugefügt.',
       'Geplante Komplettsicherung und Ein-Klick-Wiederherstellung (Datenbanken, www, etc) hinzugefügt.',
-      'Update-Prüfung alle 30 Minuten; Mobiler QR-Code, Config-Editor, Ngrok-Anleitung und Buy Me a Coffee.',
     ],
     supportDesc:
       'LamasCanyon ist für immer kostenlos. Ihre Unterstützung hilft, das Projekt weiterzuentwickeln.',
@@ -654,10 +654,10 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Administrador de tareas en vivo con uso de RAM, CPU y PID de la aplicación y todos los servicios.',
       'Soporte en un clic para PostgreSQL (v17.2) y MongoDB (v8.0.4), además de plantilla Quick App Python Flask.',
       'Actualizaciones silenciosas (/S) e idioma de instalador recordado sin volver a preguntar al actualizar.',
       'Copia de seguridad completa programada y restauración en un clic (BD, www, etc).',
-      'Comprobación cada 30 minutos; QR móvil, editor de configuración, guía Ngrok y Buy Me a Coffee.',
     ],
     supportDesc:
       'LamasCanyon es gratis para siempre. Tu apoyo ayuda a seguir desarrollando nuevas funciones.',
@@ -751,10 +751,10 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Gestionnaire de tâches en direct affichant RAM, CPU et PID de l’application et de tous les services.',
       'Ajout de PostgreSQL (v17.2), MongoDB (v8.0.4) en un clic et modèle Quick App Python Flask.',
       'Mises à jour silencieuses (/S) et mémorisation de la langue d’installation lors des mises à jour.',
       'Sauvegarde complète planifiée et restauration en un clic (BDD, www, etc).',
-      'Vérification toutes les 30 minutes ; QR mobile, éditeur de config, guide Ngrok et Buy Me a Coffee.',
     ],
     supportDesc:
       'LamasCanyon est gratuit à vie. Votre soutien aide à faire évoluer le projet et ajouter des fonctionnalités.',
@@ -850,10 +850,10 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Добавлен живой Диспетчер задач с отображением RAM, CPU и PID приложения и всех сервисов.',
       'Добавлена поддержка PostgreSQL (v17.2) и MongoDB (v8.0.4) в один клик, а также шаблон Python Flask.',
       'Тихое обновление внутри приложения (/S) и сохранение языка установщика без повторного запроса.',
       'Плановое полное резервное копирование и восстановление в один клик (БД, www, etc).',
-      'Проверка обновлений каждые 30 минут; мобильный QR, редактор конфигов, гайд Ngrok и Buy Me a Coffee.',
     ],
     supportDesc:
       'LamasCanyon бесплатен навсегда. Ваша поддержка помогает развивать проект и добавлять новые функции.',
