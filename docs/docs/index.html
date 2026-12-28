@@ -441,7 +441,7 @@
     <footer>
       <div class="container">
         <p>
-          <strong>LamasCanyon</strong> — Geliştirici &amp; Yayımcı: <strong>Uğur ARIKAN</strong> (Erdemli, Mersin) ·
+          <strong>LamasCanyon</strong> — <span data-i18n="footerDev">Geliştirici &amp; Yayımcı</span>: <strong>Uğur ARIKAN</strong> (Erdemli, Mersin) ·
           <a href="https://www.ugurarikan.com.tr" target="_blank" style="color: var(--lemon);">www.ugurarikan.com.tr</a> ·
           <a href="mailto:mektup@ugurarikan.com.tr" style="color: #38bdf8;">mektup@ugurarikan.com.tr</a>
         </p>
@@ -475,7 +475,7 @@
             s3Title: '3. Siteler, *.test Alan Adları & Yerel SSL', s4Title: '4. Ngrok Tüneli & Mobil QR Önizleme',
             s5Title: '5. Quick App & .env Editörü', s6Title: '6. PHP & Paket Merkezi',
             s7Title: '7. Veritabanı, Mailpit & Planlı Yedekleme', s8Title: '8. Terminal, Loglar & Ayarlar',
-            s9Title: '9. Görev Yöneticisi & Kaynak İzleme', s10Title: '10. Sıkça Sorulan Sorular', backToTop: '↑ Yukarı Çık'
+            s9Title: '9. Görev Yöneticisi & Kaynak İzleme', s10Title: '10. Sıkça Sorulan Sorular', backToTop: '↑ Yukarı Çık', footerDev: 'Geliştirici & Yayımcı', pageTitle: 'Dokümantasyon & Başlangıç — LamasCanyon'
           },
           en: {
             navHome: 'Home', navDocs: 'Documentation', navDownload: 'Download (Windows)',
@@ -490,7 +490,7 @@
             s3Title: '3. Sites, *.test Domains & Local SSL', s4Title: '4. Ngrok Tunnel & Mobile QR Preview',
             s5Title: '5. Quick App & .env Editor', s6Title: '6. PHP & Package Hub',
             s7Title: '7. Database, Mailpit & Scheduled Backup', s8Title: '8. Terminal, Logs & Settings',
-            s9Title: '9. Task Manager & Resource Monitor', s10Title: '10. Frequently Asked Questions', backToTop: '↑ Back to Top'
+            s9Title: '9. Task Manager & Resource Monitor', s10Title: '10. Frequently Asked Questions', backToTop: '↑ Back to Top', footerDev: 'Developer & Publisher', pageTitle: 'Documentation & Getting Started — LamasCanyon'
           },
           de: {
             navHome: 'Startseite', navDocs: 'Dokumentation', navDownload: 'Download (Windows)',
@@ -505,7 +505,7 @@
             s3Title: '3. Sites, *.test-Domains & Lokales SSL', s4Title: '4. Ngrok-Tunnel & Mobiler QR',
             s5Title: '5. Quick App & .env-Editor', s6Title: '6. PHP & Paketzentrum',
             s7Title: '7. Datenbank, Mailpit & Backup', s8Title: '8. Terminal, Logs & Einstellungen',
-            s9Title: '9. Task-Manager & Ressourcenmonitor', s10Title: '10. Häufig gestellte Fragen', backToTop: '↑ Nach oben'
+            s9Title: '9. Task-Manager & Ressourcenmonitor', s10Title: '10. Häufig gestellte Fragen', backToTop: '↑ Nach oben', footerDev: 'Entwickler & Herausgeber', pageTitle: 'Dokumentation & Erste Schritte — LamasCanyon'
           },
           es: {
             navHome: 'Inicio', navDocs: 'Documentación', navDownload: 'Descargar (Windows)',
@@ -520,7 +520,7 @@
             s3Title: '3. Sitios, Dominios *.test y SSL', s4Title: '4. Túnel Ngrok y QR Móvil',
             s5Title: '5. Quick App y Editor .env', s6Title: '6. PHP y Centro de Paquetes',
             s7Title: '7. Base de Datos, Mailpit y Copias', s8Title: '8. Terminal, Logs y Ajustes',
-            s9Title: '9. Administrador de Tareas', s10Title: '10. Preguntas Frecuentes', backToTop: '↑ Subir'
+            s9Title: '9. Administrador de Tareas', s10Title: '10. Preguntas Frecuentes', backToTop: '↑ Subir', footerDev: 'Desarrollador y Editor', pageTitle: 'Documentación — LamasCanyon'
           },
           fr: {
             navHome: 'Accueil', navDocs: 'Documentation', navDownload: 'Télécharger (Windows)',
@@ -535,7 +535,7 @@
             s3Title: '3. Sites, *.test & SSL Local', s4Title: '4. Tunnel Ngrok & QR Mobile',
             s5Title: '5. Quick App & Éditeur .env', s6Title: '6. PHP & Centre de paquets',
             s7Title: '7. Base de données, Mailpit & Sauvegarde', s8Title: '8. Terminal, Logs & Paramètres',
-            s9Title: '9. Gestionnaire de tâches', s10Title: '10. Foire aux questions', backToTop: '↑ Haut'
+            s9Title: '9. Gestionnaire de tâches', s10Title: '10. Foire aux questions', backToTop: '↑ Haut', footerDev: 'Développeur & Éditeur', pageTitle: 'Documentation — LamasCanyon'
           },
           ru: {
             navHome: 'Главная', navDocs: 'Документация', navDownload: 'Скачать (Windows)',
@@ -550,15 +550,183 @@
             s3Title: '3. Сайты, домены *.test и SSL', s4Title: '4. Ngrok и мобильный QR',
             s5Title: '5. Quick App и редактор .env', s6Title: '6. PHP и Центр пакетов',
             s7Title: '7. Базы данных, Mailpit и бэкапы', s8Title: '8. Терминал, логи и настройки',
-            s9Title: '9. Диспетчер задач', s10Title: '10. Частые вопросы', backToTop: '↑ Наверх'
+            s9Title: '9. Диспетчер задач', s10Title: '10. Частые вопросы', backToTop: '↑ Наверх', footerDev: 'Разработчик и издатель', pageTitle: 'Документация — LamasCanyon'
           }
         };
+
+        var mainEl = document.querySelector('main.content');
+        var trMainHtml = mainEl ? mainEl.innerHTML : '';
+
+        function buildLocalizedContent(lang) {
+          var d = DOC_I18N[lang] || DOC_I18N.en;
+          var txt = {
+            en: {
+              reqTitle: 'System Requirements', req1: 'Windows 10 or Windows 11 (64-bit)', req2: 'Administrator privileges (for hosts file, local SSL Root CA, and port conflict killer)',
+              stepsTitle: 'First-Time Setup',
+              step1: 'Download the latest <code>LamasCanyon.Setup.*.exe</code> from <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a>.',
+              step2: 'Select your language in the installer wizard and finish setup. (Updates remember your language automatically.)',
+              step3: 'On launch, LamasCanyon initializes the standard <strong>C:\\LamasCanyon</strong> workspace:',
+              dir1: '<code>C:\\LamasCanyon\\www</code> — All your web projects',
+              dir2: '<code>C:\\LamasCanyon\\bin</code> — Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB, Redis, Mailpit',
+              dir3: '<code>C:\\LamasCanyon\\data</code> — Databases and backups',
+              tip1t: '💡 Tip: Guided Onboarding Tour', tip1d: 'On first launch, an interactive tour introduces the core tabs. You can reopen it anytime from the About tab.',
+              thSvc: 'Service', thPort: 'Default Port', thDesc: 'Description',
+              svc1: 'Web server (switch anytime in Settings)', svc2: 'Relational SQL database', svc3: 'Enterprise SQL database (auto cluster init)', svc4: 'NoSQL document database', svc5: 'In-memory cache & queue', svc6: 'Distributed memory cache', svc7: 'Local SMTP capture & web UI',
+              portKillTitle: 'Port Conflict Killer', portKillDesc: 'If a service fails due to an occupied port, click <strong>Kill</strong> directly on the card (uses UAC elevation if needed).',
+              s3Desc: 'Every folder under <code>C:\\LamasCanyon\\www</code> is automatically mapped to <code>project.test</code>.',
+              s3l1: '<strong>Sync Vhosts & Hosts:</strong> Updates Apache/Nginx virtual hosts and Windows <code>hosts</code> in one click.',
+              s3l2: '<strong>SSL Root CA:</strong> Trusts a local Root CA so every <code>*.test</code> site runs over <code>https://</code> without warnings.',
+              s3l3: '<strong>Config Editor:</strong> Edit Apache, Nginx, PHP, and MySQL configs directly inside the app.',
+              qrTitle: '📱 Mobile QR Preview', qrDesc: 'Click the <strong>QR Code</strong> icon on any site row to test instantly from your phone over Wi-Fi.',
+              ngTitle: '🌐 Ngrok Public HTTPS Tunnel', ngDesc: 'Share any local site with clients over HTTPS in one click.',
+              ngWarnT: '⚠️ Ngrok Authtoken Requirement (ERR_NGROK_4018)', ngWarnD: 'Create a free account at <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a>, copy your Authtoken, and run once in the Terminal tab:',
+              qaDesc: 'Create ready-to-run projects from <strong>Sites & Projects → + New Project (Quick App)</strong>: Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask, plus a visual <strong>.env Editor</strong>.',
+              pkgDesc: 'Switch installed PHP versions instantly or install PHP 8.x (NTS & TS), PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit, and Ngrok in one click—or import custom ZIPs/folders.',
+              dbDesc: 'One-click phpMyAdmin & Adminer, Mailpit SMTP testing (<code>127.0.0.1:1025</code> / <code>:8025</code>), and <strong>Scheduled Full Backups & One-Click Restore</strong> (Daily/Weekly/Monthly/Custom).',
+              termDesc: 'Built-in developer terminal with dynamic PATH, live external log viewer (<code>error_log</code>, <code>php_errors.log</code>, <code>mysqld.log</code>), 6 UI languages, color-coded tray icon, and persistent sidebar update progress.',
+              tmDesc: 'Monitor real-time RAM (MB), CPU, and PID usage of LamasCanyon and all active server processes every 3 seconds, filter/sort processes, and stop any service in one click.',
+              faq1q: 'Windows SmartScreen says "Windows protected your PC"?', faq1a: 'Until open-source code signing is finalized, click <strong>More info → Run anyway</strong> to install safely.',
+              faq2q: 'How can I report bugs or support the project?', faq2a: 'Use <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> or support development on <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a>.'
+            },
+            de: {
+              reqTitle: 'Systemanforderungen', req1: 'Windows 10 oder Windows 11 (64-Bit)', req2: 'Administratorrechte (für hosts, lokales SSL und Port-Löser)',
+              stepsTitle: 'Erste Installation',
+              step1: 'Laden Sie die neueste <code>LamasCanyon.Setup.*.exe</code> von <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a> herunter.',
+              step2: 'Wählen Sie Ihre Sprache im Setup-Assistenten. (Bei Updates wird die Sprache automatisch gespeichert.)',
+              step3: 'Beim Start richtet LamasCanyon das Standardverzeichnis <strong>C:\\LamasCanyon</strong> ein:',
+              dir1: '<code>C:\\LamasCanyon\\www</code> — Ihre Webprojekte', dir2: '<code>C:\\LamasCanyon\\bin</code> — Server- & PHP-Pakete', dir3: '<code>C:\\LamasCanyon\\data</code> — Datenbanken & Backups',
+              tip1t: '💡 Tipp: Geführte Tour', tip1d: 'Beim ersten Start führt Sie eine Tour durch alle Bereiche. Sie können sie jederzeit unter Über erneut öffnen.',
+              thSvc: 'Dienst', thPort: 'Standard-Port', thDesc: 'Beschreibung',
+              svc1: 'Webserver (jederzeit in den Einstellungen wechselbar)', svc2: 'Relationale SQL-Datenbank', svc3: 'Enterprise-SQL-Datenbank (Auto-Cluster)', svc4: 'NoSQL-Dokumentendatenbank', svc5: 'In-Memory-Cache & Queue', svc6: 'Verteilter Cache', svc7: 'Lokaler SMTP-Server & Web-UI',
+              portKillTitle: 'Port-Konfliktlöser', portKillDesc: 'Wenn ein Port belegt ist, beenden Sie den Prozess mit einem Klick direkt auf der Dienstkarte.',
+              s3Desc: 'Jeder Ordner in <code>C:\\LamasCanyon\\www</code> wird automatisch auf <code>projekt.test</code> abgebildet.',
+              s3l1: '<strong>Vhosts & Hosts syncen:</strong> Aktualisiert Apache/Nginx und Windows <code>hosts</code>.', s3l2: '<strong>SSL Root CA:</strong> Erstellt vertrauenswürdiges lokales <code>https://</code>.', s3l3: '<strong>Config-Editor:</strong> Server-Konfigurationen direkt bearbeiten.',
+              qrTitle: '📱 Mobiler QR-Code', qrDesc: 'Testen Sie lokale Sites per QR-Code direkt auf dem Smartphone im selben WLAN.',
+              ngTitle: '🌐 Ngrok HTTPS-Tunnel', ngDesc: 'Teilen Sie Ihre lokale Website mit einem Klick sicher über HTTPS.',
+              ngWarnT: '⚠️ Ngrok Authtoken (ERR_NGROK_4018)', ngWarnD: 'Erstellen Sie ein kostenloses Konto auf <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> und führen Sie einmalig im Terminal aus:',
+              qaDesc: 'Erstellen Sie Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express und Python Flask in Sekunden inkl. visuellem <strong>.env-Editor</strong>.',
+              pkgDesc: 'Installieren Sie PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit und Ngrok mit einem Klick.',
+              dbDesc: 'phpMyAdmin & Adminer, Mailpit SMTP-Tester und <strong>Geplante Komplettsicherung & Ein-Klick-Wiederherstellung</strong>.',
+              termDesc: 'Integriertes Terminal mit dynamischem PATH, Live-Log-Viewer, 6 Sprachen und Status-Tray.',
+              tmDesc: 'Überwachen Sie RAM (MB), CPU und PID aller aktiven Prozesse in Echtzeit und beenden Sie Dienste mit einem Klick.',
+              faq1q: 'Windows SmartScreen-Warnung?', faq1a: 'Klicken Sie auf <strong>Weitere Informationen → Trotzdem ausführen</strong>.',
+              faq2q: 'Feedback oder Unterstützung?', faq2a: 'Über <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> oder <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a>.'
+            },
+            es: {
+              reqTitle: 'Requisitos', req1: 'Windows 10 u 11 (64-bit)', req2: 'Permisos de administrador (hosts, SSL local y puertos)',
+              stepsTitle: 'Instalación inicial',
+              step1: 'Descarga <code>LamasCanyon.Setup.*.exe</code> desde <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a>.',
+              step2: 'Elige tu idioma al instalar (se recordará automáticamente en futuras actualizaciones).',
+              step3: 'Se creará el directorio estándar <strong>C:\\LamasCanyon</strong>:',
+              dir1: '<code>C:\\LamasCanyon\\www</code> — Tus proyectos web', dir2: '<code>C:\\LamasCanyon\\bin</code> — Servidores y PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Bases de datos y copias',
+              tip1t: '💡 Consejo: Tour inicial', tip1d: 'Puedes volver a abrir el tour guiado desde la pestaña Acerca de.',
+              thSvc: 'Servicio', thPort: 'Puerto', thDesc: 'Descripción',
+              svc1: 'Servidor web (Apache o Nginx)', svc2: 'Base de datos SQL', svc3: 'Base de datos SQL avanzada', svc4: 'Base de datos NoSQL', svc5: 'Caché en memoria', svc6: 'Caché distribuida', svc7: 'Captura SMTP local',
+              portKillTitle: 'Solucionador de puertos', portKillDesc: 'Libera cualquier puerto ocupado con un clic desde la tarjeta del servicio.',
+              s3Desc: 'Cada carpeta en <code>C:\\LamasCanyon\\www</code> se asigna a <code>proyecto.test</code>.',
+              s3l1: '<strong>Sincronizar Vhosts & Hosts</strong>', s3l2: '<strong>SSL Root CA local (HTTPS)</strong>', s3l3: '<strong>Editor de configuración integrado</strong>',
+              qrTitle: '📱 QR Móvil', qrDesc: 'Prueba tu sitio desde el móvil en la misma red Wi-Fi.',
+              ngTitle: '🌐 Túnel Ngrok HTTPS', ngDesc: 'Comparte tu proyecto local en internet mediante HTTPS.',
+              ngWarnT: '⚠️ Token de Ngrok (ERR_NGROK_4018)', ngWarnD: 'Regístrate gratis en <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> y ejecuta en la terminal:',
+              qaDesc: 'Crea proyectos Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express y Python Flask con editor visual de <strong>.env</strong>.',
+              pkgDesc: 'Instala PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis y Mailpit en un clic.',
+              dbDesc: 'phpMyAdmin, Adminer, Mailpit y <strong>Copias de seguridad programadas con restauración en un clic</strong>.',
+              termDesc: 'Terminal con PATH automático, visor de logs, 6 idiomas y bandeja del sistema.',
+              tmDesc: 'Supervisa RAM (MB), CPU y PID en tiempo real de la app y todos los servicios.',
+              faq1q: '¿Aviso de Windows SmartScreen?', faq1a: 'Haz clic en <strong>Más información → Ejecutar de todas formas</strong>.',
+              faq2q: '¿Cómo reportar errores o apoyar?', faq2a: 'En <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> o <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a>.'
+            },
+            fr: {
+              reqTitle: 'Prérequis', req1: 'Windows 10 ou 11 (64-bit)', req2: 'Droits administrateur (hosts, SSL local et ports)',
+              stepsTitle: 'Première installation',
+              step1: 'Téléchargez <code>LamasCanyon.Setup.*.exe</code> depuis <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a>.',
+              step2: 'Choisissez votre langue (elle sera mémorisée pour les mises à jour).',
+              step3: 'Le dossier standard <strong>C:\\LamasCanyon</strong> est créé :',
+              dir1: '<code>C:\\LamasCanyon\\www</code> — Vos projets web', dir2: '<code>C:\\LamasCanyon\\bin</code> — Serveurs et PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Bases de données et sauvegardes',
+              tip1t: '💡 Astuce : Visite guidée', tip1d: 'Rouvrez le guide à tout moment depuis l’onglet À propos.',
+              thSvc: 'Service', thPort: 'Port', thDesc: 'Description',
+              svc1: 'Serveur Web (Apache ou Nginx)', svc2: 'Base de données SQL', svc3: 'Base SQL avancée', svc4: 'Base NoSQL', svc5: 'Cache en mémoire', svc6: 'Cache distribué', svc7: 'Capture SMTP locale',
+              portKillTitle: 'Résolution des ports', portKillDesc: 'Libérez tout port occupé en un clic depuis la carte du service.',
+              s3Desc: 'Chaque dossier dans <code>C:\\LamasCanyon\\www</code> obtient automatiquement <code>projet.test</code>.',
+              s3l1: '<strong>Sync Vhosts & Hosts</strong>', s3l2: '<strong>SSL Root CA local (HTTPS)</strong>', s3l3: '<strong>Éditeur de configuration intégré</strong>',
+              qrTitle: '📱 QR Mobile', qrDesc: 'Testez votre site sur téléphone en Wi-Fi.',
+              ngTitle: '🌐 Tunnel Ngrok HTTPS', ngDesc: 'Partagez votre site local en HTTPS en un clic.',
+              ngWarnT: '⚠️ Jeton Ngrok (ERR_NGROK_4018)', ngWarnD: 'Créez un compte gratuit sur <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> et exécutez dans le terminal :',
+              qaDesc: 'Créez des projets Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express et Python Flask avec éditeur <strong>.env</strong>.',
+              pkgDesc: 'Installez PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis et Mailpit en un clic.',
+              dbDesc: 'phpMyAdmin, Adminer, Mailpit et <strong>Sauvegardes planifiées avec restauration en un clic</strong>.',
+              termDesc: 'Terminal avec PATH dynamique, journaux en direct, 6 langues et barre système.',
+              tmDesc: 'Surveillez la RAM (Mo), le CPU et le PID en temps réel.',
+              faq1q: 'Alerte Windows SmartScreen ?', faq1a: 'Cliquez sur <strong>Informations complémentaires → Exécuter quand même</strong>.',
+              faq2q: 'Signaler un bug ou soutenir ?', faq2a: 'Via <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> ou <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a>.'
+            },
+            ru: {
+              reqTitle: 'Системные требования', req1: 'Windows 10 или 11 (64-bit)', req2: 'Права администратора (для hosts, локального SSL и портов)',
+              stepsTitle: 'Первая установка',
+              step1: 'Скачайте <code>LamasCanyon.Setup.*.exe</code> с <a href="https://github.com/lamascanyon/lamascanyon/releases/latest" target="_blank" style="color:#38bdf8;">GitHub Releases</a>.',
+              step2: 'Выберите язык при установке (при обновлениях он сохранится автоматически).',
+              step3: 'Создаётся стандартная папка <strong>C:\\LamasCanyon</strong>:',
+              dir1: '<code>C:\\LamasCanyon\\www</code> — Ваши веб-проекты', dir2: '<code>C:\\LamasCanyon\\bin</code> — Серверы и PHP', dir3: '<code>C:\\LamasCanyon\\data</code> — Базы данных и бэкапы',
+              tip1t: '💡 Совет: Обзорный тур', tip1d: 'Вы всегда можете открыть тур снова во вкладке О программе.',
+              thSvc: 'Сервис', thPort: 'Порт', thDesc: 'Описание',
+              svc1: 'Веб-сервер (Apache или Nginx)', svc2: 'Реляционная БД SQL', svc3: 'Корпоративная БД SQL', svc4: 'NoSQL-база данных', svc5: 'Кэш в памяти', svc6: 'Распределённый кэш', svc7: 'Локальный SMTP-перехватчик',
+              portKillTitle: 'Освобождение портов', portKillDesc: 'Завершите процесс, занимающий порт, в один клик прямо с карточки.',
+              s3Desc: 'Каждая папка в <code>C:\\LamasCanyon\\www</code> автоматически получает домен <code>project.test</code>.',
+              s3l1: '<strong>Синхронизация Vhosts и Hosts</strong>', s3l2: '<strong>Локальный SSL Root CA (HTTPS)</strong>', s3l3: '<strong>Встроенный редактор конфигов</strong>',
+              qrTitle: '📱 Мобильный QR', qrDesc: 'Тестируйте сайт с телефона по Wi-Fi.',
+              ngTitle: '🌐 Туннель Ngrok HTTPS', ngDesc: 'Откройте локальный сайт по HTTPS в один клик.',
+              ngWarnT: '⚠️ Токен Ngrok (ERR_NGROK_4018)', ngWarnD: 'Зарегистрируйтесь бесплатно на <a href="https://dashboard.ngrok.com/signup" target="_blank" style="color:#38bdf8;">dashboard.ngrok.com</a> и выполните в терминале:',
+              qaDesc: 'Создавайте Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express и Python Flask за секунды с визуальным редактором <strong>.env</strong>.',
+              pkgDesc: 'Устанавливайте PHP 8.x, PostgreSQL 17.2, MongoDB 8.0.4, phpMyAdmin, Adminer, Composer, Nginx, Redis и Mailpit в один клик.',
+              dbDesc: 'phpMyAdmin, Adminer, Mailpit и <strong>Автобэкапы по расписанию с восстановлением в один клик</strong>.',
+              termDesc: 'Терминал с динамическим PATH, просмотр логов, 6 языков и иконка в трее.',
+              tmDesc: 'Отслеживайте RAM (МБ), CPU и PID в реальном времени и останавливайте сервисы в один клик.',
+              faq1q: 'Предупреждение Windows SmartScreen?', faq1a: 'Нажмите <strong>Подробнее → Выполнить в любом случае</strong>.',
+              faq2q: 'Сообщить об ошибке или поддержать?', faq2a: 'Через <a href="https://github.com/lamascanyon/lamascanyon/issues/new" target="_blank" style="color:#38bdf8;">GitHub Issues</a> или <a href="https://buymeacoffee.com/ugurarkn" target="_blank" style="color:var(--lemon);">Buy Me a Coffee</a>.'
+            }
+          }[lang];
+          if (!txt) return trMainHtml;
+          return `
+            <div class="doc-hero"><div class="pill">${d.heroPill}</div><h1>${d.heroTitle}</h1><p>${d.heroDesc}</p></div>
+            <section id="getting-started" class="doc-section"><h2>${d.s1Title}</h2><p>${d.s1Desc}</p>
+              <h3>${txt.reqTitle}</h3><ul><li>${txt.req1}</li><li>${txt.req2}</li></ul>
+              <h3>${txt.stepsTitle}</h3><ol><li>${txt.step1}</li><li>${txt.step2}</li><li>${txt.step3}<ul><li>${txt.dir1}</li><li>${txt.dir2}</li><li>${txt.dir3}</li></ul></li></ol>
+              <div class="callout tip"><strong>${txt.tip1t}</strong>${txt.tip1d}</div>
+            </section>
+            <section id="services" class="doc-section"><h2>${d.s2Title}</h2><p>${d.s2Desc}</p>
+              <table><thead><tr><th>${txt.thSvc}</th><th>${txt.thPort}</th><th>${txt.thDesc}</th></tr></thead><tbody>
+                <tr><td>Apache HTTP / Nginx</td><td><code>80</code> / <code>443</code></td><td>${txt.svc1}</td></tr>
+                <tr><td>MySQL / MariaDB</td><td><code>3306</code></td><td>${txt.svc2}</td></tr>
+                <tr><td>PostgreSQL</td><td><code>5432</code></td><td>${txt.svc3}</td></tr>
+                <tr><td>MongoDB</td><td><code>27017</code></td><td>${txt.svc4}</td></tr>
+                <tr><td>Redis</td><td><code>6379</code></td><td>${txt.svc5}</td></tr>
+                <tr><td>Memcached</td><td><code>11211</code></td><td>${txt.svc6}</td></tr>
+                <tr><td>Mailpit</td><td><code>1025</code> / <code>8025</code></td><td>${txt.svc7}</td></tr>
+              </tbody></table>
+              <h3>${txt.portKillTitle}</h3><p>${txt.portKillDesc}</p>
+            </section>
+            <section id="sites-ssl" class="doc-section"><h2>${d.s3Title}</h2><p>${txt.s3Desc}</p><ul><li>${txt.s3l1}</li><li>${txt.s3l2}</li><li>${txt.s3l3}</li></ul></section>
+            <section id="ngrok" class="doc-section"><h2>${d.s4Title}</h2><h3>${txt.qrTitle}</h3><p>${txt.qrDesc}</p><h3>${txt.ngTitle}</h3><p>${txt.ngDesc}</p>
+              <div class="callout warn"><strong>${txt.ngWarnT}</strong>${txt.ngWarnD}<pre><code>ngrok config add-authtoken YOUR_TOKEN</code></pre></div>
+            </section>
+            <section id="quick-app" class="doc-section"><h2>${d.s5Title}</h2><p>${txt.qaDesc}</p></section>
+            <section id="php-packages" class="doc-section"><h2>${d.s6Title}</h2><p>${txt.pkgDesc}</p></section>
+            <section id="database-mail" class="doc-section"><h2>${d.s7Title}</h2><p>${txt.dbDesc}</p></section>
+            <section id="terminal-logs" class="doc-section"><h2>${d.s8Title}</h2><p>${txt.termDesc}</p></section>
+            <section id="task-manager" class="doc-section"><h2>${d.s9Title}</h2><p>${txt.tmDesc}</p></section>
+            <section id="faq" class="doc-section"><h2>${d.s10Title}</h2><h3>${txt.faq1q}</h3><p>${txt.faq1a}</p><h3>${txt.faq2q}</h3><p>${txt.faq2a}</p></section>
+          `;
+        }
 
         function applyDocLang(lang) {
           var dict = DOC_I18N[lang] || DOC_I18N.tr;
           document.documentElement.lang = lang;
+          if (dict.pageTitle) document.title = dict.pageTitle;
           localStorage.setItem('lamas-web-lang', lang);
           document.getElementById('lang-select').value = lang;
+          if (mainEl) {
+            mainEl.innerHTML = lang === 'tr' ? trMainHtml : buildLocalizedContent(lang);
+          }
           document.querySelectorAll('[data-i18n]').forEach(function (el) {
             var k = el.getAttribute('data-i18n');
             if (dict[k]) el.textContent = dict[k];
