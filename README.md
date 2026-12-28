@@ -92,28 +92,31 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 | Modül | Açıklama |
 | :--- | :--- |
-| **Servis Orkestrasyonu** | Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
-| **Canlı Görev Yöneticisi** | Uygulama çekirdeği ve tüm aktif sunucu süreçlerinin anlık RAM (MB), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
-| **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve tek tıkla sonlandırmanızı sağlar. |
+| **Servis Orkestrasyonu** | Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
+| **Pencere Replikası (Modern OnTopReplica)** | İstediğiniz açık pencereyi veya ekranı her zaman üstte (`Ctrl+T`), saydam (`%25–%100`), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt (`Ctrl+H`), tıklama geçirgen (`Ctrl+G`) ve panoya anlık görüntü (`📸`) kopyalayan canlı önizleme penceresine dönüştürme. |
+| **Canlı Görev Yöneticisi (`Private RAM`)** | Uygulama çekirdeği ve yalnızca LamasCanyon'un başlattığı aktif sunucu süreçlerinin gerçek özel bellek (`privateBytes`), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
+| **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432`, `27017` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve yönetici yetkisiyle (UAC) tek tıkla sonlandırır. |
 | **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
-| **Otomatik Virtual Host & SSL** | `www/` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller ve yerel Root CA ile HTTPS sertifikası üretir. |
-| **Quick App & `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; görsel `.env` editörü sunar. |
+| **Otomatik Virtual Host & SSL** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, yerel Root CA ile HTTPS sertifikası üretir ve aktif Apache/Nginx'i otomatik yeniler. |
+| **Quick App & Görsel `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
-| **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı. |
-| **Dinamik Terminal & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal ve yerel projeleri HTTPS üzerinden dışarıya paylaşan Ngrok tüneli ([dashboard.ngrok.com](https://dashboard.ngrok.com/get-started/your-authtoken) üzerinden ücretsiz Authtoken alıp uygulama içine yapıştırmanız yeterli). |
-| **Otomatik Tam Yedekleme & Geri Yükleme** | Günlük, haftalık, aylık veya özel planla tüm MySQL veritabanlarını, `www/` projelerini ve `etc/` ayarlarını `.zip` olarak yedekler ve tek tıkla geri yükler. |
+| **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı (`1025` / `8025`). |
+| **Dinamik Terminal, Loglar & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal, harici log dosyası görüntüleyici (`error_log`, `php_errors.log`, `mysqld.log`) ve yerel projeleri HTTPS üzerinden paylaşan Ngrok tüneli. |
+| **Otomatik Tam Yedekleme & Geri Yükleme** | Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, `www/` projelerini ve `etc/` ayarlarını `.zip` olarak yedekler ve tek tıkla geri yükler. |
 | **Mobil Test QR & Config Editörü** | Yerel Wi-Fi IP'si ile telefon testi için QR kod ve uygulama içi `httpd`/`nginx`/`my.ini`/`php.ini`/`hosts` düzenleyici. |
+| **Akıllı Güncelleyici & Duyuru Sistemi** | Sol menüde kalıcı indirme yüzdesi (`%`), GitHub API `HTTP 403` yedek yönlendirmesi, uzaktan duyuru banner'ı (`announcements.json`), hatırlanan kurulum dili, **Fabrika Ayarlarına Sıfırlama** ve iz bırakmayan **Temiz Kaldırma (Uninstaller)**. |
+| **Pastel Akdeniz Teması & 6 Dil** | Göz yormayan **Akdeniz Gecesi & Akdeniz Yazı** pastel temaları, renkli tepsi durum noktası ve 6 dil (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`) desteği. |
 
 ---
 
 ## 📋 Son Sürüm Notları (v1.6.8)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Görev Yöneticisi & Kaynak İzleme:** Uygulamanın ve tüm aktif sunucu servislerinin anlık RAM, CPU ve PID kullanımını izleyin, servisleri tek tıkla sonlandırın.
-- **PostgreSQL (v17.2) & MongoDB (v8.0.4):** Tek tıkla kurulum, otomatik cluster başlatma (`initdb`), port ayarları ve terminal `PATH` desteği.
-- **Python Flask Quick App:** Hazır Python Flask proje şablonu.
-- **Sessiz Güncelleme & Hatırlanan Dil:** Uygulama içi güncellemelerde (`/S`) tekrar dil ve kurulum sihirbazı sormadan sessizce günceller ve uygulamayı yeniden başlatır.
-- **Dokümantasyon & SEO:** Laragon tarzı [Başlangıç Rehberi](https://lamascanyon.github.io/lamascanyon/docs/), `sitemap.xml`, JSON-LD ve GitHub topluluk şablonları eklendi.
+- **Modern Pencere Replikası (OnTopReplica):** Her zaman üstte (`Ctrl+T`), saydamlık (`%25–%100`), bölge kırpma + kayıtlı bölgeler, 4 köşeye yaslama (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt çerçevesiz mod (`Ctrl+H`), hayalet tıklama geçirgenliği (`Ctrl+G`), anlık görüntü kopyalama (`📸`) ve hedef pencereyi öne getirme.
+- **Düşük RAM & Gerçek Bellek Ölçümü:** `in-process-gpu` ile ayrı GPU süreci kaldırıldı, MySQL geliştirici bellek ayarları optimize edildi ve Görev Yöneticisi gerçek özel belleği (`privateBytes`) gösterecek şekilde güncellendi.
+- **Akıllı Güncelleme & Duyuru Sistemi:** Sol menüde kalıcı indirme yüzdesi (`%`), GitHub API `HTTP 403` yedek yönlendirmesi, hata anında Manuel İndir kısayolu ve uzaktan duyuru banner'ı (`announcements.json`).
+- **Temiz Kaldırma, Fabrika Sıfırlama & Pastel Tema:** İz bırakmayan NSIS kaldırıcı, Ayarlar'dan tek tıkla fabrika ayarlarına dönüş ve göz yormayan pastel Akdeniz teması.
+- **PostgreSQL 17, MongoDB 8 & Python Flask:** Tek tıkla kurulum, otomatik cluster başlatma ve yeni Quick App şablonu.
 
 ---
 

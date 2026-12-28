@@ -82,6 +82,23 @@ Download the latest Windows installer (`LamasCanyon.Setup.1.6.8.exe`) from **[Re
 
 ---
 
+## ✨ Features
+
+| Module | Description |
+| :--- | :--- |
+| **Service Orchestration** | One-click start/stop/restart and system tray management for Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached, and Mailpit. |
+| **Window Replica (Modern OnTopReplica)** | Float any open window or screen always-on-top (`Ctrl+T`) with opacity (`25%–100%`), interactive region crop + saved regions, 4-corner snap (`↖ ↗ ↙ ↘`), double-click fullscreen (`Esc`), compact borderless mode (`Ctrl+H`), hover-safe click-through (`Ctrl+G`), and snapshot to clipboard (`📸`). |
+| **Live Task Manager (`Private RAM`)** | Monitor real unshared memory (`privateBytes`), CPU, and PID usage for LamasCanyon and its managed server processes, with one-click stop. |
+| **Port Conflict Killer** | Detects any process holding ports (`80`, `3306`, `5432`, `27017`, etc.) and terminates it in one click with UAC elevation. |
+| **Multi-Version & Package Hub** | Switch PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python, and Redis versions; one-click install for official PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit, or custom ZIPs. |
+| **Auto Virtual Hosts & Local SSL** | Maps `C:\LamasCanyon\www` projects to `*.test`, updates Windows `hosts`, trusts a local Root CA for HTTPS, and auto-reloads Apache/Nginx. |
+| **Quick App & Visual `.env` Editor** | Scaffold Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask with a visual `.env` editor. |
+| **Scheduled Full Backup & Restore** | Automate full `.zip` backups of databases, `www/`, and `etc/` daily, weekly, monthly, or custom, and restore in one click. |
+| **Mobile QR, Ngrok, Terminal & Logs** | LAN QR code preview, Ngrok HTTPS tunnel, dynamic-PATH terminal, live log tailing, and built-in config editor. |
+| **Smart Updater, Announcements & Clean Uninstall** | Persistent sidebar download progress (`%`), GitHub API `HTTP 403` web fallback, remote announcements (`announcements.json`), Factory Reset, and trace-free NSIS uninstaller. |
+
+---
+
 ## 👨‍💻 Developer & Publisher
 
 **Uğur ARIKAN** — Erdemli, Mersin, Türkiye · [www.ugurarikan.com.tr](https://www.ugurarikan.com.tr) · `mektup@ugurarikan.com.tr` · [Buy Me a Coffee](https://buymeacoffee.com/ugurarkn)
