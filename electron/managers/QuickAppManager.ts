@@ -40,14 +40,22 @@ export class QuickAppManager {
         cwd,
         env: this.buildEnv(),
         windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
       });
 
-      child.stdout?.on('data', (d: Buffer) => this.logManager.add('quickapp', 'info', d.toString('utf8')));
-      child.stderr?.on('data', (d: Buffer) => this.logManager.add('quickapp', 'warn', d.toString('utf8')));
+      let stderrTail = '';
+      child.stdout?.on('data', (d: Buffer) =>
+        this.logManager.add('quickapp', 'info', d.toString('utf8'))
+      );
+      child.stderr?.on('data', (d: Buffer) => {
+        const text = d.toString('utf8');
+        stderrTail = (stderrTail + text).slice(-1200);
+        this.logManager.add('quickapp', 'warn', text);
+      });
       child.on('error', reject);
       child.on('exit', (code) => {
         if (code === 0) resolve();
-        else reject(new Error(`Command failed with exit code ${code}`));
+        else reject(new Error(stderrTail.trim() || `Command failed with exit code ${code}`));
       });
     });
   }
@@ -56,6 +64,14 @@ export class QuickAppManager {
     const config = this.configManager.get();
     const safeName = req.projectName.trim().replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
     if (!safeName) throw new Error('Invalid project name');
+
+    if (!fs.existsSync(config.wwwRoot)) {
+      fs.mkdirSync(config.wwwRoot, { recursive: true });
+    }
+    const tmpDir = path.join(config.etcRoot, 'tmp');
+    if (!fs.existsSync(tmpDir)) {
+      fs.mkdirSync(tmpDir, { recursive: true });
+    }
 
     const projectPath = path.join(config.wwwRoot, safeName);
     if (fs.existsSync(projectPath)) {
@@ -68,22 +84,34 @@ export class QuickAppManager {
       fs.mkdirSync(projectPath, { recursive: true });
       fs.writeFileSync(
         path.join(projectPath, 'index.php'),
-        `<?php\n// ${safeName} — Created by LocalForge\nphpinfo();\n`,
+        `<?php\n// ${safeName} — Created by LamasCanyon\nphpinfo();\n`,
         'utf8'
       );
     } else if (req.template === 'laravel') {
-      await this.runShell(`composer create-project laravel/laravel ${safeName}`, config.wwwRoot);
+      const php = this.binaryManager.getActiveBinary('php');
+      const composer = this.binaryManager.getActiveBinary('composer');
+      if (!php) throw new Error('PHP kurulu değil. Önce PHP & Paketler sekmesinden PHP kurun.');
+      const composerPhar = composer ? path.join(composer.dirPath, 'composer.phar') : '';
+      const cmd =
+        composerPhar && fs.existsSync(composerPhar)
+          ? `"${php.exePath}" "${composerPhar}" create-project laravel/laravel ${safeName} --no-interaction`
+          : `composer create-project laravel/laravel ${safeName} --no-interaction`;
+      await this.runShell(cmd, config.wwwRoot);
     } else if (req.template === 'wordpress') {
-      const zipPath = path.join(config.etcRoot, 'tmp', 'wordpress-latest.zip');
-      const extractDir = path.join(config.etcRoot, 'tmp', `wp-${Date.now()}`);
-      await this.runShell(
-        `powershell -NoProfile -Command "Invoke-WebRequest -Uri 'https://wordpress.org/latest.zip' -OutFile '${zipPath}'; Expand-Archive -Path '${zipPath}' -DestinationPath '${extractDir}' -Force"`,
-        config.wwwRoot
-      );
-      fs.renameSync(path.join(extractDir, 'wordpress'), projectPath);
+      const zipPath = path.join(tmpDir, 'wordpress-latest.zip');
+      const extractDir = path.join(tmpDir, `wp-${Date.now()}`);
+      const psCmd = `$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://wordpress.org/latest.zip' -OutFile '${zipPath}' -UseBasicParsing; Expand-Archive -Path '${zipPath}' -DestinationPath '${extractDir}' -Force`;
+      await this.runShell(`powershell.exe -NoProfile -Command "${psCmd}"`, config.wwwRoot);
+      const extractedWp = path.join(extractDir, 'wordpress');
+      fs.cpSync(extractedWp, projectPath, { recursive: true });
       fs.rmSync(extractDir, { recursive: true, force: true });
     } else if (req.template === 'vite-react') {
-      await this.runShell(`npm create vite@latest ${safeName} -- --template react-ts`, config.wwwRoot);
+      const node = this.binaryManager.getActiveBinary('nodejs');
+      if (!node) throw new Error('Node.js kurulu değil. Önce Node.js ekleyin.');
+      await this.runShell(
+        `npm create -y vite@latest ${safeName} -- --template react-ts`,
+        config.wwwRoot
+      );
     } else if (req.template === 'node-express') {
       fs.mkdirSync(projectPath, { recursive: true });
       fs.writeFileSync(
@@ -118,7 +146,7 @@ export class QuickAppManager {
     }
 
     if (config.autoVhost) {
-      await this.vhostManager.syncAll(false);
+      await this.vhostManager.syncAll(true);
     }
 
     const suffix = config.domainSuffix.startsWith('.') ? config.domainSuffix : `.${config.domainSuffix}`;
