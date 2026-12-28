@@ -210,6 +210,9 @@ const tr = {
     licenseTitle: 'Lisans & Ömür Boyu Ücretsiz',
     licenseDesc:
       'MIT Lisansı altında ömür boyu tamamen ücretsizdir; tüm güncellemeler de her zaman ücretsiz kalacaktır.',
+    supportDesc:
+      'LamasCanyon ömür boyu ücretsizdir. Projenin gelişmesi ve yeni özellikler için desteğinizi bekliyorum.',
+    supportBtn: 'Buy me a coffee',
   },
   tour: {
     skip: 'Atla',
@@ -436,6 +439,9 @@ const en: Translations = {
     stackDesc: 'Built with Electron, React 19, TypeScript, Vite, and Tailwind CSS v4 with a portable modular architecture.',
     licenseTitle: 'License & Free Forever',
     licenseDesc: 'Completely free forever under the MIT License; all future updates are also 100% free.',
+    supportDesc:
+      'LamasCanyon is free forever. Your support helps keep the project growing with new features.',
+    supportBtn: 'Buy me a coffee',
   },
   tour: {
     skip: 'Skip',
@@ -554,6 +560,9 @@ const de: Translations = {
       'Installationsassistent mit Sprachauswahl und Standard-/Portable-Modus.',
       'Automatische Update-Prüfung alle 4 Stunden mit Live-Fortschrittsanzeige.',
     ],
+    supportDesc:
+      'LamasCanyon ist für immer kostenlos. Ihre Unterstützung hilft, das Projekt weiterzuentwickeln.',
+    supportBtn: 'Buy me a coffee',
   },
 };
 
@@ -646,6 +655,9 @@ const es: Translations = {
       'Asistente inicial para elegir idioma y modo Estándar o Portable.',
       'Comprobación automática de actualizaciones cada 4 horas con progreso en vivo.',
     ],
+    supportDesc:
+      'LamasCanyon es gratis para siempre. Tu apoyo ayuda a seguir desarrollando nuevas funciones.',
+    supportBtn: 'Buy me a coffee',
   },
 };
 
@@ -739,6 +751,9 @@ const fr: Translations = {
       'Assistant de premier démarrage pour choisir la langue et le mode Standard ou Portable.',
       'Vérification automatique des mises à jour toutes les 4 heures avec progression en direct.',
     ],
+    supportDesc:
+      'LamasCanyon est gratuit à vie. Votre soutien aide à faire évoluer le projet et ajouter des fonctionnalités.',
+    supportBtn: 'Buy me a coffee',
   },
 };
 
@@ -834,6 +849,9 @@ const ru: Translations = {
       'Мастер первого запуска с выбором языка и режима (Обычный / Портативный).',
       'Автоматическая проверка обновлений каждые 4 часа с процентом загрузки.',
     ],
+    supportDesc:
+      'LamasCanyon бесплатен навсегда. Ваша поддержка помогает развивать проект и добавлять новые функции.',
+    supportBtn: 'Buy me a coffee',
   },
 };
 

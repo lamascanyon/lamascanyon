@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.5.2-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.2" />
+      <img src="https://img.shields.io/badge/version-v1.5.3-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.5.3" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -89,7 +89,8 @@ npm run dist
 
 **Uğur ARIKAN** — Erdemli, Mersin  
 🌐 Web: [https://www.ugurarikan.com.tr](https://www.ugurarikan.com.tr)  
-✉️ E-posta: [mektup@ugurarikan.com.tr](mailto:mektup@ugurarikan.com.tr)
+✉️ E-posta: [mektup@ugurarikan.com.tr](mailto:mektup@ugurarikan.com.tr)  
+☕ Destek: [Buy me a coffee](https://buymeacoffee.com/ugurarkn)
 
 ## 📄 Lisans
 

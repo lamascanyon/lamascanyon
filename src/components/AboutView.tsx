@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass, MessageSquarePlus, X } from 'lucide-react';
+import { Globe, Mail, MapPin, Heart, Code2, Sparkles, RefreshCw, Download, GitBranch, History, Compass, MessageSquarePlus, X, Coffee } from 'lucide-react';
 import type { UpdateCheckResult } from '../../shared/types';
 import type { Translations } from '../i18n';
 
@@ -182,6 +182,18 @@ export const AboutView: React.FC<AboutViewProps> = ({
             >
               <Mail className="h-3.5 w-3.5 text-amber-400" />
               mektup@ugurarikan.com.tr
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
+            <p className="flex-1 text-[11px] text-slate-400">{t.supportDesc}</p>
+            <button
+              type="button"
+              onClick={() => onOpenExternal('https://buymeacoffee.com/ugurarkn')}
+              style={{ backgroundColor: '#FFDD00', color: '#000000' }}
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-black px-3.5 py-2 text-xs font-bold shadow-sm transition hover:opacity-90"
+            >
+              <Coffee className="h-4 w-4" />
+              {t.supportBtn}
             </button>
           </div>
         </div>
