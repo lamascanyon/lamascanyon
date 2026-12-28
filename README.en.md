@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.6.3-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.3" />
+      <img src="https://img.shields.io/badge/version-v1.6.8-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.8" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -52,6 +52,8 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 | ![Services](docs/screenshots/en/dashboard.png) | ![Sites](docs/screenshots/en/sites.png) |
 | **Live Task Manager (RAM / CPU / PID)** | **About & Release Notes** |
 | ![Task Manager](docs/screenshots/en/task-manager.png) | ![About](docs/screenshots/en/about.png) |
+| **Window Replica (Modern OnTopReplica)** | |
+| ![Window Replica](docs/screenshots/en/replica.png) | |
 
 ---
 
@@ -65,6 +67,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 | **One-Click Official PHP & phpMyAdmin Installer** | ✅ | ❌ (Manual ZIP) | ❌ |
 | **Scheduled Full Backup & One-Click Restore** | ✅ | ❌ | ❌ |
 | **Live Task Manager (RAM / CPU / PID)** | ✅ | ❌ | ❌ |
+| **Window Replica (Modern OnTopReplica PiP)** | ✅ | ❌ | ❌ |
 | **UAC-Elevated Port Conflict Killer** | ✅ | ❌ | ❌ |
 | **Visual `.env` Editor, Mobile QR & Ngrok Tunnel** | ✅ | Partial | ❌ |
 | **6 Languages (TR, EN, DE, ES, FR, RU)** | ✅ | Partial | ❌ |
@@ -73,7 +76,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 
 ## 📥 Download
 
-Download the latest Windows installer (`LamasCanyon.Setup.1.6.3.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+Download the latest Windows installer (`LamasCanyon.Setup.1.6.8.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 
 > Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 
