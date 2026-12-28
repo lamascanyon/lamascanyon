@@ -121,6 +121,7 @@ export interface LocalForgeApi {
     runNow: () => Promise<string>;
     list: () => Promise<BackupFileInfo[]>;
     deleteFile: (filePath: string) => Promise<void>;
+    restore: (filePath: string) => Promise<{ databasesRestored: number; wwwRestored: boolean; etcRestored: boolean }>;
   };
   shell: {
     openExternal: (url: string) => Promise<void>;
@@ -249,6 +250,7 @@ const api: LocalForgeApi = {
     runNow: () => ipcRenderer.invoke('backup:runNow'),
     list: () => ipcRenderer.invoke('backup:list'),
     deleteFile: (filePath) => ipcRenderer.invoke('backup:delete', filePath),
+    restore: (filePath) => ipcRenderer.invoke('backup:restore', filePath),
   },
   shell: {
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),

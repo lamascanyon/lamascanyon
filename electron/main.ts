@@ -421,6 +421,7 @@ function registerIpcHandlers(): void {
   ipcMain.handle('backup:runNow', () => backupManager.runFullBackup());
   ipcMain.handle('backup:list', () => backupManager.listBackups());
   ipcMain.handle('backup:delete', (_e, filePath: string) => backupManager.deleteBackup(filePath));
+  ipcMain.handle('backup:restore', (_e, filePath: string) => backupManager.restoreBackup(filePath));
 
   ipcMain.handle('shell:openExternal', (_e, url: string) => shell.openExternal(url));
   ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));

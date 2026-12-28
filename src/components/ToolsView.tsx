@@ -13,6 +13,7 @@ import {
   CalendarClock,
   FolderOpen,
   Save,
+  RotateCcw,
 } from 'lucide-react';
 import type { AppConfig, BackupFileInfo, BackupSchedule, MailpitMessage } from '../../shared/types';
 import type { Translations } from '../i18n';
@@ -436,15 +437,40 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                         {new Date(b.createdAt).toLocaleString()}
                       </div>
                     </div>
-                    <button
-                      onClick={async () => {
-                        await window.localforge.backup.deleteFile(b.path);
-                        await loadBackups();
-                      }}
-                      className="text-slate-500 hover:text-rose-400"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        disabled={backingUp}
+                        onClick={async () => {
+                          setBackingUp(true);
+                          setBackupMsg(null);
+                          try {
+                            const res = await window.localforge.backup.restore(b.path);
+                            setBackupMsg(
+                              `✓ Yedek geri yüklendi (DB: ${res.databasesRestored}, www: ${res.wwwRestored ? '✓' : '—'}, etc: ${res.etcRestored ? '✓' : '—'})`
+                            );
+                            await loadDbs();
+                          } catch (err) {
+                            setBackupMsg(`Hata: ${err instanceof Error ? err.message : String(err)}`);
+                          } finally {
+                            setBackingUp(false);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20 disabled:opacity-40"
+                        title="Bu Yedeğe Dön (Geri Yükle)"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        Geri Yükle
+                      </button>
+                      <button
+                        onClick={async () => {
+                          await window.localforge.backup.deleteFile(b.path);
+                          await loadBackups();
+                        }}
+                        className="text-slate-500 hover:text-rose-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

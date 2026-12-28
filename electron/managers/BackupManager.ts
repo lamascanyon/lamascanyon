@@ -127,6 +127,84 @@ export class BackupManager {
     }
   }
 
+  async restoreBackup(zipPath: string): Promise<{ databasesRestored: number; wwwRestored: boolean; etcRestored: boolean }> {
+    if (this.isRunning) {
+      throw new Error('Şu anda başka bir yedekleme veya geri yükleme işlemi devam ediyor.');
+    }
+    if (!fs.existsSync(zipPath)) {
+      throw new Error(`Yedek dosyası bulunamadı: ${zipPath}`);
+    }
+
+    this.isRunning = true;
+    const config = this.configManager.get();
+    const extractDir = path.join(os.tmpdir(), `lamascanyon-restore-${Date.now()}`);
+    fs.mkdirSync(extractDir, { recursive: true });
+
+    let databasesRestored = 0;
+    let wwwRestored = false;
+    let etcRestored = false;
+
+    try {
+      this.logManager.add('backup', 'info', `Restoring backup from ${zipPath}...`);
+
+      await new Promise<void>((resolve, reject) => {
+        execFile(
+          'powershell.exe',
+          [
+            '-NoProfile',
+            '-Command',
+            `Expand-Archive -Path '${zipPath}' -DestinationPath '${extractDir}' -Force`,
+          ],
+          { windowsHide: true },
+          (err, _stdout, stderr) => {
+            if (err) reject(new Error(stderr || err.message));
+            else resolve();
+          }
+        );
+      });
+
+      const etcSrc = path.join(extractDir, 'etc');
+      if (fs.existsSync(etcSrc)) {
+        fs.cpSync(etcSrc, config.etcRoot, { recursive: true, force: true });
+        etcRestored = true;
+      }
+
+      const wwwSrc = path.join(extractDir, 'www');
+      if (fs.existsSync(wwwSrc)) {
+        if (!fs.existsSync(config.wwwRoot)) fs.mkdirSync(config.wwwRoot, { recursive: true });
+        fs.cpSync(wwwSrc, config.wwwRoot, { recursive: true, force: true });
+        wwwRestored = true;
+      }
+
+      const dbSrc = path.join(extractDir, 'databases');
+      if (fs.existsSync(dbSrc)) {
+        const sqlFiles = fs.readdirSync(dbSrc).filter((f) => f.toLowerCase().endsWith('.sql'));
+        for (const file of sqlFiles) {
+          const dbName = path.basename(file, '.sql');
+          try {
+            await this.databaseManager.createDatabase(dbName);
+            await this.databaseManager.importDatabase(dbName, path.join(dbSrc, file));
+            databasesRestored++;
+          } catch (err) {
+            this.logManager.add('backup', 'warn', `Could not restore DB ${dbName}: ${String(err)}`);
+          }
+        }
+      }
+
+      this.logManager.add(
+        'backup',
+        'info',
+        `Backup restored (DBs=${databasesRestored}, www=${wwwRestored}, etc=${etcRestored})`
+      );
+      return { databasesRestored, wwwRestored, etcRestored };
+    } finally {
+      if (fs.existsSync(extractDir)) {
+        fs.rmSync(extractDir, { recursive: true, force: true });
+      }
+      this.isRunning = false;
+    }
+  }
+
   async runFullBackup(): Promise<string> {
     if (this.isRunning) {
       throw new Error('Bir yedekleme işlemi zaten devam ediyor.');
