@@ -96,7 +96,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             Görev Yöneticisi &amp; Kaynak Kullanımı
           </h2>
           <p className="text-xs text-slate-400">
-            LamasCanyon arayüzü ve çalışan tüm sunucu servislerinin anlık bellek (RAM) ve CPU kullanımı.
+            Yalnızca LamasCanyon arayüzü ve başlattığı sunucu servislerinin gerçek özel bellek (Private RAM) ve CPU kullanımı.
           </p>
         </div>
         <div className="flex items-center gap-2">

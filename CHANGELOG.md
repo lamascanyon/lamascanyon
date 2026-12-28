@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.5
+- **Ultra-Low RAM Optimization & Accurate Reporting:** Added `in-process-gpu`, capped disk cache (`10 MB`) and V8 heap (`192 MB`), and switched Task Manager metrics to true `privateBytes` / `PrivateMemorySize64` so shared Windows/Chromium DLLs are not double-counted.
+
 ## v1.6.4
 - **Major RAM Reduction (~117 MB+ saved):** Disabled Electron hardware GPU process (`app.disableHardwareAcceleration()`), tuned `my.localforge.ini` (`performance_schema=OFF`, `innodb_buffer_pool_size=64M`, `table_open_cache=128`), and scoped Task Manager process tracking strictly to LamasCanyon's own managed PIDs and child processes.
 

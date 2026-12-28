@@ -64,9 +64,11 @@ const trayIconCache = new Map<TrayDotColor, Electron.NativeImage>();
 let lastTrayDot: TrayDotColor | null = null;
 let lastTrayTooltip = '';
 
-// Keep Chromium / V8 memory footprint lean (eliminates ~117MB GPU process)
+// Keep Chromium / V8 memory footprint lean (no separate GPU process, small cache)
 app.disableHardwareAcceleration();
-app.commandLine.appendSwitch('js-flags', '--max-old-space-size=256');
+app.commandLine.appendSwitch('in-process-gpu');
+app.commandLine.appendSwitch('disk-cache-size', '10485760');
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=192');
 
 function createTrayIcon(dot: TrayDotColor = 'red') {
   const cached = trayIconCache.get(dot);
@@ -317,7 +319,9 @@ function registerIpcHandlers(): void {
     const processes: SystemProcessStat[] = [];
 
     for (const m of metrics) {
-      const memMb = Math.round(((m.memory?.workingSetSize ?? 0) / 1024) * 10) / 10;
+      // Use privateBytes (actual unshared RAM per process) instead of workingSetSize
+      const rawKb = m.memory?.privateBytes ?? m.memory?.workingSetSize ?? 0;
+      const memMb = Math.round((rawKb / 1024) * 10) / 10;
       const cpuPct = Math.round((m.cpu?.percentCPUUsage ?? 0) * 10) / 10;
       processes.push({
         pid: m.pid,
@@ -349,7 +353,7 @@ function registerIpcHandlers(): void {
           Select-Object -ExpandProperty ProcessId;
         if ($allPids) {
           Get-Process -Id $allPids -ErrorAction SilentlyContinue | ForEach-Object {
-            $mem = [math]::Round($_.WorkingSet64 / 1MB, 1);
+            $mem = [math]::Round($_.PrivateMemorySize64 / 1MB, 1);
             $cpu = if ($_.CPU) { [math]::Round($_.CPU, 1) } else { 0 };
             "$($_.Id)|$($_.ProcessName)|$mem|$cpu"
           }
