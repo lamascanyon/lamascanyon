@@ -44,11 +44,43 @@ export class UpdateManager extends EventEmitter {
     return false;
   }
 
+  private async checkViaWebRedirect(currentVersion: string, fallbackUrl: string): Promise<{
+    latestVersion: string;
+    releaseUrl: string;
+    downloadUrl: string | null;
+    releaseNotes: string;
+  } | null> {
+    try {
+      const res = await fetch(`https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`, {
+        redirect: 'follow',
+        headers: { 'User-Agent': `LamasCanyon/${currentVersion}` },
+      });
+      if (!res.ok) return null;
+      const match = res.url.match(/\/releases\/tag\/v?([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+      if (!match) return null;
+      const latestVersion = match[1];
+      const downloadUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/v${latestVersion}/LamasCanyon.Setup.${latestVersion}.exe`;
+      return {
+        latestVersion,
+        releaseUrl: res.url || fallbackUrl,
+        downloadUrl,
+        releaseNotes: '',
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async checkForUpdates(notifyIfAvailable = false): Promise<UpdateCheckResult> {
     const currentVersion = app.getVersion();
     const fallbackUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
 
     try {
+      let latestVersion = currentVersion;
+      let releaseUrl = fallbackUrl;
+      let downloadUrl: string | null = null;
+      let releaseNotes = '';
+
       const res = await fetch(
         `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
         {
@@ -59,31 +91,39 @@ export class UpdateManager extends EventEmitter {
         }
       );
 
-      if (!res.ok) {
-        return {
-          currentVersion,
-          latestVersion: currentVersion,
-          hasUpdate: false,
-          releaseUrl: fallbackUrl,
-          downloadUrl: null,
-          releaseNotes: '',
-          error: res.status === 404 ? 'Henüz yayınlanmış bir sürüm bulunamadı.' : `HTTP ${res.status}`,
-        };
+      if (res.ok) {
+        const data = (await res.json()) as GitHubReleaseResponse;
+        latestVersion = (data.tag_name ?? currentVersion).replace(/^v/i, '');
+        releaseUrl = data.html_url || fallbackUrl;
+        releaseNotes = data.body ?? '';
+
+        const exeAssets = (data.assets ?? []).filter(
+          (a) => a.name?.toLowerCase().endsWith('.exe') && a.browser_download_url
+        );
+        const preferredAsset =
+          exeAssets.find((a) => a.name!.toLowerCase().includes('setup')) ?? exeAssets[0];
+        downloadUrl = preferredAsset?.browser_download_url ?? null;
+      } else {
+        // Fallback to github.com/releases/latest redirect (bypasses api.github.com 60/hr IP rate limit / HTTP 403)
+        const webRes = await this.checkViaWebRedirect(currentVersion, fallbackUrl);
+        if (!webRes) {
+          return {
+            currentVersion,
+            latestVersion: currentVersion,
+            hasUpdate: false,
+            releaseUrl: fallbackUrl,
+            downloadUrl: null,
+            releaseNotes: '',
+            error: res.status === 404 ? 'Henüz yayınlanmış bir sürüm bulunamadı.' : `HTTP ${res.status}`,
+          };
+        }
+        latestVersion = webRes.latestVersion;
+        releaseUrl = webRes.releaseUrl;
+        downloadUrl = webRes.downloadUrl;
+        releaseNotes = webRes.releaseNotes;
       }
 
-      const data = (await res.json()) as GitHubReleaseResponse;
-      const latestVersion = (data.tag_name ?? currentVersion).replace(/^v/i, '');
       const hasUpdate = this.compareSemver(latestVersion, currentVersion);
-      const releaseUrl = data.html_url || fallbackUrl;
-
-      const exeAssets = (data.assets ?? []).filter(
-        (a) => a.name?.toLowerCase().endsWith('.exe') && a.browser_download_url
-      );
-
-      const preferredAsset =
-        exeAssets.find((a) => a.name!.toLowerCase().includes('setup')) ?? exeAssets[0];
-
-      const downloadUrl = preferredAsset?.browser_download_url ?? null;
 
       if (hasUpdate && notifyIfAvailable && this.lastNotifiedVersion !== latestVersion) {
         this.lastNotifiedVersion = latestVersion;
@@ -106,7 +146,7 @@ export class UpdateManager extends EventEmitter {
         hasUpdate,
         releaseUrl,
         downloadUrl,
-        releaseNotes: data.body ?? '',
+        releaseNotes,
       };
     } catch (err) {
       return {

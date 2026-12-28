@@ -260,29 +260,45 @@
       #hero-shot.switching { opacity: 0.25; transform: scale(0.992); }
 
       /* Marquee stack strip */
-      .marquee-wrap {
-        overflow: hidden;
+      .marquee-section {
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
-        background: rgba(4, 12, 23, 0.7);
-        padding: 16px 0;
+        background: rgba(4, 12, 23, 0.78);
+        padding: 18px 0 22px;
         margin: 24px 0 0;
+      }
+      .marquee-heading {
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--lemon);
+        margin-bottom: 12px;
+      }
+      .marquee-wrap {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
       }
       .marquee-track {
         display: flex;
         width: max-content;
-        gap: 16px;
-        animation: marqueeScroll 28s linear infinite;
+        gap: 14px;
+        animation: marqueeScroll 38s linear infinite;
       }
       .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
       .stack-chip {
-        padding: 6px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
         border-radius: 999px;
         background: var(--card);
-        border: 1px solid var(--border);
-        font-size: 13px;
+        border: 1px solid #26486e;
+        font-size: 13.5px;
         font-weight: 600;
-        color: #cbd5e1;
+        color: #e2e8f0;
         white-space: nowrap;
       }
 
@@ -464,37 +480,40 @@
       </section>
     </main>
 
-    <div class="marquee-wrap" aria-label="Desteklenen Teknolojiler">
-      <div class="marquee-track">
-        <span class="stack-chip">Apache 2.4</span>
-        <span class="stack-chip">Nginx 1.26</span>
-        <span class="stack-chip">PHP 8.x (NTS &amp; TS)</span>
-        <span class="stack-chip">MySQL 8.4 / MariaDB</span>
-        <span class="stack-chip">PostgreSQL 17</span>
-        <span class="stack-chip">MongoDB 8</span>
-        <span class="stack-chip">Redis</span>
-        <span class="stack-chip">Memcached</span>
-        <span class="stack-chip">Mailpit SMTP</span>
-        <span class="stack-chip">Laravel &amp; WordPress</span>
-        <span class="stack-chip">Symfony &amp; CodeIgniter</span>
-        <span class="stack-chip">Python Flask &amp; Vite</span>
-        <span class="stack-chip">Auto *.test &amp; SSL</span>
-        <span class="stack-chip">Ngrok &amp; Mobil QR</span>
-        <!-- duplicate for seamless infinite loop -->
-        <span class="stack-chip">Apache 2.4</span>
-        <span class="stack-chip">Nginx 1.26</span>
-        <span class="stack-chip">PHP 8.x (NTS &amp; TS)</span>
-        <span class="stack-chip">MySQL 8.4 / MariaDB</span>
-        <span class="stack-chip">PostgreSQL 17</span>
-        <span class="stack-chip">MongoDB 8</span>
-        <span class="stack-chip">Redis</span>
-        <span class="stack-chip">Memcached</span>
-        <span class="stack-chip">Mailpit SMTP</span>
-        <span class="stack-chip">Laravel &amp; WordPress</span>
-        <span class="stack-chip">Symfony &amp; CodeIgniter</span>
-        <span class="stack-chip">Python Flask &amp; Vite</span>
-        <span class="stack-chip">Auto *.test &amp; SSL</span>
-        <span class="stack-chip">Ngrok &amp; Mobil QR</span>
+    <div class="marquee-section" aria-label="Desteklenen Teknolojiler">
+      <div class="marquee-heading">Tek Tıkla Hazır Teknoloji Ekosistemi</div>
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span class="stack-chip">🌐 Apache 2.4</span>
+          <span class="stack-chip">⚡ Nginx 1.26</span>
+          <span class="stack-chip">🐘 PHP 8.x (NTS &amp; TS)</span>
+          <span class="stack-chip">🗄️ MySQL 8.4 / MariaDB</span>
+          <span class="stack-chip">🐘 PostgreSQL 17</span>
+          <span class="stack-chip">🍃 MongoDB 8</span>
+          <span class="stack-chip">🔴 Redis</span>
+          <span class="stack-chip">⚙️ Memcached</span>
+          <span class="stack-chip">✉️ Mailpit SMTP</span>
+          <span class="stack-chip">🚀 Laravel &amp; WordPress</span>
+          <span class="stack-chip">🧩 Symfony &amp; CodeIgniter</span>
+          <span class="stack-chip">🐍 Python Flask &amp; Vite</span>
+          <span class="stack-chip">🔒 Auto *.test &amp; SSL</span>
+          <span class="stack-chip">📱 Ngrok &amp; Mobil QR</span>
+          <!-- duplicate for seamless infinite loop -->
+          <span class="stack-chip">🌐 Apache 2.4</span>
+          <span class="stack-chip">⚡ Nginx 1.26</span>
+          <span class="stack-chip">🐘 PHP 8.x (NTS &amp; TS)</span>
+          <span class="stack-chip">🗄️ MySQL 8.4 / MariaDB</span>
+          <span class="stack-chip">🐘 PostgreSQL 17</span>
+          <span class="stack-chip">🍃 MongoDB 8</span>
+          <span class="stack-chip">🔴 Redis</span>
+          <span class="stack-chip">⚙️ Memcached</span>
+          <span class="stack-chip">✉️ Mailpit SMTP</span>
+          <span class="stack-chip">🚀 Laravel &amp; WordPress</span>
+          <span class="stack-chip">🧩 Symfony &amp; CodeIgniter</span>
+          <span class="stack-chip">🐍 Python Flask &amp; Vite</span>
+          <span class="stack-chip">🔒 Auto *.test &amp; SSL</span>
+          <span class="stack-chip">📱 Ngrok &amp; Mobil QR</span>
+        </div>
       </div>
     </div>
 
