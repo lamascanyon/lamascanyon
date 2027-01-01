@@ -66,25 +66,36 @@ export class TerminalManager {
 
   openExternalTerminal(cwd?: string): void {
     const config = this.configManager.get();
-    const targetCwd = cwd && fs.existsSync(cwd) ? cwd : config.wwwRoot;
+    let targetCwd = cwd && fs.existsSync(cwd) ? cwd : config.wwwRoot;
+    if (!fs.existsSync(targetCwd)) {
+      try {
+        fs.mkdirSync(targetCwd, { recursive: true });
+      } catch {
+        targetCwd = process.cwd();
+      }
+    }
     const env = this.getEnvWithDynamicPath();
 
     const cmder = this.binaryManager.getActiveBinary('cmder');
-    if (cmder) {
-      spawn(cmder.exePath, ['/START', targetCwd], {
+    if (cmder && fs.existsSync(cmder.exePath)) {
+      const child = spawn(cmder.exePath, ['/START', targetCwd], {
         cwd: targetCwd,
         env,
         detached: true,
         stdio: 'ignore',
-      }).unref();
+        windowsHide: false,
+      });
+      child.on('error', () => {});
+      child.unref();
       return;
     }
 
-    // Launch a visible external console window via `cmd /c start` (required for GUI Electron apps on Windows)
+    // Launch a visible PowerShell window via Start-Process (reliable from GUI Electron apps on Windows)
     const escapedCwd = targetCwd.replace(/'/g, "''");
-    spawn(
-      'cmd.exe',
-      ['/c', 'start', '"LamasCanyon Terminal"', 'powershell.exe', '-NoExit', '-Command', `Set-Location '${escapedCwd}'`],
+    const psLaunch = `Start-Process -FilePath 'powershell.exe' -WorkingDirectory '${escapedCwd}' -ArgumentList '-NoExit'`;
+    const child = spawn(
+      'powershell.exe',
+      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psLaunch],
       {
         cwd: targetCwd,
         env,
@@ -92,7 +103,9 @@ export class TerminalManager {
         stdio: 'ignore',
         windowsHide: true,
       }
-    ).unref();
+    );
+    child.on('error', () => {});
+    child.unref();
   }
 
   runCommand(command: string, cwd?: string): Promise<{ stdout: string; stderr: string; code: number }> {

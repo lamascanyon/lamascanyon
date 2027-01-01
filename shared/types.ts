@@ -209,7 +209,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb' | 'cmder';
   name: string;
   description: string;
   version: string;

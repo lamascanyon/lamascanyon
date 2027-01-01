@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1.2
+- **External Terminal & Cmder (`cmder.app`) Fix:** Fixed `TerminalManager.openExternalTerminal` on Windows (replaced the broken `cmd.exe /c start` call under `windowsHide: true` with reliable `Start-Process` PowerShell launching and automatic `wwwRoot` creation) and added 1-click **Cmder v1.3.26** (`cmder_mini.zip`) installation to `PackageManager` so clicking Terminal launches Cmder when installed or PowerShell reliably when not.
+
 ## v2.1.1
 - **Mini Mode Layout Polish:** Resized Mini Mode to `520×320`, prevented titlebar wrapping, and replaced the overflowing full studio status bar with a clean single-line mini footer (`WEB :port` + `© Arhan ❤️`).
 

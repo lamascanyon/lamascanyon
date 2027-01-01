@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb' | 'cmder';
   name: string;
   description: string;
   version: string;
@@ -226,6 +226,13 @@ export class PackageManager {
         description: 'PHP bağımlılık yöneticisi (composer.phar + composer.bat)',
         version: 'latest',
         installed: fs.existsSync(path.join(binRoot, 'composer', 'composer.phar')),
+      },
+      {
+        id: 'cmder',
+        name: 'Cmder',
+        description: 'Gelişmiş taşınabilir Windows konsol emülatörü (cmder.app)',
+        version: '1.3.26',
+        installed: this.binaryManager.scanCategory('cmder').length > 0,
       },
       {
         id: 'adminer',
@@ -467,6 +474,17 @@ export class PackageManager {
         'mongodb-8.0.4-win-x64.zip'
       );
       this.logManager.add('package', 'info', 'Installed MongoDB 8.0.4');
+      return target;
+    }
+
+    if (id === 'cmder') {
+      const target = path.join(binRoot, 'cmder');
+      await this.downloadAndExtract(
+        'https://github.com/cmderdev/cmder/releases/download/v1.3.26/cmder_mini.zip',
+        target,
+        'cmder_mini-1.3.26.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed Cmder 1.3.26');
       return target;
     }
 
