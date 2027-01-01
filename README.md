@@ -149,17 +149,19 @@ C:\LamasCanyon\
 | Feature | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **100% Free Forever & Open Source (MIT)** | ✅ | ❌ (Commercial) | ✅ |
-| **Mini Mode + Full 6-Tab Studio UI** | ✅ | Partial (Mini Only) | ❌ |
-| **Linux + Windows Unified (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
-| **Auto Laragon-Style HTTPS/SSL (Apache & Nginx `443`)** | ✅ | ✅ | ❌ |
-| **Bundled Cmder Terminal & Global Windows `PATH`** | ✅ | ✅ | ❌ |
-| **PostgreSQL 17 & MongoDB 8 One-Click Install** | ✅ | ❌ (Manual) | ❌ |
-| **One-Click Official PHP & phpMyAdmin 5/6 Installer** | ✅ | ❌ (Manual ZIP) | ❌ |
-| **Native 60–144 FPS DWM Window Replica (OnTopReplica)** | ✅ | ❌ | ❌ |
-| **Live Task Manager (`Private RAM`) & UAC Port Killer** | ✅ | ❌ | ❌ |
-| **Scheduled Full Backup & One-Click Restore** | ✅ | ❌ | ❌ |
-| **Visual `.env` Editor, Mobile QR & Ngrok Tunnel** | ✅ | Partial | ❌ |
-| **Auto-Detected 6 Languages (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`)** | ✅ | Partial | ❌ |
+| **Linux + Windows Unified (`Apache` + `Nginx` + `IIS Express .aspx / .NET`)** | ✅ | ❌ | ❌ |
+| **Command Palette (`Ctrl+K`), Quick Projects & 1-Click VS Code** | ✅ | ❌ | ❌ |
+| **Mini Mode (`520×320`) + Full 6-Tab Studio + 4 Accent Presets** | ✅ | Partial (Mini Only) | ❌ |
+| **Auto Laragon-Style HTTPS/SSL (`Apache` & `Nginx 443`, X.509 v3 Root CA)** | ✅ | ✅ | ❌ |
+| **Bundled `Cmder v1.3.26` Terminal & Global Windows `PATH`** | ✅ | ✅ | ❌ |
+| **One-Click Official PHP (`NTS/TS`) & `phpMyAdmin 5/6` Installer** | ✅ | ❌ (Manual ZIP) | ❌ |
+| **PostgreSQL 17, MongoDB 8, Redis, Memcached & Mailpit** | ✅ | Partial (Manual) | ❌ |
+| **Native 60–144 FPS DWM Window Replica (`OnTopReplica` / DirectX)** | ✅ | ❌ | ❌ |
+| **Live Task Manager (`Private RAM` + SVG Sparkline) & UAC Port Killer** | ✅ | ❌ | ❌ |
+| **9 Quick App Templates + Visual `.env` Editor + Project Delete** | ✅ | Partial | ❌ |
+| **1-Click Xdebug (`9003`) & FastCGI Port `9000` Conflict Protection** | ✅ | ❌ | ❌ |
+| **Scheduled Full `.zip` Backup, Restore & Zero-Data-Loss Updates** | ✅ | ❌ | ❌ |
+| **Mobile Test QR, Ngrok HTTPS Tunnel & Auto-Detected 6 Languages** | ✅ | Partial | ❌ |
 
 ---
 

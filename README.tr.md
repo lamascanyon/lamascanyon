@@ -149,17 +149,19 @@ C:\LamasCanyon\
 | Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **Ömür Boyu %100 Ücretsiz & Açık Kaynak (MIT)** | ✅ | ❌ (Ticari Lisans) | ✅ |
-| **Mini Mod + Tam 6 Sekmeli Stüdyo Arayüzü** | ✅ | Kısmi (Sadece Mini) | ❌ |
-| **Linux + Windows Bir Arada (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
-| **Otomatik Laragon Tarzı HTTPS/SSL (Apache & Nginx `443`)** | ✅ | ✅ | ❌ |
-| **Yerleşik Cmder Terminal & Global Windows `PATH`** | ✅ | ✅ | ❌ |
-| **PostgreSQL 17 & MongoDB 8 Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
-| **Tek Tıkla Resmi PHP & phpMyAdmin 5/6 Kurulumu** | ✅ | ❌ (Manuel ZIP) | ❌ |
-| **Yerel 60–144 FPS DWM Pencere Replikası (OnTopReplica)** | ✅ | ❌ | ❌ |
-| **Canlı Görev Yöneticisi (`Private RAM`) & UAC Port Çözücü** | ✅ | ❌ | ❌ |
-| **Zamanlanmış Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
-| **Görsel `.env` Editörü, Mobil QR & Ngrok Tüneli** | ✅ | Kısmi | ❌ |
-| **Otomatik 6 Dil (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`)** | ✅ | Kısmi | ❌ |
+| **Linux + Windows Bir Arada (`Apache` + `Nginx` + `IIS Express .aspx / .NET`)** | ✅ | ❌ | ❌ |
+| **Komut Paleti (`Ctrl+K`), Hızlı Projeler & Tek Tıkla VS Code** | ✅ | ❌ | ❌ |
+| **Mini Mod (`520×320`) + 6 Sekmeli Stüdyo + 4 Vurgu Rengi** | ✅ | Kısmi (Sadece Mini) | ❌ |
+| **Otomatik Laragon Tarzı HTTPS/SSL (`Apache` & `Nginx 443`, X.509 v3 Root CA)** | ✅ | ✅ | ❌ |
+| **Yerleşik `Cmder v1.3.26` Terminal & Global Windows `PATH`** | ✅ | ✅ | ❌ |
+| **Tek Tıkla Resmi PHP (`NTS/TS`) & `phpMyAdmin 5/6` Kurulumu** | ✅ | ❌ (Manuel ZIP) | ❌ |
+| **PostgreSQL 17, MongoDB 8, Redis, Memcached & Mailpit** | ✅ | Kısmi (Manuel) | ❌ |
+| **Yerel 60–144 FPS DWM Pencere Replikası (`OnTopReplica` / DirectX)** | ✅ | ❌ | ❌ |
+| **Canlı Görev Yöneticisi (`Private RAM` + SVG Sparkline) & UAC Port Çözücü** | ✅ | ❌ | ❌ |
+| **9 Quick App Şablonu + Görsel `.env` Editörü + Güvenli Proje Silme** | ✅ | Kısmi | ❌ |
+| **Tek Tıkla Xdebug (`9003`) & FastCGI Port `9000` Çakışma Koruması** | ✅ | ❌ | ❌ |
+| **Zamanlanmış Tam `.zip` Yedekleme, Geri Yükleme & Veri Kayıpsız Güncelleme** | ✅ | ❌ | ❌ |
+| **Mobil Test QR, Ngrok HTTPS Tüneli & Otomatik 6 Dil Algılama** | ✅ | Kısmi | ❌ |
 
 ---
 
