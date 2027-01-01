@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.3
+- **Auto-Update `.cmd` Launcher Fix:** Fixed Node `spawn` quote-escaping bug on Windows `cmd /c start "" "..." /S` by writing a temporary `.cmd` launcher (`ping -n 3` exit delay + `start "" "<setup>" /S` + self-cleanup), so silent updates launch and relaunch reliably.
+
 ## v1.9.2
 - **Windows Server Mode — IIS Express & ASPX / .NET Support:** Added **IIS Express 10.0** as a 3rd Web Server alongside Apache and Nginx (`DashboardView` switcher, automatic `applicationhost.config` generation for `localhost` & all `*.test` projects, one-click portable MSI extraction in **PHP & Package Hub**, and system IIS Express detection).
 - **New ASP.NET Quick App Templates:** Added **ASP.NET (`.aspx`)** (`Default.aspx` + `web.config`) and **ASP.NET Core (`.NET`)** templates to Quick App.

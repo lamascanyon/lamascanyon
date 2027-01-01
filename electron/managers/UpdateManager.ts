@@ -250,13 +250,17 @@ export class UpdateManager extends EventEmitter {
       }
     } catch {}
 
-    // Launch silent NSIS installer (/S) via cmd /c after a 1s delay so the app exits cleanly first.
-    // NSIS customInstall macro relaunches LamasCanyon.exe automatically when silent install completes.
-    const child = spawn(
-      'cmd.exe',
-      ['/c', `timeout /t 1 /nobreak >nul & start "" "${tempFile}" /S`],
-      { detached: true, stdio: 'ignore', windowsHide: true }
-    );
+    // Write a tiny .cmd launcher to avoid Node spawn quote-escaping bugs with `cmd /c start "" "..." /S`.
+    // `ping -n 3` waits ~2s for LamasCanyon.exe to exit cleanly before launching the silent NSIS installer.
+    const batFile = path.join(app.getPath('temp'), `lamascanyon-run-${Date.now()}.cmd`);
+    const batContent = `@echo off\r\nping -n 3 127.0.0.1 >nul\r\nstart "" "${tempFile}" /S\r\ndel "%~f0"\r\n`;
+    fs.writeFileSync(batFile, batContent, 'utf8');
+
+    const child = spawn('cmd.exe', ['/c', batFile], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    });
     child.unref();
 
     app.exit(0);
