@@ -803,8 +803,8 @@ ${
     fs.writeFileSync(confPath, xml, 'utf8');
 
     const defaultAspx = path.join(config.wwwRoot, 'Default.aspx');
-    if (!fs.existsSync(defaultAspx)) {
-      const aspxWelcome = `<%@ Page Language="C#" %>
+    if (!fs.existsSync(defaultAspx) || fs.readFileSync(defaultAspx, 'utf8').includes('<%@ Page Language="C#" %>')) {
+      const aspxWelcome = `\uFEFF<%@ Page Language="C#" CodePage="65001" ResponseEncoding="utf-8" %>
 <!DOCTYPE html>
 <html lang="tr">
 <head>

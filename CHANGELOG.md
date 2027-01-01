@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.6
+- **ASP.NET `.aspx` UTF-8 Encoding Fix:** Added UTF-8 BOM + `CodePage="65001" ResponseEncoding="utf-8"` to `Default.aspx` in both the IIS Express welcome page and the Quick App `.aspx` template so Turkish and international characters render cleanly.
+
 ## v1.9.5
 - **IIS Express `403.14` Fix & `Default.aspx` Welcome Page:** Enabled `directoryBrowse` in IIS Express `applicationhost.config` and auto-created `C:\LamasCanyon\www\Default.aspx` so `http://localhost/` on IIS Express displays a live ASP.NET (.aspx) welcome page instead of `HTTP Error 403.14 - Forbidden`.
 
