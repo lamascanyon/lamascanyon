@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.7
+- **User File Preservation Guarantee:** Tightened `Default.aspx` check in `ServiceManager.writeIisExpressConfig` so custom user `Default.aspx` files are never overwritten during updates or restarts; only missing or legacy LamasCanyon welcome files are updated.
+
 ## v1.9.6
 - **ASP.NET `.aspx` UTF-8 Encoding Fix:** Added UTF-8 BOM + `CodePage="65001" ResponseEncoding="utf-8"` to `Default.aspx` in both the IIS Express welcome page and the Quick App `.aspx` template so Turkish and international characters render cleanly.
 

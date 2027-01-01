@@ -803,7 +803,13 @@ ${
     fs.writeFileSync(confPath, xml, 'utf8');
 
     const defaultAspx = path.join(config.wwwRoot, 'Default.aspx');
-    if (!fs.existsSync(defaultAspx) || fs.readFileSync(defaultAspx, 'utf8').includes('<%@ Page Language="C#" %>')) {
+    const isOldLamasAspx =
+      fs.existsSync(defaultAspx) &&
+      (() => {
+        const raw = fs.readFileSync(defaultAspx, 'utf8');
+        return raw.includes('LamasCanyon — IIS Express (.NET / ASPX) Hazır') && !raw.includes('CodePage="65001"');
+      })();
+    if (!fs.existsSync(defaultAspx) || isOldLamasAspx) {
       const aspxWelcome = `\uFEFF<%@ Page Language="C#" CodePage="65001" ResponseEncoding="utf-8" %>
 <!DOCTYPE html>
 <html lang="tr">
