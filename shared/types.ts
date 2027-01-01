@@ -203,7 +203,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;

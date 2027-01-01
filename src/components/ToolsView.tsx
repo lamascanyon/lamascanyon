@@ -49,8 +49,6 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
   const [sqlOut, setSqlOut] = useState('');
   const [messages, setMessages] = useState<MailpitMessage[]>([]);
   const [pmaInstalled, setPmaInstalled] = useState(false);
-  const [installingPma, setInstallingPma] = useState(false);
-  const [pmaMsg, setPmaMsg] = useState<string | null>(null);
 
   // Backup state
   const [schedule, setSchedule] = useState<BackupSchedule>(config.backupSchedule);
@@ -109,22 +107,6 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
           : [...prev.daysOfWeek, dayId],
       };
     });
-  };
-
-  const handleInstallPma = async (version: '5' | '6' = '5') => {
-    setInstallingPma(true);
-    setPmaMsg(null);
-    try {
-      await window.localforge.packages.installPhpMyAdmin(version);
-      setPmaInstalled(true);
-      setPmaMsg(
-        `phpMyAdmin ${version === '6' ? '6.0 (PHP 8.4/8.5)' : '5.x'} kuruldu! Apache/Nginx yeniden başlatıldığında /phpmyadmin üzerinden açılır.`
-      );
-    } catch (err) {
-      setPmaMsg(`Hata: ${err instanceof Error ? err.message : String(err)}`);
-    } finally {
-      setInstallingPma(false);
-    }
   };
 
   const handleCreateDb = async (e: React.FormEvent) => {
@@ -501,31 +483,6 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
               </button>
             )}
             <button
-              disabled={installingPma}
-              onClick={() => void handleInstallPma('5')}
-              className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
-            >
-              {installingPma ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <Download className="h-3 w-3" />
-              )}
-              phpMyAdmin 5 Kur
-            </button>
-            <button
-              disabled={installingPma}
-              onClick={() => void handleInstallPma('6')}
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
-              title="PHP 8.4 / 8.5 uyumlu phpMyAdmin 6.0"
-            >
-              {installingPma ? (
-                <Loader2 className="h-3 w-3 animate-spin" />
-              ) : (
-                <Download className="h-3 w-3" />
-              )}
-              phpMyAdmin 6 Kur
-            </button>
-            <button
               onClick={() => window.localforge.db.openHeidiSql()}
               className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"
             >
@@ -540,12 +497,6 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
             </button>
           </div>
         </div>
-
-        {pmaMsg && (
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-xs text-emerald-200">
-            {pmaMsg}
-          </div>
-        )}
 
         <form onSubmit={handleCreateDb} className="flex gap-2">
           <input

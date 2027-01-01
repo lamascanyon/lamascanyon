@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BinaryManager } from './BinaryManager';
@@ -24,7 +24,18 @@ export class SslManager {
     ].filter(Boolean);
 
     for (const c of candidates) {
-      if (c === 'openssl' || fs.existsSync(c)) return c;
+      if (c !== 'openssl' && !fs.existsSync(c)) continue;
+      try {
+        execFileSync(c, ['version'], {
+          cwd: c !== 'openssl' ? path.dirname(c) : undefined,
+          windowsHide: true,
+          timeout: 3000,
+          stdio: 'ignore',
+        });
+        return c;
+      } catch {
+        // Candidate failed to execute (e.g., missing DLL / entrypoint error), try next
+      }
     }
     return null;
   }
@@ -32,28 +43,41 @@ export class SslManager {
   private runOpenSsl(args: string[]): Promise<void> {
     const openssl = this.findOpenSsl();
     if (!openssl) {
-      return Promise.reject(new Error('openssl.exe not found (install Git or Apache in bin/)'));
+      return Promise.reject(new Error('Çalışan openssl.exe bulunamadı (Git for Windows veya OpenSSL kurulu olmalı)'));
     }
     const apache = this.binaryManager.getActiveBinary('apache');
+    const isApacheOpenSsl = apache && openssl.toLowerCase().startsWith(apache.dirPath.toLowerCase());
     const opensslCnf = apache ? path.join(apache.dirPath, 'conf', 'openssl.cnf') : '';
     const env = { ...process.env };
-    if (opensslCnf && fs.existsSync(opensslCnf)) {
+    if (isApacheOpenSsl && opensslCnf && fs.existsSync(opensslCnf)) {
       env.OPENSSL_CONF = opensslCnf;
     }
 
     return new Promise((resolve, reject) => {
-      execFile(openssl, args, { env, windowsHide: true }, (err, _stdout, stderr) => {
-        if (err) {
-          reject(new Error(stderr || err.message));
-          return;
+      execFile(
+        openssl,
+        args,
+        {
+          env,
+          cwd: openssl !== 'openssl' ? path.dirname(openssl) : undefined,
+          windowsHide: true,
+        },
+        (err, _stdout, stderr) => {
+          if (err) {
+            reject(new Error(stderr || err.message));
+            return;
+          }
+          resolve();
         }
-        resolve();
-      });
+      );
     });
   }
 
   async ensureRootCA(): Promise<{ caCert: string; caKey: string }> {
     const sslDir = path.join(this.configManager.get().etcRoot, 'ssl');
+    if (!fs.existsSync(sslDir)) {
+      fs.mkdirSync(sslDir, { recursive: true });
+    }
     const caKey = path.join(sslDir, 'localforge-ca.key');
     const caCert = path.join(sslDir, 'localforge-ca.crt');
 

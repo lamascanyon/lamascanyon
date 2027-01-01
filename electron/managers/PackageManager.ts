@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
@@ -157,6 +157,21 @@ export class PackageManager {
     return fs.existsSync(path.join(binRoot, 'phpmyadmin', 'index.php'));
   }
 
+  private isPhpMyAdmin6Installed(): boolean {
+    if (!this.isPhpMyAdminInstalled()) return false;
+    const { binRoot } = this.configManager.get();
+    try {
+      const pkgPath = path.join(binRoot, 'phpmyadmin', 'package.json');
+      if (fs.existsSync(pkgPath)) {
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
+        return typeof pkg.version === 'string' && pkg.version.startsWith('6.');
+      }
+    } catch {
+      // ignore parse errors
+    }
+    return false;
+  }
+
   async installPhpMyAdmin(version: '5' | '6' = '5'): Promise<string> {
     const { binRoot, etcRoot } = this.configManager.get();
     const pmaDir = path.join(binRoot, 'phpmyadmin');
@@ -251,11 +266,33 @@ export class PackageManager {
         version: '8.0.4',
         installed: this.binaryManager.scanCategory('mongodb').length > 0,
       },
+      {
+        id: 'phpmyadmin',
+        name: 'phpMyAdmin 5',
+        description: 'Web tabanlı MySQL / MariaDB yönetim arayüzü (klasik 5.2)',
+        version: '5.2.3',
+        installed: this.isPhpMyAdminInstalled() && !this.isPhpMyAdmin6Installed(),
+      },
+      {
+        id: 'phpmyadmin6',
+        name: 'phpMyAdmin 6',
+        description: 'PHP 8.4 / 8.5 uyumlu yeni nesil phpMyAdmin',
+        version: '6.0-dev',
+        installed: this.isPhpMyAdmin6Installed(),
+      },
     ];
   }
 
   async installToolPackage(id: ToolPackageOption['id']): Promise<string> {
     const { binRoot } = this.configManager.get();
+
+    if (id === 'phpmyadmin') {
+      return this.installPhpMyAdmin('5');
+    }
+
+    if (id === 'phpmyadmin6') {
+      return this.installPhpMyAdmin('6');
+    }
 
     if (id === 'composer') {
       const dir = path.join(binRoot, 'composer');
