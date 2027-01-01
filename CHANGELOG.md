@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.8
+- **CI Release Pipeline Fix:** Switched bundled runtime downloads in `.github/workflows/release.yml` to `curl.exe -fsSL --retry 3` with size verification so large archives (PHP, MySQL 8.4, Nginx, Mailpit, phpMyAdmin 6) download reliably on Windows runners.
+
 ## v1.7.7
 - **Pre-Installed Core Services in Installer:** The Windows installer now bundles the latest **PHP (NTS)**, **Nginx 1.26.2**, **MySQL 8.4 LTS**, **Composer**, **Mailpit 1.21.8**, and **phpMyAdmin 6** in `resources/bundled-bin` and extracts them automatically on first launch into `C:\LamasCanyon\bin` with zero internet download required.
 - **Nginx `fastcgi_params` & Web Server Card Fix:** `ServiceManager.writeNginxConfig` now copies `fastcgi_params` into `etc/nginx/fastcgi_params` so Nginx virtual hosts start cleanly without `Exited with code 1`, `ConfigManager.update` syncs `enabledServices` when switching Apache/Nginx, and `DashboardView` hides inactive error cards for the unselected web server.
