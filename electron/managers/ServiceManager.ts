@@ -514,7 +514,7 @@ PHPIniDir "${this.toPosix(php.dirPath)}"
       : `LoadModule proxy_module modules/mod_proxy.so
 LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
 <FilesMatch \\.php$>
-    SetHandler "proxy:fcgi://127.0.0.1:${config.ports.phpCgi}"
+    SetHandler "proxy:fcgi://127.0.0.1:${config.ports.phpCgi}/"
 </FilesMatch>`;
 
     const sslCert = this.toPosix(path.join(config.etcRoot, 'ssl', 'localforge.crt'));

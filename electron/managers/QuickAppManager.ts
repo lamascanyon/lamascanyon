@@ -110,13 +110,24 @@ export class QuickAppManager {
         'utf8'
       );
     } else if (req.template === 'wordpress') {
-      const zipPath = path.join(tmpDir, 'wordpress-latest.zip');
+      const zipPath = path.join(tmpDir, `wordpress-${Date.now()}.zip`);
       const extractDir = path.join(tmpDir, `wp-${Date.now()}`);
-      const psCmd = `$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://wordpress.org/latest.zip' -OutFile '${zipPath}' -UseBasicParsing; Expand-Archive -Path '${zipPath}' -DestinationPath '${extractDir}' -Force`;
+      const res = await fetch('https://wordpress.org/latest.zip', {
+        headers: { 'User-Agent': 'LamasCanyon/1.6' },
+      });
+      if (!res.ok || !res.body) {
+        throw new Error(`WordPress indirilemedi (HTTP ${res.status})`);
+      }
+      const buf = Buffer.from(await res.arrayBuffer());
+      fs.writeFileSync(zipPath, buf);
+      fs.mkdirSync(extractDir, { recursive: true });
+      const psCmd = `$ErrorActionPreference = 'Stop'; Expand-Archive -Path '${zipPath.replace(/'/g, "''")}' -DestinationPath '${extractDir.replace(/'/g, "''")}' -Force`;
       await this.runShell(`powershell.exe -NoProfile -Command "${psCmd}"`, config.wwwRoot);
-      const extractedWp = path.join(extractDir, 'wordpress');
-      fs.cpSync(extractedWp, projectPath, { recursive: true });
+      const nestedWp = path.join(extractDir, 'wordpress');
+      const sourceDir = fs.existsSync(nestedWp) ? nestedWp : extractDir;
+      fs.cpSync(sourceDir, projectPath, { recursive: true });
       fs.rmSync(extractDir, { recursive: true, force: true });
+      if (fs.existsSync(zipPath)) fs.rmSync(zipPath, { force: true });
     } else if (req.template === 'vite-react') {
       const node = this.binaryManager.getActiveBinary('nodejs');
       if (!node) throw new Error('Node.js kurulu değil. Önce Node.js ekleyin.');

@@ -19,6 +19,8 @@ import {
   CheckCircle2,
   Search,
   QrCode,
+  Trash2,
+  AlertTriangle,
 } from 'lucide-react';
 import type { AppConfig, QuickAppRequest, TunnelInfo, VirtualHost } from '../../shared/types';
 import type { Translations } from '../i18n';
@@ -34,6 +36,7 @@ interface SitesViewProps {
   onStartTunnel: (port: number, domain: string) => Promise<void>;
   onStopTunnel: () => Promise<void>;
   onCreateApp: (req: QuickAppRequest) => Promise<{ projectPath: string; domain: string }>;
+  onDeleteProject: (siteName: string) => Promise<void>;
   t: Translations['sites'];
 }
 
@@ -64,6 +67,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
   onStartTunnel,
   onStopTunnel,
   onCreateApp,
+  onDeleteProject,
   t,
 }) => {
   const [syncing, setSyncing] = useState(false);
@@ -88,6 +92,9 @@ export const SitesView: React.FC<SitesViewProps> = ({
 
   // Mobile QR modal state
   const [qrModal, setQrModal] = useState<{ name: string; url: string; dataUrl: string } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<VirtualHost | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [ngrokToken, setNgrokToken] = useState('');
   const [tokenSavedMsg, setTokenSavedMsg] = useState<string | null>(null);
 
@@ -462,6 +469,16 @@ export const SitesView: React.FC<SitesViewProps> = ({
                         >
                           <Share2 className="h-3.5 w-3.5" />
                         </button>
+                        <button
+                          onClick={() => {
+                            setDeleteError(null);
+                            setDeleteTarget(site);
+                          }}
+                          className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-1.5 text-rose-300 hover:bg-rose-500/20"
+                          title="Projeyi Sil"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -655,6 +672,71 @@ export const SitesView: React.FC<SitesViewProps> = ({
             <p className="mt-1 text-[11px] text-slate-400">
               Telefonunuzla aynı Wi-Fi ağındayken kamerayı okutarak test edebilirsiniz.
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Project Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div className="w-full max-w-md rounded-xl border border-rose-500/40 bg-slate-900 p-5 shadow-2xl">
+            <div className="mb-3 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-base font-semibold text-rose-300">
+                <AlertTriangle className="h-5 w-5 text-rose-400" />
+                Projeyi Kalıcı Olarak Sil
+              </div>
+              <button
+                onClick={() => !deleting && setDeleteTarget(null)}
+                disabled={deleting}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 disabled:opacity-50"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="text-sm text-slate-200">
+              <span className="font-semibold text-white">{deleteTarget.name}</span> ({deleteTarget.domain}) projesini silmek üzeresiniz.
+            </p>
+            <div className="mt-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200 space-y-1">
+              <p>• Çalışan tüm sunucu servisleri durdurulacaktır.</p>
+              <p>• <span className="font-mono">{deleteTarget.rootPath}</span> klasöründeki tüm proje dosyaları silinecektir.</p>
+              <p>• Projeye ait veritabanı (<span className="font-mono">{deleteTarget.name.replace(/[^a-zA-Z0-9_]/g, '_')}</span>) silinecektir.</p>
+              <p>• Sanal sunucu (vhost) ve hosts kayıtları temizlenecektir.</p>
+            </div>
+            {deleteError && (
+              <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
+                {deleteError}
+              </div>
+            )}
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                disabled={deleting}
+                className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+              >
+                İptal
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={async () => {
+                  setDeleting(true);
+                  setDeleteError(null);
+                  try {
+                    await onDeleteProject(deleteTarget.name);
+                    setDeleteTarget(null);
+                  } catch (err) {
+                    setDeleteError(err instanceof Error ? err.message : String(err));
+                  } finally {
+                    setDeleting(false);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+              >
+                {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
+                {deleting ? 'Siliniyor...' : 'Evet, Projeyi ve Verileri Sil'}
+              </button>
+            </div>
           </div>
         </div>
       )}

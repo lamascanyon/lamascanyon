@@ -60,6 +60,7 @@ export interface LocalForgeApi {
     syncAll: (updateHosts?: boolean) => Promise<VirtualHost[]>;
     readEnv: (rootPath: string) => Promise<{ exists: boolean; content: string }>;
     writeEnv: (rootPath: string, content: string) => Promise<void>;
+    deleteProject: (siteName: string) => Promise<VirtualHost[]>;
   };
   ssl: {
     trustRootCA: () => Promise<string>;
@@ -194,6 +195,7 @@ const api: LocalForgeApi = {
     syncAll: (updateHosts = true) => ipcRenderer.invoke('vhosts:syncAll', updateHosts),
     readEnv: (rootPath) => ipcRenderer.invoke('vhosts:readEnv', rootPath),
     writeEnv: (rootPath, content) => ipcRenderer.invoke('vhosts:writeEnv', rootPath, content),
+    deleteProject: (siteName) => ipcRenderer.invoke('vhosts:deleteProject', siteName),
   },
   ssl: {
     trustRootCA: () => ipcRenderer.invoke('ssl:trustRootCA'),

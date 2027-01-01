@@ -608,11 +608,18 @@ function MainApp() {
             onCreateApp={async (req) => {
               const res = await window.localforge.quickapp.create(req);
               if (config.autoVhost) {
-                setSites(await window.localforge.vhosts.syncAll(true));
+                const updated = await window.localforge.vhosts.syncAll(true);
+                setSites(updated);
               } else {
                 setSites(await window.localforge.vhosts.list());
               }
               return res;
+            }}
+            onDeleteProject={async (siteName) => {
+              const updated = await window.localforge.vhosts.deleteProject(siteName);
+              setSites(updated);
+              setServices(await window.localforge.services.getStatuses());
+              addToast(`${siteName} projesi, dosyaları ve veritabanı silindi; servisler durduruldu.`);
             }}
             t={t.sites}
           />

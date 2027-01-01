@@ -453,6 +453,52 @@ function registerIpcHandlers(): void {
   ipcMain.handle('vhosts:writeEnv', (_e, rootPath: string, content: string) =>
     vhostManager.writeSiteEnv(rootPath, content)
   );
+  ipcMain.handle('vhosts:deleteProject', async (_e, siteName: string) => {
+    const cfg = configManager.get();
+    const safeName = path.basename(siteName || '');
+    if (!safeName || safeName === '.' || safeName === '..') {
+      throw new Error('Geçersiz proje adı.');
+    }
+    const resolvedRoot = path.resolve(cfg.wwwRoot);
+    const targetDir = path.resolve(resolvedRoot, safeName);
+    if (!targetDir.startsWith(resolvedRoot + path.sep)) {
+      throw new Error('Geçersiz proje yolu.');
+    }
+
+    const dbCandidates = new Set<string>([safeName.replace(/[^a-zA-Z0-9_]/g, '_')]);
+    try {
+      const env = vhostManager.readSiteEnv(targetDir);
+      if (env.exists) {
+        const match = env.content.match(/^\s*DB_DATABASE\s*=\s*["']?([^\r\n"']+)["']?/m);
+        if (match?.[1]?.trim()) {
+          dbCandidates.add(match[1].trim());
+        }
+      }
+    } catch {
+      // ignore .env read errors
+    }
+
+    const statuses = await serviceManager.getStatuses();
+    const mysqlRunning = statuses.find((s) => s.id === 'mysql')?.status === 'running';
+    if (mysqlRunning) {
+      for (const dbName of dbCandidates) {
+        if (!dbName) continue;
+        try {
+          await databaseManager.dropDatabase(dbName);
+        } catch {
+          // ignore if system db or already absent
+        }
+      }
+    }
+
+    await serviceManager.stopAll();
+
+    if (fs.existsSync(targetDir)) {
+      await fs.promises.rm(targetDir, { recursive: true, force: true });
+    }
+
+    return vhostManager.syncAll(true);
+  });
 
   ipcMain.handle('ssl:trustRootCA', () => sslManager.trustRootCA());
 
