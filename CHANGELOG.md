@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.1
+- **Window Replica Game/Protected Window Fallback:** Added a `1920×1080 @ 30fps` constrained capture retry plus **Ekranı Yakala & Kırp** (1-click Screen Capture & Crop fallback) and **Tekrar Dene** buttons when games or elevated/fullscreen windows return `Could not start video source`.
+
 ## v2.2.0
 - **Automatic Laragon-Style HTTPS / SSL (`localhost` & `*.test`):**
   - `SslManager` now generates a standards-compliant X.509 v3 **LamasCanyon Root CA** (`basicConstraints=critical,CA:TRUE`, `keyCertSign`) and SAN certificates covering `localhost`, `*.localhost`, `*.test`, `127.0.0.1`, and `::1`.

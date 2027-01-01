@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.2.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.0" />
+      <img src="https://img.shields.io/badge/version-v2.2.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.1" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -114,10 +114,10 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v2.2.0)
+## 📋 Son Sürüm Notları (v2.2.1)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** `LamasCanyon Root CA` (X.509 v3 CA) ve `localhost` + `*.test` + `127.0.0.1` SAN sertifikaları açılışta ve **Apache / Nginx** başlatılmadan önce otomatik üretilir; **Nginx HTTPS (`listen 443 ssl`)** desteği eklendi.
+- **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.1`):** `LamasCanyon Root CA` (X.509 v3 CA) ve `localhost` + `*.test` + `127.0.0.1` SAN sertifikaları açılışta ve **Apache / Nginx** başlatılmadan önce otomatik üretilir; **Nginx HTTPS (`listen 443 ssl`)** desteği eklendi.
 - **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulum paketine dahil edildi; **Terminal** butonu doğrudan Cmder'ı dinamik `PATH` ortamıyla açar.
 - **Mini Mod & Tam Stüdyo Modu (`v2.1.0–v2.1.1`):** Tek tıkla `520×320` kompakt kontrol paneli (**Mini Mod**) ve 6 sekmeli **Tam Stüdyo Modu** arasında geçiş.
 - **Global Windows `PATH` & Xdebug Koruması (`v2.0.0`):** Tek tıkla Windows kullanıcı `PATH`'ine ekleme ve Xdebug port `9000` çakışma koruması.
