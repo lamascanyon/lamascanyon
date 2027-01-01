@@ -19,6 +19,8 @@ import {
   Minus,
   Square,
   Copy,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import type {
@@ -94,6 +96,17 @@ function MainApp() {
     return localStorage.getItem('lamas-theme') === 'summer';
   });
   const [isMaximized, setIsMaximized] = useState<boolean>(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    return localStorage.getItem('lamas-sidebar-collapsed') === '1';
+  });
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem('lamas-sidebar-collapsed', next ? '1' : '0');
+      return next;
+    });
+  };
 
   useEffect(() => {
     window.localforge.windowCtrl.isMaximized().then(setIsMaximized).catch(() => {});
@@ -313,8 +326,20 @@ function MainApp() {
   return (
     <div className="lamas-shell flex h-screen flex-col overflow-hidden border border-slate-800">
       {/* Native Desktop Titlebar */}
-      <header className="lamas-titlebar app-drag flex h-9 shrink-0 items-center justify-between border-b pl-3">
+      <header className="lamas-titlebar app-drag flex h-9 shrink-0 items-center justify-between border-b pl-2">
         <div className="flex items-center gap-2 text-xs">
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            className="app-no-drag flex h-6 w-6 items-center justify-center rounded opacity-75 transition hover:bg-slate-800 hover:opacity-100"
+            title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="h-3.5 w-3.5" />
+            ) : (
+              <PanelLeftClose className="h-3.5 w-3.5" />
+            )}
+          </button>
           <img src="./logo.png" alt="LamasCanyon" className="h-4 w-4 rounded" />
           <span className="lamas-sidebar-brand font-bold tracking-tight">LamasCanyon</span>
           <span className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
@@ -366,35 +391,63 @@ function MainApp() {
       {/* Desktop Workspace */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Sidebar */}
-        <aside className="lamas-sidebar flex w-56 shrink-0 flex-col border-r">
-          <nav className="flex-1 space-y-1 overflow-y-auto p-2.5">
+        <aside
+          className={`lamas-sidebar flex shrink-0 flex-col border-r transition-all duration-150 ${
+            sidebarCollapsed ? 'w-14' : 'w-56'
+          }`}
+        >
+          <nav className="flex-1 space-y-1 overflow-y-auto p-2">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-[13px] font-medium transition ${
+                title={sidebarCollapsed ? item.label : undefined}
+                className={`flex w-full items-center rounded-md border text-[13px] font-medium transition ${
+                  sidebarCollapsed ? 'justify-center px-0 py-2.5' : 'gap-2.5 px-3 py-2'
+                } ${
                   tab === item.id
                     ? 'lamas-nav-active'
                     : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
                 }`}
               >
-                {item.icon}
-                {item.label}
+                <span className="shrink-0">{item.icon}</span>
+                {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
               </button>
             ))}
           </nav>
 
-          <div className="space-y-1.5 border-t border-slate-800 p-2.5 text-[11px] text-slate-400">
-            <div className="flex items-center justify-between font-mono">
-              <span className="opacity-75">PHP</span>
-              <span className="font-semibold text-slate-200">{config.activeVersions.php || '—'}</span>
-            </div>
-            <div className="flex items-center justify-between font-mono">
-              <span className="opacity-75">WEB</span>
-              <span className="font-semibold text-slate-200">
-                {config.webServer.toUpperCase()} :{config.ports.http}
-              </span>
-            </div>
+          <div className="border-t border-slate-800 p-2 text-[11px] text-slate-400">
+            {!sidebarCollapsed && (
+              <div className="mb-2 space-y-1 px-0.5">
+                <div className="flex items-center justify-between gap-2 font-mono">
+                  <span className="shrink-0 opacity-75">PHP</span>
+                  <span className="truncate font-semibold text-slate-200" title={config.activeVersions.php || ''}>
+                    {config.activeVersions.php || '—'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 font-mono">
+                  <span className="shrink-0 opacity-75">WEB</span>
+                  <span className="truncate font-semibold text-slate-200">
+                    {config.webServer.toUpperCase()} :{config.ports.http}
+                  </span>
+                </div>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
+              className={`lamas-theme-btn flex w-full items-center rounded-md border py-1.5 text-[11px] font-medium transition ${
+                sidebarCollapsed ? 'justify-center px-0' : 'justify-between px-2.5'
+              }`}
+            >
+              {!sidebarCollapsed && <span>Menüyü Daralt</span>}
+              {sidebarCollapsed ? (
+                <PanelLeftOpen className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <PanelLeftClose className="h-3.5 w-3.5 shrink-0" />
+              )}
+            </button>
           </div>
         </aside>
 
