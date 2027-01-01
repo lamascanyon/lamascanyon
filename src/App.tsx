@@ -71,7 +71,7 @@ function MainApp() {
   const [tab, setTab] = useState<TabId>('dashboard');
   const [dashboardSub, setDashboardSub] = useState<'services' | 'packages'>('services');
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
-  const [appVersion, setAppVersion] = useState('2.2');
+  const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
   });
@@ -206,7 +206,7 @@ function MainApp() {
       window.localforge.logs.getAll(),
       window.localforge.tunnel.getStatus(),
     ]);
-    setAppVersion(ver.replace(/\.0$/, ''));
+    setAppVersion(ver);
     setConfig(cfg);
     if (cfg.onboardingCompleted === false && !localStorage.getItem('lamas-tour-done')) {
       setShowTour(true);
