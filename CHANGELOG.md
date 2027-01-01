@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.7
+- **Footer Dedication:** Added `© Arhan ❤️` to the bottom-right corner of the desktop status bar.
+
 ## v1.8.6
 - **Zero-Wizard Silent Auto-Update:** In-app updates now run the NSIS installer silently (`/S` with UAC elevation) without showing the fresh-install wizard steps, and automatically relaunch `LamasCanyon.exe` once the update finishes.
 

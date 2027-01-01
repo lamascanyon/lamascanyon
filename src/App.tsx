@@ -873,6 +873,10 @@ function MainApp() {
               </option>
             ))}
           </select>
+          <span className="opacity-35">|</span>
+          <span className="font-medium opacity-85">
+            © Arhan ❤️
+          </span>
         </div>
       </footer>
 
