@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LamasCanyon — Linux &amp; Windows Sunucu Tek Localhost Stüdyosunda (Laragon &amp; XAMPP Alternatifi)</title>
+    <title>LamasCanyon — Linux &amp; Windows Server Unified in One Localhost Studio (Laragon &amp; XAMPP Alternative)</title>
     <meta
       name="description"
-      content="Piyasada bir ilk: Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB ile IIS Express 10, ASP.NET (.aspx) ve .NET Core'u tek pencerede birleştiren %100 ücretsiz Windows localhost stüdyosu."
+      content="A market first: 100% free Windows localhost studio uniting Apache, Nginx, PHP, MySQL, PostgreSQL, MongoDB with IIS Express 10, ASP.NET (.aspx) &amp; .NET Core in one window."
     />
     <meta
       name="keywords"
-      content="LamasCanyon, Laragon alternatifi, Laragon alternative, XAMPP alternative, IIS Express localhost, ASP.NET aspx local server, Windows localhost studio, PHP server, Apache, Nginx, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Mailpit, SSL, *.test"
+      content="LamasCanyon, Laragon alternative, XAMPP alternative, IIS Express localhost, ASP.NET aspx local server, Windows localhost studio, PHP server, Apache, Nginx, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, Mailpit, SSL, *.test"
     />
     <meta name="author" content="Uğur ARIKAN" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lamascanyon.github.io/lamascanyon/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="LamasCanyon — Linux &amp; Windows Sunucu Tek Pencerede | Ücretsiz Localhost Stüdyosu" />
+    <meta property="og:title" content="LamasCanyon — Hybrid Linux &amp; Windows Localhost Studio | Free Forever" />
     <meta
       property="og:description"
-      content="Hem Apache/Nginx/PHP/MariaDB/PostgreSQL/MongoDB hem de IIS Express 10 (ASP.NET .aspx & .NET Core)! Laragon & XAMPP alternatifi, ömür boyu %100 ücretsiz."
+      content="Run Apache, Nginx, PHP, MariaDB, PostgreSQL &amp; MongoDB alongside IIS Express 10 (ASP.NET .aspx &amp; .NET Core) in one studio. 100% free forever."
     />
     <meta property="og:url" content="https://lamascanyon.github.io/lamascanyon/" />
     <meta property="og:image" content="https://lamascanyon.github.io/lamascanyon/social-preview.png" />
@@ -1140,8 +1140,7 @@
         }
 
         var saved = localStorage.getItem('lamas-web-lang');
-        var navLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
-        applyLang((saved && I18N[saved]) ? saved : (I18N[navLang] ? navLang : 'tr'));
+        applyLang((saved && I18N[saved]) ? saved : 'en');
         document.getElementById('lang-select').addEventListener('change', function (e) { applyLang(e.target.value); });
 
         // Scroll progress + Back to top

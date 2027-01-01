@@ -1,9 +1,9 @@
-<div align="center">
+﻿<div align="center">
   <img src="public/logo.png" alt="LamasCanyon Logo" width="110" />
   <h1>LamasCanyon</h1>
   <p>
-    <a href="README.md">🇹🇷 Türkçe</a> |
-    <a href="README.en.md">🇺🇸 English</a> |
+    <a href="README.tr.md">🇹🇷 Türkçe</a> |
+    <a href="README.md">🇺🇸 English</a> |
     <strong>🇩🇪 Deutsch</strong> |
     <a href="README.es.md">🇪🇸 Español</a> |
     <a href="README.fr.md">🇫🇷 Français</a> |

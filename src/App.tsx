@@ -73,7 +73,7 @@ function MainApp() {
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
   const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(() => {
-    return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
+    return (localStorage.getItem('lamas-lang') as Lang) || 'en';
   });
   const [showTour, setShowTour] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
