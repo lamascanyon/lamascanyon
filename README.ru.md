@@ -35,7 +35,8 @@
 - **Мульти-сервисы и порты:** Apache, Nginx, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached и Mailpit.
 - **Авто `*.test` и локальный SSL:** Автоматические VirtualHosts и локальный HTTPS.
 - **Диспетчер задач и бэкапы:** Мониторинг RAM/CPU/PID и восстановление в один клик.
-- **Quick App и редактор `.env`:** Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express и Python Flask.
+- **Нативный интерфейс и Центр пакетов:** Заголовок окна Windows, строка состояния, изменяемая ширина меню и установка в один клик **phpMyAdmin 5 и 6 (PHP 8.4/8.5)**, PostgreSQL 17 и MongoDB 8.
+- **Quick App, удаление проектов и редактор `.env`:** Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Express и Python Flask с очисткой файлов и БД.
 
 ---
 

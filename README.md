@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.6.8-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.8" />
+      <img src="https://img.shields.io/badge/version-v1.7.3-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.7.3" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -96,8 +96,8 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 | **Pencere Replikası (Modern OnTopReplica)** | İstediğiniz açık pencereyi veya ekranı her zaman üstte (`Ctrl+T`), saydam (`%25–%100`), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt (`Ctrl+H`), tıklama geçirgen (`Ctrl+G`) ve panoya anlık görüntü (`📸`) kopyalayan canlı önizleme penceresine dönüştürme. |
 | **Canlı Görev Yöneticisi (`Private RAM`)** | Uygulama çekirdeği ve yalnızca LamasCanyon'un başlattığı aktif sunucu süreçlerinin gerçek özel bellek (`privateBytes`), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
 | **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432`, `27017` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve yönetici yetkisiyle (UAC) tek tıkla sonlandırır. |
-| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
-| **Otomatik Virtual Host & SSL** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, yerel Root CA ile HTTPS sertifikası üretir ve aktif Apache/Nginx'i otomatik yeniler. |
+| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
+| **Otomatik Virtual Host, SSL & Proje Silme** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, yerel Root CA ile HTTPS sertifikası üretir, aktif Apache/Nginx'i otomatik yeniler ve tek tıkla proje dosyaları + veritabanı + vhost temizliği yapar. |
 | **Quick App & Görsel `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
 | **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı (`1025` / `8025`). |
@@ -109,14 +109,15 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v1.6.8)
+## 📋 Son Sürüm Notları (v1.7.3)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
+- **Gerçek Masaüstü Program Arayüzü (v1.6.9–v1.7.2):** Özel pencere başlık çubuğu (Küçült / Ekranı Kapla / Kapat), alt durum çubuğu, üstten tek tıkla daraltılabilir ve sağ kenardan serbestçe genişletilebilir sol menü.
+- **phpMyAdmin 5 & phpMyAdmin 6 (PHP 8.4/8.5):** Kurulum **PHP & Paket Merkezi → Temel Araçlar** altına taşındı; Apache FastCGI `ProxyFCGIBackendType GENERIC` ile `/phpmyadmin` (`No input file specified.` & `9000c:`) hatası giderildi.
+- **Güvenli Proje Silme (Siteler & Projeler):** Proje silerken çalışan servisleri durdurur, proje dosyalarını, eşleşen veritabanını ve vhost/hosts kayıtlarını temizler.
+- **WordPress Quick App & SSL Root CA Düzeltmeleri:** Güvenilir Node `fetch` ile WordPress indirme ve bozuk Apache `openssl.exe` durumunda çalışan OpenSSL'e otomatik geçiş.
 - **Modern Pencere Replikası (OnTopReplica):** Her zaman üstte (`Ctrl+T`), saydamlık (`%25–%100`), bölge kırpma + kayıtlı bölgeler, 4 köşeye yaslama (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt çerçevesiz mod (`Ctrl+H`), hayalet tıklama geçirgenliği (`Ctrl+G`), anlık görüntü kopyalama (`📸`) ve hedef pencereyi öne getirme.
 - **Düşük RAM & Gerçek Bellek Ölçümü:** `in-process-gpu` ile ayrı GPU süreci kaldırıldı, MySQL geliştirici bellek ayarları optimize edildi ve Görev Yöneticisi gerçek özel belleği (`privateBytes`) gösterecek şekilde güncellendi.
-- **Akıllı Güncelleme & Duyuru Sistemi:** Sol menüde kalıcı indirme yüzdesi (`%`), GitHub API `HTTP 403` yedek yönlendirmesi, hata anında Manuel İndir kısayolu ve uzaktan duyuru banner'ı (`announcements.json`).
-- **Temiz Kaldırma, Fabrika Sıfırlama & Pastel Tema:** İz bırakmayan NSIS kaldırıcı, Ayarlar'dan tek tıkla fabrika ayarlarına dönüş ve göz yormayan pastel Akdeniz teması.
-- **PostgreSQL 17, MongoDB 8 & Python Flask:** Tek tıkla kurulum, otomatik cluster başlatma ve yeni Quick App şablonu.
 
 ---
 

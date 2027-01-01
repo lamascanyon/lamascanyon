@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.6.8-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.6.8" />
+      <img src="https://img.shields.io/badge/version-v1.7.3-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.7.3" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -76,7 +76,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 
 ## 📥 Download
 
-Download the latest Windows installer (`LamasCanyon.Setup.1.6.8.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+Download the latest Windows installer (`LamasCanyon.Setup.1.7.3.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 
 > Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 
@@ -90,8 +90,9 @@ Download the latest Windows installer (`LamasCanyon.Setup.1.6.8.exe`) from **[Re
 | **Window Replica (Modern OnTopReplica)** | Float any open window or screen always-on-top (`Ctrl+T`) with opacity (`25%–100%`), interactive region crop + saved regions, 4-corner snap (`↖ ↗ ↙ ↘`), double-click fullscreen (`Esc`), compact borderless mode (`Ctrl+H`), hover-safe click-through (`Ctrl+G`), and snapshot to clipboard (`📸`). |
 | **Live Task Manager (`Private RAM`)** | Monitor real unshared memory (`privateBytes`), CPU, and PID usage for LamasCanyon and its managed server processes, with one-click stop. |
 | **Port Conflict Killer** | Detects any process holding ports (`80`, `3306`, `5432`, `27017`, etc.) and terminates it in one click with UAC elevation. |
-| **Multi-Version & Package Hub** | Switch PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python, and Redis versions; one-click install for official PHP, PostgreSQL 17, MongoDB 8, phpMyAdmin, Adminer, Composer, Nginx, Redis, Mailpit, or custom ZIPs. |
-| **Auto Virtual Hosts & Local SSL** | Maps `C:\LamasCanyon\www` projects to `*.test`, updates Windows `hosts`, trusts a local Root CA for HTTPS, and auto-reloads Apache/Nginx. |
+| **Multi-Version & Package Hub** | Switch PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python, and Redis versions; one-click install for official PHP, PostgreSQL 17, MongoDB 8, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, Adminer, Composer, Nginx, Redis, Mailpit, or custom ZIPs. |
+| **Auto Virtual Hosts, Local SSL & Project Delete** | Maps `C:\LamasCanyon\www` projects to `*.test`, updates Windows `hosts`, trusts a local Root CA for HTTPS (with verified OpenSSL fallback), auto-reloads Apache/Nginx, and cleanly deletes project files, databases, and vhosts in one click. |
+| **Native Desktop Shell & Resizable Sidebar** | Frameless Windows desktop titlebar, bottom status bar, and collapsible + freely drag-resizable navigation sidebar. |
 | **Quick App & Visual `.env` Editor** | Scaffold Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask with a visual `.env` editor. |
 | **Scheduled Full Backup & Restore** | Automate full `.zip` backups of databases, `www/`, and `etc/` daily, weekly, monthly, or custom, and restore in one click. |
 | **Mobile QR, Ngrok, Terminal & Logs** | LAN QR code preview, Ngrok HTTPS tunnel, dynamic-PATH terminal, live log tailing, and built-in config editor. |
