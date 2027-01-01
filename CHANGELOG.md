@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.6
+- **Live Service Refresh & Stack Status Fix:** Installing packages or built-in services in **PHP & Package Hub** now immediately refreshes active service statuses in the **Services** tab without restarting the app, and hides the **Install Built-in Services** button once all core services are installed (showing a `Yerleşik Servisler Kurulu` status badge instead).
+
 ## v1.7.5
 - **Built-in Core Services Setup (`Yerleşik Servisleri Kur`):** Added one-click MySQL 8.4 LTS installation and a **Built-in Core Stack Installer** (PHP NTS + Nginx 1.26.2 + MySQL 8.4 LTS + Composer + Mailpit + phpMyAdmin 6) into `C:\LamasCanyon\bin` directly inside the First-Run Onboarding Wizard and **PHP & Package Hub → Core Tools** with live progress tracking.
 

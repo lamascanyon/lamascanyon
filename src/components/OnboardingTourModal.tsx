@@ -45,6 +45,9 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
   const totalSteps = 2 + t.steps.length;
 
   useEffect(() => {
+    void window.localforge.packages.isDefaultStackInstalled().then((ok) => {
+      if (ok) setStackDone(true);
+    });
     return window.localforge.packages.onStackProgress((info) => {
       setStackProgress(info);
     });

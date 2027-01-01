@@ -691,6 +691,7 @@ function MainApp() {
             onBinariesChanged={async () => {
               setBinaries(await window.localforge.binaries.scanAll());
               setConfig(await window.localforge.config.get());
+              setServices(await window.localforge.services.getStatuses());
             }}
             onRestartWebServer={async () => {
               await window.localforge.services.restart(config.webServer);

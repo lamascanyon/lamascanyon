@@ -391,6 +391,19 @@ export class PackageManager {
     throw new Error(`Unknown package: ${id}`);
   }
 
+  isDefaultStackInstalled(): boolean {
+    const { binRoot } = this.configManager.get();
+    const hasPhp = this.binaryManager.scanCategory('php').length > 0;
+    const hasWeb =
+      this.binaryManager.scanCategory('nginx').length > 0 ||
+      this.binaryManager.scanCategory('apache').length > 0;
+    const hasMysql = this.binaryManager.scanCategory('mysql').length > 0;
+    const hasComposer = fs.existsSync(path.join(binRoot, 'composer', 'composer.phar'));
+    const hasMailpit = this.binaryManager.scanCategory('mailpit').length > 0;
+    const hasPma = this.isPhpMyAdminInstalled();
+    return hasPhp && hasWeb && hasMysql && hasComposer && hasMailpit && hasPma;
+  }
+
   async installDefaultStack(onProgress?: (step: string, percent: number) => void): Promise<void> {
     const tasks: Array<{ label: string; run: () => Promise<void> }> = [];
 

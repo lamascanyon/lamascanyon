@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Anlık Servis Yenileme & Paket Durumu: Paket Merkezi kurulumları Servisler sekmesini anında günceller; kurulu yerleşik servisler tekrar kurulmaz.',
       'Yerleşik Servis Kurulumu: İlk başlangıçta ve Paket Merkezi’nde tek tıkla PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 kurulumu.',
       'Bağımsız Kök Klasör (C:\\LamasCanyon): Eski C:\\laragon\\* yolları otomatik olarak C:\\LamasCanyon\\* altına taşındı.',
       'Gerçek Masaüstü Program Arayüzü: Özel pencere başlık çubuğu, alt durum çubuğu ve serbestçe genişletilip daraltılabilen sol menü eklendi.',
@@ -436,6 +437,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Live Service Refresh: Package Hub installs immediately update the Services tab without restart and hide duplicate stack install buttons.',
       'Built-in Services Setup: One-click PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 installer in Onboarding & Package Hub.',
       'Independent Root (C:\\LamasCanyon): Automatically migrates legacy C:\\laragon\\* paths to C:\\LamasCanyon\\*.',
       'Native Windows Desktop UI: Custom frameless titlebar, bottom status bar, and collapsible + freely drag-resizable sidebar.',
@@ -565,6 +567,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Live-Dienstaktualisierung: Paketzentrum-Installationen aktualisieren den Dienste-Tab sofort ohne Neustart.',
       'Integrierte Dienste-Einrichtung: Ein-Klick-Installation für PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6.',
       'Eigenes Stammverzeichnis (C:\\LamasCanyon): Veraltete C:\\laragon\\*-Pfade werden automatisch auf C:\\LamasCanyon\\* umgestellt.',
       'Native Windows-Desktop-UI: Rahmenlose Titelleiste, Statusleiste und einklappbare, frei skalierbare Seitenleiste.',
@@ -664,6 +667,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Actualización en Vivo de Servicios: Las instalaciones del Centro de Paquetes actualizan Servicios al instante sin reiniciar.',
       'Instalación de Servicios Integrados: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic al inicio.',
       'Directorio Raíz Independiente (C:\\LamasCanyon): Migra automáticamente rutas heredadas C:\\laragon\\* a C:\\LamasCanyon\\*.',
       'Interfaz de Escritorio Nativa: Barra de título propia, barra de estado y menú lateral plegable y redimensionable.',
@@ -764,6 +768,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Actualisation Instantanée des Services : Les installations du Centre de Paquets mettent à jour l’onglet Services sans redémarrer.',
       'Installation des Services Intégrés : PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic au démarrage.',
       'Racine Indépendante (C:\\LamasCanyon) : Migration automatique des anciens chemins C:\\laragon\\* vers C:\\LamasCanyon\\*.',
       'Interface Bureau Native : Barre de titre dédiée, barre d’état et menu latéral pliable et redimensionnable.',
@@ -866,6 +871,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Мгновенное обновление служб: установки в Центре пакетов сразу отображаются во вкладке Службы без перезапуска.',
       'Установка встроенных служб: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 в один клик при первом запуске.',
       'Независимый корень (C:\\LamasCanyon): Автоматический перенос устаревших путей C:\\laragon\\* в C:\\LamasCanyon\\*.',
       'Нативный интерфейс Windows: собственный заголовок окна, строка состояния и сворачиваемое/растягиваемое меню.',
