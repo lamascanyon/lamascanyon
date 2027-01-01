@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.5
+- **DWM Replica Hotfix (`DwmUpdateThumbnailProperties`):** Fixed the `dwmapi.dll` entrypoint name (`DwmUpdateThumbnailProperties`) and matched the opacity TrackBar dark background in `LamasCanyonReplica.cs`.
+
 ## v2.2.4
 - **True 60–144 FPS Native DWM Thumbnail Window Replica (`OnTopReplica` Architecture):** Added a native Win32/DWM helper (`electron/native/LamasCanyonReplica.cs` -> `LamasCanyonReplica.exe`) using `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateProperties`) just like **OnTopReplica**. Window replicas now composite directly on the Windows GPU at full monitor refresh rate with near-zero CPU, supporting DirectX games (`Knight OnLine Client`), hardware region cropping (`rcSource`), always-on-top (`Ctrl+T`), opacity slider, compact mode (`Ctrl+H`), click-through (`Ctrl+G`), and double-click fullscreen.
 

@@ -66,7 +66,7 @@ namespace LamasCanyonReplica
         public static extern int DwmQueryThumbnailSourceSize(IntPtr thumb, out PSIZE size);
 
         [DllImport("dwmapi.dll")]
-        public static extern int DwmUpdateProperties(IntPtr thumb, ref DWM_THUMBNAIL_PROPERTIES props);
+        public static extern int DwmUpdateThumbnailProperties(IntPtr thumb, ref DWM_THUMBNAIL_PROPERTIES props);
 
         [DllImport("user32.dll")]
         public static extern bool IsWindow(IntPtr hWnd);
@@ -198,7 +198,8 @@ namespace LamasCanyonReplica
                 TickStyle = TickStyle.None,
                 AutoSize = false,
                 Width = 72,
-                Height = 24
+                Height = 24,
+                BackColor = Color.FromArgb(15, 23, 42)
             };
             _opacityBar.ValueChanged += (s, e) => Opacity = _opacityBar.Value / 100.0;
 
@@ -315,7 +316,7 @@ namespace LamasCanyonReplica
                 rcSource = new Native.RECT(sx, sy, sr, sb),
                 rcDestination = new Native.RECT(dx, dy, dx + fitW, dy + fitH)
             };
-            Native.DwmUpdateProperties(_thumb, ref props);
+            Native.DwmUpdateThumbnailProperties(_thumb, ref props);
         }
 
         protected override void OnResize(EventArgs e)
