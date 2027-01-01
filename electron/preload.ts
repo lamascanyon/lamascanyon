@@ -151,6 +151,13 @@ export interface LocalForgeApi {
     openExternal: (url: string) => Promise<void>;
     openPath: (targetPath: string) => Promise<void>;
   };
+  windowCtrl: {
+    minimize: () => Promise<void>;
+    maximizeToggle: () => Promise<boolean>;
+    close: () => Promise<void>;
+    isMaximized: () => Promise<boolean>;
+    onMaximizedChanged: (cb: (maximized: boolean) => void) => () => void;
+  };
 }
 
 const api: LocalForgeApi = {
@@ -299,6 +306,17 @@ const api: LocalForgeApi = {
   shell: {
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
     openPath: (targetPath) => ipcRenderer.invoke('shell:openPath', targetPath),
+  },
+  windowCtrl: {
+    minimize: () => ipcRenderer.invoke('window:minimize'),
+    maximizeToggle: () => ipcRenderer.invoke('window:maximizeToggle'),
+    close: () => ipcRenderer.invoke('window:close'),
+    isMaximized: () => ipcRenderer.invoke('window:isMaximized'),
+    onMaximizedChanged: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, maximized: boolean) => cb(maximized);
+      ipcRenderer.on('window:maximized', listener);
+      return () => ipcRenderer.removeListener('window:maximized', listener);
+    },
   },
 };
 

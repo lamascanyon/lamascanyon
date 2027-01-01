@@ -16,6 +16,9 @@ import {
   CheckCircle2,
   Megaphone,
   X,
+  Minus,
+  Square,
+  Copy,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import type {
@@ -90,6 +93,12 @@ function MainApp() {
   const [summerMode, setSummerMode] = useState<boolean>(() => {
     return localStorage.getItem('lamas-theme') === 'summer';
   });
+  const [isMaximized, setIsMaximized] = useState<boolean>(false);
+
+  useEffect(() => {
+    window.localforge.windowCtrl.isMaximized().then(setIsMaximized).catch(() => {});
+    return window.localforge.windowCtrl.onMaximizedChanged(setIsMaximized);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setSplashDone(true), 1400);
@@ -299,123 +308,98 @@ function MainApp() {
     addToast(t.toasts.settingsSaved);
   };
 
+  const activeNavLabel = navItems.find((item) => item.id === tab)?.label ?? 'LamasCanyon';
+
   return (
-    <div className="lamas-shell flex h-screen overflow-hidden">
-      {/* Sidebar */}
-      <aside className="lamas-sidebar flex w-64 shrink-0 flex-col border-r">
-        <div className="flex items-center gap-2.5 border-b border-slate-800 px-5 py-4">
-          <img
-            src="./logo.png"
-            alt="LamasCanyon"
-            className="h-10 w-10 rounded-xl"
-          />
-          <div>
-            <div className="lamas-sidebar-brand text-base font-extrabold tracking-tight">
-              LamasCanyon
-            </div>
-            <div className="lamas-sidebar-sub text-[11px]">
-              {runningCount > 0 ? (
-                <span className="text-emerald-400">
-                  {runningCount} {t.activeServices}
-                </span>
-              ) : (
-                `v${appVersion} · Erdemli`
-              )}
-            </div>
-          </div>
+    <div className="lamas-shell flex h-screen flex-col overflow-hidden border border-slate-800">
+      {/* Native Desktop Titlebar */}
+      <header className="lamas-titlebar app-drag flex h-9 shrink-0 items-center justify-between border-b pl-3">
+        <div className="flex items-center gap-2 text-xs">
+          <img src="./logo.png" alt="LamasCanyon" className="h-4 w-4 rounded" />
+          <span className="lamas-sidebar-brand font-bold tracking-tight">LamasCanyon</span>
+          <span className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+            v{appVersion}
+          </span>
+          <span className="opacity-40">/</span>
+          <span className="font-medium opacity-85">{activeNavLabel}</span>
         </div>
 
-        <nav className="flex-1 space-y-1.5 overflow-y-auto p-3">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setTab(item.id)}
-              className={`flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-[13px] font-semibold transition ${
-                tab === item.id
-                  ? 'lamas-nav-active'
-                  : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
+        <div className="app-no-drag flex h-full items-center">
+          <div className="mr-2 flex items-center gap-1.5 rounded border border-slate-700/70 bg-slate-900/50 px-2 py-0.5 text-[11px]">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                runningCount > 0 ? 'bg-emerald-400' : 'bg-slate-500'
               }`}
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="space-y-2 border-t border-slate-800 p-3 text-[11px] text-slate-400">
-          <div className="flex gap-1.5">
-            <button
-              onClick={() => setSummerMode((prev) => !prev)}
-              className="lamas-theme-btn flex flex-1 items-center justify-between rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
-            >
-              <span className="flex items-center gap-1.5 truncate">
-                {summerMode ? (
-                  <Sun className="h-3.5 w-3.5 shrink-0 text-amber-500" />
-                ) : (
-                  <Moon className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
-                )}
-                <span className="truncate">{summerMode ? t.theme.summer : t.theme.night}</span>
-              </span>
-            </button>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-              className="lamas-theme-btn rounded-lg border px-2 py-1.5 text-[11px] font-semibold outline-none"
-              title="Language / Dil"
-            >
-              {(Object.keys(LANGUAGE_LABELS) as Lang[]).map((code) => (
-                <option key={code} value={code}>
-                  {code.toUpperCase()}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="truncate font-mono">PHP: {config.activeVersions.php || '—'}</div>
-          <div className="truncate font-mono">
-            Web: {config.webServer.toUpperCase()} (:{config.ports.http})
+            />
+            <span className={runningCount > 0 ? 'text-emerald-400 font-medium' : 'text-slate-400'}>
+              {runningCount > 0 ? `${runningCount} ${t.activeServices}` : 'Hazır'}
+            </span>
           </div>
 
-          {/* Always-visible Update Control & Download Progress */}
-          <div className="pt-1">
-            {updateProgress !== null ? (
-              <div className="space-y-1 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-amber-300">
-                  <span>{t.about.downloading}</span>
-                  <span className="font-mono">%{updateProgress}</span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                  <div
-                    className="h-full bg-amber-400 transition-all"
-                    style={{ width: `${updateProgress}%` }}
-                  />
-                </div>
-              </div>
-            ) : updateInfo?.hasUpdate ? (
-              <button
-                type="button"
-                onClick={() => void handleInstallUpdate()}
-                className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-2.5 py-1.5 text-[11px] font-bold text-slate-950 transition hover:bg-amber-400"
-              >
-                <Download className="h-3.5 w-3.5" />
-                v{updateInfo.latestVersion} Güncelle
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled={checkingUpdate}
-                onClick={() => void handleManualCheckUpdates()}
-                className="lamas-theme-btn flex w-full items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition disabled:opacity-50"
-              >
-                <RefreshCw className={`h-3 w-3 ${checkingUpdate ? 'animate-spin' : ''}`} />
-                {checkingUpdate ? t.about.checking : t.about.checkUpdates}
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => void window.localforge.windowCtrl.minimize()}
+            className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
+            title="Simge Durumuna Küçült"
+          >
+            <Minus className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => void window.localforge.windowCtrl.maximizeToggle()}
+            className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
+            title={isMaximized ? 'Önceki Boyut' : 'Ekranı Kapla'}
+          >
+            {isMaximized ? <Copy className="h-3 w-3" /> : <Square className="h-3 w-3" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => void window.localforge.windowCtrl.close()}
+            className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-rose-600 hover:text-white hover:opacity-100"
+            title="Kapat"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
-      </aside>
+      </header>
 
-      {/* Main Content */}
-      <main className="flex flex-1 flex-col overflow-y-auto p-6">
+      {/* Desktop Workspace */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {/* Sidebar */}
+        <aside className="lamas-sidebar flex w-56 shrink-0 flex-col border-r">
+          <nav className="flex-1 space-y-1 overflow-y-auto p-2.5">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setTab(item.id)}
+                className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-[13px] font-medium transition ${
+                  tab === item.id
+                    ? 'lamas-nav-active'
+                    : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="space-y-1.5 border-t border-slate-800 p-2.5 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between font-mono">
+              <span className="opacity-75">PHP</span>
+              <span className="font-semibold text-slate-200">{config.activeVersions.php || '—'}</span>
+            </div>
+            <div className="flex items-center justify-between font-mono">
+              <span className="opacity-75">WEB</span>
+              <span className="font-semibold text-slate-200">
+                {config.webServer.toUpperCase()} :{config.ports.http}
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex flex-1 flex-col overflow-y-auto p-4">
         {announcement && (
           <div
             className={`mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs ${
@@ -711,6 +695,89 @@ function MainApp() {
         {tab === 'replica' && <ReplicaView />}
         </div>
       </main>
+      </div>
+
+      {/* Native Desktop Status Bar */}
+      <footer className="lamas-statusbar flex h-7 shrink-0 items-center justify-between border-t px-3 text-[11px]">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5 font-medium">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                runningCount > 0 ? 'bg-emerald-400' : 'bg-slate-500'
+              }`}
+            />
+            {runningCount > 0 ? `${runningCount} ${t.activeServices}` : `v${appVersion} · Erdemli`}
+          </span>
+          <span className="opacity-35">|</span>
+          <span className="font-mono">PHP {config.activeVersions.php || '—'}</span>
+          <span className="opacity-35">|</span>
+          <span className="font-mono">
+            {config.webServer.toUpperCase()} :{config.ports.http}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {updateProgress !== null ? (
+            <div className="flex items-center gap-2 text-amber-300">
+              <span>{t.about.downloading}</span>
+              <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-800">
+                <div
+                  className="h-full bg-amber-400 transition-all"
+                  style={{ width: `${updateProgress}%` }}
+                />
+              </div>
+              <span className="font-mono font-semibold">%{updateProgress}</span>
+            </div>
+          ) : updateInfo?.hasUpdate ? (
+            <button
+              type="button"
+              onClick={() => void handleInstallUpdate()}
+              className="flex items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-slate-950 hover:bg-amber-400"
+            >
+              <Download className="h-3 w-3" />
+              v{updateInfo.latestVersion} Güncelle
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={checkingUpdate}
+              onClick={() => void handleManualCheckUpdates()}
+              className="flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-slate-800 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3 w-3 ${checkingUpdate ? 'animate-spin' : ''}`} />
+              <span>{checkingUpdate ? t.about.checking : t.about.checkUpdates}</span>
+            </button>
+          )}
+
+          <span className="opacity-35">|</span>
+
+          <button
+            type="button"
+            onClick={() => setSummerMode((prev) => !prev)}
+            className="flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-slate-800"
+          >
+            {summerMode ? (
+              <Sun className="h-3 w-3 text-amber-500" />
+            ) : (
+              <Moon className="h-3 w-3 text-yellow-300" />
+            )}
+            <span>{summerMode ? t.theme.summer : t.theme.night}</span>
+          </button>
+
+          <select
+            value={lang}
+            onChange={(e) => setLang(e.target.value as Lang)}
+            className="rounded border border-slate-700/70 bg-transparent px-1.5 py-0.5 text-[10px] font-semibold outline-none"
+            title="Language / Dil"
+          >
+            {(Object.keys(LANGUAGE_LABELS) as Lang[]).map((code) => (
+              <option key={code} value={code} className="bg-slate-900 text-slate-100">
+                {code.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </div>
+      </footer>
 
       {showTour && (
         <OnboardingTourModal

@@ -139,7 +139,8 @@ function createWindow(): void {
     height: 820,
     minWidth: 960,
     minHeight: 640,
-    backgroundColor: '#051120',
+    frame: false,
+    backgroundColor: '#0d1624',
     title: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     show: false,
@@ -177,6 +178,13 @@ function createWindow(): void {
   } else {
     mainWindow.loadFile(path.join(__dirname, '..', '..', 'dist', 'index.html'));
   }
+
+  mainWindow.on('maximize', () => {
+    mainWindow?.webContents.send('window:maximized', true);
+  });
+  mainWindow.on('unmaximize', () => {
+    mainWindow?.webContents.send('window:maximized', false);
+  });
 
   mainWindow.on('close', (e) => {
     if (!isQuitting && configManager.get().minimizeToTray) {
@@ -606,6 +614,23 @@ function registerIpcHandlers(): void {
   );
   ipcMain.handle('updates:check', () => updateManager.checkForUpdates(false));
   ipcMain.handle('updates:getAnnouncement', () => updateManager.fetchAnnouncement());
+
+  ipcMain.handle('window:minimize', () => {
+    mainWindow?.minimize();
+  });
+  ipcMain.handle('window:maximizeToggle', () => {
+    if (!mainWindow) return false;
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
+      mainWindow.maximize();
+    }
+    return mainWindow.isMaximized();
+  });
+  ipcMain.handle('window:close', () => {
+    mainWindow?.close();
+  });
+  ipcMain.handle('window:isMaximized', () => mainWindow?.isMaximized() ?? false);
 
   ipcMain.handle('replica:listSources', async () => {
     const sources = await desktopCapturer.getSources({
