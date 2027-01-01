@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Server,
   Globe,
@@ -8,6 +8,9 @@ import {
   ArrowRight,
   ArrowLeft,
   Languages,
+  Download,
+  Loader2,
+  CheckCircle2,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, type Lang, type Translations } from '../i18n';
 
@@ -15,6 +18,7 @@ interface OnboardingTourModalProps {
   t: Translations['tour'];
   lang: Lang;
   onChangeLang: (lang: Lang) => void;
+  onStackInstalled?: () => Promise<void>;
   onClose: () => void;
 }
 
@@ -30,10 +34,35 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
   t,
   lang,
   onChangeLang,
+  onStackInstalled,
   onClose,
 }) => {
   const [step, setStep] = useState(0);
-  const totalSteps = 1 + t.steps.length;
+  const [installingStack, setInstallingStack] = useState(false);
+  const [stackProgress, setStackProgress] = useState<{ step: string; percent: number } | null>(null);
+  const [stackError, setStackError] = useState<string | null>(null);
+  const [stackDone, setStackDone] = useState(false);
+  const totalSteps = 2 + t.steps.length;
+
+  useEffect(() => {
+    return window.localforge.packages.onStackProgress((info) => {
+      setStackProgress(info);
+    });
+  }, []);
+
+  const handleInstallStack = async () => {
+    setInstallingStack(true);
+    setStackError(null);
+    try {
+      await window.localforge.packages.installDefaultStack();
+      setStackDone(true);
+      if (onStackInstalled) await onStackInstalled();
+    } catch (err) {
+      setStackError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setInstallingStack(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
@@ -84,14 +113,78 @@ export const OnboardingTourModal: React.FC<OnboardingTourModalProps> = ({
               </select>
             </div>
           </div>
+        ) : step === 1 ? (
+          <div className="my-5 space-y-4">
+            <div className="flex flex-col items-center text-center">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-slate-950">
+                <Package className="h-8 w-8 text-emerald-400" />
+              </div>
+              <h3 className="text-base font-bold text-slate-100">
+                {lang === 'tr' ? 'Yerleşik Servisleri Kur' : 'Install Built-in Services'}
+              </h3>
+              <p className="mt-1 max-w-md text-xs leading-relaxed text-slate-300">
+                {lang === 'tr'
+                  ? 'Hemen çalışmaya başlamak için PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit ve phpMyAdmin 6 paketlerini C:\\LamasCanyon\\bin altına tek tıkla kurabilirsiniz.'
+                  : 'Install PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit, and phpMyAdmin 6 into C:\\LamasCanyon\\bin in one click.'}
+              </p>
+            </div>
+
+            {stackProgress && (
+              <div className="space-y-1.5 rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs">
+                <div className="flex items-center justify-between text-slate-200">
+                  <span>{stackProgress.step}</span>
+                  <span className="font-mono font-semibold text-sky-400">%{stackProgress.percent}</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="h-full bg-sky-500 transition-all"
+                    style={{ width: `${stackProgress.percent}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {stackError && (
+              <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-200">
+                {stackError}
+              </div>
+            )}
+
+            {stackDone ? (
+              <div className="flex items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-300">
+                <CheckCircle2 className="h-4 w-4" />
+                {lang === 'tr' ? 'Yerleşik servisler başarıyla kuruldu!' : 'Built-in services installed successfully!'}
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={installingStack}
+                onClick={() => void handleInstallStack()}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+              >
+                {installingStack ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4" />
+                )}
+                {installingStack
+                  ? lang === 'tr'
+                    ? 'Servisler İndiriliyor ve Kuruluyor...'
+                    : 'Downloading & Installing Services...'
+                  : lang === 'tr'
+                  ? 'Yerleşik Servisleri Kur'
+                  : 'Install Built-in Services'}
+              </button>
+            )}
+          </div>
         ) : (
           <div className="my-6 flex flex-col items-center text-center">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-700 bg-slate-950">
-              {STEP_ICONS[step]}
+              {STEP_ICONS[step - 1]}
             </div>
-            <h3 className="text-lg font-bold text-slate-100">{t.steps[step - 1].title}</h3>
+            <h3 className="text-lg font-bold text-slate-100">{t.steps[step - 2].title}</h3>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-300">
-              {t.steps[step - 1].desc}
+              {t.steps[step - 2].desc}
             </p>
           </div>
         )}

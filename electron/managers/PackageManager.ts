@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'nginx' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'nginx' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
@@ -239,6 +239,13 @@ export class PackageManager {
         installed: this.binaryManager.scanCategory('nginx').length > 0,
       },
       {
+        id: 'mysql',
+        name: 'MySQL',
+        description: 'Resmi MySQL 8.4 LTS veritabanı sunucusu (Windows x64)',
+        version: '8.4.3',
+        installed: this.binaryManager.scanCategory('mysql').length > 0,
+      },
+      {
         id: 'redis',
         name: 'Redis',
         description: 'Bellek içi önbellek ve kuyruk sunucusu (Windows x64)',
@@ -326,6 +333,17 @@ export class PackageManager {
       return target;
     }
 
+    if (id === 'mysql') {
+      const target = path.join(binRoot, 'mysql');
+      await this.downloadAndExtract(
+        'https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.3-winx64.zip',
+        target,
+        'mysql-8.4.3-winx64.zip'
+      );
+      this.logManager.add('package', 'info', 'Installed MySQL 8.4.3');
+      return target;
+    }
+
     if (id === 'redis') {
       const target = path.join(binRoot, 'redis', 'redis-x64-5.0.14.1');
       await this.downloadAndExtract(
@@ -371,6 +389,83 @@ export class PackageManager {
     }
 
     throw new Error(`Unknown package: ${id}`);
+  }
+
+  async installDefaultStack(onProgress?: (step: string, percent: number) => void): Promise<void> {
+    const tasks: Array<{ label: string; run: () => Promise<void> }> = [];
+
+    if (this.binaryManager.scanCategory('php').length === 0) {
+      tasks.push({
+        label: 'PHP (NTS)',
+        run: async () => {
+          const releases = await this.listAvailablePhpReleases();
+          const nts = releases.find((r) => r.variant === 'nts' && !r.installed) || releases.find((r) => !r.installed);
+          if (nts) await this.installPhpFromUrl(nts.url);
+        },
+      });
+    }
+
+    if (this.binaryManager.scanCategory('nginx').length === 0 && this.binaryManager.scanCategory('apache').length === 0) {
+      tasks.push({
+        label: 'Nginx 1.26.2',
+        run: async () => {
+          await this.installToolPackage('nginx');
+          this.configManager.update({ webServer: 'nginx' });
+        },
+      });
+    }
+
+    if (this.binaryManager.scanCategory('mysql').length === 0) {
+      tasks.push({
+        label: 'MySQL 8.4 LTS',
+        run: async () => {
+          await this.installToolPackage('mysql');
+        },
+      });
+    }
+
+    const { binRoot } = this.configManager.get();
+    if (!fs.existsSync(path.join(binRoot, 'composer', 'composer.phar'))) {
+      tasks.push({
+        label: 'Composer',
+        run: async () => {
+          await this.installToolPackage('composer');
+        },
+      });
+    }
+
+    if (this.binaryManager.scanCategory('mailpit').length === 0) {
+      tasks.push({
+        label: 'Mailpit',
+        run: async () => {
+          await this.installToolPackage('mailpit');
+        },
+      });
+    }
+
+    if (!this.isPhpMyAdminInstalled()) {
+      tasks.push({
+        label: 'phpMyAdmin 6',
+        run: async () => {
+          await this.installPhpMyAdmin('6');
+        },
+      });
+    }
+
+    if (tasks.length === 0) {
+      onProgress?.('Hazır', 100);
+      return;
+    }
+
+    for (let i = 0; i < tasks.length; i++) {
+      const t = tasks[i];
+      const pct = Math.round((i / tasks.length) * 100);
+      onProgress?.(t.label, pct);
+      await t.run();
+    }
+
+    this.binaryManager.scanAll();
+    onProgress?.('Tamamlandı', 100);
   }
 
   private downloadFile(url: string, destPath: string): Promise<void> {

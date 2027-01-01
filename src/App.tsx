@@ -181,7 +181,12 @@ function MainApp() {
     ]);
     setAppVersion(ver);
     setConfig(cfg);
-    if (cfg.onboardingCompleted === false && !localStorage.getItem('lamas-tour-done')) {
+    const noCoreBinaries =
+      (bins.php?.length ?? 0) === 0 &&
+      (bins.mysql?.length ?? 0) === 0 &&
+      (bins.nginx?.length ?? 0) === 0 &&
+      (bins.apache?.length ?? 0) === 0;
+    if ((cfg.onboardingCompleted === false || noCoreBinaries) && !localStorage.getItem('lamas-tour-done')) {
       setShowTour(true);
     }
     setServices(svcs);
@@ -856,6 +861,12 @@ function MainApp() {
           t={t.tour}
           lang={lang}
           onChangeLang={setLang}
+          onStackInstalled={async () => {
+            setBinaries(await window.localforge.binaries.scanAll());
+            setConfig(await window.localforge.config.get());
+            setServices(await window.localforge.services.getStatuses());
+            addToast('Yerleşik servisler C:\\LamasCanyon\\bin altına kuruldu.');
+          }}
           onClose={() => {
             localStorage.setItem('lamas-tour-done', '1');
             setShowTour(false);

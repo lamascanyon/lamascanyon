@@ -114,6 +114,8 @@ export interface LocalForgeApi {
     installPhpMyAdmin: (version?: '5' | '6') => Promise<string>;
     listToolPackages: () => Promise<ToolPackageOption[]>;
     installToolPackage: (id: ToolPackageOption['id']) => Promise<string>;
+    installDefaultStack: () => Promise<void>;
+    onStackProgress: (cb: (info: { step: string; percent: number }) => void) => () => void;
     importLocalRuntime: (
       category: 'php' | 'apache' | 'nginx' | 'mysql' | 'nodejs' | 'python' | 'redis',
       sourcePath: string
@@ -260,6 +262,12 @@ const api: LocalForgeApi = {
     installPhpMyAdmin: (version = '5') => ipcRenderer.invoke('packages:installPhpMyAdmin', version),
     listToolPackages: () => ipcRenderer.invoke('packages:listToolPackages'),
     installToolPackage: (id) => ipcRenderer.invoke('packages:installToolPackage', id),
+    installDefaultStack: () => ipcRenderer.invoke('packages:installDefaultStack'),
+    onStackProgress: (cb) => {
+      const listener = (_e: Electron.IpcRendererEvent, info: { step: string; percent: number }) => cb(info);
+      ipcRenderer.on('packages:stackProgress', listener);
+      return () => ipcRenderer.removeListener('packages:stackProgress', listener);
+    },
     importLocalRuntime: (category, sourcePath) =>
       ipcRenderer.invoke('packages:importLocalRuntime', category, sourcePath),
   },

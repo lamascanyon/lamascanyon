@@ -50,6 +50,14 @@ export const PhpView: React.FC<PhpViewProps> = ({
 
   const [packages, setPackages] = useState<ToolPackageOption[]>([]);
   const [installingPkg, setInstallingPkg] = useState<string | null>(null);
+  const [installingStack, setInstallingStack] = useState(false);
+  const [stackStatus, setStackStatus] = useState<{ step: string; percent: number } | null>(null);
+
+  useEffect(() => {
+    return window.localforge.packages.onStackProgress((info) => {
+      setStackStatus(info);
+    });
+  }, []);
 
   const [xdebug, setXdebug] = useState<{ available: boolean; enabled: boolean }>({
     available: false,
@@ -133,6 +141,22 @@ export const PhpView: React.FC<PhpViewProps> = ({
       if (onBinariesChanged) await onBinariesChanged();
     } finally {
       setInstallingPkg(null);
+    }
+  };
+
+  const handleInstallDefaultStack = async () => {
+    setInstallingStack(true);
+    setInstallMsg(null);
+    try {
+      await window.localforge.packages.installDefaultStack();
+      setPackages(await window.localforge.packages.listToolPackages());
+      if (onBinariesChanged) await onBinariesChanged();
+      setInstallMsg('Yerleşik servisler (PHP, Nginx, MySQL 8.4, Composer, Mailpit, phpMyAdmin 6) kuruldu.');
+    } catch (err) {
+      setInstallMsg(`Hata: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setInstallingStack(false);
+      setStackStatus(null);
     }
   };
 
@@ -339,9 +363,26 @@ export const PhpView: React.FC<PhpViewProps> = ({
         <div className="flex-1 space-y-5 overflow-y-auto pr-1">
           {/* Package Hub */}
           <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Package className="h-4 w-4 text-sky-400" />
-              {t.toolsTitle}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                <Package className="h-4 w-4 text-sky-400" />
+                {t.toolsTitle}
+              </div>
+              <button
+                type="button"
+                disabled={installingStack || installingPkg !== null}
+                onClick={() => void handleInstallDefaultStack()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+              >
+                {installingStack ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                {installingStack && stackStatus
+                  ? `${stackStatus.step} (%${stackStatus.percent})`
+                  : 'Yerleşik Servisleri Kur (PHP + Nginx + MySQL)'}
+              </button>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {packages.map((pkg) => (

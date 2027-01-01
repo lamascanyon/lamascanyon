@@ -606,6 +606,11 @@ function registerIpcHandlers(): void {
   ipcMain.handle('packages:installToolPackage', (_e, id: ToolPackageOption['id']) =>
     packageManager.installToolPackage(id)
   );
+  ipcMain.handle('packages:installDefaultStack', async () => {
+    await packageManager.installDefaultStack((step, percent) => {
+      mainWindow?.webContents.send('packages:stackProgress', { step, percent });
+    });
+  });
   ipcMain.handle(
     'packages:importLocalRuntime',
     (

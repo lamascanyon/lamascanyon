@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.5
+- **Built-in Core Services Setup (`Yerleşik Servisleri Kur`):** Added one-click MySQL 8.4 LTS installation and a **Built-in Core Stack Installer** (PHP NTS + Nginx 1.26.2 + MySQL 8.4 LTS + Composer + Mailpit + phpMyAdmin 6) into `C:\LamasCanyon\bin` directly inside the First-Run Onboarding Wizard and **PHP & Package Hub → Core Tools** with live progress tracking.
+
 ## v1.7.4
 - **Independent `C:\LamasCanyon` Root Migration:** Automatically migrates any legacy `C:\laragon\*` root paths (`binRoot`, `wwwRoot`, `dataRoot`, `etcRoot`) in existing user configs to `C:\LamasCanyon\*` so LamasCanyon runs 100% independently in its own directory.
 
