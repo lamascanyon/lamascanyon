@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Görünür Güncelleme İlerleme Penceresi: Arka planda sessiz güncelleme kurulurken "LamasCanyon Güncelleniyor..." penceresi gösterilir ve bitince program otomatik açılır.',
       'Sihirbazsız Otomatik Güncelleme: Uygulama içi güncellemeler artık kurulum adımlarını sormadan sessizce (/S) kurulur ve programı otomatik yeniden başlatır.',
       'Quick App Tam Onarım: Laravel/Symfony/CodeIgniter için otomatik Composer & php.ini, WordPress için otomatik wp-config.php, Vite/Express için npm install ve Flask için .venv kurulumu eklendi.',
       'Windows Sistem Teması Uyumu: Varsayılan olarak Windows Açık/Koyu temasına göre Akdeniz Yazı veya Akdeniz Gecesi otomatik seçilir.',
@@ -443,6 +444,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Visible Update Progress Dialog: Shows a clean "LamasCanyon Updating..." progress window during silent /S installation before auto-relaunching.',
       'Silent Zero-Wizard Auto-Update: In-app updates install silently (/S) without repeating the setup wizard and relaunch automatically.',
       'Quick App Reliability Fix: Auto-fetches Composer & php.ini for PHP frameworks, auto-writes wp-config.php for WordPress, runs npm install for Vite/Express, and sets up .venv for Flask.',
       'Windows System Theme Sync: Automatically switches between Akdeniz Gecesi and Akdeniz Yazı based on Windows Dark/Light mode.',
@@ -579,6 +581,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Sichtbarer Update-Fortschritt: Zeigt während des stillen Updates (/S) ein Fortschrittsfenster bis zum automatischen Neustart.',
       'Stilles Auto-Update ohne Assistent: In-App-Updates installieren sich automatisch (/S) ohne Setup-Schritte und starten die App neu.',
       'Quick App Zuverlässigkeits-Update: Auto-Composer & php.ini für PHP, auto wp-config.php für WordPress, npm install für Vite/Express & .venv für Flask.',
       'Windows-Systemtheme-Sync: Wechselt automatisch zwischen Akdeniz Gecesi und Akdeniz Yazı passend zum Windows-Design.',
@@ -685,6 +688,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Progreso Visible de Actualización: Muestra una ventana de progreso durante la instalación silenciosa (/S) antes de reiniciar.',
       'Actualización Silenciosa Automática: Las actualizaciones internas se instalan automáticamente (/S) sin asistente y reinician la app.',
       'Mejora Total de Quick App: Composer y php.ini automáticos para PHP, wp-config.php para WordPress, npm install para Vite/Express y .venv para Flask.',
       'Sincronización con Tema de Windows: Alterna automáticamente entre Akdeniz Gecesi y Akdeniz Yazı según el modo claro/oscuro.',
@@ -792,6 +796,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Fenêtre de Progression de Mise à Jour : Affiche une barre de progression pendant l’installation silencieuse (/S) avant le redémarrage.',
       'Mise à Jour Silencieuse Automatique : Les mises à jour s’installent sans assistant (/S) et relancent automatiquement l’application.',
       'Fiabilisation Quick App : Composer & php.ini auto pour PHP, wp-config.php pour WordPress, npm install pour Vite/Express et .venv pour Flask.',
       'Synchronisation Thème Windows : Bascule automatiquement entre Akdeniz Gecesi et Akdeniz Yazı selon le mode clair/sombre.',
@@ -901,6 +906,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Окно прогресса обновления: показывает статус во время тихой установки (/S) до автоматического перезапуска программы.',
       'Тихое автообновление без мастера: обновления внутри приложения устанавливаются автоматически (/S) и перезапускают программу.',
       'Надёжный Quick App: авто-Composer и php.ini для PHP, wp-config.php для WordPress, npm install для Vite/Express и .venv для Flask.',
       'Синхронизация с темой Windows: автоматическое переключение между Akdeniz Gecesi и Akdeniz Yazı в зависимости от темы ОС.',

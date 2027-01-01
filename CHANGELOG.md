@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.8
+- **Visible Update Progress Dialog:** During silent auto-updates (`/S`), LamasCanyon now displays a clean centered **"LamasCanyon Güncelleniyor..."** progress window until installation finishes and the updated app automatically reopens.
+
 ## v1.8.7
 - **Footer Dedication:** Added `© Arhan ❤️` to the bottom-right corner of the desktop status bar.
 
