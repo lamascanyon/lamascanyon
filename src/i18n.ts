@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Windows Sistem Teması Uyumu: Varsayılan olarak Windows Açık/Koyu temasına göre Akdeniz Yazı veya Akdeniz Gecesi otomatik seçilir.',
       'Apache FastCGI & phpMyAdmin 6 Tam Düzeltme: Windows SCRIPT_FILENAME öneki (No input file specified) ve phpMyAdmin 6 için sodium eklentisi otomatik etkinleştirildi.',
       'Kurulu Apache HTTP & Karşılama Sayfası: İlk kurulumda Apache + PHP + Nginx + MariaDB + phpMyAdmin 6 hazır gelir; www/index.php karşılama ekranı ve /phpmyadmin/public/ yönlendirmesi eklendi.',
       'Kurulu Gelen Son Sürümler & Nginx Düzeltmesi: İlk kurulumda PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit ve phpMyAdmin 6 kurulu gelir; Nginx fastcgi_params ve pasif web sunucu kartı hatası giderildi.',
@@ -440,6 +441,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Windows System Theme Sync: Automatically switches between Akdeniz Gecesi and Akdeniz Yazı based on Windows Dark/Light mode.',
       'Apache FastCGI & phpMyAdmin 6 Fix: Added ProxyFCGISetEnvIf SCRIPT_FILENAME normalization and enabled PHP sodium extension by default for phpMyAdmin 6.',
       'Pre-Installed Apache HTTP & Welcome Page: Bundled Apache 2.4 Win64, auto-generated C:\\LamasCanyon\\www\\index.php welcome page, and fixed /phpmyadmin/public/ routing.',
       'Pre-Installed Latest Stack & Nginx Fix: Installer bundles PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 for zero-setup launch; fixed Nginx fastcgi_params & inactive Apache card.',
@@ -573,6 +575,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Windows-Systemtheme-Sync: Wechselt automatisch zwischen Akdeniz Gecesi und Akdeniz Yazı passend zum Windows-Design.',
       'Apache FastCGI & phpMyAdmin 6 Fix: SCRIPT_FILENAME-Normalisierung und PHP-Erweiterung sodium standardmäßig aktiviert.',
       'Vorinstallierter Apache HTTP & Startseite: Apache 2.4 Win64 vorinstalliert, automatische www/index.php-Startseite & /phpmyadmin/public/-Routing behoben.',
       'Vorinstallierte Dienste & Nginx-Fix: Der Installer enthält PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6; Nginx fastcgi_params behoben.',
@@ -676,6 +679,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Sincronización con Tema de Windows: Alterna automáticamente entre Akdeniz Gecesi y Akdeniz Yazı según el modo claro/oscuro.',
       'Fix Apache FastCGI y phpMyAdmin 6: Normalización de SCRIPT_FILENAME y extensión PHP sodium activada por defecto.',
       'Apache HTTP Preinstalado y Página de Bienvenida: Apache 2.4 Win64 incluido, www/index.php automática y ruta /phpmyadmin/public/ corregida.',
       'Servicios Preinstalados y Fix de Nginx: El instalador incluye PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit y phpMyAdmin 6; corregido Nginx fastcgi_params.',
@@ -780,6 +784,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Synchronisation Thème Windows : Bascule automatiquement entre Akdeniz Gecesi et Akdeniz Yazı selon le mode clair/sombre.',
       'Correctif Apache FastCGI & phpMyAdmin 6 : Normalisation SCRIPT_FILENAME et extension PHP sodium activée par défaut.',
       'Apache HTTP Préinstallé & Page d’Accueil : Apache 2.4 Win64 inclus, www/index.php générée et routage /phpmyadmin/public/ corrigé.',
       'Services Préinstallés & Correctif Nginx : L’installateur inclut PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 ; fastcgi_params Nginx corrigé.',
@@ -886,6 +891,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Синхронизация с темой Windows: автоматическое переключение между Akdeniz Gecesi и Akdeniz Yazı в зависимости от темы ОС.',
       'Исправление Apache FastCGI и phpMyAdmin 6: нормализация SCRIPT_FILENAME и включение расширения PHP sodium по умолчанию.',
       'Предустановленный Apache HTTP и страница приветствия: Apache 2.4 Win64 в комплекте, авто-создание www/index.php и исправление /phpmyadmin/public/.',
       'Предустановленные службы и фикс Nginx: Установщик включает PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit и phpMyAdmin 6; исправлен Nginx fastcgi_params.',

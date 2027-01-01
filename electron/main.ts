@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, desktopCapturer, dialog, ipcMain, Menu, nativeImage, Notification, screen, shell, Tray } from 'electron';
+import { app, BrowserWindow, clipboard, desktopCapturer, dialog, ipcMain, Menu, nativeImage, nativeTheme, Notification, screen, shell, Tray } from 'electron';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -140,7 +140,7 @@ function createWindow(): void {
     minWidth: 960,
     minHeight: 640,
     frame: false,
-    backgroundColor: '#0d1624',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0d1624' : '#f4f6f8',
     title: 'LamasCanyon — Akdeniz Localhost Stüdyosu',
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     show: false,

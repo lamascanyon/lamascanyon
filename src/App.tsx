@@ -92,9 +92,25 @@ function MainApp() {
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [announcement, setAnnouncement] = useState<AnnouncementInfo | null>(null);
-  const [summerMode, setSummerMode] = useState<boolean>(() => {
-    return localStorage.getItem('lamas-theme') === 'summer';
+  const [themePref, setThemePref] = useState<'system' | 'night' | 'summer'>(() => {
+    const saved = localStorage.getItem('lamas-theme-pref');
+    if (saved === 'night' || saved === 'summer' || saved === 'system') return saved;
+    return 'system';
   });
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() => {
+    return typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : true;
+  });
+  const summerMode = themePref === 'summer' || (themePref === 'system' && !systemPrefersDark);
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemPrefersDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const [isMaximized, setIsMaximized] = useState<boolean>(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     return localStorage.getItem('lamas-sidebar-collapsed') === '1';
@@ -146,14 +162,10 @@ function MainApp() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (summerMode) {
-      root.classList.add('summer');
-      localStorage.setItem('lamas-theme', 'summer');
-    } else {
-      root.classList.remove('summer');
-      localStorage.setItem('lamas-theme', 'night');
-    }
-  }, [summerMode]);
+    root.classList.toggle('summer', summerMode);
+    localStorage.setItem('lamas-theme-pref', themePref);
+    localStorage.setItem('lamas-theme', summerMode ? 'summer' : 'night');
+  }, [summerMode, themePref]);
 
   const t = translations[lang];
 
@@ -736,9 +748,10 @@ function MainApp() {
               localStorage.removeItem('lamas-tour-done');
               localStorage.removeItem('lamas-lang');
               localStorage.removeItem('lamas-theme');
+              localStorage.removeItem('lamas-theme-pref');
               setConfig(fresh);
               setLang('tr');
-              setSummerMode(false);
+              setThemePref('system');
               setServices(await window.localforge.services.getStatuses());
               setBinaries(await window.localforge.binaries.scanAll());
               setShowTour(true);
@@ -831,7 +844,12 @@ function MainApp() {
 
           <button
             type="button"
-            onClick={() => setSummerMode((prev) => !prev)}
+            onClick={() =>
+              setThemePref((prev) =>
+                prev === 'system' ? 'night' : prev === 'night' ? 'summer' : 'system'
+              )
+            }
+            title="Tema: Sistem (Windows) / Akdeniz Gecesi / Akdeniz Yazı"
             className="flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-slate-800"
           >
             {summerMode ? (
@@ -839,7 +857,13 @@ function MainApp() {
             ) : (
               <Moon className="h-3 w-3 text-yellow-300" />
             )}
-            <span>{summerMode ? t.theme.summer : t.theme.night}</span>
+            <span>
+              {themePref === 'system'
+                ? `Sistem (${summerMode ? t.theme.summer : t.theme.night})`
+                : summerMode
+                ? t.theme.summer
+                : t.theme.night}
+            </span>
           </button>
 
           <select

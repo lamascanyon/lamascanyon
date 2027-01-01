@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.4
+- **Windows System Theme Sync:** LamasCanyon now defaults to `System` theme mode, automatically matching Windows Dark/Light mode to **Akdeniz Gecesi** or **Akdeniz Yazı** (including live switching via `prefers-color-scheme` and `nativeTheme.shouldUseDarkColors` startup background), while still allowing manual cycling in the status bar.
+
 ## v1.8.3
 - **Apache `SCRIPT_FILENAME` & phpMyAdmin 6 `sodium` Fix:** Added `ProxyFCGISetEnvIf` in `ServiceManager.writeApacheConfig` to strip leading `/` / `proxy:fcgi://` prefixes from Windows `SCRIPT_FILENAME` (fixing `No input file specified.` on `http://localhost/` and `/phpmyadmin/`), and enabled `extension=sodium` by default in `php.ini` (required by phpMyAdmin 6).
 
