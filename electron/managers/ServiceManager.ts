@@ -514,6 +514,7 @@ PHPIniDir "${this.toPosix(php.dirPath)}"
       : `LoadModule proxy_module modules/mod_proxy.so
 LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
 ProxyFCGIBackendType GENERIC
+ProxyFCGISetEnvIf "reqenv('SCRIPT_FILENAME') =~ m|^(?:proxy:fcgi://[^/]+)?/+([A-Za-z]:/.*)$|" SCRIPT_FILENAME "$1"
 <FilesMatch \\.php$>
     SetHandler "proxy:fcgi://127.0.0.1:${config.ports.phpCgi}/"
 </FilesMatch>`;

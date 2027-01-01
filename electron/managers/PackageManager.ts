@@ -141,7 +141,7 @@ export class PackageManager {
     if (!fs.existsSync(iniPath) && fs.existsSync(devIni)) {
       let content = fs.readFileSync(devIni, 'utf8');
       content = content.replace(/^;\s*extension_dir\s*=\s*"ext"/m, 'extension_dir = "ext"');
-      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'zip'];
+      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'sodium', 'zip'];
       for (const ext of commonExts) {
         content = content.replace(new RegExp(`^;\\s*extension=${ext}\\b`, 'gm'), `extension=${ext}`);
       }
@@ -474,7 +474,7 @@ export class PackageManager {
     if (!fs.existsSync(iniPath) && fs.existsSync(devIni)) {
       let ini = fs.readFileSync(devIni, 'utf8');
       ini = ini.replace(/^;\s*extension_dir\s*=\s*"ext"/m, 'extension_dir = "ext"');
-      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'zip'];
+      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'sodium', 'zip'];
       for (const ext of commonExts) {
         ini = ini.replace(new RegExp(`^;\\s*extension=${ext}`, 'm'), `extension=${ext}`);
       }

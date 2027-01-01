@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.3
+- **Apache `SCRIPT_FILENAME` & phpMyAdmin 6 `sodium` Fix:** Added `ProxyFCGISetEnvIf` in `ServiceManager.writeApacheConfig` to strip leading `/` / `proxy:fcgi://` prefixes from Windows `SCRIPT_FILENAME` (fixing `No input file specified.` on `http://localhost/` and `/phpmyadmin/`), and enabled `extension=sodium` by default in `php.ini` (required by phpMyAdmin 6).
+
 ## v1.8.2
 - **Apache `http://localhost/` `403 Forbidden` Fix:** Added an explicit default `<VirtualHost *:80>` for `localhost` / `127.0.0.1` before `sites-enabled/*.conf` in `ServiceManager.writeApacheConfig` so `http://localhost/` always serves `C:\LamasCanyon\www\index.php` instead of falling back to the first `*.test` vhost, and cleared stale `sites-enabled/*.conf` files during `C:\laragon` migration.
 

@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Apache FastCGI & phpMyAdmin 6 Tam Düzeltme: Windows SCRIPT_FILENAME öneki (No input file specified) ve phpMyAdmin 6 için sodium eklentisi otomatik etkinleştirildi.',
       'Kurulu Apache HTTP & Karşılama Sayfası: İlk kurulumda Apache + PHP + Nginx + MariaDB + phpMyAdmin 6 hazır gelir; www/index.php karşılama ekranı ve /phpmyadmin/public/ yönlendirmesi eklendi.',
       'Kurulu Gelen Son Sürümler & Nginx Düzeltmesi: İlk kurulumda PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit ve phpMyAdmin 6 kurulu gelir; Nginx fastcgi_params ve pasif web sunucu kartı hatası giderildi.',
       'Anlık Servis Yenileme & Paket Durumu: Paket Merkezi kurulumları Servisler sekmesini anında günceller; kurulu yerleşik servisler tekrar kurulmaz.',
@@ -439,6 +440,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Apache FastCGI & phpMyAdmin 6 Fix: Added ProxyFCGISetEnvIf SCRIPT_FILENAME normalization and enabled PHP sodium extension by default for phpMyAdmin 6.',
       'Pre-Installed Apache HTTP & Welcome Page: Bundled Apache 2.4 Win64, auto-generated C:\\LamasCanyon\\www\\index.php welcome page, and fixed /phpmyadmin/public/ routing.',
       'Pre-Installed Latest Stack & Nginx Fix: Installer bundles PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 for zero-setup launch; fixed Nginx fastcgi_params & inactive Apache card.',
       'Live Service Refresh: Package Hub installs immediately update the Services tab without restart and hide duplicate stack install buttons.',
@@ -571,6 +573,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Apache FastCGI & phpMyAdmin 6 Fix: SCRIPT_FILENAME-Normalisierung und PHP-Erweiterung sodium standardmäßig aktiviert.',
       'Vorinstallierter Apache HTTP & Startseite: Apache 2.4 Win64 vorinstalliert, automatische www/index.php-Startseite & /phpmyadmin/public/-Routing behoben.',
       'Vorinstallierte Dienste & Nginx-Fix: Der Installer enthält PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6; Nginx fastcgi_params behoben.',
       'Live-Dienstaktualisierung: Paketzentrum-Installationen aktualisieren den Dienste-Tab sofort ohne Neustart.',
@@ -673,6 +676,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Fix Apache FastCGI y phpMyAdmin 6: Normalización de SCRIPT_FILENAME y extensión PHP sodium activada por defecto.',
       'Apache HTTP Preinstalado y Página de Bienvenida: Apache 2.4 Win64 incluido, www/index.php automática y ruta /phpmyadmin/public/ corregida.',
       'Servicios Preinstalados y Fix de Nginx: El instalador incluye PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit y phpMyAdmin 6; corregido Nginx fastcgi_params.',
       'Actualización en Vivo de Servicios: Las instalaciones del Centro de Paquetes actualizan Servicios al instante sin reiniciar.',
@@ -776,6 +780,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Correctif Apache FastCGI & phpMyAdmin 6 : Normalisation SCRIPT_FILENAME et extension PHP sodium activée par défaut.',
       'Apache HTTP Préinstallé & Page d’Accueil : Apache 2.4 Win64 inclus, www/index.php générée et routage /phpmyadmin/public/ corrigé.',
       'Services Préinstallés & Correctif Nginx : L’installateur inclut PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 ; fastcgi_params Nginx corrigé.',
       'Actualisation Instantanée des Services : Les installations du Centre de Paquets mettent à jour l’onglet Services sans redémarrer.',
@@ -881,6 +886,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Исправление Apache FastCGI и phpMyAdmin 6: нормализация SCRIPT_FILENAME и включение расширения PHP sodium по умолчанию.',
       'Предустановленный Apache HTTP и страница приветствия: Apache 2.4 Win64 в комплекте, авто-создание www/index.php и исправление /phpmyadmin/public/.',
       'Предустановленные службы и фикс Nginx: Установщик включает PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit и phpMyAdmin 6; исправлен Nginx fastcgi_params.',
       'Мгновенное обновление служб: установки в Центре пакетов сразу отображаются во вкладке Службы без перезапуска.',
