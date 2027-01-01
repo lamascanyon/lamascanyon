@@ -50,10 +50,17 @@ jobs:
 
           function Get-File($url, $out) {
             Write-Host "Downloading $url -> $out"
-            curl.exe -fsSL --retry 3 --retry-delay 5 -A "LamasCanyon-Builder/1.0" -o $out $url
+            curl.exe -fsSL --retry 3 --retry-delay 5 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -o $out $url
             if ($LASTEXITCODE -ne 0 -or !(Test-Path $out) -or ((Get-Item $out).Length -lt 1024)) {
               throw "Failed to download $url"
             }
+          }
+
+          $apacheHtml = curl.exe -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "https://www.apachelounge.com/download/"
+          if ($apacheHtml -match 'href="(/download/VS\d+/binaries/httpd-2\.4\.\d+-\d+-Win64-VS\d+\.zip)"') {
+            Get-File "https://www.apachelounge.com$($Matches[1])" "bundled-bin/apache.zip"
+          } else {
+            Get-File "https://www.apachelounge.com/download/VS18/binaries/httpd-2.4.72-261209-Win64-VS18.zip" "bundled-bin/apache.zip"
           }
 
           $rel = Invoke-RestMethod -Uri "https://windows.php.net/downloads/releases/releases.json"

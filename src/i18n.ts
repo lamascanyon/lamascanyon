@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Kurulu Apache HTTP & Karşılama Sayfası: İlk kurulumda Apache + PHP + Nginx + MariaDB + phpMyAdmin 6 hazır gelir; www/index.php karşılama ekranı ve /phpmyadmin/public/ yönlendirmesi eklendi.',
       'Kurulu Gelen Son Sürümler & Nginx Düzeltmesi: İlk kurulumda PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit ve phpMyAdmin 6 kurulu gelir; Nginx fastcgi_params ve pasif web sunucu kartı hatası giderildi.',
       'Anlık Servis Yenileme & Paket Durumu: Paket Merkezi kurulumları Servisler sekmesini anında günceller; kurulu yerleşik servisler tekrar kurulmaz.',
       'Yerleşik Servis Kurulumu: İlk başlangıçta ve Paket Merkezi’nde tek tıkla PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 kurulumu.',
@@ -438,6 +439,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Pre-Installed Apache HTTP & Welcome Page: Bundled Apache 2.4 Win64, auto-generated C:\\LamasCanyon\\www\\index.php welcome page, and fixed /phpmyadmin/public/ routing.',
       'Pre-Installed Latest Stack & Nginx Fix: Installer bundles PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 for zero-setup launch; fixed Nginx fastcgi_params & inactive Apache card.',
       'Live Service Refresh: Package Hub installs immediately update the Services tab without restart and hide duplicate stack install buttons.',
       'Built-in Services Setup: One-click PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 installer in Onboarding & Package Hub.',
@@ -569,6 +571,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Vorinstallierter Apache HTTP & Startseite: Apache 2.4 Win64 vorinstalliert, automatische www/index.php-Startseite & /phpmyadmin/public/-Routing behoben.',
       'Vorinstallierte Dienste & Nginx-Fix: Der Installer enthält PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6; Nginx fastcgi_params behoben.',
       'Live-Dienstaktualisierung: Paketzentrum-Installationen aktualisieren den Dienste-Tab sofort ohne Neustart.',
       'Integrierte Dienste-Einrichtung: Ein-Klick-Installation für PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6.',
@@ -670,6 +673,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Apache HTTP Preinstalado y Página de Bienvenida: Apache 2.4 Win64 incluido, www/index.php automática y ruta /phpmyadmin/public/ corregida.',
       'Servicios Preinstalados y Fix de Nginx: El instalador incluye PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit y phpMyAdmin 6; corregido Nginx fastcgi_params.',
       'Actualización en Vivo de Servicios: Las instalaciones del Centro de Paquetes actualizan Servicios al instante sin reiniciar.',
       'Instalación de Servicios Integrados: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic al inicio.',
@@ -772,6 +776,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Apache HTTP Préinstallé & Page d’Accueil : Apache 2.4 Win64 inclus, www/index.php générée et routage /phpmyadmin/public/ corrigé.',
       'Services Préinstallés & Correctif Nginx : L’installateur inclut PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 ; fastcgi_params Nginx corrigé.',
       'Actualisation Instantanée des Services : Les installations du Centre de Paquets mettent à jour l’onglet Services sans redémarrer.',
       'Installation des Services Intégrés : PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic au démarrage.',
@@ -876,6 +881,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Предустановленный Apache HTTP и страница приветствия: Apache 2.4 Win64 в комплекте, авто-создание www/index.php и исправление /phpmyadmin/public/.',
       'Предустановленные службы и фикс Nginx: Установщик включает PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit и phpMyAdmin 6; исправлен Nginx fastcgi_params.',
       'Мгновенное обновление служб: установки в Центре пакетов сразу отображаются во вкладке Службы без перезапуска.',
       'Установка встроенных служб: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 в один клик при первом запуске.',

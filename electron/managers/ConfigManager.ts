@@ -159,6 +159,127 @@ export class ConfigManager {
         fs.mkdirSync(dir, { recursive: true });
       }
     }
+
+    const welcomeIndex = path.join(this.config.wwwRoot, 'index.php');
+    if (!fs.existsSync(welcomeIndex)) {
+      const welcomeHtml = `<?php
+if (isset($_GET['phpinfo'])) {
+    phpinfo();
+    exit;
+}
+$phpVer = PHP_VERSION;
+$srv = $_SERVER['SERVER_SOFTWARE'] ?? 'LamasCanyon Web Server';
+$docRoot = $_SERVER['DOCUMENT_ROOT'] ?? __DIR__;
+?>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LamasCanyon — Localhost Hazır</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #16304d, #0b1522 65%);
+      color: #e6edf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(17, 28, 43, 0.9);
+      border: 1px solid #263c56;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+    h1 { font-size: 26px; font-weight: 800; color: #ebd47a; margin-bottom: 8px; }
+    p.sub { color: #a7bad0; font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .box {
+      background: #0d1624;
+      border: 1px solid #22354c;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .label { font-size: 11px; color: #7e97b4; text-transform: uppercase; letter-spacing: .04em; }
+    .val { font-family: Consolas, monospace; font-size: 13px; color: #e2ebf5; margin-top: 4px; word-break: break-all; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #2f4b6c;
+      background: #17283d;
+      color: #e2ebf5;
+    }
+    .btn:hover { background: #1f3550; border-color: #4b8cb8; }
+    .btn.primary { background: #2f8566; border-color: #399674; color: #fff; }
+    .btn.primary:hover { background: #399674; }
+    .tip {
+      font-size: 12px;
+      color: #9bb0c9;
+      background: #0d1624;
+      border-left: 3px solid #4b8cb8;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+    code { color: #7cc4e8; font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge"><span class="dot"></span> Sistem Düzgün Çalışıyor</div>
+    <h1>LamasCanyon</h1>
+    <p class="sub">Yerel geliştirme sunucunuz hazır. Web sunucusu ve PHP başarıyla çalışıyor.</p>
+    <div class="grid">
+      <div class="box"><div class="label">PHP Sürümü</div><div class="val"><?= htmlspecialchars($phpVer) ?></div></div>
+      <div class="box"><div class="label">Web Sunucusu</div><div class="val"><?= htmlspecialchars($srv) ?></div></div>
+      <div class="box"><div class="label">Document Root</div><div class="val"><?= htmlspecialchars($docRoot) ?></div></div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="/phpmyadmin/">phpMyAdmin</a>
+      <a class="btn" href="?phpinfo=1">phpinfo() Görüntüle</a>
+    </div>
+    <div class="tip">
+      Yeni bir proje oluşturmak için <code><?= htmlspecialchars($docRoot) ?>\\proje-adi</code> klasörü açın veya uygulamadan <strong>Siteler &amp; Projeler &rarr; + Yeni Proje (Quick App)</strong> kullanın.
+    </div>
+  </div>
+</body>
+</html>
+`;
+      try {
+        fs.writeFileSync(welcomeIndex, welcomeHtml, 'utf8');
+      } catch {
+        // ignore if wwwRoot is not writable
+      }
+    }
   }
 
   get(): AppConfig {

@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'nginx' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
@@ -154,7 +154,10 @@ export class PackageManager {
 
   isPhpMyAdminInstalled(): boolean {
     const { binRoot } = this.configManager.get();
-    return fs.existsSync(path.join(binRoot, 'phpmyadmin', 'index.php'));
+    return (
+      fs.existsSync(path.join(binRoot, 'phpmyadmin', 'index.php')) ||
+      fs.existsSync(path.join(binRoot, 'phpmyadmin', 'public', 'index.php'))
+    );
   }
 
   private isPhpMyAdmin6Installed(): boolean {
@@ -230,6 +233,13 @@ export class PackageManager {
         description: 'Tek dosyalık hafif veritabanı yönetim arayüzü',
         version: '4.8.1',
         installed: fs.existsSync(path.join(binRoot, 'adminer', 'index.php')),
+      },
+      {
+        id: 'apache',
+        name: 'Apache HTTP',
+        description: 'Klasik Apache 2.4 web sunucusu (Windows x64)',
+        version: '2.4',
+        installed: this.binaryManager.scanCategory('apache').length > 0,
       },
       {
         id: 'nginx',
@@ -320,6 +330,26 @@ export class PackageManager {
       );
       this.logManager.add('package', 'info', 'Installed Adminer');
       return dir;
+    }
+
+    if (id === 'apache') {
+      const target = path.join(binRoot, 'apache');
+      let apacheUrl = 'https://www.apachelounge.com/download/VS18/binaries/httpd-2.4.72-261209-Win64-VS18.zip';
+      try {
+        const res = await fetch('https://www.apachelounge.com/download/', {
+          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+        });
+        if (res.ok) {
+          const html = await res.text();
+          const m = html.match(/href="(\/download\/VS\d+\/binaries\/httpd-2\.4\.\d+-\d+-Win64-VS\d+\.zip)"/i);
+          if (m?.[1]) apacheUrl = `https://www.apachelounge.com${m[1]}`;
+        }
+      } catch {
+        // use fallback URL
+      }
+      await this.downloadAndExtract(apacheUrl, target, 'apache-win64.zip');
+      this.logManager.add('package', 'info', 'Installed Apache HTTP');
+      return target;
     }
 
     if (id === 'nginx') {
@@ -494,7 +524,22 @@ export class PackageManager {
       });
     }
 
-    if (this.binaryManager.scanCategory('nginx').length === 0 && this.binaryManager.scanCategory('apache').length === 0) {
+    if (this.binaryManager.scanCategory('apache').length === 0) {
+      tasks.push({
+        label: 'Apache HTTP',
+        run: async () => {
+          const bundledApache = bundled ? path.join(bundled, 'apache.zip') : '';
+          if (bundledApache && fs.existsSync(bundledApache)) {
+            await this.extractLocalZip(bundledApache, path.join(binRoot, 'apache'));
+          } else {
+            await this.installToolPackage('apache');
+          }
+          this.configManager.update({ webServer: 'apache' });
+        },
+      });
+    }
+
+    if (this.binaryManager.scanCategory('nginx').length === 0) {
       tasks.push({
         label: 'Nginx 1.26.2',
         run: async () => {
@@ -504,7 +549,6 @@ export class PackageManager {
           } else {
             await this.installToolPackage('nginx');
           }
-          this.configManager.update({ webServer: 'nginx' });
         },
       });
     }

@@ -580,7 +580,8 @@ ${phpBlock}
 ${sslListen}
 
 ${
-  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php'))
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php')) ||
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'public', 'index.php'))
     ? `Alias /phpmyadmin "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}"
 <Directory "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}">
     Options Indexes FollowSymLinks
@@ -650,14 +651,16 @@ http {
         }
 
 ${
-  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php'))
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'index.php')) ||
+  fs.existsSync(path.join(config.binRoot, 'phpmyadmin', 'public', 'index.php'))
     ? `        location ^~ /phpmyadmin {
-            alias "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}";
+            root "${this.toPosix(config.binRoot)}";
             index index.php index.html;
-            location ~ ^/phpmyadmin/(.+\\.php)$ {
-                alias "${this.toPosix(path.join(config.binRoot, 'phpmyadmin'))}/$1";
+            try_files $uri $uri/ /phpmyadmin/index.php?$query_string;
+            location ~ \\.php$ {
                 fastcgi_pass 127.0.0.1:${config.ports.phpCgi};
-                fastcgi_param SCRIPT_FILENAME $request_filename;
+                fastcgi_index index.php;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
                 include "${this.toPosix(path.join(nginxDir, 'conf', 'fastcgi_params'))}";
             }
         }`
