@@ -58,10 +58,12 @@ export class TerminalManager {
 
   getEnvWithDynamicPath(): NodeJS.ProcessEnv {
     const segs = this.getDynamicPathSegments();
-    return {
-      ...process.env,
-      PATH: `${segs.join(';')};${process.env.PATH ?? ''}`,
-    };
+    const env: NodeJS.ProcessEnv = { ...process.env };
+    const existingPath = env.PATH || env.Path || '';
+    delete env.Path;
+    delete env.PATH;
+    env.PATH = `${segs.join(';')};${existingPath}`;
+    return env;
   }
 
   openExternalTerminal(cwd?: string): void {
@@ -90,18 +92,16 @@ export class TerminalManager {
       return;
     }
 
-    // Launch a visible PowerShell window via Start-Process (reliable from GUI Electron apps on Windows)
-    const escapedCwd = targetCwd.replace(/'/g, "''");
-    const psLaunch = `Start-Process -FilePath 'powershell.exe' -WorkingDirectory '${escapedCwd}' -ArgumentList '-NoExit'`;
+    // Launch a visible PowerShell window via cmd /c start "" (windowsHide: false required on Windows)
     const child = spawn(
-      'powershell.exe',
-      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psLaunch],
+      'cmd.exe',
+      ['/c', 'start', '""', 'powershell.exe', '-NoExit'],
       {
         cwd: targetCwd,
         env,
         detached: true,
         stdio: 'ignore',
-        windowsHide: true,
+        windowsHide: false,
       }
     );
     child.on('error', () => {});

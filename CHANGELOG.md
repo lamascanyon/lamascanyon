@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1.3
+- **External Terminal Launch Fix (`windowsHide: false`):** Fixed `TerminalManager.openExternalTerminal` by replacing the `windowsHide: true` PowerShell `Start-Process` wrapper (which was suppressed when spawned from a GUI Electron process) with `cmd.exe /c start "" powershell.exe -NoExit` (`windowsHide: false`) and normalizing Windows `Path`/`PATH` casing in `getEnvWithDynamicPath()`.
+
 ## v2.1.2
 - **External Terminal & Cmder (`cmder.app`) Fix:** Fixed `TerminalManager.openExternalTerminal` on Windows (replaced the broken `cmd.exe /c start` call under `windowsHide: true` with reliable `Start-Process` PowerShell launching and automatic `wwwRoot` creation) and added 1-click **Cmder v1.3.26** (`cmder_mini.zip`) installation to `PackageManager` so clicking Terminal launches Cmder when installed or PowerShell reliably when not.
 
