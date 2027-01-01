@@ -799,7 +799,52 @@ ${
     const newSitesBlock = `<sites>\n${siteEntries.join('\n')}\n      <siteDefaults>\n        <logFile logFormat="W3C" directory="${escapeXml(path.join(config.etcRoot, 'logs'))}" />\n        <traceFailedRequestsLogging directory="${escapeXml(path.join(config.etcRoot, 'logs'))}" />\n      </siteDefaults>\n      <applicationDefaults applicationPool="Clr4IntegratedAppPool" />\n      <virtualDirectoryDefaults allowSubDirConfig="true" />\n    </sites>`;
 
     xml = xml.replace(/<sites>[\s\S]*?<\/sites>/i, newSitesBlock);
+    xml = xml.replace(/<directoryBrowse\s+enabled="false"\s*\/>/i, '<directoryBrowse enabled="true" />');
     fs.writeFileSync(confPath, xml, 'utf8');
+
+    const defaultAspx = path.join(config.wwwRoot, 'Default.aspx');
+    if (!fs.existsSync(defaultAspx)) {
+      const aspxWelcome = `<%@ Page Language="C#" %>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LamasCanyon — IIS Express (.NET / ASPX) Hazır</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;font-family:'Segoe UI Variable','Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at top right,#16304d,#0b1522 65%);color:#e6edf5;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:660px;background:rgba(17,28,43,.92);border:1px solid #263c56;border-radius:14px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);color:#fde047;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px}
+    h1{font-size:25px;font-weight:800;color:#ebd47a;margin-bottom:8px}
+    p.sub{color:#a7bad0;font-size:14px;line-height:1.55;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .box{background:#0d1624;border:1px solid #22354c;border-radius:10px;padding:12px 14px}
+    .label{font-size:11px;color:#7e97b4;text-transform:uppercase}
+    .val{font-family:Consolas,monospace;font-size:13px;color:#e2ebf5;margin-top:4px;word-break:break-all}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Windows IIS Express · ASP.NET (.aspx)</div>
+    <h1>LamasCanyon</h1>
+    <p class="sub">Windows IIS Express ve ASP.NET (.aspx) çalışma ortamı başarıyla çalışıyor.</p>
+    <div class="grid">
+      <div class="box"><div class="label">.NET CLR</div><div class="val"><%= Environment.Version %></div></div>
+      <div class="box"><div class="label">Sunucu</div><div class="val"><%= Request.ServerVariables["SERVER_SOFTWARE"] %></div></div>
+      <div class="box"><div class="label">Zaman</div><div class="val"><%= DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") %></div></div>
+    </div>
+  </div>
+</body>
+</html>
+`;
+      try {
+        fs.writeFileSync(defaultAspx, aspxWelcome, 'utf8');
+      } catch {
+        // ignore if wwwRoot is read-only
+      }
+    }
+
     return confPath;
   }
 
