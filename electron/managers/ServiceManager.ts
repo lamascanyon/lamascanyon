@@ -196,6 +196,14 @@ export class ServiceManager extends EventEmitter {
     const current = this.processes.get(id)!;
     if (current.status === 'running' || current.status === 'starting') return;
 
+    if (id === 'apache' || id === 'nginx' || id === 'iisexpress') {
+      for (const other of ['apache', 'nginx', 'iisexpress'] as ServiceId[]) {
+        if (other !== id && this.processes.get(other)?.status === 'running') {
+          await this.stopService(other);
+        }
+      }
+    }
+
     const port = this.getPortForService(id);
     if (await this.isPortOpen(port)) {
       const msg = `Port ${port} is already in use by another process.`;
@@ -379,10 +387,37 @@ export class ServiceManager extends EventEmitter {
     if (id === 'iisexpress') {
       const iis = this.binaryManager.getActiveBinary('iisexpress');
       if (!iis) throw new Error('IIS Express bulunamadı. PHP & Paketler -> Temel Araçlar üzerinden IIS Express kurun.');
+      const port = config.ports.http;
+      // Register http.sys URL ACL if port < 1024 so non-elevated IIS Express can bind port 80
+      if (port < 1024) {
+        try {
+          const check = execFileSync('netsh', ['http', 'show', 'urlacl', `url=http://*:${port}/`], {
+            windowsHide: true,
+            encoding: 'utf8',
+          });
+          if (!check.includes(`http://*:${port}/`)) {
+            throw new Error('missing urlacl');
+          }
+        } catch {
+          try {
+            execFileSync(
+              'powershell.exe',
+              [
+                '-NoProfile',
+                '-Command',
+                `Start-Process -FilePath 'netsh' -ArgumentList 'http','add','urlacl','url=http://*:${port}/','user=Everyone' -Verb RunAs -Wait -WindowStyle Hidden`,
+              ],
+              { windowsHide: true }
+            );
+          } catch {
+            // User declined UAC or netsh failed; IIS Express will report if port is restricted
+          }
+        }
+      }
       const confPath = this.writeIisExpressConfig(iis.dirPath);
       return {
         exePath: iis.exePath,
-        args: [`/config:${confPath}`],
+        args: [`/config:${confPath}`, '/systray:false'],
         cwd: iis.dirPath,
         env: {},
       };

@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.4
+- **IIS Express Port 80 & Web Server Switch Fix:** Automatically stops the previous web server when switching between Apache, Nginx, and IIS Express so port 80 is freed, passes `/systray:false` to IIS Express, and registers `http.sys` URL ACL (`http://*:80/`) via UAC if needed so non-elevated IIS Express can bind port 80 cleanly.
+
 ## v1.9.3
 - **Auto-Update `.cmd` Launcher Fix:** Fixed Node `spawn` quote-escaping bug on Windows `cmd /c start "" "..." /S` by writing a temporary `.cmd` launcher (`ping -n 3` exit delay + `start "" "<setup>" /S` + self-cleanup), so silent updates launch and relaunch reliably.
 

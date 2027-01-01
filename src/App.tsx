@@ -347,8 +347,18 @@ function MainApp() {
   };
 
   const handleWebServerChange = async (webServer: WebServerType) => {
+    const webServers: ServiceId[] = ['apache', 'nginx', 'iisexpress'];
+    for (const ws of webServers) {
+      if (ws !== webServer) {
+        const svc = services.find((s) => s.id === ws);
+        if (svc && svc.status === 'running') {
+          await window.localforge.services.stop(ws);
+        }
+      }
+    }
     const next = await window.localforge.config.update({ webServer });
     setConfig(next);
+    setServices(await window.localforge.services.getStatuses());
   };
 
   const handleSaveSettings = async (patch: Partial<AppConfig>) => {
