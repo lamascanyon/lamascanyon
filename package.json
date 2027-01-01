@@ -1,6 +1,6 @@
 {
   "name": "lamascanyon",
-  "version": "1.7.6",
+  "version": "1.7.7",
   "description": "LamasCanyon — Mersin & Erdemli'den ilham alan taşınabilir Windows localhost stüdyosu",
   "main": "dist-electron/electron/main.js",
   "scripts": {
@@ -23,6 +23,15 @@
       "dist-electron/**/*",
       "build/**/*",
       "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bundled-bin",
+        "to": "bundled-bin",
+        "filter": [
+          "**/*"
+        ]
+      }
     ],
     "win": {
       "icon": "build/icon.ico",

@@ -116,8 +116,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   // Show only the selected web server + installed/running services so the grid stays clean
   const visibleServices = services.filter((svc) => {
-    if (svc.id === 'apache' && config.webServer !== 'apache' && svc.status === 'stopped') return false;
-    if (svc.id === 'nginx' && config.webServer !== 'nginx' && svc.status === 'stopped') return false;
+    if (svc.id === 'apache' && config.webServer !== 'apache' && svc.status !== 'running') return false;
+    if (svc.id === 'nginx' && config.webServer !== 'nginx' && svc.status !== 'running') return false;
     if (svc.version === 'N/A' && svc.status === 'stopped') return false;
     return true;
   });

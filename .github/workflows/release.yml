@@ -42,6 +42,25 @@ jobs:
             $global:LASTEXITCODE = 0
           }
 
+      - name: Download built-in core services for offline first-run setup
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "bundled-bin" | Out-Null
+          $rel = Invoke-RestMethod -Uri "https://windows.php.net/downloads/releases/releases.json"
+          $latestKey = ($rel.PSObject.Properties.Name | Sort-Object { [version]$_ } -Descending | Select-Object -First 1)
+          $entry = $rel.$latestKey
+          $ntsProp = $entry.PSObject.Properties | Where-Object { $_.Name -like "nts-*-x64" } | Select-Object -First 1
+          if ($ntsProp -and $ntsProp.Value.zip.path) {
+            $phpZipName = $ntsProp.Value.zip.path
+            Set-Content -Path "bundled-bin/php-name.txt" -Value ($phpZipName -replace '\.zip$','') -NoNewline
+            Invoke-WebRequest -Uri "https://windows.php.net/downloads/releases/$phpZipName" -OutFile "bundled-bin/php.zip"
+          }
+          Invoke-WebRequest -Uri "https://nginx.org/download/nginx-1.26.2.zip" -OutFile "bundled-bin/nginx.zip"
+          Invoke-WebRequest -Uri "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.3-winx64.zip" -OutFile "bundled-bin/mysql.zip"
+          Invoke-WebRequest -Uri "https://getcomposer.org/composer-stable.phar" -OutFile "bundled-bin/composer.phar"
+          Invoke-WebRequest -Uri "https://github.com/axllent/mailpit/releases/download/v1.21.8/mailpit-windows-amd64.zip" -OutFile "bundled-bin/mailpit.zip"
+          Invoke-WebRequest -Uri "https://files.phpmyadmin.net/snapshots/phpMyAdmin-6.0+snapshot-all-languages.zip" -OutFile "bundled-bin/phpmyadmin.zip"
+
       - name: Build Windows executables
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'

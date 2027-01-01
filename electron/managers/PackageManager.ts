@@ -404,16 +404,92 @@ export class PackageManager {
     return hasPhp && hasWeb && hasMysql && hasComposer && hasMailpit && hasPma;
   }
 
+  private getBundledBinDir(): string | null {
+    const candidates = [
+      path.join(process.resourcesPath || '', 'bundled-bin'),
+      path.join(process.cwd(), 'bundled-bin'),
+    ];
+    for (const dir of candidates) {
+      if (dir && fs.existsSync(dir)) return dir;
+    }
+    return null;
+  }
+
+  hasBundledBinaries(): boolean {
+    const dir = this.getBundledBinDir();
+    if (!dir) return false;
+    return fs.existsSync(path.join(dir, 'php.zip')) || fs.existsSync(path.join(dir, 'nginx.zip'));
+  }
+
+  private extractLocalZip(zipPath: string, destDir: string): Promise<void> {
+    if (!fs.existsSync(destDir)) {
+      fs.mkdirSync(destDir, { recursive: true });
+    }
+    const psScript = `
+      $ErrorActionPreference = 'Stop';
+      $ProgressPreference = 'SilentlyContinue';
+      Expand-Archive -LiteralPath '${zipPath.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force;
+    `.trim();
+    return new Promise((resolve, reject) => {
+      execFile('powershell.exe', ['-NoProfile', '-Command', psScript], { windowsHide: true }, (err, _s, stderr) => {
+        if (err) reject(new Error(stderr || err.message));
+        else resolve();
+      });
+    });
+  }
+
+  private configurePhpIni(targetDir: string): void {
+    const iniPath = path.join(targetDir, 'php.ini');
+    const devIni = path.join(targetDir, 'php.ini-development');
+    if (!fs.existsSync(iniPath) && fs.existsSync(devIni)) {
+      let ini = fs.readFileSync(devIni, 'utf8');
+      ini = ini.replace(/^;\s*extension_dir\s*=\s*"ext"/m, 'extension_dir = "ext"');
+      const commonExts = ['curl', 'fileinfo', 'gd', 'intl', 'mbstring', 'mysqli', 'openssl', 'pdo_mysql', 'zip'];
+      for (const ext of commonExts) {
+        ini = ini.replace(new RegExp(`^;\\s*extension=${ext}`, 'm'), `extension=${ext}`);
+      }
+      fs.writeFileSync(iniPath, ini, 'utf8');
+    }
+  }
+
+  private configurePhpMyAdminIni(pmaDir: string): void {
+    const sampleConf = path.join(pmaDir, 'config.sample.inc.php');
+    const targetConf = path.join(pmaDir, 'config.inc.php');
+    if (fs.existsSync(sampleConf)) {
+      let conf = fs.readFileSync(sampleConf, 'utf8');
+      const secret = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+      conf = conf.replace(/\$cfg\['blowfish_secret'\]\s*=\s*'';/, `$cfg['blowfish_secret'] = '${secret}';`);
+      conf = conf.replace(
+        /\$cfg\['Servers'\]\[\$i\]\['AllowNoPassword'\]\s*=\s*false;/,
+        `$cfg['Servers'][$i]['AllowNoPassword'] = true;`
+      );
+      fs.writeFileSync(targetConf, conf, 'utf8');
+    }
+  }
+
   async installDefaultStack(onProgress?: (step: string, percent: number) => void): Promise<void> {
+    const { binRoot, etcRoot } = this.configManager.get();
+    const bundled = this.getBundledBinDir();
     const tasks: Array<{ label: string; run: () => Promise<void> }> = [];
 
     if (this.binaryManager.scanCategory('php').length === 0) {
       tasks.push({
         label: 'PHP (NTS)',
         run: async () => {
-          const releases = await this.listAvailablePhpReleases();
-          const nts = releases.find((r) => r.variant === 'nts' && !r.installed) || releases.find((r) => !r.installed);
-          if (nts) await this.installPhpFromUrl(nts.url);
+          const bundledPhp = bundled ? path.join(bundled, 'php.zip') : '';
+          if (bundledPhp && fs.existsSync(bundledPhp)) {
+            const nameFile = path.join(bundled!, 'php-name.txt');
+            const folderName = fs.existsSync(nameFile)
+              ? fs.readFileSync(nameFile, 'utf8').trim() || 'php-latest-nts'
+              : 'php-latest-nts';
+            const targetDir = path.join(binRoot, 'php', folderName);
+            await this.extractLocalZip(bundledPhp, targetDir);
+            this.configurePhpIni(targetDir);
+          } else {
+            const releases = await this.listAvailablePhpReleases();
+            const nts = releases.find((r) => r.variant === 'nts' && !r.installed) || releases.find((r) => !r.installed);
+            if (nts) await this.installPhpFromUrl(nts.url);
+          }
         },
       });
     }
@@ -422,7 +498,12 @@ export class PackageManager {
       tasks.push({
         label: 'Nginx 1.26.2',
         run: async () => {
-          await this.installToolPackage('nginx');
+          const bundledNginx = bundled ? path.join(bundled, 'nginx.zip') : '';
+          if (bundledNginx && fs.existsSync(bundledNginx)) {
+            await this.extractLocalZip(bundledNginx, path.join(binRoot, 'nginx'));
+          } else {
+            await this.installToolPackage('nginx');
+          }
           this.configManager.update({ webServer: 'nginx' });
         },
       });
@@ -432,17 +513,29 @@ export class PackageManager {
       tasks.push({
         label: 'MySQL 8.4 LTS',
         run: async () => {
-          await this.installToolPackage('mysql');
+          const bundledMysql = bundled ? path.join(bundled, 'mysql.zip') : '';
+          if (bundledMysql && fs.existsSync(bundledMysql)) {
+            await this.extractLocalZip(bundledMysql, path.join(binRoot, 'mysql'));
+          } else {
+            await this.installToolPackage('mysql');
+          }
         },
       });
     }
 
-    const { binRoot } = this.configManager.get();
     if (!fs.existsSync(path.join(binRoot, 'composer', 'composer.phar'))) {
       tasks.push({
         label: 'Composer',
         run: async () => {
-          await this.installToolPackage('composer');
+          const bundledComposer = bundled ? path.join(bundled, 'composer.phar') : '';
+          if (bundledComposer && fs.existsSync(bundledComposer)) {
+            const dir = path.join(binRoot, 'composer');
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            fs.copyFileSync(bundledComposer, path.join(dir, 'composer.phar'));
+            fs.writeFileSync(path.join(dir, 'composer.bat'), '@php "%~dp0composer.phar" %*\r\n', 'utf8');
+          } else {
+            await this.installToolPackage('composer');
+          }
         },
       });
     }
@@ -451,7 +544,12 @@ export class PackageManager {
       tasks.push({
         label: 'Mailpit',
         run: async () => {
-          await this.installToolPackage('mailpit');
+          const bundledMailpit = bundled ? path.join(bundled, 'mailpit.zip') : '';
+          if (bundledMailpit && fs.existsSync(bundledMailpit)) {
+            await this.extractLocalZip(bundledMailpit, path.join(binRoot, 'mailpit', '1.21.8'));
+          } else {
+            await this.installToolPackage('mailpit');
+          }
         },
       });
     }
@@ -460,7 +558,22 @@ export class PackageManager {
       tasks.push({
         label: 'phpMyAdmin 6',
         run: async () => {
-          await this.installPhpMyAdmin('6');
+          const bundledPma = bundled ? path.join(bundled, 'phpmyadmin.zip') : '';
+          if (bundledPma && fs.existsSync(bundledPma)) {
+            const pmaDir = path.join(binRoot, 'phpmyadmin');
+            const extractTmp = path.join(etcRoot, 'tmp', `pma-${Date.now()}`);
+            await this.extractLocalZip(bundledPma, extractTmp);
+            const entries = fs.readdirSync(extractTmp, { withFileTypes: true });
+            const inner = entries.find((e) => e.isDirectory() && e.name.toLowerCase().startsWith('phpmyadmin'));
+            const sourceDir = inner ? path.join(extractTmp, inner.name) : extractTmp;
+            if (fs.existsSync(pmaDir)) fs.rmSync(pmaDir, { recursive: true, force: true });
+            fs.mkdirSync(pmaDir, { recursive: true });
+            fs.cpSync(sourceDir, pmaDir, { recursive: true });
+            fs.rmSync(extractTmp, { recursive: true, force: true });
+            this.configurePhpMyAdminIni(pmaDir);
+          } else {
+            await this.installPhpMyAdmin('6');
+          }
         },
       });
     }

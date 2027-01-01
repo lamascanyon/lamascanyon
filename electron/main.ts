@@ -847,6 +847,14 @@ if (!gotSingleInstanceLock) {
 
   app.whenReady().then(async () => {
     binaryManager.scanAll();
+    if (packageManager.hasBundledBinaries() && !packageManager.isDefaultStackInstalled()) {
+      try {
+        await packageManager.installDefaultStack();
+      } catch (err) {
+        logManager.add('package', 'warn', `Auto-extract bundled stack failed: ${String(err)}`);
+      }
+    }
+
     registerIpcHandlers();
     createWindow();
     createTray();

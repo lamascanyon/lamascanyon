@@ -166,11 +166,19 @@ export class ConfigManager {
   }
 
   update(patch: Partial<AppConfig>): AppConfig {
+    const webSync =
+      patch.webServer !== undefined
+        ? {
+            apache: patch.webServer === 'apache',
+            nginx: patch.webServer === 'nginx',
+          }
+        : {};
     this.config = {
       ...this.config,
       ...patch,
       enabledServices: {
         ...this.config.enabledServices,
+        ...webSync,
         ...(patch.enabledServices ?? {}),
       },
       activeVersions: {

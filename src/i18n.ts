@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Kurulu Gelen Son Sürümler & Nginx Düzeltmesi: İlk kurulumda PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit ve phpMyAdmin 6 kurulu gelir; Nginx fastcgi_params ve pasif web sunucu kartı hatası giderildi.',
       'Anlık Servis Yenileme & Paket Durumu: Paket Merkezi kurulumları Servisler sekmesini anında günceller; kurulu yerleşik servisler tekrar kurulmaz.',
       'Yerleşik Servis Kurulumu: İlk başlangıçta ve Paket Merkezi’nde tek tıkla PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 kurulumu.',
       'Bağımsız Kök Klasör (C:\\LamasCanyon): Eski C:\\laragon\\* yolları otomatik olarak C:\\LamasCanyon\\* altına taşındı.',
@@ -437,6 +438,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Pre-Installed Latest Stack & Nginx Fix: Installer bundles PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 for zero-setup launch; fixed Nginx fastcgi_params & inactive Apache card.',
       'Live Service Refresh: Package Hub installs immediately update the Services tab without restart and hide duplicate stack install buttons.',
       'Built-in Services Setup: One-click PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 installer in Onboarding & Package Hub.',
       'Independent Root (C:\\LamasCanyon): Automatically migrates legacy C:\\laragon\\* paths to C:\\LamasCanyon\\*.',
@@ -567,6 +569,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Vorinstallierte Dienste & Nginx-Fix: Der Installer enthält PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6; Nginx fastcgi_params behoben.',
       'Live-Dienstaktualisierung: Paketzentrum-Installationen aktualisieren den Dienste-Tab sofort ohne Neustart.',
       'Integrierte Dienste-Einrichtung: Ein-Klick-Installation für PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6.',
       'Eigenes Stammverzeichnis (C:\\LamasCanyon): Veraltete C:\\laragon\\*-Pfade werden automatisch auf C:\\LamasCanyon\\* umgestellt.',
@@ -667,6 +670,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Servicios Preinstalados y Fix de Nginx: El instalador incluye PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit y phpMyAdmin 6; corregido Nginx fastcgi_params.',
       'Actualización en Vivo de Servicios: Las instalaciones del Centro de Paquetes actualizan Servicios al instante sin reiniciar.',
       'Instalación de Servicios Integrados: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic al inicio.',
       'Directorio Raíz Independiente (C:\\LamasCanyon): Migra automáticamente rutas heredadas C:\\laragon\\* a C:\\LamasCanyon\\*.',
@@ -768,6 +772,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Services Préinstallés & Correctif Nginx : L’installateur inclut PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit & phpMyAdmin 6 ; fastcgi_params Nginx corrigé.',
       'Actualisation Instantanée des Services : Les installations du Centre de Paquets mettent à jour l’onglet Services sans redémarrer.',
       'Installation des Services Intégrés : PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 en un clic au démarrage.',
       'Racine Indépendante (C:\\LamasCanyon) : Migration automatique des anciens chemins C:\\laragon\\* vers C:\\LamasCanyon\\*.',
@@ -871,6 +876,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Предустановленные службы и фикс Nginx: Установщик включает PHP (NTS), Nginx, MySQL 8.4, Composer, Mailpit и phpMyAdmin 6; исправлен Nginx fastcgi_params.',
       'Мгновенное обновление служб: установки в Центре пакетов сразу отображаются во вкладке Службы без перезапуска.',
       'Установка встроенных служб: PHP + Nginx + MySQL 8.4 + Composer + Mailpit + phpMyAdmin 6 в один клик при первом запуске.',
       'Независимый корень (C:\\LamasCanyon): Автоматический перенос устаревших путей C:\\laragon\\* в C:\\LamasCanyon\\*.',
