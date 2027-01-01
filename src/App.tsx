@@ -73,7 +73,10 @@ function MainApp() {
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
   const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(() => {
-    return (localStorage.getItem('lamas-lang') as Lang) || 'en';
+    const saved = localStorage.getItem('lamas-lang') as Lang | null;
+    if (saved && ['tr', 'en', 'de', 'es', 'fr', 'ru'].includes(saved)) return saved;
+    const sys = (navigator.language || 'en').slice(0, 2).toLowerCase() as Lang;
+    return ['tr', 'en', 'de', 'es', 'fr', 'ru'].includes(sys) ? sys : 'en';
   });
   const [showTour, setShowTour] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
