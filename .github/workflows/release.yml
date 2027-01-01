@@ -81,6 +81,11 @@ jobs:
           Get-File "https://files.phpmyadmin.net/snapshots/phpMyAdmin-6.0+snapshot-all-languages.zip" "bundled-bin/phpmyadmin.zip"
           Get-File "https://github.com/cmderdev/cmder/releases/download/v1.3.26/cmder_mini.zip" "bundled-bin/cmder.zip"
 
+      - name: Compile native DWM Window Replica helper
+        shell: powershell
+        run: |
+          & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /out:build/LamasCanyonReplica.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll electron/native/LamasCanyonReplica.cs
+
       - name: Build Windows executables
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'

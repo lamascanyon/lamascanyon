@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.4
+- **True 60–144 FPS Native DWM Thumbnail Window Replica (`OnTopReplica` Architecture):** Added a native Win32/DWM helper (`electron/native/LamasCanyonReplica.cs` -> `LamasCanyonReplica.exe`) using `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateProperties`) just like **OnTopReplica**. Window replicas now composite directly on the Windows GPU at full monitor refresh rate with near-zero CPU, supporting DirectX games (`Knight OnLine Client`), hardware region cropping (`rcSource`), always-on-top (`Ctrl+T`), opacity slider, compact mode (`Ctrl+H`), click-through (`Ctrl+G`), and double-click fullscreen.
+
 ## v2.2.3
 - **Smooth High-FPS Window Replica Fallback:** Switched `replica:grabFrame` from heavy `1280×720` PNG encoding to fast `960×540` JPEG (`quality: 72`) with `16ms` frame pacing and zero-React-rerender direct DOM `ref` updates (plus a prominent **⚡ 60 FPS Ekran Modu** button for full hardware-speed screen capture).
 

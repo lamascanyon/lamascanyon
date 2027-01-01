@@ -1,6 +1,6 @@
 {
   "name": "lamascanyon",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "description": "LamasCanyon — Mersin & Erdemli'den ilham alan taşınabilir Windows localhost stüdyosu",
   "main": "dist-electron/electron/main.js",
   "scripts": {
@@ -31,6 +31,10 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "build/LamasCanyonReplica.exe",
+        "to": "LamasCanyonReplica.exe"
       }
     ],
     "win": {
