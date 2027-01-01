@@ -107,6 +107,32 @@ function MainApp() {
       return next;
     });
   };
+  const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
+    const saved = Number(localStorage.getItem('lamas-sidebar-width'));
+    return Number.isFinite(saved) && saved >= 160 && saved <= 440 ? saved : 224;
+  });
+  const [resizingSidebar, setResizingSidebar] = useState<boolean>(false);
+
+  const startSidebarResize = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (sidebarCollapsed) {
+      setSidebarCollapsed(false);
+      localStorage.setItem('lamas-sidebar-collapsed', '0');
+    }
+    setResizingSidebar(true);
+    const onMove = (ev: MouseEvent) => {
+      const next = Math.min(440, Math.max(160, ev.clientX));
+      setSidebarWidth(next);
+      localStorage.setItem('lamas-sidebar-width', String(next));
+    };
+    const onUp = () => {
+      setResizingSidebar(false);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
 
   useEffect(() => {
     window.localforge.windowCtrl.isMaximized().then(setIsMaximized).catch(() => {});
@@ -392,8 +418,9 @@ function MainApp() {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Sidebar */}
         <aside
-          className={`lamas-sidebar flex shrink-0 flex-col border-r transition-all duration-150 ${
-            sidebarCollapsed ? 'w-14' : 'w-56'
+          style={{ width: sidebarCollapsed ? 56 : sidebarWidth }}
+          className={`lamas-sidebar flex shrink-0 flex-col border-r ${
+            resizingSidebar ? 'transition-none' : 'transition-[width] duration-150'
           }`}
         >
           <nav className="flex-1 space-y-1 overflow-y-auto p-2">
@@ -416,40 +443,32 @@ function MainApp() {
             ))}
           </nav>
 
-          <div className="border-t border-slate-800 p-2 text-[11px] text-slate-400">
-            {!sidebarCollapsed && (
-              <div className="mb-2 space-y-1 px-0.5">
-                <div className="flex items-center justify-between gap-2 font-mono">
-                  <span className="shrink-0 opacity-75">PHP</span>
-                  <span className="truncate font-semibold text-slate-200" title={config.activeVersions.php || ''}>
-                    {config.activeVersions.php || '—'}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 font-mono">
-                  <span className="shrink-0 opacity-75">WEB</span>
-                  <span className="truncate font-semibold text-slate-200">
-                    {config.webServer.toUpperCase()} :{config.ports.http}
-                  </span>
-                </div>
+          {!sidebarCollapsed && (
+            <div className="space-y-1 border-t border-slate-800 p-2.5 text-[11px] text-slate-400">
+              <div className="flex items-center justify-between gap-2 font-mono">
+                <span className="shrink-0 opacity-75">PHP</span>
+                <span className="truncate font-semibold text-slate-200" title={config.activeVersions.php || ''}>
+                  {config.activeVersions.php || '—'}
+                </span>
               </div>
-            )}
-            <button
-              type="button"
-              onClick={toggleSidebar}
-              title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
-              className={`lamas-theme-btn flex w-full items-center rounded-md border py-1.5 text-[11px] font-medium transition ${
-                sidebarCollapsed ? 'justify-center px-0' : 'justify-between px-2.5'
-              }`}
-            >
-              {!sidebarCollapsed && <span>Menüyü Daralt</span>}
-              {sidebarCollapsed ? (
-                <PanelLeftOpen className="h-3.5 w-3.5 shrink-0" />
-              ) : (
-                <PanelLeftClose className="h-3.5 w-3.5 shrink-0" />
-              )}
-            </button>
-          </div>
+              <div className="flex items-center justify-between gap-2 font-mono">
+                <span className="shrink-0 opacity-75">WEB</span>
+                <span className="truncate font-semibold text-slate-200">
+                  {config.webServer.toUpperCase()} :{config.ports.http}
+                </span>
+              </div>
+            </div>
+          )}
         </aside>
+
+        {/* Sidebar Resize Handle */}
+        <div
+          onMouseDown={startSidebarResize}
+          title="Menü genişliğini sürükleyerek ayarla"
+          className={`w-1 shrink-0 cursor-col-resize transition-colors ${
+            resizingSidebar ? 'bg-sky-500/60' : 'hover:bg-sky-500/40'
+          }`}
+        />
 
         {/* Main Content */}
         <main className="flex flex-1 flex-col overflow-y-auto p-4">
