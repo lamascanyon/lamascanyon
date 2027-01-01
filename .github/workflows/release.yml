@@ -79,6 +79,7 @@ jobs:
           Get-File "https://getcomposer.org/composer-stable.phar" "bundled-bin/composer.phar"
           Get-File "https://github.com/axllent/mailpit/releases/download/v1.21.8/mailpit-windows-amd64.zip" "bundled-bin/mailpit.zip"
           Get-File "https://files.phpmyadmin.net/snapshots/phpMyAdmin-6.0+snapshot-all-languages.zip" "bundled-bin/phpmyadmin.zip"
+          Get-File "https://github.com/cmderdev/cmder/releases/download/v1.3.26/cmder_mini.zip" "bundled-bin/cmder.zip"
 
       - name: Build Windows executables
         env:

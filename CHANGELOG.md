@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1.4
+- **Bundled Cmder (`cmder.app`) Integration:** Bundled **Cmder v1.3.26** (`cmder_mini.zip`) directly into the installer (`bundled-bin/cmder.zip`) and `installDefaultStack` / startup auto-extraction, so clicking **Terminal** launches **Cmder** out-of-the-box with LamasCanyon's dynamic `PATH` (PHP, Composer, MySQL, Node, Git).
+
 ## v2.1.3
 - **External Terminal Launch Fix (`windowsHide: false`):** Fixed `TerminalManager.openExternalTerminal` by replacing the `windowsHide: true` PowerShell `Start-Process` wrapper (which was suppressed when spawned from a GUI Electron process) with `cmd.exe /c start "" powershell.exe -NoExit` (`windowsHide: false`) and normalizing Windows `Path`/`PATH` casing in `getEnvWithDynamicPath()`.
 

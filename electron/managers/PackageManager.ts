@@ -501,7 +501,8 @@ export class PackageManager {
     const hasComposer = fs.existsSync(path.join(binRoot, 'composer', 'composer.phar'));
     const hasMailpit = this.binaryManager.scanCategory('mailpit').length > 0;
     const hasPma = this.isPhpMyAdminInstalled();
-    return hasPhp && hasWeb && hasMysql && hasComposer && hasMailpit && hasPma;
+    const hasCmder = this.binaryManager.scanCategory('cmder').length > 0;
+    return hasPhp && hasWeb && hasMysql && hasComposer && hasMailpit && hasPma && hasCmder;
   }
 
   private getBundledBinDir(): string | null {
@@ -687,6 +688,20 @@ export class PackageManager {
             this.configurePhpMyAdminIni(pmaDir);
           } else {
             await this.installPhpMyAdmin('6');
+          }
+        },
+      });
+    }
+
+    if (this.binaryManager.scanCategory('cmder').length === 0) {
+      tasks.push({
+        label: 'Cmder Terminal',
+        run: async () => {
+          const bundledCmder = bundled ? path.join(bundled, 'cmder.zip') : '';
+          if (bundledCmder && fs.existsSync(bundledCmder)) {
+            await this.extractLocalZip(bundledCmder, path.join(binRoot, 'cmder'));
+          } else {
+            await this.installToolPackage('cmder');
           }
         },
       });
