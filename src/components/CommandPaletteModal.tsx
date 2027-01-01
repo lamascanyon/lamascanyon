@@ -12,6 +12,9 @@ import {
   Zap,
 } from 'lucide-react';
 
+import { L, XS } from '../i18nExtra';
+import type { Lang } from '../i18n';
+
 export interface CommandItem {
   id: string;
   title: string;
@@ -25,9 +28,10 @@ interface CommandPaletteModalProps {
   open: boolean;
   onClose: () => void;
   items: CommandItem[];
+  lang: Lang;
 }
 
-export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ open, onClose, items }) => {
+export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ open, onClose, items, lang }) => {
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -108,7 +112,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ open, 
                 execute(filtered[selectedIdx]);
               }
             }}
-            placeholder="Komut, proje (*.test), sekme veya PHP sürümü ara..."
+            placeholder={L(lang, XS.cmdPlaceholder)}
             className="flex-1 bg-transparent text-sm text-slate-100 outline-none placeholder:text-slate-500"
           />
           <kbd className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
@@ -118,7 +122,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({ open, 
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400">Eşleşen komut bulunamadı.</div>
+            <div className="py-8 text-center text-xs text-slate-400">{L(lang, XS.cmdEmpty)}</div>
           ) : (
             filtered.map((item, idx) => (
               <button

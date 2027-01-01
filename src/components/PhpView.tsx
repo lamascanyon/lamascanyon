@@ -16,18 +16,21 @@ import type {
   PhpReleaseOption,
   ToolPackageOption,
 } from '../../shared/types';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface PhpViewProps {
   onBinariesChanged?: () => Promise<void>;
   onRestartWebServer?: () => Promise<void>;
   t: Translations['php'];
+  lang: Lang;
 }
 
 export const PhpView: React.FC<PhpViewProps> = ({
   onBinariesChanged,
   onRestartWebServer,
   t,
+  lang,
 }) => {
   const [subTab, setSubTab] = useState<'config' | 'packages'>('config');
   const [extensions, setExtensions] = useState<PhpExtension[]>([]);
@@ -97,7 +100,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
     await window.localforge.php.toggleXdebug(next);
     setXdebug((prev) => ({ ...prev, enabled: next }));
     setNeedsRestart(true);
-    setSavedMsg(`Xdebug ${next ? 'açıldı' : 'kapatıldı'} (port 9003).`);
+    setSavedMsg(next ? L(lang, XS.xdebugToggledOn) : L(lang, XS.xdebugToggledOff));
     setTimeout(() => setSavedMsg(null), 3000);
   };
 
@@ -125,7 +128,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
     setInstallMsg(null);
     try {
       const folder = await window.localforge.packages.installPhp(url.trim());
-      setInstallMsg(`PHP kuruldu: ${folder} (Servisler sekmesinden seçebilirsiniz)`);
+      setInstallMsg(`${L(lang, XS.phpInstalledMsg)}: ${folder}`);
       setCustomUrl('');
       await loadReleases();
       if (onBinariesChanged) await onBinariesChanged();
@@ -164,7 +167,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
       setPackages(pkgs);
       setStackInstalled(stackOk);
       if (onBinariesChanged) await onBinariesChanged();
-      setInstallMsg('Yerleşik servisler (PHP, Nginx, MySQL 8.4, Composer, Mailpit, phpMyAdmin 6) kuruldu.');
+      setInstallMsg(L(lang, XS.bundledInstalledMsg));
     } catch (err) {
       setInstallMsg(`Hata: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
@@ -384,7 +387,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
               {stackInstalled ? (
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300">
                   <Check className="h-3.5 w-3.5" />
-                  Yerleşik Servisler Kurulu
+                  {L(lang, XS.bundledReady)}
                 </span>
               ) : (
                 <button
@@ -400,7 +403,7 @@ export const PhpView: React.FC<PhpViewProps> = ({
                   )}
                   {installingStack && stackStatus
                     ? `${stackStatus.step} (%${stackStatus.percent})`
-                    : 'Yerleşik Servisleri Kur (PHP + Nginx + MySQL)'}
+                    : L(lang, XS.installBundledBtn)}
                 </button>
               )}
             </div>

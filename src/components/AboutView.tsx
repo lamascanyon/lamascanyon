@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Globe, Mail, MapPin, Heart, Code2, Sparkles, GitBranch, History, Compass, MessageSquarePlus, X, Coffee, BookOpen, CheckCircle2, Layers } from 'lucide-react';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface AboutViewProps {
   appVersion: string;
   onOpenExternal: (url: string) => void;
   onOpenTour: () => void;
   t: Translations['about'];
+  lang: Lang;
 }
 
 export const AboutView: React.FC<AboutViewProps> = ({
@@ -14,6 +16,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
   onOpenExternal,
   onOpenTour,
   t,
+  lang,
 }) => {
   const [showFeedback, setShowFeedback] = useState(false);
   const [fbType, setFbType] = useState<'bug' | 'feature' | 'other'>('bug');
@@ -57,7 +60,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
             className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
           >
             <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
-            Dokümantasyon
+            {L(lang, XS.docsLabel)}
           </button>
           <button
             type="button"
@@ -83,7 +86,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-sky-400">
             <Layers className="h-3.5 w-3.5" />
-            Web &amp; Veritabanı Yığını
+            {L(lang, XS.webDbStack)}
           </div>
           <div className="mt-1.5 font-mono text-[11px] text-slate-300">
             Apache · Nginx · PHP · MySQL · PostgreSQL · MongoDB
@@ -92,7 +95,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
             <Sparkles className="h-3.5 w-3.5" />
-            Geliştirici Araçları
+            {L(lang, XS.devToolsLabel)}
           </div>
           <div className="mt-1.5 font-mono text-[11px] text-slate-300">
             Redis · Memcached · Mailpit · Ngrok · Auto SSL · QR
@@ -120,7 +123,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <div className="text-base font-bold text-slate-100">Uğur ARIKAN</div>
             <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
               <MapPin className="h-3.5 w-3.5 text-sky-400" />
-              Erdemli, Mersin — Türkiye
+              {L(lang, XS.turkeyLabel)}
             </div>
           </div>
 

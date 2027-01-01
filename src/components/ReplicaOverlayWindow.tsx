@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 
+import { getSavedLang, L, XS } from '../i18nExtra';
+
 interface CropRect {
   x: number;
   y: number;
@@ -29,6 +31,7 @@ interface SavedRegion {
 const SAVED_REGIONS_KEY = 'lamas-replica-regions';
 
 export const ReplicaOverlayWindow: React.FC = () => {
+  const lang = getSavedLang();
   const params = new URLSearchParams(window.location.search);
   const initialSourceId = params.get('sourceId') || '';
   const title = params.get('title') || 'Window Replica';
@@ -350,13 +353,13 @@ export const ReplicaOverlayWindow: React.FC = () => {
               max={100}
               value={opacity}
               onChange={(e) => handleOpacity(Number(e.target.value))}
-              title={`Saydamlık: %${opacity}`}
+              title={`${L(lang, XS.ovOpacity)}: %${opacity}`}
               className="w-14 accent-sky-500"
             />
             <button
               type="button"
               onClick={handleToggleTop}
-              title="Her Zaman Üstte (Ctrl+T)"
+              title={L(lang, XS.ovTopMost)}
               className={`rounded p-1 transition ${alwaysOnTop ? 'bg-sky-600 text-white' : 'text-slate-400 hover:bg-slate-800'}`}
             >
               <Pin className="h-3.5 w-3.5" />
@@ -364,7 +367,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => setCropMode((v) => !v)}
-              title="Bölge Kırp"
+              title={L(lang, XS.ovCrop)}
               className={`rounded p-1 transition ${cropMode ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'}`}
             >
               <Crop className="h-3.5 w-3.5" />
@@ -374,7 +377,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSaveRegion}
-                  title="Bölgeyi Kaydet"
+                  title={L(lang, XS.ovSaveRegion)}
                   className="rounded p-1 text-amber-300 hover:bg-slate-800"
                 >
                   <Bookmark className="h-3.5 w-3.5" />
@@ -382,7 +385,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setCropRect(null)}
-                  title="Kırpmayı Sıfırla"
+                  title={L(lang, XS.ovResetCrop)}
                   className="rounded p-1 text-emerald-300 hover:bg-slate-800"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -392,7 +395,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={handleToggleClickThrough}
-              title="Tıklama Geçirgenliği (Ctrl+G)"
+              title={L(lang, XS.ovClickThrough)}
               className={`rounded p-1 transition ${clickThrough ? 'bg-purple-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
             >
               <EyeOff className="h-3.5 w-3.5" />
@@ -400,7 +403,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleCopySnapshot()}
-              title="Anlık Görüntü Kopyala"
+              title={L(lang, XS.ovSnapshot)}
               className="rounded p-1 text-slate-300 hover:bg-slate-800"
             >
               <Camera className="h-3.5 w-3.5" />
@@ -408,7 +411,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => void window.localforge.replica.focusTarget(title)}
-              title="Hedef Pencereyi Öne Getir"
+              title={L(lang, XS.ovFocusTarget)}
               className="rounded p-1 text-slate-300 hover:bg-slate-800"
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -416,7 +419,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => setCompactMode((v) => !v)}
-              title="Çerçevesiz / Kompakt Mod (Ctrl+H)"
+              title={L(lang, XS.ovCompact)}
               className={`rounded p-1 transition ${compactMode ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
             >
               {compactMode ? <Maximize2 className="h-3.5 w-3.5" /> : <Minimize2 className="h-3.5 w-3.5" />}
@@ -424,7 +427,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowExtras((v) => !v)}
-              title="Boyut, Köşe Yaslama & Kayıtlı Bölgeler"
+              title={L(lang, XS.ovExtras)}
               className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${showExtras ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`}
             >
               ⚙
@@ -432,7 +435,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
             <button
               type="button"
               onClick={() => void window.localforge.replica.close()}
-              title="Kapat"
+              title={L(lang, XS.closeTip)}
               className="rounded p-1 text-rose-400 hover:bg-rose-500/20"
             >
               <X className="h-3.5 w-3.5" />
@@ -451,7 +454,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
-              <span className="text-slate-400">Köşe:</span>
+              <span className="text-slate-400">{L(lang, XS.ovCorner)}</span>
               {(
                 [
                   ['tl', '↖'],
@@ -471,7 +474,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
               ))}
             </div>
             <div className="flex items-center gap-1">
-              <span className="text-slate-400">Boyut:</span>
+              <span className="text-slate-400">{L(lang, XS.ovSize)}</span>
               {[
                 ['S', 320, 200],
                 ['M', 480, 300],
@@ -492,7 +495,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
 
           {savedRegions.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-1.5">
-              <span className="text-slate-400">Kayıtlı Bölgeler:</span>
+              <span className="text-slate-400">{L(lang, XS.ovSavedRegs)}</span>
               {savedRegions.map((reg) => (
                 <div key={reg.id} className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5">
                   <button
@@ -560,25 +563,25 @@ export const ReplicaOverlayWindow: React.FC = () => {
         )}
         {useFallbackCapture && !error && (
           <div className="absolute bottom-2 left-2 flex items-center gap-2 rounded-md bg-slate-900/90 px-2.5 py-1 text-[10px] text-slate-300 shadow backdrop-blur">
-            <span>Canlı Kare Modu</span>
+            <span>{L(lang, XS.ovLiveFrame)}</span>
             <button
               type="button"
               onClick={() => void handleFallbackToScreen()}
               className="rounded bg-sky-600 px-2 py-0.5 font-semibold text-white hover:bg-sky-500"
             >
-              ⚡ 60 FPS Ekran Modu
+              {L(lang, XS.ovScreenMode)}
             </button>
           </div>
         )}
         {cropRect && <canvas ref={canvasRef} className="block h-full w-full" />}
         {cropMode && (
           <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 px-3 py-0.5 text-[11px] font-bold text-slate-950 shadow">
-            Kırpmak istediğiniz alanı sürükleyip seçin (ESC ile iptal)
+            {L(lang, XS.ovCropGuide)}
           </div>
         )}
         {copiedToast && (
           <div className="pointer-events-none absolute right-2 bottom-2 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow">
-            Panoya kopyalandı ✓
+            {L(lang, XS.ovCopied)}
           </div>
         )}
         {previewBox && (
@@ -590,10 +593,10 @@ export const ReplicaOverlayWindow: React.FC = () => {
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/90 p-5 text-center text-xs">
             <div className="font-semibold text-rose-300">
-              Pencere yakalanamadı: {error}
+              {L(lang, XS.ovCapErr)}: {error}
             </div>
             <div className="max-w-xs text-[11px] text-slate-400">
-              Oyun/uygulama tam ekran, simge durumunda veya Yönetici (Admin) yetkisiyle çalışıyorsa Windows pencere yakalamayı engelleyebilir.
+              {L(lang, XS.ovCapHint)}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
@@ -601,14 +604,14 @@ export const ReplicaOverlayWindow: React.FC = () => {
                 onClick={() => void handleFallbackToScreen()}
                 className="rounded-lg bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
               >
-                Ekranı Yakala & Kırp
+                {L(lang, XS.ovScreenBtn)}
               </button>
               <button
                 type="button"
                 onClick={() => setRetryNonce((n) => n + 1)}
                 className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
               >
-                Tekrar Dene
+                {L(lang, XS.ovRetryBtn)}
               </button>
             </div>
           </div>

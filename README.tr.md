@@ -22,7 +22,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.3.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.3.0" />
+      <img src="https://img.shields.io/badge/version-v2.3.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.3.1" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
       <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />
@@ -60,7 +60,7 @@
 
 ## 📥 İndirme & Hızlı Başlangıç
 
-1. **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından en güncel **`LamasCanyon.Setup.2.3.0.exe`** kurulum dosyasını indirin.
+1. **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından en güncel **`LamasCanyon.Setup.2.3.1.exe`** kurulum dosyasını indirin.
 2. Kurulumu çalıştırın — Windows sistem dilinizi (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`) otomatik tanır; **Apache, Nginx, son PHP NTS, MariaDB/MySQL, Composer, Mailpit, phpMyAdmin 6 ve Cmder v1.3.26** kurulu gelir.
 3. **Tümünü Başlat**'a tıklayın — `http://localhost` ve `https://localhost` anında hazır olur!
 4. `C:\LamasCanyon\www\<proje>` altına proje ekleyin (veya **Quick App** kullanın) → otomatik olarak `https://<proje>.test` alan adına bağlanır.
@@ -163,10 +163,10 @@ C:\LamasCanyon\
 
 ---
 
-## 📋 Son Sürüm Notları (`v2.3.0`)
+## 📋 Son Sürüm Notları (`v2.3.1`)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Komut Paleti (`Ctrl+K`) & Hızlı Projeler (`v2.3.0`):** Global `Ctrl+K` hızlı başlatıcı, Ana ekranda tek tıkla **HTTPS / VS Code / Cmder** açan **Hızlı Projeler (`*.test`)** şeridi, Görev Yöneticisi canlı **RAM Sparkline** grafiği, **4 Vurgu Rengi** ve daraltılmış menüde yüzen glassmorphic tooltip.
+- **Komut Paleti (`Ctrl+K`) & Hızlı Projeler (`v2.3.1`):** Global `Ctrl+K` hızlı başlatıcı, Ana ekranda tek tıkla **HTTPS / VS Code / Cmder** açan **Hızlı Projeler (`*.test`)** şeridi, Görev Yöneticisi canlı **RAM Sparkline** grafiği, **4 Vurgu Rengi** ve daraltılmış menüde yüzen glassmorphic tooltip.
 - **Otomatik Sistem/Tarayıcı Dili (`v2.2.6`):** Windows/tarayıcı dilini (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) otomatik algılar, eşleşmeyen dillerde İngilizce açılır.
 - **Yerel DWM Pencere Replikası (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
 - **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** Açılışta ve Apache/Nginx başlatılırken otomatik `LamasCanyon Root CA` + SAN sertifikaları ve tam Nginx HTTPS (`443`) desteği.

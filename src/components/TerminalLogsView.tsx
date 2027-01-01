@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Terminal, Trash2, ExternalLink, FileText, FolderOpen } from 'lucide-react';
 import type { LogEntry } from '../../shared/types';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface TerminalLogsViewProps {
   logs: LogEntry[];
@@ -9,6 +10,7 @@ interface TerminalLogsViewProps {
   onClearLogs: () => void;
   onOpenExternalTerminal: () => void;
   t: Translations['terminal'];
+  lang: Lang;
 }
 
 export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
@@ -17,6 +19,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
   onClearLogs,
   onOpenExternalTerminal,
   t,
+  lang,
 }) => {
   const [command, setCommand] = useState('php -v');
   const [cmdOutput, setCmdOutput] = useState<string>('');
@@ -37,7 +40,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
     setRunning(true);
     try {
       const res = await window.localforge.terminal.runCommand(command);
-      setCmdOutput([res.stdout, res.stderr].filter(Boolean).join('\n') || `(Çıkış kodu: ${res.code})`);
+      setCmdOutput([res.stdout, res.stderr].filter(Boolean).join('\n') || `(${L(lang, XS.exitCode)}: ${res.code})`);
     } finally {
       setRunning(false);
     }
@@ -126,7 +129,7 @@ export const TerminalLogsView: React.FC<TerminalLogsViewProps> = ({
           </div>
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-[11px]">
             {logs.length === 0 ? (
-              <div className="text-slate-600">Henüz log kaydı yok.</div>
+              <div className="text-slate-600">{L(lang, XS.noLogsYet)}</div>
             ) : (
               logs.map((l) => (
                 <div key={l.id} className="leading-relaxed">

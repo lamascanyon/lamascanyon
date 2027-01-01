@@ -9,10 +9,13 @@ import {
   Zap,
 } from 'lucide-react';
 import type { ServiceId, SystemProcessStat, SystemResourceReport } from '../../shared/types';
+import type { Lang } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface TaskManagerViewProps {
   onStopService: (id: ServiceId) => Promise<void>;
   onKillPid: (pid: number) => Promise<void>;
+  lang: Lang;
 }
 
 type FilterMode = 'all' | 'service' | 'app';
@@ -21,6 +24,7 @@ type SortField = 'memory' | 'cpu' | 'pid';
 export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
   onStopService,
   onKillPid,
+  lang,
 }) => {
   const [report, setReport] = useState<SystemResourceReport | null>(null);
   const [ramHistory, setRamHistory] = useState<number[]>([]);
@@ -95,10 +99,10 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
         <div>
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-100">
             <Activity className="h-5 w-5 text-sky-400" />
-            Görev Yöneticisi &amp; Kaynak Kullanımı
+            {L(lang, XS.tmTitle)}
           </h2>
           <p className="text-xs text-slate-400">
-            Yalnızca LamasCanyon arayüzü ve başlattığı sunucu servislerinin gerçek özel bellek (Private RAM) ve CPU kullanımı.
+            {L(lang, XS.tmSub)}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -111,14 +115,14 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             }`}
           >
             <Zap className="h-3.5 w-3.5" />
-            {autoRefresh ? 'Canlı (3s)' : 'Duraklatıldı'}
+            {autoRefresh ? L(lang, XS.tmLive) : L(lang, XS.tmPaused)}
           </button>
           <button
             onClick={() => void loadStats()}
             className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Yenile
+            {L(lang, XS.tmRefresh)}
           </button>
         </div>
       </div>
@@ -127,7 +131,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>LamasCanyon Toplam RAM</span>
+            <span>{L(lang, XS.tmTotalRam)}</span>
             <HardDrive className="h-4 w-4 text-sky-400" />
           </div>
           <div className="mt-2 flex items-end justify-between gap-2">
@@ -167,26 +171,26 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             />
           </div>
           <div className="mt-1 text-[11px] text-slate-400">
-            Sistem belleğinin %{appMemPercent}’i
+            {L(lang, XS.tmSysShare).replace('{pct}', String(appMemPercent))}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Uygulama CPU Kullanımı</span>
+            <span>{L(lang, XS.tmCpuTitle)}</span>
             <Cpu className="h-4 w-4 text-amber-400" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-100">
             {report ? `%${report.appTotalCpuPercent.toFixed(1)}` : '—'}
           </div>
           <div className="mt-2 truncate text-[11px] text-slate-400">
-            {report ? `${report.system.cpuCount} Çekirdek · ${report.system.cpuModel}` : '—'}
+            {report ? `${report.system.cpuCount} ${L(lang, XS.tmCores)} · ${report.system.cpuModel}` : '—'}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Aktif Süreçler</span>
+            <span>{L(lang, XS.tmActiveProcs)}</span>
             <Server className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-100">
@@ -194,16 +198,16 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
           </div>
           <div className="mt-2 text-[11px] text-slate-400">
             {report
-              ? `${report.processes.filter((p) => p.category === 'service').length} Servis · ${
+              ? `${report.processes.filter((p) => p.category === 'service').length} ${L(lang, XS.tmSvcBadge)} · ${
                   report.processes.filter((p) => p.category === 'app').length
-                } Uygulama`
+                } ${L(lang, XS.tmAppBadge)}`
               : '—'}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Sistem Belleği (PC)</span>
+            <span>{L(lang, XS.tmSysMem)}</span>
             <HardDrive className="h-4 w-4 text-purple-400" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-100">
@@ -219,7 +223,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
               style={{ width: `${sysMemPercent}%` }}
             />
           </div>
-          <div className="mt-1 text-[11px] text-slate-400">%{sysMemPercent} kullanımda</div>
+          <div className="mt-1 text-[11px] text-slate-400">{L(lang, XS.tmInUse).replace('{pct}', String(sysMemPercent))}</div>
         </div>
       </div>
 
@@ -228,9 +232,9 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
         <div className="flex items-center gap-1.5 text-xs">
           {(
             [
-              ['all', 'Tümü'],
-              ['service', 'Sunucu Servisleri'],
-              ['app', 'LamasCanyon Arayüz'],
+              ['all', L(lang, XS.tmAll)],
+              ['service', L(lang, XS.tmServices)],
+              ['app', L(lang, XS.tmAppUi)],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -247,15 +251,15 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
           ))}
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-400">
-          <span>Sırala:</span>
+          <span>{L(lang, XS.tmSort)}</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortField)}
             className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200 outline-none"
           >
-            <option value="memory">RAM (Yüksekten Düşüğe)</option>
-            <option value="cpu">CPU Süresi</option>
-            <option value="pid">PID Numarası</option>
+            <option value="memory">{L(lang, XS.tmSortMem)}</option>
+            <option value="cpu">{L(lang, XS.tmSortCpu)}</option>
+            <option value="pid">{L(lang, XS.tmSortPid)}</option>
           </select>
         </div>
       </div>
@@ -265,12 +269,12 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
         <table className="w-full text-left text-xs">
           <thead className="sticky top-0 border-b border-slate-800 bg-slate-950 text-[11px] uppercase text-slate-400">
             <tr>
-              <th className="px-4 py-3">İşlem / Servis</th>
-              <th className="px-4 py-3">Kategori</th>
+              <th className="px-4 py-3">{L(lang, XS.tmColProc)}</th>
+              <th className="px-4 py-3">{L(lang, XS.tmColCat)}</th>
               <th className="px-4 py-3">PID</th>
-              <th className="px-4 py-3">RAM Kullanımı</th>
+              <th className="px-4 py-3">{L(lang, XS.tmColRam)}</th>
               <th className="px-4 py-3">CPU</th>
-              <th className="px-4 py-3 text-right">İşlem</th>
+              <th className="px-4 py-3 text-right">{L(lang, XS.tmColAct)}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/70">
@@ -292,7 +296,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
                           : 'bg-sky-500/15 text-sky-300'
                       }`}
                     >
-                      {proc.category === 'service' ? 'Servis' : 'Uygulama'}
+                      {proc.category === 'service' ? L(lang, XS.tmSvcBadge) : L(lang, XS.tmAppBadge)}
                     </span>
                   </td>
                   <td className="px-4 py-3 font-mono text-slate-300">{proc.pid}</td>
@@ -322,10 +326,10 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
                         className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/25 disabled:opacity-50"
                       >
                         <Square className="h-3 w-3" />
-                        Sonlandır
+                        {L(lang, XS.tmStop)}
                       </button>
                     ) : (
-                      <span className="text-[11px] text-slate-500">Çekirdek</span>
+                      <span className="text-[11px] text-slate-500">{L(lang, XS.tmCore)}</span>
                     )}
                   </td>
                 </tr>
@@ -334,7 +338,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             {filteredProcesses.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
-                  Aktif işlem bulunamadı.
+                  {L(lang, XS.tmEmpty)}
                 </td>
               </tr>
             )}

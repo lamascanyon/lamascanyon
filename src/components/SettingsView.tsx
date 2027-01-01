@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { FolderOpen, Save, FileCode2, RotateCcw, AlertTriangle } from 'lucide-react';
 import type { AppConfig } from '../../shared/types';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface SettingsViewProps {
   config: AppConfig;
   onSave: (patch: Partial<AppConfig>) => Promise<void>;
   onResetAll: () => Promise<void>;
   t: Translations['settings'];
+  lang: Lang;
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onResetAll, t }) => {
+export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onResetAll, t, lang }) => {
   const [subTab, setSubTab] = useState<'general' | 'services' | 'configs'>('general');
   const [form, setForm] = useState<AppConfig>(config);
   const [saved, setSaved] = useState(false);
@@ -111,7 +113,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
               subTab === 'configs' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            Config Editörü
+            {L(lang, XS.cfgEditorTab)}
           </button>
         </div>
       </div>
@@ -212,13 +214,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                     />
                   </div>
                   <div className="pt-2">
-                    <label className="mb-1.5 block text-slate-400">Vurgu Rengi (Accent)</label>
+                    <label className="mb-1.5 block text-slate-400">{L(lang, XS.accentLabel)}</label>
                     <div className="flex flex-wrap gap-2">
                       {[
-                        { id: 'lemon', label: 'Lamas Limonu', dot: 'bg-amber-300' },
-                        { id: 'sky', label: 'Turkuaz', dot: 'bg-sky-400' },
-                        { id: 'emerald', label: 'Zümrüt', dot: 'bg-emerald-400' },
-                        { id: 'violet', label: 'Lavanta', dot: 'bg-violet-400' },
+                        { id: 'lemon', label: L(lang, XS.accentLemon), dot: 'bg-amber-300' },
+                        { id: 'sky', label: L(lang, XS.accentSky), dot: 'bg-sky-400' },
+                        { id: 'emerald', label: L(lang, XS.accentEmerald), dot: 'bg-emerald-400' },
+                        { id: 'violet', label: L(lang, XS.accentViolet), dot: 'bg-violet-400' },
                       ].map((c) => (
                         <button
                           key={c.id}
@@ -243,10 +245,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                 <h3 className="text-sm font-semibold text-slate-100">{t.dirsHeading}</h3>
                 {(
                   [
-                    ['binRoot', 'Binaries Klasörü (bin/)'],
+                    ['binRoot', 'Binaries (bin/)'],
                     ['wwwRoot', 'Document Root (www/)'],
-                    ['dataRoot', 'Veri Klasörü (data/)'],
-                    ['etcRoot', 'Ayar & Log Klasörü (etc/)'],
+                    ['dataRoot', 'Data (data/)'],
+                    ['etcRoot', 'Config & Logs (etc/)'],
                   ] as const
                 ).map(([key, label]) => (
                   <div key={key}>
@@ -284,7 +286,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                       ['mongodb', 'MongoDB'],
                       ['redis', 'Redis'],
                       ['memcached', 'Memcached'],
-                      ['mailpit', 'Mailpit (E-posta Yakalayıcı)'],
+                      ['mailpit', 'Mailpit (SMTP)'],
                     ] as const
                   ).map(([key, label]) => (
                     <label key={key} className="flex items-center gap-2.5">
@@ -320,7 +322,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                         Windows PATH (VS Code &amp; Harici Terminal)
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        PHP, Composer, MySQL, Node ve Python araçlarını tüm terminallerde kullanın.
+                        {L(lang, XS.pathDesc)}
                       </div>
                     </div>
                     <button
@@ -346,7 +348,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                           : 'bg-sky-600 text-white hover:bg-sky-500'
                       }`}
                     >
-                      {inUserPath ? "PATH'ten Kaldır" : "Windows PATH'e Ekle"}
+                      {inUserPath ? L(lang, XS.pathRemove) : L(lang, XS.pathAdd)}
                     </button>
                   </div>
                 </div>
@@ -407,10 +409,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
             <div>
               <h3 className="flex items-center gap-1.5 text-xs font-bold text-rose-300">
                 <AlertTriangle className="h-4 w-4" />
-                Tüm Ayarları Sıfırla (Fabrika Ayarları)
+                {L(lang, XS.resetTitle)}
               </h3>
               <p className="mt-1 text-[11px] text-slate-400">
-                Uygulama ilk kez kurulmuş gibi tüm ayarları, portları, servis tercihlerini ve tanıtım turunu sıfırlar.
+                {L(lang, XS.resetDesc)}
               </p>
             </div>
             <button
@@ -419,7 +421,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
               className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Tüm Ayarları Sıfırla
+              {L(lang, XS.resetBtn)}
             </button>
           </div>
         </form>
@@ -430,16 +432,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
           <div className="w-full max-w-md rounded-2xl border border-rose-500/40 bg-slate-900 p-6 shadow-2xl">
             <div className="flex items-center gap-2.5 text-base font-bold text-rose-300">
               <AlertTriangle className="h-5 w-5 shrink-0" />
-              <span>Tüm Ayarları Sıfırlamak İstediğinize Emin Misiniz?</span>
+              <span>{L(lang, XS.resetConfirmTitle)}</span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-300">
-              Bu işlem geri alınamaz. Devam ettiğinizde:
+              {L(lang, XS.resetConfirmLead)}
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-400">
-              <li>Çalışan tüm sunucu servisleri durdurulur.</li>
-              <li>Portlar, aktif sürüm seçimleri, otomatik yedekleme planları, dil ve tema tercihleri sıfırlanır.</li>
-              <li>Oluşturulmuş Apache/Nginx/SSL yapılandırmaları temizlenir ve ilk kurulum tanıtım turu yeniden başlatılır.</li>
-              <li className="text-emerald-300">C:\LamasCanyon\www altındaki projeleriniz ve veritabanı dosyalarınız korunur.</li>
+              <li>{L(lang, XS.resetBullet1)}</li>
+              <li>{L(lang, XS.resetBullet2)}</li>
+              <li>{L(lang, XS.resetBullet3)}</li>
+              <li className="text-emerald-300">{L(lang, XS.resetBullet4)}</li>
             </ul>
             <div className="mt-5 flex justify-end gap-2">
               <button
@@ -448,7 +450,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                 onClick={() => setShowResetModal(false)}
                 className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700"
               >
-                Vazgeç
+                {L(lang, XS.cancel)}
               </button>
               <button
                 type="button"
@@ -464,7 +466,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                 }}
                 className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
               >
-                {resetting ? 'Sıfırlanıyor...' : 'Evet, Tüm Ayarları Sıfırla'}
+                {resetting ? L(lang, XS.resetting) : L(lang, XS.resetConfirmBtn)}
               </button>
             </div>
           </div>

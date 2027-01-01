@@ -16,13 +16,15 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { AppConfig, BackupFileInfo, BackupSchedule, MailpitMessage } from '../../shared/types';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface ToolsViewProps {
   config: AppConfig;
   onOpenExternal: (url: string) => void;
   onSaveBackupSchedule: (schedule: BackupSchedule) => Promise<void>;
   t: Translations['tools'];
+  lang: Lang;
 }
 
 const WEEK_DAYS = [
@@ -40,6 +42,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
   onOpenExternal,
   onSaveBackupSchedule,
   t,
+  lang,
 }) => {
   const [subTab, setSubTab] = useState<'db' | 'backup'>('db');
   const [dbs, setDbs] = useState<string[]>([]);
@@ -133,7 +136,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
   const handleExportDb = async (name: string) => {
     try {
       const saved = await window.localforge.db.exportDatabase(name);
-      if (saved) setSqlOut(`Yedek alındı: ${saved}`);
+      if (saved) setSqlOut(`${L(lang, XS.backupSaved)}: ${saved}`);
     } catch (err) {
       setDbError(err instanceof Error ? err.message : String(err));
     }
@@ -142,7 +145,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
   const handleImportDb = async (name: string) => {
     try {
       const imported = await window.localforge.db.importDatabase(name);
-      if (imported) setSqlOut(`${name} içine aktarıldı: ${imported}`);
+      if (imported) setSqlOut(`${name} ${L(lang, XS.importedTo)}: ${imported}`);
     } catch (err) {
       setDbError(err instanceof Error ? err.message : String(err));
     }
@@ -151,7 +154,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
   const handleRunSql = async () => {
     try {
       const out = await window.localforge.db.runQuery(sql);
-      setSqlOut(out || '(Sorgu başarıyla çalıştırıldı)');
+      setSqlOut(out || L(lang, XS.querySuccess));
     } catch (err) {
       setSqlOut(`Hata: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -430,7 +433,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                           try {
                             const res = await window.localforge.backup.restore(b.path);
                             setBackupMsg(
-                              `✓ Yedek geri yüklendi (DB: ${res.databasesRestored}, www: ${res.wwwRestored ? '✓' : '—'}, etc: ${res.etcRestored ? '✓' : '—'})`
+                              `✓ ${L(lang, XS.backupRestored)} (DB: ${res.databasesRestored}, www: ${res.wwwRestored ? '✓' : '—'}, etc: ${res.etcRestored ? '✓' : '—'})`
                             );
                             await loadDbs();
                           } catch (err) {
@@ -440,10 +443,10 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                           }
                         }}
                         className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20 disabled:opacity-40"
-                        title="Bu Yedeğe Dön (Geri Yükle)"
+                        title={L(lang, XS.restoreBackupTip)}
                       >
                         <RotateCcw className="h-3 w-3" />
-                        Geri Yükle
+                        {L(lang, XS.restoreBtn)}
                       </button>
                       <button
                         onClick={async () => {
@@ -486,7 +489,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
               onClick={() => window.localforge.db.openHeidiSql()}
               className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"
             >
-              HeidiSQL Aç
+              {L(lang, XS.openHeidiSql)}
             </button>
             <button
               onClick={loadDbs}
@@ -517,7 +520,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
 
         {dbError && (
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300">
-            MySQL bağlantısı kurulamadı (servisin çalıştığından emin olun): {dbError}
+            {L(lang, XS.mysqlConnErr)}: {dbError}
           </div>
         )}
 
@@ -533,21 +536,21 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                   <button
                     onClick={() => handleExportDb(db)}
                     className="text-slate-400 hover:text-sky-400"
-                    title="SQL Dışa Aktar (Export)"
+                    title={L(lang, XS.exportSqlTip)}
                   >
                     <Download className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => handleImportDb(db)}
                     className="text-slate-400 hover:text-emerald-400"
-                    title="SQL İçe Aktar (Import)"
+                    title={L(lang, XS.importSqlTip)}
                   >
                     <Upload className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => handleDropDb(db)}
                     className="text-slate-500 hover:text-rose-400"
-                    title="Veritabanını Sil"
+                    title={L(lang, XS.dropDbTip)}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

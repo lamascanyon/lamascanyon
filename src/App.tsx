@@ -28,6 +28,7 @@ import {
   Search,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
+import { getSavedLang, L, XS } from './i18nExtra';
 import type {
   AppConfig,
   BinaryCategory,
@@ -76,12 +77,7 @@ function MainApp() {
   const [hoveredNav, setHoveredNav] = useState<{ label: string; hint: string; top: number; left: number; active: boolean } | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [appVersion, setAppVersion] = useState('2.2.0');
-  const [lang, setLang] = useState<Lang>(() => {
-    const saved = localStorage.getItem('lamas-lang') as Lang | null;
-    if (saved && ['tr', 'en', 'de', 'es', 'fr', 'ru'].includes(saved)) return saved;
-    const sys = (navigator.language || 'en').slice(0, 2).toLowerCase() as Lang;
-    return ['tr', 'en', 'de', 'es', 'fr', 'ru'].includes(sys) ? sys : 'en';
-  });
+  const [lang, setLang] = useState<Lang>(getSavedLang);
   const [showTour, setShowTour] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
@@ -255,7 +251,7 @@ function MainApp() {
     const unsubChecked = window.localforge.updates.onChecked((info) => {
       setUpdateInfo(info);
       if (!info.hasUpdate && !info.error) {
-        setUpToDateBanner(`LamasCanyon güncel (v${info.currentVersion})`);
+        setUpToDateBanner(`${t.update.upToDate} (v${info.currentVersion})`);
         setTimeout(() => setUpToDateBanner(null), 5000);
       }
     });
@@ -415,7 +411,7 @@ function MainApp() {
               type="button"
               onClick={toggleSidebar}
               className="app-no-drag flex h-6 w-6 shrink-0 items-center justify-center rounded opacity-75 transition hover:bg-slate-800 hover:opacity-100"
-              title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
+              title={sidebarCollapsed ? L(lang, XS.expandMenu) : L(lang, XS.collapseMenu)}
             >
               {sidebarCollapsed ? (
                 <PanelLeftOpen className="h-3.5 w-3.5" />
@@ -443,10 +439,10 @@ function MainApp() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               className="mr-2 flex items-center gap-1.5 rounded border border-slate-700/70 bg-slate-900/60 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-sky-500/50 hover:text-slate-200"
-              title="Hızlı Komut Paleti (Ctrl+K)"
+              title={L(lang, XS.cmdPaletteTitle)}
             >
               <Search className="h-3 w-3 text-sky-400" />
-              <span>Komut</span>
+              <span>{L(lang, XS.cmdBtn)}</span>
               <kbd className="rounded bg-slate-800 px-1 font-mono text-[9.5px] text-slate-300">Ctrl+K</kbd>
             </button>
           )}
@@ -457,7 +453,7 @@ function MainApp() {
               }`}
             />
             <span className={runningCount > 0 ? 'text-emerald-400 font-medium' : 'text-slate-400'}>
-              {runningCount > 0 ? `${runningCount} ${t.activeServices}` : 'Hazır'}
+              {runningCount > 0 ? `${runningCount} ${t.activeServices}` : L(lang, XS.ready)}
             </span>
           </div>
 
@@ -465,7 +461,7 @@ function MainApp() {
             type="button"
             onClick={toggleMiniMode}
             className="flex h-full w-10 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
-            title={miniMode ? 'Tam Stüdyo Modu' : 'Mini Mod (Kompakt Panel)'}
+            title={miniMode ? L(lang, XS.fullStudioTip) : L(lang, XS.miniModeTip)}
           >
             {miniMode ? <Maximize2 className="h-3.5 w-3.5 text-sky-400" /> : <Minimize2 className="h-3.5 w-3.5" />}
           </button>
@@ -473,7 +469,7 @@ function MainApp() {
             type="button"
             onClick={() => void window.localforge.windowCtrl.minimize()}
             className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
-            title="Simge Durumuna Küçült"
+            title={L(lang, XS.minimizeTip)}
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
@@ -481,7 +477,7 @@ function MainApp() {
             type="button"
             onClick={() => void window.localforge.windowCtrl.maximizeToggle()}
             className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
-            title={isMaximized ? 'Önceki Boyut' : 'Ekranı Kapla'}
+            title={isMaximized ? L(lang, XS.restoreTip) : L(lang, XS.maximizeTip)}
           >
             {isMaximized ? <Copy className="h-3 w-3" /> : <Square className="h-3 w-3" />}
           </button>
@@ -489,7 +485,7 @@ function MainApp() {
             type="button"
             onClick={() => void window.localforge.windowCtrl.close()}
             className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-rose-600 hover:text-white hover:opacity-100"
-            title="Kapat"
+            title={L(lang, XS.closeTip)}
           >
             <X className="h-4 w-4" />
           </button>
@@ -597,7 +593,7 @@ function MainApp() {
             className="flex w-full items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-slate-900/60 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
           >
             <Maximize2 className="h-3.5 w-3.5 text-sky-400" />
-            Tam Stüdyo Moduna Dön
+            {L(lang, XS.fullStudioTip)}
           </button>
         </div>
       ) : (
@@ -687,7 +683,7 @@ function MainApp() {
         {/* Sidebar Resize Handle */}
         <div
           onMouseDown={startSidebarResize}
-          title="Menü genişliğini sürükleyerek ayarla"
+          title={L(lang, XS.resizeMenuTip)}
           className={`w-1 shrink-0 cursor-col-resize transition-colors ${
             resizingSidebar ? 'bg-sky-500/60' : 'hover:bg-sky-500/40'
           }`}
@@ -726,7 +722,7 @@ function MainApp() {
                   {announcement.actionLabel?.[lang] ??
                     announcement.actionLabel?.en ??
                     announcement.actionLabel?.tr ??
-                    'İndir'}
+                    L(lang, XS.downloadBtn)}
                 </button>
               )}
               <button
@@ -736,7 +732,7 @@ function MainApp() {
                   setAnnouncement(null);
                 }}
                 className="rounded p-1 opacity-70 hover:opacity-100"
-                title="Kapat"
+                title={L(lang, XS.closeTip)}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -746,7 +742,7 @@ function MainApp() {
 
         {updateError && !updateInfo?.hasUpdate && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs text-rose-200">
-            <span>Güncelleme hatası: {updateError}</span>
+            <span>{L(lang, XS.updateErr)}: {updateError}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -757,7 +753,7 @@ function MainApp() {
                 }
                 className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
               >
-                Manuel İndir
+                {L(lang, XS.manualDownload)}
               </button>
               <button onClick={() => setUpdateError(null)} className="rounded p-0.5 opacity-70 hover:opacity-100">
                 <X className="h-3.5 w-3.5" />
@@ -786,7 +782,7 @@ function MainApp() {
             <div className="flex items-center gap-2 font-medium">
               <Download className="h-4 w-4 shrink-0" />
               <span>
-                LamasCanyon <strong>v{updateInfo.latestVersion}</strong> yayınlandı! (Mevcut: v
+                LamasCanyon <strong>v{updateInfo.latestVersion}</strong> {t.update.available} ({t.update.current}: v
                 {updateInfo.currentVersion})
               </span>
             </div>
@@ -809,13 +805,13 @@ function MainApp() {
                   onClick={() => void handleInstallUpdate()}
                   className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950 hover:bg-amber-400"
                 >
-                  Şimdi Güncelle
+                  {L(lang, XS.updateNow)}
                 </button>
               )}
               <button
                 onClick={() => setUpdateInfo(null)}
                 className="rounded p-1 text-slate-400 hover:text-white"
-                title="Kapat"
+                title={L(lang, XS.closeTip)}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -892,6 +888,7 @@ function MainApp() {
                     addToast(t.toasts.settingsSaved);
                   }}
                   t={t.dashboard}
+                  lang={lang}
                 />
               ) : (
                 <PhpView
@@ -905,6 +902,7 @@ function MainApp() {
                     setServices(await window.localforge.services.getStatuses());
                   }}
                   t={t.php}
+                  lang={lang}
                 />
               )}
             </div>
@@ -949,9 +947,10 @@ function MainApp() {
               const updated = await window.localforge.vhosts.deleteProject(siteName);
               setSites(updated);
               setServices(await window.localforge.services.getStatuses());
-              addToast(`${siteName} projesi, dosyaları ve veritabanı silindi; servisler durduruldu.`);
+              addToast(`${siteName} ${L(lang, XS.siteDeletedToast)}`);
             }}
             t={t.sites}
+            lang={lang}
           />
         )}
 
@@ -1000,6 +999,7 @@ function MainApp() {
                   }}
                   onOpenExternalTerminal={() => window.localforge.terminal.openExternal()}
                   t={t.terminal}
+                  lang={lang}
                 />
               )}
               {devtoolsSub === 'taskmanager' && (
@@ -1012,9 +1012,10 @@ function MainApp() {
                     setServices(await window.localforge.services.getStatuses());
                     addToast(t.toasts.portKilled);
                   }}
+                  lang={lang}
                 />
               )}
-              {devtoolsSub === 'replica' && <ReplicaView />}
+              {devtoolsSub === 'replica' && <ReplicaView lang={lang} />}
             </div>
           </div>
         )}
@@ -1029,6 +1030,7 @@ function MainApp() {
               addToast(t.toasts.settingsSaved);
             }}
             t={t.tools}
+            lang={lang}
           />
         )}
 
@@ -1043,14 +1045,15 @@ function MainApp() {
               localStorage.removeItem('lamas-theme');
               localStorage.removeItem('lamas-theme-pref');
               setConfig(fresh);
-              setLang('tr');
+              setLang(getSavedLang());
               setThemePref('system');
               setServices(await window.localforge.services.getStatuses());
               setBinaries(await window.localforge.binaries.scanAll());
               setShowTour(true);
-              addToast('Tüm ayarlar fabrika varsayılanlarına sıfırlandı.');
+              addToast(L(lang, XS.factoryResetToast));
             }}
             t={t.settings}
+            lang={lang}
           />
         )}
 
@@ -1061,6 +1064,7 @@ function MainApp() {
               onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
               onOpenTour={() => setShowTour(true)}
               t={t.about}
+              lang={lang}
             />
           </div>
         )}
@@ -1115,7 +1119,7 @@ function MainApp() {
               className="flex items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-slate-950 hover:bg-amber-400"
             >
               <Download className="h-3 w-3" />
-              v{updateInfo.latestVersion} Güncelle
+              v{updateInfo.latestVersion} {L(lang, XS.updateShort)}
             </button>
           ) : (
             <button
@@ -1138,7 +1142,7 @@ function MainApp() {
                 prev === 'system' ? 'night' : prev === 'night' ? 'summer' : 'system'
               )
             }
-            title="Tema: Sistem (Windows) / Akdeniz Gecesi / Akdeniz Yazı"
+            title={L(lang, XS.themeTip)}
             className="flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-slate-800"
           >
             {summerMode ? (
@@ -1184,7 +1188,7 @@ function MainApp() {
             setBinaries(await window.localforge.binaries.scanAll());
             setConfig(await window.localforge.config.get());
             setServices(await window.localforge.services.getStatuses());
-            addToast('Yerleşik servisler C:\\LamasCanyon\\bin altına kuruldu.');
+            addToast(L(lang, XS.bundledInstalledToast));
           }}
           onClose={() => {
             localStorage.setItem('lamas-tour-done', '1');
@@ -1199,27 +1203,28 @@ function MainApp() {
       <CommandPaletteModal
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
+        lang={lang}
         items={(() => {
           const list: CommandItem[] = [
-            { id: 'act-start', title: 'Tüm Servisleri Başlat', subtitle: 'Apache/Nginx, PHP, MySQL & Mailpit', category: 'action', keywords: 'start all', run: handleStartAll },
-            { id: 'act-stop', title: 'Tüm Servisleri Durdur', subtitle: 'Çalışan tüm sunucu süreçlerini durdur', category: 'action', keywords: 'stop all', run: handleStopAll },
-            { id: 'act-term', title: 'Cmder Terminal Aç', subtitle: config.wwwRoot, category: 'action', keywords: 'terminal cmder powershell', run: () => window.localforge.terminal.openExternal() },
-            { id: 'act-root', title: 'Root (www) Klasörünü Aç', subtitle: config.wwwRoot, category: 'action', keywords: 'www folder root', run: () => window.localforge.shell.openPath(config.wwwRoot) },
-            { id: 'act-mini', title: miniMode ? 'Tam Stüdyo Moduna Geç' : 'Mini Moda Geç (520×320)', category: 'action', keywords: 'mini mode', run: toggleMiniMode },
-            { id: 'act-ssl', title: 'SSL Root CA Güvenilir Yap', subtitle: 'HTTPS yeşil kilit için Windows kök sertifikası', category: 'action', keywords: 'ssl https root ca', run: async () => { await window.localforge.ssl.trustRootCA(); addToast(t.toasts.caTrusted); } },
-            { id: 'act-sync', title: 'Vhosts & Hosts Eşitle', subtitle: '*.test alan adlarını güncelle', category: 'action', keywords: 'vhost hosts sync', run: async () => { setSites(await window.localforge.vhosts.syncAll(true)); addToast(t.toasts.vhostsSynced); } },
-            { id: 'act-upd', title: 'Güncellemeleri Kontrol Et', category: 'action', keywords: 'update version', run: () => void handleManualCheckUpdates() },
+            { id: 'act-start', title: t.dashboard.startAll, subtitle: L(lang, XS.cmdStartAllSub), category: 'action', keywords: 'start all', run: handleStartAll },
+            { id: 'act-stop', title: t.dashboard.stopAll, subtitle: L(lang, XS.cmdStopAllSub), category: 'action', keywords: 'stop all', run: handleStopAll },
+            { id: 'act-term', title: L(lang, XS.cmdTermTitle), subtitle: config.wwwRoot, category: 'action', keywords: 'terminal cmder powershell', run: () => window.localforge.terminal.openExternal() },
+            { id: 'act-root', title: L(lang, XS.cmdRootTitle), subtitle: config.wwwRoot, category: 'action', keywords: 'www folder root', run: () => window.localforge.shell.openPath(config.wwwRoot) },
+            { id: 'act-mini', title: miniMode ? L(lang, XS.cmdSwitchFull) : L(lang, XS.cmdSwitchMini), category: 'action', keywords: 'mini mode', run: toggleMiniMode },
+            { id: 'act-ssl', title: L(lang, XS.cmdSslTitle), subtitle: L(lang, XS.cmdSslSub), category: 'action', keywords: 'ssl https root ca', run: async () => { await window.localforge.ssl.trustRootCA(); addToast(t.toasts.caTrusted); } },
+            { id: 'act-sync', title: t.sites.syncHosts, subtitle: L(lang, XS.cmdSyncSub), category: 'action', keywords: 'vhost hosts sync', run: async () => { setSites(await window.localforge.vhosts.syncAll(true)); addToast(t.toasts.vhostsSynced); } },
+            { id: 'act-upd', title: L(lang, XS.cmdCheckUpd), category: 'action', keywords: 'update version', run: () => void handleManualCheckUpdates() },
           ];
           for (const nav of navItems) {
             list.push({ id: `nav-${nav.id}`, title: nav.label, subtitle: nav.hint, category: 'nav', run: () => setTab(nav.id) });
           }
           for (const php of binaries.php || []) {
-            list.push({ id: `php-${php.id}`, title: `PHP ${php.version} Geçiş Yap`, subtitle: php.name, category: 'php', keywords: 'php version', run: () => handleVersionChange('php', php.name) });
+            list.push({ id: `php-${php.id}`, title: `PHP ${php.version} (${L(lang, XS.cmdPhpSwitch)})`, subtitle: php.name, category: 'php', keywords: 'php version', run: () => handleVersionChange('php', php.name) });
           }
           for (const s of sites) {
             const proto = s.sslEnabled && config.sslEnabled && config.webServer !== 'iisexpress' ? 'https' : 'http';
-            list.push({ id: `site-open-${s.name}`, title: `${s.domain} Aç`, subtitle: s.framework, category: 'site', keywords: `${s.name} ${s.domain}`, run: () => window.localforge.shell.openExternal(`${proto}://${s.domain}`) });
-            list.push({ id: `site-vscode-${s.name}`, title: `${s.name} → VS Code'da Aç`, subtitle: s.rootPath, category: 'site', keywords: `vscode ${s.name}`, run: () => window.localforge.shell.openInVsCode(s.rootPath) });
+            list.push({ id: `site-open-${s.name}`, title: `${s.domain} — ${L(lang, XS.cmdOpen)}`, subtitle: s.framework, category: 'site', keywords: `${s.name} ${s.domain}`, run: () => window.localforge.shell.openExternal(`${proto}://${s.domain}`) });
+            list.push({ id: `site-vscode-${s.name}`, title: `${s.name} → ${L(lang, XS.cmdOpenVsCode)}`, subtitle: s.rootPath, category: 'site', keywords: `vscode ${s.name}`, run: () => window.localforge.shell.openInVsCode(s.rootPath) });
             list.push({ id: `site-term-${s.name}`, title: `${s.name} → Cmder Terminal`, subtitle: s.rootPath, category: 'site', keywords: `cmder terminal ${s.name}`, run: () => window.localforge.terminal.openExternal(s.rootPath) });
           }
           return list;

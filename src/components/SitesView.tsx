@@ -23,7 +23,8 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { AppConfig, QuickAppRequest, TunnelInfo, VirtualHost } from '../../shared/types';
-import type { Translations } from '../i18n';
+import type { Lang, Translations } from '../i18n';
+import { L, XS } from '../i18nExtra';
 
 interface SitesViewProps {
   config: AppConfig;
@@ -38,6 +39,7 @@ interface SitesViewProps {
   onCreateApp: (req: QuickAppRequest) => Promise<{ projectPath: string; domain: string }>;
   onDeleteProject: (siteName: string) => Promise<void>;
   t: Translations['sites'];
+  lang: Lang;
 }
 
 const TEMPLATES: Array<{
@@ -45,17 +47,17 @@ const TEMPLATES: Array<{
   name: string;
   desc: string;
 }> = [
-  { id: 'blank', name: 'Blank PHP', desc: 'Temiz index.php başlangıç projesi' },
-  { id: 'laravel', name: 'Laravel', desc: 'Composer ile en güncel Laravel kurulumu' },
-  { id: 'wordpress', name: 'WordPress', desc: 'WordPress son sürümü indirip kurar' },
-  { id: 'symfony', name: 'Symfony', desc: 'Composer ile Symfony Skeleton projesi' },
-  { id: 'codeigniter', name: 'CodeIgniter 4', desc: 'Hafif ve hızlı CodeIgniter 4 başlangıcı' },
-  { id: 'tailwind-html', name: 'Tailwind HTML', desc: 'Modern Tailwind CSS statik başlangıç sayfası' },
-  { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript projesi' },
-  { id: 'node-express', name: 'Node.js Express', desc: 'Hazır Express API başlangıç şablonu' },
-  { id: 'python-flask', name: 'Python Flask', desc: 'Hafif Python Flask web & API şablonu' },
-  { id: 'aspx', name: 'ASP.NET (.aspx)', desc: 'IIS Express uyumlu klasik Windows ASPX WebForms' },
-  { id: 'dotnet-core', name: 'ASP.NET Core (.NET)', desc: 'Modern .NET web uygulaması / API şablonu' },
+  { id: 'blank', name: 'Blank PHP', desc: 'Clean index.php starter' },
+  { id: 'laravel', name: 'Laravel', desc: 'Latest Laravel via Composer' },
+  { id: 'wordpress', name: 'WordPress', desc: 'Latest WordPress download & setup' },
+  { id: 'symfony', name: 'Symfony', desc: 'Symfony Skeleton via Composer' },
+  { id: 'codeigniter', name: 'CodeIgniter 4', desc: 'Lightweight CodeIgniter 4 starter' },
+  { id: 'tailwind-html', name: 'Tailwind HTML', desc: 'Modern Tailwind CSS static starter' },
+  { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript app' },
+  { id: 'node-express', name: 'Node.js Express', desc: 'Express REST API starter' },
+  { id: 'python-flask', name: 'Python Flask', desc: 'Lightweight Python Flask web & API' },
+  { id: 'aspx', name: 'ASP.NET (.aspx)', desc: 'Classic Windows ASPX WebForms (IIS Express)' },
+  { id: 'dotnet-core', name: 'ASP.NET Core (.NET)', desc: 'Modern .NET web / API starter' },
 ];
 
 export const SitesView: React.FC<SitesViewProps> = ({
@@ -71,6 +73,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
   onCreateApp,
   onDeleteProject,
   t,
+  lang,
 }) => {
   const [syncing, setSyncing] = useState(false);
   const [caMessage, setCaMessage] = useState<string | null>(null);
@@ -120,7 +123,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
   const handleTrustCA = async () => {
     try {
       await onTrustCA();
-      setCaMessage('Root CA Windows güvenilir kök sertifikalarına eklendi.');
+      setCaMessage(L(lang, XS.caTrustedMsg));
     } catch (err) {
       setCaMessage(`Hata: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -297,7 +300,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                     {tunnel.publicUrl}
                   </button>
                 ) : (
-                  tunnel.error || 'Başlatılıyor...'
+                  tunnel.error || L(lang, XS.ngrokStarting)
                 )}
               </span>
             </div>
@@ -308,7 +311,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                   className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-2.5 py-1 text-white hover:bg-violet-500"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  {copied ? 'Kopyalandı' : 'Kopyala'}
+                  {copied ? L(lang, XS.copied) : L(lang, XS.copy)}
                 </button>
               )}
               <button
@@ -316,14 +319,14 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-white hover:bg-rose-500"
               >
                 <Square className="h-3 w-3 fill-current" />
-                Tüneli Kapat
+                {L(lang, XS.closeTunnel)}
               </button>
             </div>
           </div>
           {tunnel.status === 'error' && (
             <div className="space-y-2 border-t border-violet-500/20 pt-2.5">
               <div className="rounded-lg border border-slate-700/70 bg-slate-950/60 p-2.5 text-[11px] text-slate-300">
-                <strong className="text-slate-100">Ngrok Nasıl Kullanılır? (Tek Seferlik):</strong>{' '}
+                <strong className="text-slate-100">{L(lang, XS.ngrokGuideTitle)}</strong>{' '}
                 1){' '}
                 <button
                   type="button"
@@ -342,7 +345,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                   type="text"
                   value={ngrokToken}
                   onChange={(e) => setNgrokToken(e.target.value)}
-                  placeholder="Ngrok Authtoken yapıştırın..."
+                  placeholder={L(lang, XS.ngrokPlaceholder)}
                   className="min-w-[240px] flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
                 />
                 <button
@@ -351,7 +354,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                   onClick={async () => {
                     await window.localforge.tunnel.setAuthtoken(ngrokToken);
                     setNgrokToken('');
-                    setTokenSavedMsg('Authtoken kaydedildi! Tekrar paylaş butonuna basın.');
+                    setTokenSavedMsg(L(lang, XS.ngrokSavedMsg));
                   }}
                   className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 disabled:opacity-40"
                 >
@@ -439,35 +442,35 @@ export const SitesView: React.FC<SitesViewProps> = ({
                         <button
                           onClick={() => onOpenExternal(url)}
                           className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
-                          title="Tarayıcıda Aç"
+                          title={L(lang, XS.openInBrowserTip)}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => onOpenPath(site.rootPath)}
                           className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
-                          title="Klasörü Aç"
+                          title={L(lang, XS.openFolderTip)}
                         >
                           <FolderOpen className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => openEnvEditor(site)}
                           className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
-                          title=".env Düzenle"
+                          title={L(lang, XS.editEnvTip)}
                         >
                           <FileText className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => void openMobileQr(site)}
                           className="rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-200 hover:bg-slate-700"
-                          title="Mobil Test QR Kodu"
+                          title="LAN / Mobil QR"
                         >
                           <QrCode className="h-3.5 w-3.5 text-sky-400" />
                         </button>
                         <button
                           onClick={() => onStartTunnel(config.ports.http, site.domain)}
                           className="rounded-lg border border-violet-500/40 bg-violet-500/10 p-1.5 text-violet-300 hover:bg-violet-500/20"
-                          title="Ngrok ile Paylaş"
+                          title={L(lang, XS.shareNgrokTip)}
                         >
                           <Share2 className="h-3.5 w-3.5" />
                         </button>
@@ -498,7 +501,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-slate-100">
-                  .env Düzenleyici — {envSite.name}
+                  {L(lang, XS.envEditorTitle)} — {envSite.name}
                 </h3>
                 <p className="font-mono text-[11px] text-slate-400">{envSite.rootPath}\.env</p>
               </div>
@@ -522,7 +525,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-300 hover:bg-violet-500/20"
               >
                 <Wand2 className="h-3.5 w-3.5" />
-                LamasCanyon Ayarlarını Uygula (DB &amp; Mailpit)
+                {L(lang, XS.applyLamasEnv)}
               </button>
               <div className="flex items-center gap-2">
                 {envSaved && <span className="text-xs text-emerald-400">Kaydedildi ✓</span>}
@@ -549,9 +552,9 @@ export const SitesView: React.FC<SitesViewProps> = ({
                   <Rocket className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-100">Yeni Proje Oluştur (Quick App)</h3>
+                  <h3 className="text-sm font-semibold text-slate-100">{L(lang, XS.quickAppTitle)}</h3>
                   <p className="text-xs text-slate-400">
-                    Şablonu kurar, veritabanını açar ve sanal konak ayarlar.
+                    {L(lang, XS.quickAppSub)}
                   </p>
                 </div>
               </div>
@@ -565,7 +568,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
 
             <form onSubmit={handleCreateProject} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">Proje Adı</label>
+                <label className="mb-1.5 block text-xs font-medium text-slate-300">{L(lang, XS.projectName)}</label>
                 <input
                   type="text"
                   required
@@ -577,7 +580,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-medium text-slate-300">Şablon Seçimi</label>
+                <label className="mb-2 block text-xs font-medium text-slate-300">{L(lang, XS.chooseTemplate)}</label>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {TEMPLATES.map((t) => (
                     <button
@@ -604,7 +607,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                   onChange={(e) => setCreateDatabase(e.target.checked)}
                   className="h-4 w-4 accent-sky-500"
                 />
-                MySQL çalışıyorsa aynı isimle otomatik veritabanı oluştur
+                {L(lang, XS.autoCreateDb)}
               </label>
 
               {createError && (
@@ -617,14 +620,14 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 <div className="flex items-center justify-between gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    <span>Proje oluşturuldu: {createResult.projectPath}</span>
+                    <span>{L(lang, XS.projectCreated)}: {createResult.projectPath}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => onOpenExternal(`http://${createResult.domain}`)}
                     className="rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-500"
                   >
-                    {createResult.domain} Aç
+                    {createResult.domain} {L(lang, XS.cmdOpen)}
                   </button>
                 </div>
               )}
@@ -637,12 +640,12 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 {creating ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Oluşturuluyor...
+                    {L(lang, XS.creating)}
                   </>
                 ) : (
                   <>
                     <Rocket className="h-4 w-4" />
-                    Projeyi Oluştur
+                    {L(lang, XS.createProjectBtn)}
                   </>
                 )}
               </button>
@@ -672,7 +675,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
             </div>
             <p className="mt-2 font-mono text-xs text-sky-400">{qrModal.url}</p>
             <p className="mt-1 text-[11px] text-slate-400">
-              Telefonunuzla aynı Wi-Fi ağındayken kamerayı okutarak test edebilirsiniz.
+              {L(lang, XS.qrHint)}
             </p>
           </div>
         </div>
@@ -685,7 +688,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2 text-base font-semibold text-rose-300">
                 <AlertTriangle className="h-5 w-5 text-rose-400" />
-                Projeyi Kalıcı Olarak Sil
+                {L(lang, XS.deleteProjTitle)}
               </div>
               <button
                 onClick={() => !deleting && setDeleteTarget(null)}
@@ -696,13 +699,13 @@ export const SitesView: React.FC<SitesViewProps> = ({
               </button>
             </div>
             <p className="text-sm text-slate-200">
-              <span className="font-semibold text-white">{deleteTarget.name}</span> ({deleteTarget.domain}) projesini silmek üzeresiniz.
+              <span className="font-semibold text-white">{deleteTarget.name}</span> ({deleteTarget.domain})
             </p>
             <div className="mt-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200 space-y-1">
-              <p>• Çalışan tüm sunucu servisleri durdurulacaktır.</p>
-              <p>• <span className="font-mono">{deleteTarget.rootPath}</span> klasöründeki tüm proje dosyaları silinecektir.</p>
-              <p>• Projeye ait veritabanı (<span className="font-mono">{deleteTarget.name.replace(/[^a-zA-Z0-9_]/g, '_')}</span>) silinecektir.</p>
-              <p>• Sanal sunucu (vhost) ve hosts kayıtları temizlenecektir.</p>
+              <p>{L(lang, XS.deleteProjB1)}</p>
+              <p>• <span className="font-mono">{deleteTarget.rootPath}</span> — {L(lang, XS.deleteProjB2)}</p>
+              <p>• {L(lang, XS.deleteProjB3)} <span className="font-mono">{deleteTarget.name.replace(/[^a-zA-Z0-9_]/g, '_')}</span></p>
+              <p>{L(lang, XS.deleteProjB4)}</p>
             </div>
             {deleteError && (
               <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
@@ -716,7 +719,7 @@ export const SitesView: React.FC<SitesViewProps> = ({
                 disabled={deleting}
                 className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-50"
               >
-                İptal
+                {L(lang, XS.cancel)}
               </button>
               <button
                 type="button"

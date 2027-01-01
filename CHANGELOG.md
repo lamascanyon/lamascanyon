@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.3.1
+- **Complete 6-Language UI Localization (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`):** Eliminated all remaining hardcoded Turkish strings across `App.tsx`, `CommandPaletteModal`, `DashboardView`, `SitesView`, `PhpView`, `ToolsView`, `TerminalLogsView`, `TaskManagerView`, `ReplicaView`, `ReplicaOverlayWindow`, `SettingsView`, and `AboutView` via a strongly-typed `src/i18nExtra.ts` dictionary.
+
 ## v2.3.0
 - **Command Palette (`Ctrl + K`):** Added a global quick launcher in the titlebar (`Ctrl+K`) to search and run service actions, switch PHP versions, jump between tabs, or open any `*.test` project in the browser, **VS Code**, or **Cmder**.
 - **Quick Projects Strip (`DashboardView`):** Added a **Hızlı Projeler (`*.test`)** strip below the service cards with 1-click **Open HTTPS**, **VS Code**, and **Cmder** buttons (`shell:openInVsCode` IPC).
