@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.7.3
+- **phpMyAdmin 5 & 6 in Package Hub:** Moved phpMyAdmin 5 (`5.2.3`) and phpMyAdmin 6 (`6.0-dev` for PHP 8.4/8.5) one-click installers into **PHP & Package Hub → Core Tools**, keeping the quick-open button in **Database & Mail**.
+- **SSL Root CA OpenSSL Verification Fix:** `SslManager.findOpenSsl()` now verifies each `openssl.exe` candidate with `openssl version` so a broken Apache `openssl.exe` automatically falls back to working Git/system OpenSSL, and ensures `etc/ssl` exists.
+
+## v1.7.2
+- **Freely Resizable Sidebar:** Added a drag-to-resize handle on the right edge of the sidebar (`160px–440px`, persisted in `localStorage`) and removed the redundant bottom collapse button (keeping the titlebar toggle).
+
+## v1.7.1
+- **Apache FastCGI `/phpmyadmin` Fix:** Added `ProxyFCGIBackendType GENERIC` to `httpd.localforge.conf` so `php-cgi.exe` on Windows resolves aliased paths (`/phpmyadmin/`) cleanly instead of returning `404 No input file specified.`.
+
+## v1.7.0
+- **phpMyAdmin 6 Support & Hardened Package Downloads:** Added one-click **phpMyAdmin 6** installation for PHP 8.4/8.5 and upgraded `PackageManager.downloadAndExtract` to Node `fetch` + strict `Expand-Archive` error handling.
+- **Collapsible Sidebar:** Added sidebar collapse/expand toggle with icon-only mode and tooltip labels.
+
+## v1.6.9
+- **Native Windows Desktop Shell:** Replaced the default OS window frame with a custom draggable titlebar (Minimize / Maximize / Close, active tab breadcrumb, live service pill), a bottom status bar (active services, PHP/Web status, updates, theme & language switcher), desktop typography (`14.5px`), and `user-select: none` on UI chrome.
+- **Project Delete, phpMyAdmin FCGI & WordPress Quick App Fixes:** Added project deletion in **Sites & Projects** (stops services, deletes project folder + matching database + vhost/hosts), fixed Apache `proxy:fcgi://127.0.0.1:9000/` trailing slash, and switched WordPress Quick App download to Node `fetch`.
+
 ## v1.6.8
 - **Replica Double-Click Fullscreen & Website Showcase:** Double-clicking the Window Replica preview now toggles fullscreen (`Escape` to exit), and Window Replica screenshots & full documentation were added to the website, docs, and GitHub READMEs.
 
