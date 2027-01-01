@@ -250,90 +250,11 @@ export class UpdateManager extends EventEmitter {
       }
     } catch {}
 
-    // Write a temporary PowerShell script that waits for the app PID to exit,
-    // shows a clean progress dialog while running the silent NSIS installer (/S) with UAC,
-    // falls back to interactive Setup if silent exit code != 0, and relaunches the app.
-    const exePath = process.execPath.replace(/'/g, "''");
-    const setupPath = tempFile.replace(/'/g, "''");
-    const installDir = path.dirname(process.execPath).replace(/'/g, "''");
-    const psFile = path.join(app.getPath('temp'), `lamascanyon-updater-${Date.now()}.ps1`);
-    const psContent = `
-Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-[System.Windows.Forms.Application]::EnableVisualStyles()
-
-Wait-Process -Id ${process.pid} -Timeout 10 -ErrorAction SilentlyContinue
-Start-Sleep -Milliseconds 400
-
-$proc = $null
-try {
-  $proc = Start-Process -FilePath '${setupPath}' -ArgumentList '/S', "/D=${installDir}" -Verb RunAs -PassThru
-} catch {
-  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
-  exit 1
-}
-
-if (-not $proc) {
-  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
-  exit 1
-}
-
-$form = New-Object System.Windows.Forms.Form
-$form.Text = 'LamasCanyon'
-$form.FormBorderStyle = 'FixedDialog'
-$form.ControlBox = $false
-$form.TopMost = $true
-$form.StartPosition = 'CenterScreen'
-$form.Size = New-Object System.Drawing.Size(400, 125)
-$form.BackColor = [System.Drawing.Color]::FromArgb(13, 22, 36)
-
-$title = New-Object System.Windows.Forms.Label
-$title.Text = 'LamasCanyon Güncelleniyor...'
-$title.ForeColor = [System.Drawing.Color]::FromArgb(235, 212, 122)
-$title.Font = New-Object System.Drawing.Font('Segoe UI', 11, [System.Drawing.FontStyle]::Bold)
-$title.Location = New-Object System.Drawing.Point(18, 14)
-$title.AutoSize = $true
-$form.Controls.Add($title)
-
-$sub = New-Object System.Windows.Forms.Label
-$sub.Text = 'Yeni sürüm kuruluyor, tamamlanınca program otomatik açılacaktır.'
-$sub.ForeColor = [System.Drawing.Color]::FromArgb(184, 199, 218)
-$sub.Font = New-Object System.Drawing.Font('Segoe UI', 8.5)
-$sub.Location = New-Object System.Drawing.Point(18, 40)
-$sub.AutoSize = $true
-$form.Controls.Add($sub)
-
-$bar = New-Object System.Windows.Forms.ProgressBar
-$bar.Style = 'Marquee'
-$bar.MarqueeAnimationSpeed = 28
-$bar.Location = New-Object System.Drawing.Point(18, 68)
-$bar.Size = New-Object System.Drawing.Size(348, 14)
-$form.Controls.Add($bar)
-
-$timer = New-Object System.Windows.Forms.Timer
-$timer.Interval = 250
-$timer.Add_Tick({
-  if ($proc.HasExited) {
-    $timer.Stop()
-    $form.Close()
-    if ($proc.ExitCode -ne 0) {
-      Start-Process -FilePath '${setupPath}' -Verb RunAs
-    } else {
-      Remove-Item -LiteralPath '${setupPath}' -Force -ErrorAction SilentlyContinue
-      Start-Process -FilePath '${exePath}'
-    }
-  }
-})
-$timer.Start()
-
-[void]$form.ShowDialog()
-Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
-`.trim();
-
-    fs.writeFileSync(psFile, psContent, 'utf8');
-
+    // Launch silent NSIS installer (/S) via cmd /c after a 1s delay so the app exits cleanly first.
+    // NSIS customInstall macro relaunches LamasCanyon.exe automatically when silent install completes.
     const child = spawn(
-      'powershell.exe',
-      ['-NoProfile', '-STA', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', psFile],
+      'cmd.exe',
+      ['/c', `timeout /t 1 /nobreak >nul & start "" "${tempFile}" /S`],
       { detached: true, stdio: 'ignore', windowsHide: true }
     );
     child.unref();

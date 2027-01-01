@@ -6,6 +6,9 @@
 
 !macro customInstall
   !insertmacro MUI_LANGDLL_SAVELANGUAGE
+  IfSilent 0 skip_silent_relaunch
+    Exec '"$INSTDIR\LamasCanyon.exe"'
+  skip_silent_relaunch:
 !macroend
 
 !macro customUnInstall

@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.1
+- **NSIS Native Silent Update & Auto-Relaunch:** Replaced the PowerShell wrapper with direct `cmd /c start "" "<setup>" /S` (without broken `/D=` quotes) and added `IfSilent` auto-relaunch directly inside `build/installer.nsh` (`customInstall`), ensuring silent updates install cleanly and reopen `LamasCanyon.exe`.
+
 ## v1.9.0
 - **Services Toolbar Database & Terminal Fix:** Fixed **Terminal** button on the Services toolbar by launching a visible PowerShell console via `cmd.exe /c start` with dynamic `PATH` (PHP, MySQL, Composer, Node, Python), and updated **Database** button to open HeidiSQL if installed or navigate directly to **Database & Mail** when HeidiSQL is not present.
 
