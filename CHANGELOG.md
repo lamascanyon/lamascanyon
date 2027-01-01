@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.9
+- **MariaDB 11.4 LTS Bundled Database & `403` Fix:** Replaced `dev.mysql.com` (which returned `403` on CI runners) with **MariaDB 11.4.4 LTS** (`archive.mariadb.org`) in `bundled-bin` and `PackageManager`, and added `mariadb-install-db.exe` / `mysql_install_db.exe` initialization support in `ServiceManager`.
+
 ## v1.7.8
 - **CI Release Pipeline Fix:** Switched bundled runtime downloads in `.github/workflows/release.yml` to `curl.exe -fsSL --retry 3` with size verification so large archives (PHP, MySQL 8.4, Nginx, Mailpit, phpMyAdmin 6) download reliably on Windows runners.
 

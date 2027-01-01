@@ -708,12 +708,20 @@ ${
     }
 
     if (!fs.existsSync(path.join(dataDir, 'ibdata1'))) {
-      this.logManager.add('mysql', 'info', `Initializing new MySQL data directory at ${dataDir}...`);
-      execFileSync(
-        mysqlExe,
-        ['--initialize-insecure', `--basedir=${mysqlDir}`, `--datadir=${dataDir}`],
-        { cwd: mysqlDir, windowsHide: true }
-      );
+      this.logManager.add('mysql', 'info', `Initializing new MySQL/MariaDB data directory at ${dataDir}...`);
+      const mariadbInstallDb = path.join(mysqlDir, 'bin', 'mariadb-install-db.exe');
+      const mysqlInstallDb = path.join(mysqlDir, 'bin', 'mysql_install_db.exe');
+      if (fs.existsSync(mariadbInstallDb)) {
+        execFileSync(mariadbInstallDb, [`--datadir=${dataDir}`], { cwd: mysqlDir, windowsHide: true });
+      } else if (fs.existsSync(mysqlInstallDb)) {
+        execFileSync(mysqlInstallDb, [`--datadir=${dataDir}`], { cwd: mysqlDir, windowsHide: true });
+      } else {
+        execFileSync(
+          mysqlExe,
+          ['--initialize-insecure', `--basedir=${mysqlDir}`, `--datadir=${dataDir}`],
+          { cwd: mysqlDir, windowsHide: true }
+        );
+      }
     }
 
     const iniPath = path.join(config.etcRoot, 'mysql', 'my.localforge.ini');

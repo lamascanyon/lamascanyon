@@ -240,9 +240,9 @@ export class PackageManager {
       },
       {
         id: 'mysql',
-        name: 'MySQL',
-        description: 'Resmi MySQL 8.4 LTS veritabanı sunucusu (Windows x64)',
-        version: '8.4.3',
+        name: 'MariaDB / MySQL',
+        description: 'MySQL uyumlu MariaDB 11.4 LTS veritabanı sunucusu (Windows x64)',
+        version: '11.4.4',
         installed: this.binaryManager.scanCategory('mysql').length > 0,
       },
       {
@@ -336,11 +336,11 @@ export class PackageManager {
     if (id === 'mysql') {
       const target = path.join(binRoot, 'mysql');
       await this.downloadAndExtract(
-        'https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.3-winx64.zip',
+        'https://archive.mariadb.org/mariadb-11.4.4/winx64-packages/mariadb-11.4.4-winx64.zip',
         target,
-        'mysql-8.4.3-winx64.zip'
+        'mariadb-11.4.4-winx64.zip'
       );
-      this.logManager.add('package', 'info', 'Installed MySQL 8.4.3');
+      this.logManager.add('package', 'info', 'Installed MariaDB 11.4.4');
       return target;
     }
 

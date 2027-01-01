@@ -67,7 +67,7 @@ jobs:
           Set-Content -Path "bundled-bin/php-name.txt" -Value ($phpZipName -replace '\.zip$','') -NoNewline
           Get-File "https://windows.php.net/downloads/releases/$phpZipName" "bundled-bin/php.zip"
           Get-File "https://nginx.org/download/nginx-1.26.2.zip" "bundled-bin/nginx.zip"
-          Get-File "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.3-winx64.zip" "bundled-bin/mysql.zip"
+          Get-File "https://archive.mariadb.org/mariadb-11.4.4/winx64-packages/mariadb-11.4.4-winx64.zip" "bundled-bin/mysql.zip"
           Get-File "https://getcomposer.org/composer-stable.phar" "bundled-bin/composer.phar"
           Get-File "https://github.com/axllent/mailpit/releases/download/v1.21.8/mailpit-windows-amd64.zip" "bundled-bin/mailpit.zip"
           Get-File "https://files.phpmyadmin.net/snapshots/phpMyAdmin-6.0+snapshot-all-languages.zip" "bundled-bin/phpmyadmin.zip"
