@@ -15,8 +15,17 @@
   </p>
 
   <p>
+    <a href="https://git.io/typing-svg">
+      <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&lines=Apache+%2B+Nginx+%2B+IIS+Express+(.aspx)+Tek+St%C3%BCdyoda;localhost+%26+*.test+%C4%B0%C3%A7in+Otomatik+HTTPS+SSL;60-144+FPS+Yerel+DWM+Pencere+Replikas%C4%B1;Yerle%C5%9Fik+Cmder+Terminal+%2B+Global+Windows+PATH;%C3%96m%C3%BCr+Boyu+%25100+%C3%9Ccretsiz+Laragon+%26+XAMPP+Alternatifi" alt="LamasCanyon Özellikleri" />
+    </a>
+  </p>
+
+  <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
       <img src="https://img.shields.io/badge/version-v2.2.5-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.5" />
+    </a>
+    <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
+      <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
       <img src="https://img.shields.io/github/downloads/lamascanyon/lamascanyon/total?style=for-the-badge&color=10b981&labelColor=061428" alt="Toplam İndirme" />
@@ -25,7 +34,6 @@
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
     </a>
     <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9?style=for-the-badge&labelColor=061428" alt="Windows x64" />
-    <img src="https://img.shields.io/badge/stack-Electron%20%2B%20React%20%2B%20TS%20%2B%20Win32%20DWM-6366f1?style=for-the-badge&labelColor=061428" alt="Tech Stack" />
   </p>
 
   <p>
@@ -44,7 +52,8 @@
 
 ---
 
-> ### ⚡ Piyasada Bir İlk: Linux + Windows Sunucu Tek Pencerede!
+> [!IMPORTANT]
+> **Piyasada Bir İlk: Linux + Windows Sunucu Tek Pencerede!**  
 > Çoğu yerel sunucu aracı (Laragon, XAMPP, WAMP) yalnızca PHP yığınını çalıştırır. **LamasCanyon**, hem **Linux/Açık Kaynak yığınını** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) hem de **Windows Sunucu yığınını** (`IIS Express 10.0`, klasik `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) `C:\LamasCanyon` altında tek arayüzde ve aynı `*.test` alan adlarıyla çalıştıran devrim niteliğinde hibrit bir geliştirme stüdyosudur.
 
 ---
@@ -113,6 +122,15 @@ C:\LamasCanyon\
 | **Zamanlanmış Yedekleme & Veri Kayıpsız Güncelleme** | Veritabanları, `www/` ve `etc/` için otomatik `.zip` yedekleme; sessiz güncellemelerde tüm kullanıcı projeleri ve PHP sürümleri %100 korunur. |
 | **Otomatik 6 Dil Algılama** | Windows/tarayıcı dilini (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) otomatik algılar, desteklenmeyen dillerde İngilizce açılır. |
 
+<details>
+<summary><b>🔍 Teknik Detaylar: Quick App Şablonları, HTTPS/SSL Motoru &amp; Yerel DWM Replikası</b></summary>
+
+- **9 Tek Tıkla Quick App Şablonu:** `Blank PHP`, `Laravel`, `WordPress`, `Symfony`, `CodeIgniter 4`, `Tailwind HTML`, `Vite + React`, `Node.js Express` ve `Python Flask` — otomatik `*.test` Virtual Host + isteğe bağlı veritabanı + görsel `.env` editörüyle birlikte.
+- **Laragon Tarzı HTTPS Motoru (`SslManager`):** X.509 v3 `LamasCanyon Root CA` (`basicConstraints=critical,CA:TRUE`) ve `localhost`, `*.localhost`, `*.test`, `127.0.0.1`, `::1` için SAN sertifikaları otomatik üretir. Chrome/Edge'de yeşil kilit için *Siteler & Projeler* altında **SSL Root CA** butonuna bir kez tıklamanız yeterlidir.
+- **Yerel DWM Pencere Replikası (`electron/native/LamasCanyonReplica.cs`):** Doğrudan Win32 `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateThumbnailProperties`) ile çalışır; PNG/JPEG sıkıştırması olmadan sıfır gecikmeli donanım kırpma (`rcSource`) sunar.
+
+</details>
+
 ### ⌨️ Pencere Replikası Kısayolları
 
 | Kısayol / İşlem | Davranış |
@@ -178,6 +196,18 @@ npm run build
 </p>
 
 Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’dan doğan **130 km’lik antik Lamos Nehri** ve coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**, MS 1.–2. yüzyıllarda kayalara oyulmuş **7 tünelden** geçerek *Elaiussa Sebaste* ve *Korikos* antik kentlerine berrak su taşıyan **15 km’lik Lamas Su Kemerleri**'nden ilham alır. Logomuzdaki altın limon Lamas Limonu'nu, turkuaz dalga ise Akdeniz'e ulaşan suyu simgeler.
+
+---
+
+## ⭐ Yıldız Geçmişi & Topluluk
+
+**LamasCanyon** işinizi kolaylaştırıyorsa GitHub üzerinden **Star ⭐** vererek projeye destek olabilirsiniz!
+
+<p align="center">
+  <a href="https://star-history.com/#lamascanyon/lamascanyon&Date">
+    <img src="https://api.star-history.com/svg?repos=lamascanyon/lamascanyon&type=Date&theme=dark" alt="Star History Chart" width="700" />
+  </a>
+</p>
 
 ---
 

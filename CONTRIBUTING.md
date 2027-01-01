@@ -1,8 +1,8 @@
-# LamasCanyon'a Katkıda Bulunma (Contributing)
+# Contributing to LamasCanyon
 
-LamasCanyon açık kaynaklı ve ömür boyu ücretsiz bir projedir. Her türlü katkıya açığız!
+Contributions, bug reports, translations, and feature ideas are always welcome!
 
-## Hızlı Geliştirme Kurulumu
+## Development Setup
 
 ```bash
 git clone https://github.com/lamascanyon/lamascanyon.git
@@ -11,12 +11,8 @@ npm install
 npm run dev
 ```
 
-## Pull Request Göndermeden Önce
+## Before Opening a Pull Request
 
-1. Kodun tip güvenliğini ve derlemesini doğrulayın:
-   ```bash
-   npm run typecheck
-   npm run build
-   ```
-2. Yeni özellikler için mümkünse `src/i18n.ts` içindeki dil anahtarlarını güncelleyin.
-3. Kısa ve açıklayıcı bir commit mesajı kullanın (ör. `feat: ...`, `fix: ...`, `docs: ...`).
+1. Run `npm run typecheck` and `npm run build` to verify zero TypeScript/Vite errors.
+2. Keep changes focused and well-documented.
+3. For Windows DWM Replica changes (`electron/native/LamasCanyonReplica.cs`), test compilation with `csc.exe`.

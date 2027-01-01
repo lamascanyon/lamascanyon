@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in LamasCanyon
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: LamasCanyon Version
+      description: Which version are you running? (e.g. v2.2.5)
+      placeholder: v2.2.5
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows Version
+      placeholder: Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly and include any error messages or screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open LamasCanyon
+        2. Click '...'
+        3. See error

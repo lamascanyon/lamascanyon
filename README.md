@@ -15,8 +15,17 @@
   </p>
 
   <p>
+    <a href="https://git.io/typing-svg">
+      <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&lines=Apache+%2B+Nginx+%2B+IIS+Express+(.aspx)+in+One+Studio;Automatic+HTTPS+SSL+for+localhost+%26+*.test+Domains;Native+60-144+FPS+DWM+Window+Replica+(OnTopReplica);Bundled+Cmder+Terminal+%2B+Global+Windows+PATH;100%25+Free+%26+Open+Source+Laragon+%26+XAMPP+Alternative" alt="LamasCanyon Features" />
+    </a>
+  </p>
+
+  <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
       <img src="https://img.shields.io/badge/version-v2.2.5-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.5" />
+    </a>
+    <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
+      <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
       <img src="https://img.shields.io/github/downloads/lamascanyon/lamascanyon/total?style=for-the-badge&color=10b981&labelColor=061428" alt="Total Downloads" />
@@ -25,7 +34,6 @@
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
     </a>
     <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9?style=for-the-badge&labelColor=061428" alt="Windows x64" />
-    <img src="https://img.shields.io/badge/stack-Electron%20%2B%20React%20%2B%20TS%20%2B%20Win32%20DWM-6366f1?style=for-the-badge&labelColor=061428" alt="Tech Stack" />
   </p>
 
   <p>
@@ -44,7 +52,8 @@
 
 ---
 
-> ### ⚡ A Market First: Linux + Windows Server Unified in One Studio!
+> [!IMPORTANT]
+> **A Market First: Linux + Windows Server Unified in One Studio!**  
 > Traditional local servers (Laragon, XAMPP, WAMP) only manage PHP stacks. **LamasCanyon** runs both **Linux/Open-Source stacks** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) and **Windows Server stacks** (`IIS Express 10.0`, classic `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) side-by-side in one self-contained `C:\LamasCanyon` workspace—with automatic `*.test` domains and trusted HTTPS certificates.
 
 ---
@@ -113,6 +122,15 @@ C:\LamasCanyon\
 | **Scheduled Full Backups & Zero-Data-Loss Updates** | Automate daily, weekly, monthly, or custom `.zip` backups of databases, `www/`, and `etc/` and restore in one click. Silent auto-updates preserve 100% of your `C:\LamasCanyon` projects, databases, and PHP versions. |
 | **Auto-Detected 6-Language UI** | Automatically detects your Windows/Browser locale (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) with English fallback. |
 
+<details>
+<summary><b>🔍 Technical Deep-Dive: Quick App Templates, HTTPS/SSL Engine &amp; Native DWM Replica</b></summary>
+
+- **9 One-Click Quick App Templates:** `Blank PHP`, `Laravel`, `WordPress`, `Symfony`, `CodeIgniter 4`, `Tailwind HTML`, `Vite + React`, `Node.js Express`, and `Python Flask` — each with automatic `*.test` Virtual Host + optional database creation + visual `.env` editor.
+- **Laragon-Style HTTPS Engine (`SslManager`):** Auto-generates an X.509 v3 `LamasCanyon Root CA` (`basicConstraints=critical,CA:TRUE`) and SAN certificates (`localhost`, `*.localhost`, `*.test`, `127.0.0.1`, `::1`). Click **SSL Root CA** once in *Sites & Projects* for a green padlock in Chrome/Edge.
+- **Native DWM Window Replica (`electron/native/LamasCanyonReplica.cs`):** Compiled directly against Win32 `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateThumbnailProperties`). Zero PNG/JPEG encoding, zero frame lag, full hardware crop (`rcSource`).
+
+</details>
+
 ### ⌨️ Window Replica Shortcuts
 
 | Shortcut / Action | Behavior |
@@ -178,6 +196,18 @@ npm run build
 </p>
 
 Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km ancient Lamos River**, and the GI-certified **Lamas Lemon**, **LamasCanyon** draws inspiration from the **15 km Lamas Roman Aqueducts** (1st–2nd century AD), which carved through **7 rock-cut tunnels** to deliver crystal-clear mountain water to the ancient coastal cities of *Elaiussa Sebaste* and *Korikos*. The golden lemon in our logo honors the Lamas Lemon, and the turquoise wave reflects the river meeting the Mediterranean—bringing that same clean, enduring flow to your local development workflow.
+
+---
+
+## ⭐ Star History & Community
+
+If **LamasCanyon** saves you time or replaces paid local server tools, consider giving it a **Star ⭐** on GitHub!
+
+<p align="center">
+  <a href="https://star-history.com/#lamascanyon/lamascanyon&Date">
+    <img src="https://api.star-history.com/svg?repos=lamascanyon/lamascanyon&type=Date&theme=dark" alt="Star History Chart" width="700" />
+  </a>
+</p>
 
 ---
 

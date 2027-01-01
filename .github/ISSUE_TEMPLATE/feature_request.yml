@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new runtime, tool, or improvement for LamasCanyon
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What would you like LamasCanyon to do?
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Why is this useful?
+      description: Describe your workflow or use case.

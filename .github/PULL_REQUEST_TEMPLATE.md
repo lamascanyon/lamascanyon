@@ -1,7 +1,7 @@
-## Değişiklik Özeti / Summary
-Bu PR ile yapılan değişiklikleri kısaca açıklayın.
+## Summary
+<!-- Describe what this PR changes and why -->
 
-## Kontrol Listesi / Checklist
-- [ ] `npm run typecheck` hatasız geçti
-- [ ] `npm run build` hatasız geçti
-- [ ] Değişiklikler mevcut kod standartlarıyla uyumlu
+## Checklist
+- [ ] `npm run typecheck` passes
+- [ ] `npm run build` passes
+- [ ] Tested on Windows 10/11

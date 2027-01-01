@@ -1,9 +1,9 @@
-# Güvenlik Politikası (Security Policy)
+# Security Policy
 
-## Güvenlik Açığı Bildirimi
+## Reporting a Vulnerability
 
-LamasCanyon içinde bir güvenlik açığı tespit ederseniz, lütfen herkese açık Issue açmak yerine doğrudan e-posta ile iletişime geçin:
+If you discover a security vulnerability in **LamasCanyon**, please report it privately to:
 
-- **E-posta:** `mektup@ugurarikan.com.tr`
+- 📧 **Email:** `mektup@ugurarikan.com.tr`
 
-Bildiriminiz en kısa sürede incelenecek ve gerekli düzeltme bir sonraki sürümde yayınlanacaktır.
+Please include steps to reproduce and affected versions. We will respond as quickly as possible.
