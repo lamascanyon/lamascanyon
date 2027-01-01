@@ -115,10 +115,11 @@ C:\LamasCanyon\
 | **Otomatik Laragon Tarzı HTTPS / SSL** | Açılışta ve Apache/Nginx başlatılmadan önce X.509 v3 **LamasCanyon Root CA** ve SAN sertifikaları (`localhost`, `*.localhost`, `*.test`, `127.0.0.1`, `::1`) otomatik üretilir; hem Apache hem Nginx (`443`) üzerinde tam TLS 1.2/1.3 çalışır. |
 | **Yerel 60–144 FPS DWM Pencere Replikası** | Win32 `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateThumbnailProperties`) tabanlı modern **OnTopReplica** motoru. DirectX oyunlar dahil tüm pencereleri ~%0 CPU ve tam monitör yenileme hızında GPU üzerinden kopyalar; donanım kırpma (`rcSource`), saydamlık (`%25–%100`), her zaman üstte (`Ctrl+T`), kompakt mod (`Ctrl+H`), tıklama geçirgenliği (`Ctrl+G`) ve çift tıkla tam ekran (`Esc`) destekler. |
 | **Yerleşik Cmder Terminal & Global `PATH`** | Kurulumla gelen **Cmder v1.3.26** terminali aktif PHP, Composer, Node.js, Python, MySQL ve Git sürümlerini `PATH`'e otomatik ekler; tek tıkla Windows kullanıcı `PATH`'ine dahil edilir. |
-| **Mini Mod (`520×320`) & 6 Sekmeli Stüdyo** | Laragon tarzı kompakt **Mini Mod** ile tam 6 sekmeli **Stüdyo Modu** arasında tek tıkla geçiş; daraltılabilir/genişletilebilir yan menü ve **Akdeniz Gecesi / Akdeniz Yazı** pastel temaları. |
+| **Komut Paleti (`Ctrl+K`) & Hızlı Projeler** | Herhangi bir yerden `Ctrl+K` ile servisleri yönetin, PHP sürümü değiştirin veya `*.test` projelerinizi tarayıcıda, **VS Code**'da ya da **Cmder**'da açın. Ana ekranda **Hızlı Projeler** şeridi içerir. |
+| **Mini Mod (`520×320`) & Vurgu Renkleri** | Kompakt **Mini Mod** ile 6 sekmeli Stüdyo arasında tek tıkla geçiş; yüzen glassmorphic ipuçlu daraltılabilir yan menü, **Akdeniz Gecesi / Yazı** temaları ve 4 vurgu rengi (*Limon, Turkuaz, Zümrüt, Lavanta*). |
 | **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi PHP, PostgreSQL 17, MongoDB 8, **phpMyAdmin 5 & 6**, **Adminer**, **Composer** ve **Cmder** tek tıkla kurulum. |
 | **Quick App, Görsel `.env`, QR & Ngrok** | **Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, Python Flask** şablonları, görsel `.env` editörü, mobil test QR kodu ve Ngrok HTTPS tüneli. |
-| **Canlı Görev Yöneticisi & UAC Port Çözücü** | Gerçek özel bellek (`privateBytes`), CPU ve PID takibi; dolu portları (`80`, `443`, `3306`, `5432`, `27017`) tutan işlemleri tespit edip UAC yetkisiyle sonlandırma. |
+| **Canlı Görev Yöneticisi (`Sparkline`) & UAC Port Çözücü** | Gerçek özel bellek (`privateBytes`) için canlı 20 adımlı **SVG Sparkline** grafiği, CPU ve PID takibi; dolu portları (`80`, `443`, `3306`, `5432`, `27017`) UAC yetkisiyle sonlandırma. |
 | **Zamanlanmış Yedekleme & Veri Kayıpsız Güncelleme** | Veritabanları, `www/` ve `etc/` için otomatik `.zip` yedekleme; sessiz güncellemelerde tüm kullanıcı projeleri ve PHP sürümleri %100 korunur. |
 | **Otomatik 6 Dil Algılama** | Windows/tarayıcı dilini (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) otomatik algılar, desteklenmeyen dillerde İngilizce açılır. |
 
@@ -165,7 +166,9 @@ C:\LamasCanyon\
 ## 📋 Son Sürüm Notları (`v2.3.0`)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Yerel DWM Pencere Replikası (`v2.2.4–v2.3.0`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
+- **Komut Paleti (`Ctrl+K`) & Hızlı Projeler (`v2.3.0`):** Global `Ctrl+K` hızlı başlatıcı, Ana ekranda tek tıkla **HTTPS / VS Code / Cmder** açan **Hızlı Projeler (`*.test`)** şeridi, Görev Yöneticisi canlı **RAM Sparkline** grafiği, **4 Vurgu Rengi** ve daraltılmış menüde yüzen glassmorphic tooltip.
+- **Otomatik Sistem/Tarayıcı Dili (`v2.2.6`):** Windows/tarayıcı dilini (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) otomatik algılar, eşleşmeyen dillerde İngilizce açılır.
+- **Yerel DWM Pencere Replikası (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
 - **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** Açılışta ve Apache/Nginx başlatılırken otomatik `LamasCanyon Root CA` + SAN sertifikaları ve tam Nginx HTTPS (`443`) desteği.
 - **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulumla birlikte gelir ve dinamik `PATH` ile açılır.
 - **Mini Mod (`v2.1.0–v2.1.1`):** Başlık çubuğundan tek tıkla `520×320` kompakt kontrol paneline geçiş.

@@ -115,10 +115,11 @@ C:\LamasCanyon\
 | **Automatic Laragon-Style HTTPS / SSL** | Generates an X.509 v3 **LamasCanyon Root CA** (`basicConstraints=critical,CA:TRUE`) and SAN certificates (`localhost`, `*.localhost`, `*.test`, `127.0.0.1`, `::1`) automatically on startup and before Apache/Nginx launch. Full TLS 1.2/1.3 support on both Apache and Nginx (`443`). |
 | **Native 60–144 FPS DWM Window Replica** | Built-in **OnTopReplica** successor powered by Win32 `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateThumbnailProperties`). GPU-composited at full monitor refresh rate with near-zero CPU—even on DirectX games! Supports hardware crop (`rcSource`), opacity (`25%–100%`), always-on-top (`Ctrl+T`), compact mode (`Ctrl+H`), click-through (`Ctrl+G`), and double-click fullscreen (`Esc`). |
 | **Bundled Cmder Terminal & Global `PATH`** | Ships with **Cmder v1.3.26** out-of-the-box and injects active PHP, Composer, Node.js, Python, MySQL, and Git into your terminal session. Add/remove LamasCanyon tools from your global Windows User `PATH` in one click. |
-| **Mini Mode (`520×320`) & 6-Tab Studio** | Toggle instantly between a Laragon-style compact **Mini Mode** control bar and the full 6-tab Studio workspace with collapsible, drag-resizable sidebar and pastel **Mediterranean Night / Summer** themes. |
+| **Command Palette (`Ctrl+K`) & Quick Projects** | Press `Ctrl+K` anywhere to start/stop services, switch PHP versions, jump tabs, or open any `*.test` project in your browser, **VS Code**, or **Cmder**. Includes a **Quick Projects** strip right on the Dashboard. |
+| **Mini Mode (`520×320`) & Custom Accents** | Toggle between a compact **Mini Mode** control bar and the 6-tab Studio with collapsible sidebar (floating glassmorphic tooltips), **Mediterranean Night / Summer** themes, and 4 accent presets (*Lemon, Turquoise, Emerald, Lavender*). |
 | **Multi-Version & Package Hub** | Switch PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python, and Redis versions on the fly; one-click install official PHP builds, PostgreSQL 17, MongoDB 8, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, **Adminer**, **Composer**, and **Cmder**, or import custom `.zip`/folders. |
 | **Quick App & Visual `.env` Editor** | Scaffold **Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask** in one click, edit `.env` visually, test on mobile via LAN QR code, or share publicly with **Ngrok**. |
-| **Live Task Manager & UAC Port Killer** | Monitor real unshared memory (`privateBytes`), CPU, and PIDs for LamasCanyon and its managed services; detect processes blocking ports (`80`, `443`, `3306`, `5432`, `27017`) and terminate them with UAC elevation. |
+| **Live Task Manager (`Sparkline`) & UAC Port Killer** | Monitor real unshared memory (`privateBytes`) with a live 20-sample **SVG Sparkline**, CPU, and PIDs; detect processes blocking ports (`80`, `443`, `3306`, `5432`, `27017`) and terminate them with UAC elevation. |
 | **Scheduled Full Backups & Zero-Data-Loss Updates** | Automate daily, weekly, monthly, or custom `.zip` backups of databases, `www/`, and `etc/` and restore in one click. Silent auto-updates preserve 100% of your `C:\LamasCanyon` projects, databases, and PHP versions. |
 | **Auto-Detected 6-Language UI** | Automatically detects your Windows/Browser locale (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) with English fallback. |
 
@@ -165,7 +166,9 @@ C:\LamasCanyon\
 ## 📋 Latest Release Notes (`v2.3.0`)
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete version history:
-- **Native DWM Window Replica (`v2.2.4–v2.3.0`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) helper for zero-lag 60–144 FPS replicas on games and apps, plus dark-themed opacity slider.
+- **Command Palette (`Ctrl+K`) & Quick Projects (`v2.3.0`):** Global `Ctrl+K` quick launcher, Dashboard **Quick Projects (`*.test`)** strip with 1-click **HTTPS / VS Code / Cmder**, live 20-sample **RAM Sparkline** in Task Manager, **4 Accent Color Presets**, and a modern glassmorphic collapsed-sidebar tooltip.
+- **Auto-Detected OS/Browser Language (`v2.2.6`):** Automatically detects Windows/browser locale (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) with English as default.
+- **Native DWM Window Replica (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) helper for zero-lag 60–144 FPS replicas on games and apps, plus dark-themed opacity slider.
 - **Automatic Laragon-Style HTTPS / SSL (`v2.2.0`):** X.509 v3 `LamasCanyon Root CA` + SAN certificates (`localhost`, `*.test`, `127.0.0.1`) auto-generated on startup and before Apache/Nginx launch, with full Nginx HTTPS (`443`) support.
 - **Bundled Cmder Terminal (`v2.1.4`):** Ships with **Cmder v1.3.26** (`cmder_mini.zip`) out-of-the-box and launches directly with dynamic `PATH`.
 - **Mini Mode (`v2.1.0–v2.1.1`):** Compact `520×320` control bar toggle in the desktop titlebar.
