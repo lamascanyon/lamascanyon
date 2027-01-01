@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    font-size: 17.5px;
+  }
+
   /* === Akdeniz Gecesi (Pastel Soft Dark) === */
   body {
     background-color: #111c2b;
@@ -229,6 +233,46 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #0284c7;
+  }
+
+  /* Clearer typography, higher contrast muted text, and sharper buttons */
+  .text-\[10px\] {
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+  }
+  .text-\[11px\] {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+  }
+
+  html:not(.summer) .text-slate-300 {
+    color: #e2ebf5 !important;
+  }
+  html:not(.summer) .text-slate-400 {
+    color: #b8c7da !important;
+  }
+  html:not(.summer) .text-slate-500 {
+    color: #9bb0c9 !important;
+  }
+  html:not(.summer) .border-slate-700 {
+    border-color: #365378 !important;
+  }
+
+  html.summer .text-slate-400,
+  html.summer .text-slate-500 {
+    color: #334155 !important;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
   }
 
   ::selection {

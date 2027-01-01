@@ -302,7 +302,7 @@ function MainApp() {
   return (
     <div className="lamas-shell flex h-screen overflow-hidden">
       {/* Sidebar */}
-      <aside className="lamas-sidebar flex w-60 shrink-0 flex-col border-r">
+      <aside className="lamas-sidebar flex w-64 shrink-0 flex-col border-r">
         <div className="flex items-center gap-2.5 border-b border-slate-800 px-5 py-4">
           <img
             src="./logo.png"
@@ -325,15 +325,15 @@ function MainApp() {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="flex-1 space-y-1.5 overflow-y-auto p-3">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
+              className={`flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-[13px] font-semibold transition ${
                 tab === item.id
                   ? 'lamas-nav-active'
-                  : 'border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
               {item.icon}
