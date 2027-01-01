@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Windows Sunucu & ASPX Desteği (IIS Express): Apache ve Nginx yanına IIS Express eklendi; tek tıkla kurulum ve ASP.NET (.aspx) / .NET Core Quick App şablonları eklendi.',
       'Servisler Veritabanı & Terminal Düzeltmesi: Terminal butonu artık görünür PowerShell penceresi açar; Veritabanı butonu HeidiSQL yoksa Veritabanı & Mail sekmesini açar.',
       'Güncelleme Kurulum Güvencesi: Güncelleyici programın tamamen kapanmasını bekleyip /S /D= kurulumunu çalıştırır, eski geçici kurulum dosyalarını temizler.',
       'Görünür Güncelleme İlerleme Penceresi: Arka planda sessiz güncelleme kurulurken "LamasCanyon Güncelleniyor..." penceresi gösterilir ve bitince program otomatik açılır.',
@@ -446,6 +447,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Windows Server & ASPX Support (IIS Express): Added IIS Express 10.0 alongside Apache & Nginx, one-click installer, and ASP.NET (.aspx) / .NET Core Quick App templates.',
       'Services Database & Terminal Fix: Terminal button now launches a visible PowerShell window with dynamic PATH; Database button opens HeidiSQL or Database & Mail tab.',
       'Reliable Auto-Update Install: Waits for app PID exit before running /S /D= installer, cleans old temp installers, and falls back if needed.',
       'Visible Update Progress Dialog: Shows a clean "LamasCanyon Updating..." progress window during silent /S installation before auto-relaunching.',
@@ -585,6 +587,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Windows-Server & ASPX-Unterstützung (IIS Express): IIS Express 10.0 neben Apache & Nginx sowie ASP.NET (.aspx) / .NET Core Quick App-Vorlagen hinzugefügt.',
       'Dienste Datenbank & Terminal Fix: Terminal-Button öffnet ein sichtbares PowerShell-Fenster; Datenbank-Button öffnet HeidiSQL oder den Datenbank-Tab.',
       'Zuverlässige Update-Installation: Wartet auf Beenden der App vor /S /D= Setup und bereinigt alte Temp-Installer.',
       'Sichtbarer Update-Fortschritt: Zeigt während des stillen Updates (/S) ein Fortschrittsfenster bis zum automatischen Neustart.',
@@ -694,6 +697,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Soporte Windows Server y ASPX (IIS Express): Añadido IIS Express 10.0 junto a Apache y Nginx, más plantillas ASP.NET (.aspx) y .NET Core.',
       'Fix de Base de Datos y Terminal: El botón Terminal abre una ventana visible de PowerShell; Base de Datos abre HeidiSQL o la pestaña Base de Datos.',
       'Instalación Fiable de Actualizaciones: Espera al cierre de la app antes de ejecutar /S /D= y limpia instaladores temporales.',
       'Progreso Visible de Actualización: Muestra una ventana de progreso durante la instalación silenciosa (/S) antes de reiniciar.',
@@ -804,6 +808,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Support Serveur Windows & ASPX (IIS Express) : Ajout d’IIS Express 10.0 avec Apache et Nginx, et modèles Quick App ASP.NET (.aspx) / .NET Core.',
       'Correctif Base de Données & Terminal : Le bouton Terminal ouvre une fenêtre PowerShell visible ; Base de Données ouvre HeidiSQL ou l’onglet Base de Données.',
       'Installation Fiable des Mises à Jour : Attend la fermeture avant /S /D= et nettoie les anciens installeurs temporaires.',
       'Fenêtre de Progression de Mise à Jour : Affiche une barre de progression pendant l’installation silencieuse (/S) avant le redémarrage.',
@@ -916,6 +921,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Поддержка Windows Server и ASPX (IIS Express): добавлен IIS Express 10.0 наряду с Apache и Nginx, а также шаблоны ASP.NET (.aspx) и .NET Core.',
       'Исправление Базы данных и Терминала: кнопка Терминал открывает видимое окно PowerShell; База данных открывает HeidiSQL или вкладку База данных.',
       'Надёжная установка обновлений: ждёт завершения процесса перед запуском /S /D= и очищает старые временные установщики.',
       'Окно прогресса обновления: показывает статус во время тихой установки (/S) до автоматического перезапуска программы.',

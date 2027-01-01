@@ -49,6 +49,7 @@ export class ConfigManager {
       enabledServices: {
         apache: true,
         nginx: false,
+        iisexpress: false,
         mysql: true,
         postgresql: false,
         mongodb: false,
@@ -59,6 +60,7 @@ export class ConfigManager {
       activeVersions: {
         apache: '',
         nginx: '',
+        iisexpress: '',
         php: '',
         mysql: '',
         postgresql: '',
@@ -158,6 +160,7 @@ export class ConfigManager {
       path.join(this.config.etcRoot, 'apache2', 'sites-enabled'),
       path.join(this.config.etcRoot, 'nginx'),
       path.join(this.config.etcRoot, 'nginx', 'sites-enabled'),
+      path.join(this.config.etcRoot, 'iisexpress'),
       path.join(this.config.etcRoot, 'mysql'),
       path.join(this.config.etcRoot, 'ssl'),
       path.join(this.config.etcRoot, 'logs'),
@@ -302,6 +305,7 @@ $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? __DIR__;
         ? {
             apache: patch.webServer === 'apache',
             nginx: patch.webServer === 'nginx',
+            iisexpress: patch.webServer === 'iisexpress',
           }
         : {};
     this.config = {

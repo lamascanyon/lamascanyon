@@ -15,7 +15,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
@@ -249,6 +249,13 @@ export class PackageManager {
         installed: this.binaryManager.scanCategory('nginx').length > 0,
       },
       {
+        id: 'iisexpress',
+        name: 'IIS Express',
+        description: 'Windows ASP.NET (.aspx) ve .NET web sunucusu (x64)',
+        version: '10.0',
+        installed: this.binaryManager.scanCategory('iisexpress').length > 0,
+      },
+      {
         id: 'mysql',
         name: 'MariaDB / MySQL',
         description: 'MySQL uyumlu MariaDB 11.4 LTS veritabanı sunucusu (Windows x64)',
@@ -360,6 +367,51 @@ export class PackageManager {
         'nginx-1.26.2.zip'
       );
       this.logManager.add('package', 'info', 'Installed Nginx 1.26.2');
+      return target;
+    }
+
+    if (id === 'iisexpress') {
+      const { etcRoot } = this.configManager.get();
+      const tmpDir = path.join(etcRoot, 'tmp');
+      const msiPath = path.join(tmpDir, 'iisexpress.msi');
+      const extractDir = path.join(tmpDir, `iis-${Date.now()}`);
+      const target = path.join(binRoot, 'iisexpress');
+      if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
+
+      const res = await fetch(
+        'https://download.microsoft.com/download/C/E/8/CE8D18F5-D4C0-45B5-B531-ADECD637A1AA/iisexpress_amd64_en-US.msi',
+        { redirect: 'follow' }
+      );
+      if (!res.ok) throw new Error(`IIS Express indirilemedi (HTTP ${res.status})`);
+      fs.writeFileSync(msiPath, Buffer.from(await res.arrayBuffer()));
+
+      await new Promise<void>((resolve, reject) => {
+        execFile(
+          'msiexec.exe',
+          ['/a', msiPath, '/qn', `TARGETDIR=${extractDir}`],
+          { windowsHide: true },
+          (err, _s, stderr) => {
+            if (err) reject(new Error(stderr || err.message));
+            else resolve();
+          }
+        );
+      });
+
+      const candidates = [
+        path.join(extractDir, 'IIS Express'),
+        path.join(extractDir, 'Program Files', 'IIS Express'),
+        path.join(extractDir, 'PFiles64', 'IIS Express'),
+      ];
+      const sourceDir = candidates.find((c) => fs.existsSync(path.join(c, 'iisexpress.exe')));
+      if (!sourceDir) {
+        throw new Error('IIS Express dosyaları MSI paketinden çıkarılamadı.');
+      }
+      if (fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
+      fs.mkdirSync(target, { recursive: true });
+      fs.cpSync(sourceDir, target, { recursive: true });
+      fs.rmSync(extractDir, { recursive: true, force: true });
+      fs.rmSync(msiPath, { force: true });
+      this.logManager.add('package', 'info', 'Installed IIS Express 10.0');
       return target;
     }
 

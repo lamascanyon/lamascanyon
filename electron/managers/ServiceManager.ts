@@ -19,6 +19,7 @@ interface ManagedProcess {
 const SERVICE_NAMES: Record<ServiceId, string> = {
   apache: 'Apache HTTP',
   nginx: 'Nginx',
+  iisexpress: 'IIS Express (ASPX)',
   'php-cgi': 'PHP FastCGI',
   mysql: 'MySQL / MariaDB',
   postgresql: 'PostgreSQL',
@@ -53,6 +54,7 @@ export class ServiceManager extends EventEmitter {
     switch (id) {
       case 'apache':
       case 'nginx':
+      case 'iisexpress':
         return ports.http;
       case 'php-cgi':
         return ports.phpCgi;
@@ -301,7 +303,7 @@ export class ServiceManager extends EventEmitter {
   async startAll(): Promise<void> {
     const config = this.configManager.get();
     const toStart: ServiceId[] = [config.webServer];
-    if (config.webServer === 'nginx' || this.isActivePhpNts()) {
+    if (config.webServer === 'nginx' || (config.webServer === 'apache' && this.isActivePhpNts())) {
       toStart.push('php-cgi');
     }
     if (config.enabledServices.mysql && this.binaryManager.getActiveBinary('mysql')) {
@@ -370,6 +372,18 @@ export class ServiceManager extends EventEmitter {
         exePath: nginx.exePath,
         args: ['-p', nginx.dirPath, '-c', confPath],
         cwd: nginx.dirPath,
+        env: {},
+      };
+    }
+
+    if (id === 'iisexpress') {
+      const iis = this.binaryManager.getActiveBinary('iisexpress');
+      if (!iis) throw new Error('IIS Express bulunamadı. PHP & Paketler -> Temel Araçlar üzerinden IIS Express kurun.');
+      const confPath = this.writeIisExpressConfig(iis.dirPath);
+      return {
+        exePath: iis.exePath,
+        args: [`/config:${confPath}`],
+        cwd: iis.dirPath,
         env: {},
       };
     }
@@ -691,6 +705,66 @@ ${
 }
 `;
     fs.writeFileSync(confPath, content, 'utf8');
+    return confPath;
+  }
+
+  private writeIisExpressConfig(iisDir: string): string {
+    const config = this.configManager.get();
+    const iisEtcDir = path.join(config.etcRoot, 'iisexpress');
+    if (!fs.existsSync(iisEtcDir)) {
+      fs.mkdirSync(iisEtcDir, { recursive: true });
+    }
+    const confPath = path.join(iisEtcDir, 'applicationhost.config');
+
+    const templateCandidates = [
+      path.join(iisDir, 'AppServer', 'applicationhost.config'),
+      path.join(iisDir, 'config', 'templates', 'PersonalWebServer', 'applicationhost.config'),
+    ];
+    const baseTemplate = templateCandidates.find((p) => fs.existsSync(p));
+    if (!baseTemplate) {
+      throw new Error(`IIS Express applicationhost.config şablonu bulunamadı (${iisDir}).`);
+    }
+
+    let xml = fs.readFileSync(baseTemplate, 'utf8');
+    const escapeXml = (v: string) =>
+      v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const suffix = config.domainSuffix.startsWith('.') ? config.domainSuffix : `.${config.domainSuffix}`;
+    const siteEntries: string[] = [
+      `      <site name="LamasCanyonLocalhost" id="1" serverAutoStart="true">
+        <application path="/" applicationPool="Clr4IntegratedAppPool">
+          <virtualDirectory path="/" physicalPath="${escapeXml(config.wwwRoot)}" />
+        </application>
+        <bindings>
+          <binding protocol="http" bindingInformation="*:${config.ports.http}:localhost" />
+          <binding protocol="http" bindingInformation="*:${config.ports.http}:127.0.0.1" />
+        </bindings>
+      </site>`,
+    ];
+
+    if (fs.existsSync(config.wwwRoot)) {
+      let siteId = 2;
+      for (const entry of fs.readdirSync(config.wwwRoot, { withFileTypes: true })) {
+        if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+        const projPath = path.join(config.wwwRoot, entry.name);
+        const domain = `${entry.name}${suffix}`;
+        siteEntries.push(
+          `      <site name="${escapeXml(entry.name)}" id="${siteId++}" serverAutoStart="true">
+        <application path="/" applicationPool="Clr4IntegratedAppPool">
+          <virtualDirectory path="/" physicalPath="${escapeXml(projPath)}" />
+        </application>
+        <bindings>
+          <binding protocol="http" bindingInformation="*:${config.ports.http}:${escapeXml(domain)}" />
+        </bindings>
+      </site>`
+        );
+      }
+    }
+
+    const newSitesBlock = `<sites>\n${siteEntries.join('\n')}\n      <siteDefaults>\n        <logFile logFormat="W3C" directory="${escapeXml(path.join(config.etcRoot, 'logs'))}" />\n        <traceFailedRequestsLogging directory="${escapeXml(path.join(config.etcRoot, 'logs'))}" />\n      </siteDefaults>\n      <applicationDefaults applicationPool="Clr4IntegratedAppPool" />\n      <virtualDirectoryDefaults allowSubDirConfig="true" />\n    </sites>`;
+
+    xml = xml.replace(/<sites>[\s\S]*?<\/sites>/i, newSitesBlock);
+    fs.writeFileSync(confPath, xml, 'utf8');
     return confPath;
   }
 

@@ -54,6 +54,8 @@ const TEMPLATES: Array<{
   { id: 'vite-react', name: 'Vite + React (TS)', desc: 'Modern React & TypeScript projesi' },
   { id: 'node-express', name: 'Node.js Express', desc: 'Hazır Express API başlangıç şablonu' },
   { id: 'python-flask', name: 'Python Flask', desc: 'Hafif Python Flask web & API şablonu' },
+  { id: 'aspx', name: 'ASP.NET (.aspx)', desc: 'IIS Express uyumlu klasik Windows ASPX WebForms' },
+  { id: 'dotnet-core', name: 'ASP.NET Core (.NET)', desc: 'Modern .NET web uygulaması / API şablonu' },
 ];
 
 export const SitesView: React.FC<SitesViewProps> = ({

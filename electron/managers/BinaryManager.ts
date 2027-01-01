@@ -11,6 +11,7 @@ interface CategorySpec {
 const CATEGORY_SPECS: Record<BinaryCategory, CategorySpec> = {
   apache: { folder: 'apache', exeRelPaths: ['bin/httpd.exe', 'httpd.exe'] },
   nginx: { folder: 'nginx', exeRelPaths: ['nginx.exe'] },
+  iisexpress: { folder: 'iisexpress', exeRelPaths: ['iisexpress.exe', 'IIS Express/iisexpress.exe'] },
   php: { folder: 'php', exeRelPaths: ['php.exe'] },
   mysql: { folder: 'mysql', exeRelPaths: ['bin/mysqld.exe', 'mysqld.exe'] },
   postgresql: { folder: 'postgresql', exeRelPaths: ['pgsql/bin/postgres.exe', 'bin/postgres.exe', 'postgres.exe'] },
@@ -46,9 +47,29 @@ export class BinaryManager {
     const root = binRoot ?? this.configManager.get().binRoot;
     const spec = CATEGORY_SPECS[category];
     const catDir = path.join(root, spec.folder);
-    if (!fs.existsSync(catDir)) return [];
-
     const versions: BinaryVersion[] = [];
+
+    if (!fs.existsSync(catDir)) {
+      if (category === 'iisexpress') {
+        for (const sysExe of [
+          'C:\\Program Files\\IIS Express\\iisexpress.exe',
+          'C:\\Program Files (x86)\\IIS Express\\iisexpress.exe',
+        ]) {
+          if (fs.existsSync(sysExe)) {
+            versions.push({
+              id: 'iisexpress:system',
+              category: 'iisexpress',
+              name: 'IIS Express (System)',
+              version: '10.0',
+              dirPath: path.dirname(sysExe),
+              exePath: sysExe,
+            });
+            break;
+          }
+        }
+      }
+      return versions;
+    }
 
     // Some tools (composer, git, heidisql, ngrok, cmder) sit directly inside bin/<tool>/
     for (const rel of spec.exeRelPaths) {

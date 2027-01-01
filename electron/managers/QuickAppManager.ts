@@ -230,6 +230,34 @@ export class QuickAppManager {
           await this.runShell(`"${py.exePath}" -m venv .venv`, projectPath);
           await this.runShell('".venv\\Scripts\\pip.exe" install -r requirements.txt', projectPath);
         }
+      } else if (req.template === 'aspx') {
+        fs.mkdirSync(projectPath, { recursive: true });
+        fs.writeFileSync(
+          path.join(projectPath, 'web.config'),
+          `<?xml version="1.0" encoding="utf-8"?>\n<configuration>\n  <system.web>\n    <compilation debug="true" targetFramework="4.8" />\n    <customErrors mode="Off" />\n  </system.web>\n</configuration>\n`,
+          'utf8'
+        );
+        fs.writeFileSync(
+          path.join(projectPath, 'Default.aspx'),
+          `<%@ Page Language="C#" %>\n<!DOCTYPE html>\n<html lang="tr">\n<head>\n  <meta charset="utf-8" />\n  <title>${safeName} — ASP.NET (.aspx)</title>\n  <style>body{font-family:Segoe UI,sans-serif;background:#0d1624;color:#e6edf5;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}.box{background:#172538;border:1px solid #2b4463;border-radius:12px;padding:28px;max-width:520px}</style>\n</head>\n<body>\n  <div class="box">\n    <h1 style="color:#ebd47a;margin-top:0">${safeName} (ASP.NET .aspx)</h1>\n    <p>LamasCanyon IIS Express üzerinde çalışıyor.</p>\n    <p>Sunucu Zamanı: <strong><%= DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") %></strong></p>\n    <p>.NET CLR: <strong><%= Environment.Version %></strong></p>\n  </div>\n</body>\n</html>\n`,
+          'utf8'
+        );
+      } else if (req.template === 'dotnet-core') {
+        fs.mkdirSync(projectPath, { recursive: true });
+        try {
+          await this.runShell('dotnet new web --no-restore', projectPath);
+        } catch {
+          fs.writeFileSync(
+            path.join(projectPath, `${safeName}.csproj`),
+            `<Project Sdk="Microsoft.NET.Sdk.Web">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n`,
+            'utf8'
+          );
+          fs.writeFileSync(
+            path.join(projectPath, 'Program.cs'),
+            `var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet("/", () => "Hello from ${safeName} (.NET Core on LamasCanyon)!");\napp.Run();\n`,
+            'utf8'
+          );
+        }
       }
     } catch (err) {
       if (fs.existsSync(projectPath)) {

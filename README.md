@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.9.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.9.1" />
+      <img src="https://img.shields.io/badge/version-v1.9.2-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.9.2" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -109,7 +109,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v1.9.1)
+## 📋 Son Sürüm Notları (v1.9.2)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
 - **Gerçek Masaüstü Program Arayüzü (v1.6.9–v1.7.2):** Özel pencere başlık çubuğu (Küçült / Ekranı Kapla / Kapat), alt durum çubuğu, üstten tek tıkla daraltılabilir ve sağ kenardan serbestçe genişletilebilir sol menü.

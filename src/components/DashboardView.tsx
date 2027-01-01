@@ -118,13 +118,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const visibleServices = services.filter((svc) => {
     if (svc.id === 'apache' && config.webServer !== 'apache' && svc.status !== 'running') return false;
     if (svc.id === 'nginx' && config.webServer !== 'nginx' && svc.status !== 'running') return false;
+    if (svc.id === 'iisexpress' && config.webServer !== 'iisexpress' && svc.status !== 'running') return false;
     if (svc.version === 'N/A' && svc.status === 'stopped') return false;
     return true;
   });
 
   const runtimeSelectors: Array<{ key: keyof AppConfig['activeVersions']; label: string }> = [
     { key: 'php', label: 'PHP' },
-    { key: config.webServer, label: config.webServer === 'apache' ? 'Apache' : 'Nginx' },
+    {
+      key: config.webServer,
+      label: config.webServer === 'apache' ? 'Apache' : config.webServer === 'nginx' ? 'Nginx' : 'IIS Express',
+    },
     { key: 'mysql', label: 'MySQL' },
     { key: 'nodejs', label: 'Node.js' },
     { key: 'python', label: 'Python' },
@@ -246,6 +250,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 }`}
               >
                 Nginx
+              </button>
+              <button
+                onClick={() => onWebServerChange('iisexpress')}
+                className={`rounded-md px-2.5 py-1 font-medium transition ${
+                  config.webServer === 'iisexpress'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                IIS Express
               </button>
             </div>
           </div>

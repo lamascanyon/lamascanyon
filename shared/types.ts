@@ -1,8 +1,9 @@
-export type WebServerType = 'apache' | 'nginx';
+export type WebServerType = 'apache' | 'nginx' | 'iisexpress';
 
 export type ServiceId =
   | 'apache'
   | 'nginx'
+  | 'iisexpress'
   | 'php-cgi'
   | 'mysql'
   | 'postgresql'
@@ -16,6 +17,7 @@ export type ServiceState = 'stopped' | 'starting' | 'running' | 'error';
 export type BinaryCategory =
   | 'apache'
   | 'nginx'
+  | 'iisexpress'
   | 'php'
   | 'mysql'
   | 'postgresql'
@@ -34,6 +36,7 @@ export type BinaryCategory =
 export interface ActiveVersions {
   apache: string;
   nginx: string;
+  iisexpress: string;
   php: string;
   mysql: string;
   postgresql: string;
@@ -61,6 +64,7 @@ export interface ServicePorts {
 export interface EnabledServices {
   apache: boolean;
   nginx: boolean;
+  iisexpress: boolean;
   mysql: boolean;
   postgresql: boolean;
   mongodb: boolean;
@@ -189,7 +193,9 @@ export interface QuickAppRequest {
     | 'tailwind-html'
     | 'vite-react'
     | 'node-express'
-    | 'python-flask';
+    | 'python-flask'
+    | 'aspx'
+    | 'dotnet-core';
   createDatabase: boolean;
 }
 
@@ -203,7 +209,7 @@ export interface PhpReleaseOption {
 }
 
 export interface ToolPackageOption {
-  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
+  id: 'composer' | 'adminer' | 'phpmyadmin' | 'phpmyadmin6' | 'apache' | 'nginx' | 'iisexpress' | 'mysql' | 'redis' | 'mailpit' | 'postgresql' | 'mongodb';
   name: string;
   description: string;
   version: string;
