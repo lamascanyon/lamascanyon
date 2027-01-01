@@ -513,6 +513,7 @@ PHPIniDir "${this.toPosix(php.dirPath)}"
 </FilesMatch>`
       : `LoadModule proxy_module modules/mod_proxy.so
 LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
+ProxyFCGIBackendType GENERIC
 <FilesMatch \\.php$>
     SetHandler "proxy:fcgi://127.0.0.1:${config.ports.phpCgi}/"
 </FilesMatch>`;
