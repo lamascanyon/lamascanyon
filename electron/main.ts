@@ -777,12 +777,12 @@ function registerIpcHandlers(): void {
     const type = sourceId.startsWith('screen:') ? 'screen' : 'window';
     const sources = await desktopCapturer.getSources({
       types: [type],
-      thumbnailSize: { width: 1280, height: 720 },
+      thumbnailSize: { width: 960, height: 540 },
       fetchWindowIcons: false,
     });
     const match = sources.find((s) => s.id === sourceId);
     if (!match || match.thumbnail.isEmpty()) return null;
-    return match.thumbnail.toDataURL();
+    return `data:image/jpeg;base64,${match.thumbnail.toJPEG(72).toString('base64')}`;
   });
 
   ipcMain.handle('replica:close', (e) => {

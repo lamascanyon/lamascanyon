@@ -41,7 +41,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const [useFallbackCapture, setUseFallbackCapture] = useState(false);
-  const [fallbackImgUrl, setFallbackImgUrl] = useState<string | null>(null);
+  const initialFallbackUrlRef = useRef<string | null>(null);
 
   const [alwaysOnTop, setAlwaysOnTop] = useState(true);
   const [opacity, setOpacity] = useState(95);
@@ -78,7 +78,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
     const startCapture = async () => {
       setError(null);
       setUseFallbackCapture(false);
-      setFallbackImgUrl(null);
+      initialFallbackUrlRef.current = null;
       try {
         try {
           stream = await tryCapture({
@@ -117,7 +117,7 @@ export const ReplicaOverlayWindow: React.FC = () => {
           // Automatically fall back to desktopCapturer live frame polling (works on DirectX/protected windows)
           const firstFrame = await window.localforge.replica.grabFrame(activeSourceId).catch(() => null);
           if (!cancelled && firstFrame) {
-            setFallbackImgUrl(firstFrame);
+            initialFallbackUrlRef.current = firstFrame;
             setUseFallbackCapture(true);
           } else if (!cancelled) {
             setError(err instanceof Error ? err.message : String(err));
@@ -136,12 +136,15 @@ export const ReplicaOverlayWindow: React.FC = () => {
     if (!useFallbackCapture || !activeSourceId) return;
     let cancelled = false;
     let timer: number | undefined;
+    if (fallbackImgRef.current && initialFallbackUrlRef.current) {
+      fallbackImgRef.current.src = initialFallbackUrlRef.current;
+    }
     const poll = async () => {
       if (cancelled) return;
       try {
         const frame = await window.localforge.replica.grabFrame(activeSourceId);
-        if (!cancelled && frame) {
-          setFallbackImgUrl(frame);
+        if (!cancelled && frame && fallbackImgRef.current) {
+          fallbackImgRef.current.src = frame;
         }
       } catch {
         // keep last good frame
@@ -149,12 +152,12 @@ export const ReplicaOverlayWindow: React.FC = () => {
       if (!cancelled) {
         timer = window.setTimeout(() => {
           void poll();
-        }, 70);
+        }, 16);
       }
     };
     timer = window.setTimeout(() => {
       void poll();
-    }, 70);
+    }, 16);
     return () => {
       cancelled = true;
       if (timer) window.clearTimeout(timer);
@@ -546,24 +549,24 @@ export const ReplicaOverlayWindow: React.FC = () => {
           playsInline
           className={`h-full w-full object-contain ${cropRect || useFallbackCapture ? 'hidden' : 'block'}`}
         />
-        {useFallbackCapture && fallbackImgUrl && (
+        {useFallbackCapture && (
           <img
             ref={fallbackImgRef}
-            src={fallbackImgUrl}
             alt={title}
+            decoding="async"
             draggable={false}
             className={`h-full w-full object-contain ${cropRect ? 'hidden' : 'block'}`}
           />
         )}
         {useFallbackCapture && !error && (
-          <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-slate-900/85 px-2 py-0.5 text-[10px] text-slate-300 backdrop-blur">
+          <div className="absolute bottom-2 left-2 flex items-center gap-2 rounded-md bg-slate-900/90 px-2.5 py-1 text-[10px] text-slate-300 shadow backdrop-blur">
             <span>Canlı Kare Modu</span>
             <button
               type="button"
               onClick={() => void handleFallbackToScreen()}
-              className="font-semibold text-sky-400 hover:underline"
+              className="rounded bg-sky-600 px-2 py-0.5 font-semibold text-white hover:bg-sky-500"
             >
-              Ekran Modu (60fps)
+              ⚡ 60 FPS Ekran Modu
             </button>
           </div>
         )}

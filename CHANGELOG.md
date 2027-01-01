@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.3
+- **Smooth High-FPS Window Replica Fallback:** Switched `replica:grabFrame` from heavy `1280×720` PNG encoding to fast `960×540` JPEG (`quality: 72`) with `16ms` frame pacing and zero-React-rerender direct DOM `ref` updates (plus a prominent **⚡ 60 FPS Ekran Modu** button for full hardware-speed screen capture).
+
 ## v2.2.2
 - **Window Replica Automatic Live Frame Fallback:** Added `replica:grabFrame` in Electron main/preload so when `getUserMedia` fails on DirectX/protected/game windows (such as `Knight OnLine Client`), `ReplicaOverlayWindow` automatically switches to **Canlı Kare Modu** (`desktopCapturer` live frame polling at ~14fps with full Crop, Opacity, Click-Through, and Snapshot support) plus a 1-click **Ekran Modu (60fps)** switch and `'screen-saver'` top-level enforcement on open.
 
