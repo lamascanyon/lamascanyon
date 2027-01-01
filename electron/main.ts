@@ -650,8 +650,8 @@ function registerIpcHandlers(): void {
     if (mini) {
       if (mainWindow.isMaximized()) mainWindow.unmaximize();
       savedNormalBounds = mainWindow.getBounds();
-      mainWindow.setMinimumSize(420, 260);
-      mainWindow.setSize(470, 315, true);
+      mainWindow.setMinimumSize(480, 280);
+      mainWindow.setSize(520, 320, true);
     } else {
       mainWindow.setMinimumSize(960, 640);
       if (savedNormalBounds) {

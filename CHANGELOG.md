@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1.1
+- **Mini Mode Layout Polish:** Resized Mini Mode to `520×320`, prevented titlebar wrapping, and replaced the overflowing full studio status bar with a clean single-line mini footer (`WEB :port` + `© Arhan ❤️`).
+
 ## v2.1.0
 - **Mini Mode (Compact Control Panel) & Full Studio Mode:** Added a one-click **Mini Mode** (`470×315`) toggle in the desktop titlebar for Laragon-style compact control (`Start All`, `Stop All`, `Web`, `Database`, `Terminal`, `Root`, live status pills) alongside the full 6-tab Studio workspace (`1240×820`).
 - **Complete Hybrid Studio Milestone:** Unites Linux/Open-Source (`Apache`, `Nginx`, `PHP 8.x`, `MariaDB/MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Mailpit`, `phpMyAdmin 5 & 6`) and Windows Server (`IIS Express 10.0`, `ASP.NET .aspx`, `.NET Core`) with Global Windows `PATH`, Xdebug port-conflict protection, and silent zero-wizard updates.

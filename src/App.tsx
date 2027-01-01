@@ -387,32 +387,38 @@ function MainApp() {
     <div className="lamas-shell flex h-screen flex-col overflow-hidden border border-slate-800">
       {/* Native Desktop Titlebar */}
       <header className="lamas-titlebar app-drag flex h-9 shrink-0 items-center justify-between border-b pl-2">
-        <div className="flex items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            className="app-no-drag flex h-6 w-6 items-center justify-center rounded opacity-75 transition hover:bg-slate-800 hover:opacity-100"
-            title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
-          >
-            {sidebarCollapsed ? (
-              <PanelLeftOpen className="h-3.5 w-3.5" />
-            ) : (
-              <PanelLeftClose className="h-3.5 w-3.5" />
-            )}
-          </button>
-          <img src="./logo.png" alt="LamasCanyon" className="h-4 w-4 rounded" />
+        <div className="flex min-w-0 items-center gap-2 text-xs whitespace-nowrap">
+          {!miniMode && (
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="app-no-drag flex h-6 w-6 shrink-0 items-center justify-center rounded opacity-75 transition hover:bg-slate-800 hover:opacity-100"
+              title={sidebarCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
+            >
+              {sidebarCollapsed ? (
+                <PanelLeftOpen className="h-3.5 w-3.5" />
+              ) : (
+                <PanelLeftClose className="h-3.5 w-3.5" />
+              )}
+            </button>
+          )}
+          <img src="./logo.png" alt="LamasCanyon" className="h-4 w-4 shrink-0 rounded" />
           <span className="lamas-sidebar-brand font-bold tracking-tight">LamasCanyon</span>
           <span className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
             v{appVersion}
           </span>
-          <span className="opacity-40">/</span>
-          <span className="font-medium opacity-85">{activeNavLabel}</span>
+          {!miniMode && (
+            <>
+              <span className="opacity-40">/</span>
+              <span className="truncate font-medium opacity-85">{activeNavLabel}</span>
+            </>
+          )}
         </div>
 
-        <div className="app-no-drag flex h-full items-center">
+        <div className="app-no-drag flex h-full shrink-0 items-center whitespace-nowrap">
           <div className="mr-2 flex items-center gap-1.5 rounded border border-slate-700/70 bg-slate-900/50 px-2 py-0.5 text-[11px]">
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 runningCount > 0 ? 'bg-emerald-400' : 'bg-slate-500'
               }`}
             />
@@ -991,6 +997,14 @@ function MainApp() {
       )}
 
       {/* Native Desktop Status Bar */}
+      {miniMode ? (
+        <footer className="lamas-statusbar flex h-7 shrink-0 items-center justify-between border-t px-3 text-[11px] whitespace-nowrap">
+          <span className="font-mono opacity-80">
+            {config.webServer.toUpperCase()} :{config.ports.http}
+          </span>
+          <span className="font-medium opacity-85">© Arhan ❤️</span>
+        </footer>
+      ) : (
       <footer className="lamas-statusbar flex h-7 shrink-0 items-center justify-between border-t px-3 text-[11px]">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 font-medium">
@@ -1086,6 +1100,7 @@ function MainApp() {
           </span>
         </div>
       </footer>
+      )}
 
       {showTour && (
         <OnboardingTourModal
