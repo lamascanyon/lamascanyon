@@ -128,6 +128,7 @@ export class BinaryManager {
     const tracked: Array<keyof typeof active> = [
       'apache',
       'nginx',
+      'iisexpress',
       'php',
       'mysql',
       'postgresql',

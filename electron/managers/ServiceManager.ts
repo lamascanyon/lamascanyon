@@ -807,10 +807,13 @@ ${
       fs.existsSync(defaultAspx) &&
       (() => {
         const raw = fs.readFileSync(defaultAspx, 'utf8');
-        return raw.includes('LamasCanyon — IIS Express (.NET / ASPX) Hazır') && !raw.includes('CodePage="65001"');
+        return (
+          raw.includes('LamasCanyon — IIS Express (.NET / ASPX) Hazır') &&
+          (!raw.includes('ResponseEncoding="utf-8"') || raw.includes('CodePage="65001"'))
+        );
       })();
     if (!fs.existsSync(defaultAspx) || isOldLamasAspx) {
-      const aspxWelcome = `\uFEFF<%@ Page Language="C#" CodePage="65001" ResponseEncoding="utf-8" %>
+      const aspxWelcome = `\uFEFF<%@ Page Language="C#" ResponseEncoding="utf-8" %>
 <!DOCTYPE html>
 <html lang="tr">
 <head>

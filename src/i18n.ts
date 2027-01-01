@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Güncellemede Veri Koruma & ASPX Düzeltmesi: Güncelleme sırasında kurulu PHP sürümleri, projeler ve veritabanları %100 korunur; Default.aspx ayrıştırıcı hatası (ResponseEncoding) giderildi.',
       'Windows Sunucu & ASPX Desteği (IIS Express): Apache ve Nginx yanına IIS Express eklendi; tek tıkla kurulum ve ASP.NET (.aspx) / .NET Core Quick App şablonları eklendi.',
       'Servisler Veritabanı & Terminal Düzeltmesi: Terminal butonu artık görünür PowerShell penceresi açar; Veritabanı butonu HeidiSQL yoksa Veritabanı & Mail sekmesini açar.',
       'Güncelleme Kurulum Güvencesi: Güncelleyici programın tamamen kapanmasını bekleyip /S /D= kurulumunu çalıştırır, eski geçici kurulum dosyalarını temizler.',
@@ -447,6 +448,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Upgrade Data Preservation & ASPX Fix: NSIS upgrades (--updated / silent) now 100% preserve installed PHP versions, projects, and databases; fixed Default.aspx @Page ResponseEncoding parser error.',
       'Windows Server & ASPX Support (IIS Express): Added IIS Express 10.0 alongside Apache & Nginx, one-click installer, and ASP.NET (.aspx) / .NET Core Quick App templates.',
       'Services Database & Terminal Fix: Terminal button now launches a visible PowerShell window with dynamic PATH; Database button opens HeidiSQL or Database & Mail tab.',
       'Reliable Auto-Update Install: Waits for app PID exit before running /S /D= installer, cleans old temp installers, and falls back if needed.',
@@ -587,6 +589,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Update-Datenschutz & ASPX-Fix: Installierte PHP-Versionen, Projekte und Datenbanken bleiben bei Updates zu 100 % erhalten; Default.aspx Parser-Fehler behoben.',
       'Windows-Server & ASPX-Unterstützung (IIS Express): IIS Express 10.0 neben Apache & Nginx sowie ASP.NET (.aspx) / .NET Core Quick App-Vorlagen hinzugefügt.',
       'Dienste Datenbank & Terminal Fix: Terminal-Button öffnet ein sichtbares PowerShell-Fenster; Datenbank-Button öffnet HeidiSQL oder den Datenbank-Tab.',
       'Zuverlässige Update-Installation: Wartet auf Beenden der App vor /S /D= Setup und bereinigt alte Temp-Installer.',
@@ -697,6 +700,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Protección de Datos en Actualizaciones y Fix ASPX: Las versiones de PHP, proyectos y BD se conservan al 100 % al actualizar; corregido error de análisis en Default.aspx.',
       'Soporte Windows Server y ASPX (IIS Express): Añadido IIS Express 10.0 junto a Apache y Nginx, más plantillas ASP.NET (.aspx) y .NET Core.',
       'Fix de Base de Datos y Terminal: El botón Terminal abre una ventana visible de PowerShell; Base de Datos abre HeidiSQL o la pestaña Base de Datos.',
       'Instalación Fiable de Actualizaciones: Espera al cierre de la app antes de ejecutar /S /D= y limpia instaladores temporales.',
@@ -808,6 +812,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Protection des Données à la Mise à Jour & Fix ASPX : Versions PHP, projets et BDD 100 % préservés lors des mises à jour ; erreur Default.aspx corrigée.',
       'Support Serveur Windows & ASPX (IIS Express) : Ajout d’IIS Express 10.0 avec Apache et Nginx, et modèles Quick App ASP.NET (.aspx) / .NET Core.',
       'Correctif Base de Données & Terminal : Le bouton Terminal ouvre une fenêtre PowerShell visible ; Base de Données ouvre HeidiSQL ou l’onglet Base de Données.',
       'Installation Fiable des Mises à Jour : Attend la fermeture avant /S /D= et nettoie les anciens installeurs temporaires.',
@@ -921,6 +926,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Защита данных при обновлении и фикс ASPX: версии PHP, проекты и БД сохраняются на 100%; исправлена ошибка парсера Default.aspx.',
       'Поддержка Windows Server и ASPX (IIS Express): добавлен IIS Express 10.0 наряду с Apache и Nginx, а также шаблоны ASP.NET (.aspx) и .NET Core.',
       'Исправление Базы данных и Терминала: кнопка Терминал открывает видимое окно PowerShell; База данных открывает HeidiSQL или вкладку База данных.',
       'Надёжная установка обновлений: ждёт завершения процесса перед запуском /S /D= и очищает старые временные установщики.',
