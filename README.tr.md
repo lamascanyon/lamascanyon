@@ -10,57 +10,118 @@
     <a href="README.ru.md">🇷🇺 Русский</a>
   </p>
   <p>
-    <strong>Linux &amp; Windows Sunucu Dünyası Tek Stüdyoda!</strong><br />
-    <em>Apache, Nginx ve IIS Express (.aspx / .NET Core) ile devrim niteliğinde hibrit Windows localhost stüdyosu — Erdemli, Mersin.</em>
+    <strong>Hibrit Linux &amp; Windows Sunucu Localhost Stüdyosu — Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</strong><br />
+    <em>Apache, Nginx, çoklu PHP, MariaDB/MySQL, PostgreSQL, MongoDB, Redis ve Mailpit'i Windows IIS Express 10 (ASP.NET .aspx &amp; .NET Core), otomatik HTTPS, yerleşik Cmder ve 60–144 FPS DWM Pencere Replikası ile tek stüdyoda birleştirir.</em>
   </p>
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
       <img src="https://img.shields.io/badge/version-v2.2.5-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.5" />
     </a>
+    <a href="https://github.com/lamascanyon/lamascanyon/releases">
+      <img src="https://img.shields.io/github/downloads/lamascanyon/lamascanyon/total?style=for-the-badge&color=10b981&labelColor=061428" alt="Toplam İndirme" />
+    </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
     </a>
-    <img src="https://img.shields.io/badge/platform-Windows%20x64-0ea5e9?style=for-the-badge&labelColor=061428" alt="Windows x64" />
-    <img src="https://img.shields.io/badge/built%20with-Electron%20%2B%20React%20%2B%20TS-6366f1?style=for-the-badge&labelColor=061428" alt="Electron + React + TS" />
+    <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9?style=for-the-badge&labelColor=061428" alt="Windows x64" />
+    <img src="https://img.shields.io/badge/stack-Electron%20%2B%20React%20%2B%20TS%20%2B%20Win32%20DWM-6366f1?style=for-the-badge&labelColor=061428" alt="Tech Stack" />
   </p>
 
   <p>
-    <a href="https://lamascanyon.github.io/lamascanyon/">Web Sitesi</a> •
-    <a href="https://lamascanyon.github.io/lamascanyon/docs/">Dokümantasyon</a> •
-    <a href="#-indirme-download">İndir (.exe)</a> •
-    <a href="#-lamascanyon-vs-laragon--xampp">Karşılaştırma</a> •
-    <a href="#-özellikler">Özellikler</a> •
-    <a href="#-geliştirici-kurulumu">Kurulum</a>
+    <a href="https://lamascanyon.github.io/lamascanyon/">🌐 Web Sitesi</a> •
+    <a href="https://lamascanyon.github.io/lamascanyon/docs/">📖 Dokümantasyon</a> •
+    <a href="https://github.com/lamascanyon/lamascanyon/releases/latest">⬇️ İndir (.exe)</a> •
+    <a href="#-ekran-görüntüleri">📸 Ekran Görüntüleri</a> •
+    <a href="#%EF%B8%8F-mimari">🏗️ Mimari</a> •
+    <a href="#%EF%B8%8F-lamascanyon-vs-laragon--xampp">⚔️ Karşılaştırma</a> •
+    <a href="#-geliştirici-kurulumu">🛠️ Kurulum</a>
   </p>
+
+  <br />
+  <img src="docs/social-preview.png" alt="LamasCanyon Stüdyo Önizlemesi" width="840" />
 </div>
 
 ---
 
 > ### ⚡ Piyasada Bir İlk: Linux + Windows Sunucu Tek Pencerede!
-> Çoğu yerel sunucu aracı (Laragon, XAMPP, WAMP) yalnızca PHP yığınını çalıştırır. **LamasCanyon**, hem **Linux/Açık Kaynak yığınını** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) hem de **Windows Sunucu yığınını** (`IIS Express 10.0`, klasik `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) **aynı arayüzde ve aynı `*.test` alan adlarıyla** çalıştıran devrim niteliğinde hibrit bir geliştirme stüdyosudur!
-
-## 🍋 LamasCanyon Nedir? & Hikayemiz
-
-Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’daki Yüğlük Dağı’ndan doğan **130 km’lik antik Lamos Nehri** ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**; klasik Linux yığınını (**Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Mailpit**) ve **Windows Sunucu (IIS Express 10, ASP.NET `.aspx`, `.NET Core`)** teknolojilerini **tek pencerede birleştiren devrim niteliğinde, ömür boyu %100 ücretsiz** açık kaynaklı geliştirme stüdyosudur.
-
-> **📜 İsim Hikayemiz — Toroslar'dan Kodlara:** MS 1. ve 2. yüzyıllarda inşa edilen yaklaşık **15 km’lik tarihi Lamas Su Kemerleri**, dağların içine oyulmuş **7 kaya tünelini** aşarak Lamos Nehri’nin suyunu antik *Elaiussa Sebaste* ve *Korikos* kentlerine kesintisiz ulaştırmıştır. Logomuzdaki sarı limon **Lamas Limonu**'nu, turkuaz dalga ise **Limonlu Çayı** ve Akdeniz’i simgeler; **LamasCanyon** da bu antik mühendislik akışını modern geliştiricilerin bilgisayarına taşır.
-
-<p align="center">
-  <img src="docs/lamas-kanyonu.jpg" alt="Lamas Kanyonu - Kayacı Vadisi, Erdemli, Mersin" width="680" />
-</p>
+> Çoğu yerel sunucu aracı (Laragon, XAMPP, WAMP) yalnızca PHP yığınını çalıştırır. **LamasCanyon**, hem **Linux/Açık Kaynak yığınını** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) hem de **Windows Sunucu yığınını** (`IIS Express 10.0`, klasik `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) `C:\LamasCanyon` altında tek arayüzde ve aynı `*.test` alan adlarıyla çalıştıran devrim niteliğinde hibrit bir geliştirme stüdyosudur.
 
 ---
 
-## 📸 Ekran Görüntüleri (Screenshots)
+## 📥 İndirme & Hızlı Başlangıç
 
-| Servisler & Sürüm Yönetimi | Siteler, *.test & SSL |
+1. **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından en güncel **`LamasCanyon.Setup.2.2.5.exe`** kurulum dosyasını indirin.
+2. Kurulumu çalıştırın — Windows sistem dilinizi (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`) otomatik tanır; **Apache, Nginx, son PHP NTS, MariaDB/MySQL, Composer, Mailpit, phpMyAdmin 6 ve Cmder v1.3.26** kurulu gelir.
+3. **Tümünü Başlat**'a tıklayın — `http://localhost` ve `https://localhost` anında hazır olur!
+4. `C:\LamasCanyon\www\<proje>` altına proje ekleyin (veya **Quick App** kullanın) → otomatik olarak `https://<proje>.test` alan adına bağlanır.
+
+> Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
+
+---
+
+## 📸 Ekran Görüntüleri
+
+| Servisler & Sürüm Yönetimi | Siteler, `*.test` & Otomatik SSL |
 | :---: | :---: |
 | ![Servisler](docs/screenshots/dashboard.png) | ![Siteler](docs/screenshots/sites.png) |
-| **Canlı Görev Yöneticisi (RAM / CPU / PID)** | **Hakkında & Sürüm Notları** |
-| ![Görev Yöneticisi](docs/screenshots/task-manager.png) | ![Hakkında](docs/screenshots/about.png) |
-| **Pencere Replikası (Modern OnTopReplica)** | |
-| ![Pencere Replikası](docs/screenshots/replica.png) | |
+| **Canlı Görev Yöneticisi (`Private RAM` / CPU / PID)** | **Pencere Replikası (Yerel DWM 60–144 FPS)** |
+| ![Görev Yöneticisi](docs/screenshots/task-manager.png) | ![Pencere Replikası](docs/screenshots/replica.png) |
+| **Hakkında, Hikayemiz & Sürüm Notları** | |
+| ![Hakkında](docs/screenshots/about.png) | |
+
+---
+
+## 🏗️ Mimari
+
+LamasCanyon tüm çalışma zamanlarını, veritabanlarını, sanal konakları ve SSL sertifikalarını `C:\LamasCanyon` altında izole eder; Windows kayıt defterini kirletmez:
+
+```mermaid
+flowchart LR
+    UI["LamasCanyon Stüdyo Arayüzü (React + TypeScript)<br/>Tam 6 Sekmeli Mod · 520×320 Mini Mod"] --> IPC["Electron Ana Süreç & IPC Yöneticileri"]
+    IPC --> WEB["Web Sunucuları<br/>Apache 2.4 · Nginx 1.26 · IIS Express 10 (.aspx)"]
+    IPC --> DB["Veritabanları & E-posta<br/>MariaDB/MySQL · PostgreSQL 17 · MongoDB 8 · Redis · Mailpit"]
+    IPC --> SSL["SslManager & VhostManager<br/>X.509 v3 Root CA · SAN *.test · Hosts Eşitleme"]
+    IPC --> TOOLS["Geliştirici Araçları<br/>Yerleşik Cmder · Global PATH · Ngrok · Yedekleme · Port Kırıcı"]
+    IPC --> DWM["LamasCanyonReplica.exe (Win32 dwmapi.dll)<br/>60–144 FPS GPU Thumbnail Pencere Replikası"]
+```
+
+### Taşınabilir Klasör Yapısı (`C:\LamasCanyon\`)
+
+```text
+C:\LamasCanyon\
+├── bin\        # Taşınabilir servisler (apache, nginx, iisexpress, php, mysql, postgresql, mongodb, redis, mailpit, composer, cmder, phpmyadmin)
+├── www\        # Projeleriniz (her klasör otomatik https://<klasör>.test olur)
+├── data\       # Kalıcı veritabanı verileri (güncellemelerde %100 korunur)
+└── etc\        # Üretilen ayarlar (apache2, nginx, iisexpress, ssl Root CA & SAN sertifikaları, yedekler, loglar)
+```
+
+---
+
+## ✨ Özellikler
+
+| Modül | Açıklama |
+| :--- | :--- |
+| **Hibrit Servis Orkestrasyonu (Linux + Windows)** | **Apache 2.4**, **Nginx 1.26**, **IIS Express 10 (`.aspx` / `.NET Core`)**, **PHP FastCGI**, **MariaDB 11.4 / MySQL 8.4**, **PostgreSQL 17**, **MongoDB 8**, **Redis**, **Memcached** ve **Mailpit** için tek tıkla başlatma/durdurma ve sistem tepsisi (Tray) yönetimi. |
+| **Otomatik Laragon Tarzı HTTPS / SSL** | Açılışta ve Apache/Nginx başlatılmadan önce X.509 v3 **LamasCanyon Root CA** ve SAN sertifikaları (`localhost`, `*.localhost`, `*.test`, `127.0.0.1`, `::1`) otomatik üretilir; hem Apache hem Nginx (`443`) üzerinde tam TLS 1.2/1.3 çalışır. |
+| **Yerel 60–144 FPS DWM Pencere Replikası** | Win32 `dwmapi.dll` (`DwmRegisterThumbnail`, `DwmUpdateThumbnailProperties`) tabanlı modern **OnTopReplica** motoru. DirectX oyunlar dahil tüm pencereleri ~%0 CPU ve tam monitör yenileme hızında GPU üzerinden kopyalar; donanım kırpma (`rcSource`), saydamlık (`%25–%100`), her zaman üstte (`Ctrl+T`), kompakt mod (`Ctrl+H`), tıklama geçirgenliği (`Ctrl+G`) ve çift tıkla tam ekran (`Esc`) destekler. |
+| **Yerleşik Cmder Terminal & Global `PATH`** | Kurulumla gelen **Cmder v1.3.26** terminali aktif PHP, Composer, Node.js, Python, MySQL ve Git sürümlerini `PATH`'e otomatik ekler; tek tıkla Windows kullanıcı `PATH`'ine dahil edilir. |
+| **Mini Mod (`520×320`) & 6 Sekmeli Stüdyo** | Laragon tarzı kompakt **Mini Mod** ile tam 6 sekmeli **Stüdyo Modu** arasında tek tıkla geçiş; daraltılabilir/genişletilebilir yan menü ve **Akdeniz Gecesi / Akdeniz Yazı** pastel temaları. |
+| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi PHP, PostgreSQL 17, MongoDB 8, **phpMyAdmin 5 & 6**, **Adminer**, **Composer** ve **Cmder** tek tıkla kurulum. |
+| **Quick App, Görsel `.env`, QR & Ngrok** | **Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, Python Flask** şablonları, görsel `.env` editörü, mobil test QR kodu ve Ngrok HTTPS tüneli. |
+| **Canlı Görev Yöneticisi & UAC Port Çözücü** | Gerçek özel bellek (`privateBytes`), CPU ve PID takibi; dolu portları (`80`, `443`, `3306`, `5432`, `27017`) tutan işlemleri tespit edip UAC yetkisiyle sonlandırma. |
+| **Zamanlanmış Yedekleme & Veri Kayıpsız Güncelleme** | Veritabanları, `www/` ve `etc/` için otomatik `.zip` yedekleme; sessiz güncellemelerde tüm kullanıcı projeleri ve PHP sürümleri %100 korunur. |
+| **Otomatik 6 Dil Algılama** | Windows/tarayıcı dilini (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) otomatik algılar, desteklenmeyen dillerde İngilizce açılır. |
+
+### ⌨️ Pencere Replikası Kısayolları
+
+| Kısayol / İşlem | Davranış |
+| :--- | :--- |
+| `Ctrl + T` | Her Zaman Üstte (`screen-saver` seviyesi) aç/kapat |
+| `Ctrl + H` | Kompakt / Çerçevesiz mod (başlık çubuğunu gizle) |
+| `Ctrl + G` | Hayalet / Tıklama Geçirgenliği modu |
+| `Çift Tık` / `Esc` | Tam Ekran aç/kapat veya kırpmayı iptal et |
+| `Sağ Tık` | Bağlam menüsü (Sadece İstemci Alanı, Kırp/Sıfırla, Hedefi Öne Getir, Kapat) |
 
 ---
 
@@ -69,58 +130,27 @@ Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayac�
 | Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **Ömür Boyu %100 Ücretsiz & Açık Kaynak (MIT)** | ✅ | ❌ (Ticari Lisans) | ✅ |
-| **Mini Mod + Tam Stüdyo Modu & 6 Sekmeli Sade Arayüz** | ✅ | Kısmi (Yalnızca Mini) | ❌ |
+| **Mini Mod + Tam 6 Sekmeli Stüdyo Arayüzü** | ✅ | Kısmi (Sadece Mini) | ❌ |
 | **Linux + Windows Bir Arada (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
-| **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Kısmi |
-| **PostgreSQL & MongoDB Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
-| **Tek Tıkla Resmi PHP Sürümü & phpMyAdmin İndirme** | ✅ | ❌ (Manuel ZIP) | ❌ |
-| **Planlı Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
-| **Canlı Görev Yöneticisi (RAM / CPU / PID)** | ✅ | ❌ | ❌ |
-| **Pencere Replikası (Modern OnTopReplica PiP)** | ✅ | ❌ | ❌ |
-| **Yönetici Yetkili (UAC) Dolu Port Çözücü** | ✅ | ❌ | ❌ |
+| **Otomatik Laragon Tarzı HTTPS/SSL (Apache & Nginx `443`)** | ✅ | ✅ | ❌ |
+| **Yerleşik Cmder Terminal & Global Windows `PATH`** | ✅ | ✅ | ❌ |
+| **PostgreSQL 17 & MongoDB 8 Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
+| **Tek Tıkla Resmi PHP & phpMyAdmin 5/6 Kurulumu** | ✅ | ❌ (Manuel ZIP) | ❌ |
+| **Yerel 60–144 FPS DWM Pencere Replikası (OnTopReplica)** | ✅ | ❌ | ❌ |
+| **Canlı Görev Yöneticisi (`Private RAM`) & UAC Port Çözücü** | ✅ | ❌ | ❌ |
+| **Zamanlanmış Tam Yedekleme & Tek Tıkla Geri Yükleme** | ✅ | ❌ | ❌ |
 | **Görsel `.env` Editörü, Mobil QR & Ngrok Tüneli** | ✅ | Kısmi | ❌ |
-| **Uygulama İçi Sessiz Otomatik Güncelleme** | ✅ | ❌ | ❌ |
-| **6 Dil Desteği (TR, EN, DE, ES, FR, RU)** | ✅ | Kısmi | ❌ |
+| **Otomatik 6 Dil (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`)** | ✅ | Kısmi | ❌ |
 
 ---
 
-## 📥 İndirme (Download)
-
-Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından indirebilirsiniz.
-
-> Uygulama açılışında yeni sürüm yayınlandığında otomatik bildirim alırsınız.  
-> Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
-
----
-
-## ✨ Özellikler
-
-| Modül | Açıklama |
-| :--- | :--- |
-| **Hibrit Servis Orkestrasyonu (Linux + Windows)** | Apache, Nginx, **IIS Express 10 (`.aspx` / `.NET Core`)**, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
-| **Pencere Replikası (Modern OnTopReplica)** | İstediğiniz açık pencereyi veya ekranı her zaman üstte (`Ctrl+T`), saydam (`%25–%100`), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt (`Ctrl+H`), tıklama geçirgen (`Ctrl+G`) ve panoya anlık görüntü (`📸`) kopyalayan canlı önizleme penceresine dönüştürme. |
-| **Canlı Görev Yöneticisi (`Private RAM`)** | Uygulama çekirdeği ve yalnızca LamasCanyon'un başlattığı aktif sunucu süreçlerinin gerçek özel bellek (`privateBytes`), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
-| **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432`, `27017` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve yönetici yetkisiyle (UAC) tek tıkla sonlandırır. |
-| **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
-| **Otomatik Virtual Host, Laragon Tarzı HTTPS/SSL & Proje Silme** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, **LamasCanyon Root CA** ile hem `localhost` hem `*.test` için **Apache & Nginx HTTPS (`443`)** sertifikalarını otomatik üretir ve tek tıkla proje dosyaları + veritabanı + vhost temizliği yapar. |
-| **Quick App & Görsel `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü sunar. |
-| **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
-| **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı (`1025` / `8025`). |
-| **Yerleşik Cmder Terminal, Loglar & Ngrok** | Kurulumla gelen **Cmder (`v1.3.26`)** konsol emülatörü (ve seçili PHP, Node, MySQL, Composer, Git sürümleriyle dinamik `PATH`), harici log görüntüleyici ve yerel projeleri HTTPS üzerinden paylaşan Ngrok tüneli. |
-| **Otomatik Tam Yedekleme & Geri Yükleme** | Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, `www/` projelerini ve `etc/` ayarlarını `.zip` olarak yedekler ve tek tıkla geri yükler. |
-| **Mobil Test QR & Config Editörü** | Yerel Wi-Fi IP'si ile telefon testi için QR kod ve uygulama içi `httpd`/`nginx`/`my.ini`/`php.ini`/`hosts` düzenleyici. |
-| **Akıllı Güncelleyici & Duyuru Sistemi** | Sol menüde kalıcı indirme yüzdesi (`%`), GitHub API `HTTP 403` yedek yönlendirmesi, uzaktan duyuru banner'ı (`announcements.json`), hatırlanan kurulum dili, **Fabrika Ayarlarına Sıfırlama** ve iz bırakmayan **Temiz Kaldırma (Uninstaller)**. |
-| **Pastel Akdeniz Teması & 6 Dil** | Göz yormayan **Akdeniz Gecesi & Akdeniz Yazı** pastel temaları, renkli tepsi durum noktası ve 6 dil (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`) desteği. |
-
----
-
-## 📋 Son Sürüm Notları (v2.2.5)
+## 📋 Son Sürüm Notları (`v2.2.5`)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.5`):** `LamasCanyon Root CA` (X.509 v3 CA) ve `localhost` + `*.test` + `127.0.0.1` SAN sertifikaları açılışta ve **Apache / Nginx** başlatılmadan önce otomatik üretilir; **Nginx HTTPS (`listen 443 ssl`)** desteği eklendi.
-- **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulum paketine dahil edildi; **Terminal** butonu doğrudan Cmder'ı dinamik `PATH` ortamıyla açar.
-- **Mini Mod & Tam Stüdyo Modu (`v2.1.0–v2.1.1`):** Tek tıkla `520×320` kompakt kontrol paneli (**Mini Mod**) ve 6 sekmeli **Tam Stüdyo Modu** arasında geçiş.
-- **Global Windows `PATH` & Xdebug Koruması (`v2.0.0`):** Tek tıkla Windows kullanıcı `PATH`'ine ekleme ve Xdebug port `9000` çakışma koruması.
+- **Yerel DWM Pencere Replikası (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
+- **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** Açılışta ve Apache/Nginx başlatılırken otomatik `LamasCanyon Root CA` + SAN sertifikaları ve tam Nginx HTTPS (`443`) desteği.
+- **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulumla birlikte gelir ve dinamik `PATH` ile açılır.
+- **Mini Mod (`v2.1.0–v2.1.1`):** Başlık çubuğundan tek tıkla `520×320` kompakt kontrol paneline geçiş.
 
 ---
 
@@ -130,34 +160,30 @@ Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsi
 git clone https://github.com/lamascanyon/lamascanyon.git
 cd lamascanyon
 npm install
+
+# Geliştirme modunda çalıştırma (Vite + Electron)
 npm run dev
-```
 
-### Derleme ve `.exe` Paketleme
-
-```bash
+# Tip kontrolü ve üretim derlemesi
 npm run typecheck
 npm run build
-npm run dist
 ```
 
 ---
 
-## 🧱 Teknoloji Yığını
+## 🍋 Hikayemiz — Toroslar'dan Koda Uzanan Akış
 
-- **Masaüstü Çekirdeği:** Electron + TypeScript
-- **Arayüz:** React 19, Vite, Tailwind CSS v4, Lucide Icons
-- **Modüler Mimari:** `ServiceManager`, `BinaryManager`, `VhostManager`, `SslManager`, `PackageManager`, `PhpIniManager`, `DatabaseManager`, `QuickAppManager`, `TerminalManager`, `TunnelManager`, `UpdateManager`
+<p align="center">
+  <img src="docs/lamas-kanyonu.jpg" alt="Lamas Kanyonu - Kayacı Vadisi, Erdemli, Mersin" width="680" />
+</p>
+
+Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’dan doğan **130 km’lik antik Lamos Nehri** ve coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**, MS 1.–2. yüzyıllarda kayalara oyulmuş **7 tünelden** geçerek *Elaiussa Sebaste* ve *Korikos* antik kentlerine berrak su taşıyan **15 km’lik Lamas Su Kemerleri**'nden ilham alır. Logomuzdaki altın limon Lamas Limonu'nu, turkuaz dalga ise Akdeniz'e ulaşan suyu simgeler.
 
 ---
 
-## 👨‍💻 Geliştirici & Yayımcı
+## 👨‍💻 Geliştirici & Destek
 
-**Uğur ARIKAN** — Erdemli, Mersin  
-🌐 Web: [https://www.ugurarikan.com.tr](https://www.ugurarikan.com.tr)  
-✉️ E-posta: [mektup@ugurarikan.com.tr](mailto:mektup@ugurarikan.com.tr)  
-☕ Destek: [Buy me a coffee](https://buymeacoffee.com/ugurarkn)
+**Uğur ARIKAN** — Erdemli, Mersin, Türkiye  
+🌐 [www.ugurarikan.com.tr](https://www.ugurarikan.com.tr) · 📧 `mektup@ugurarikan.com.tr` · ☕ [Buy Me a Coffee](https://buymeacoffee.com/ugurarkn)
 
-## 📄 Lisans
-
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+[MIT Lisansı](LICENSE) ile yayınlanmıştır.
