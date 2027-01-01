@@ -627,7 +627,12 @@ function MainApp() {
             onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
             onOpenPath={(p) => window.localforge.shell.openPath(p)}
             onOpenTerminal={() => window.localforge.terminal.openExternal()}
-            onOpenHeidiSql={() => window.localforge.db.openHeidiSql()}
+            onOpenHeidiSql={async () => {
+              const opened = await window.localforge.db.openHeidiSql();
+              if (!opened) {
+                setTab('tools');
+              }
+            }}
             onKillPortOwner={async (pid) => {
               try {
                 await window.localforge.services.killPortOwner(pid);

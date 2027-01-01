@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v1.8.9-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.8.9" />
+      <img src="https://img.shields.io/badge/version-v1.9.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v1.9.0" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -76,7 +76,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 
 ## 📥 Download
 
-Download the latest Windows installer (`LamasCanyon.Setup.1.8.9.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+Download the latest Windows installer (`LamasCanyon.Setup.1.9.0.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 
 > Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 

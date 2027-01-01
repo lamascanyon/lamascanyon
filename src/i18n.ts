@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Servisler Veritabanı & Terminal Düzeltmesi: Terminal butonu artık görünür PowerShell penceresi açar; Veritabanı butonu HeidiSQL yoksa Veritabanı & Mail sekmesini açar.',
       'Güncelleme Kurulum Güvencesi: Güncelleyici programın tamamen kapanmasını bekleyip /S /D= kurulumunu çalıştırır, eski geçici kurulum dosyalarını temizler.',
       'Görünür Güncelleme İlerleme Penceresi: Arka planda sessiz güncelleme kurulurken "LamasCanyon Güncelleniyor..." penceresi gösterilir ve bitince program otomatik açılır.',
       'Sihirbazsız Otomatik Güncelleme: Uygulama içi güncellemeler artık kurulum adımlarını sormadan sessizce (/S) kurulur ve programı otomatik yeniden başlatır.',
@@ -445,6 +446,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Services Database & Terminal Fix: Terminal button now launches a visible PowerShell window with dynamic PATH; Database button opens HeidiSQL or Database & Mail tab.',
       'Reliable Auto-Update Install: Waits for app PID exit before running /S /D= installer, cleans old temp installers, and falls back if needed.',
       'Visible Update Progress Dialog: Shows a clean "LamasCanyon Updating..." progress window during silent /S installation before auto-relaunching.',
       'Silent Zero-Wizard Auto-Update: In-app updates install silently (/S) without repeating the setup wizard and relaunch automatically.',
@@ -583,6 +585,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Dienste Datenbank & Terminal Fix: Terminal-Button öffnet ein sichtbares PowerShell-Fenster; Datenbank-Button öffnet HeidiSQL oder den Datenbank-Tab.',
       'Zuverlässige Update-Installation: Wartet auf Beenden der App vor /S /D= Setup und bereinigt alte Temp-Installer.',
       'Sichtbarer Update-Fortschritt: Zeigt während des stillen Updates (/S) ein Fortschrittsfenster bis zum automatischen Neustart.',
       'Stilles Auto-Update ohne Assistent: In-App-Updates installieren sich automatisch (/S) ohne Setup-Schritte und starten die App neu.',
@@ -691,6 +694,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Fix de Base de Datos y Terminal: El botón Terminal abre una ventana visible de PowerShell; Base de Datos abre HeidiSQL o la pestaña Base de Datos.',
       'Instalación Fiable de Actualizaciones: Espera al cierre de la app antes de ejecutar /S /D= y limpia instaladores temporales.',
       'Progreso Visible de Actualización: Muestra una ventana de progreso durante la instalación silenciosa (/S) antes de reiniciar.',
       'Actualización Silenciosa Automática: Las actualizaciones internas se instalan automáticamente (/S) sin asistente y reinician la app.',
@@ -800,6 +804,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Correctif Base de Données & Terminal : Le bouton Terminal ouvre une fenêtre PowerShell visible ; Base de Données ouvre HeidiSQL ou l’onglet Base de Données.',
       'Installation Fiable des Mises à Jour : Attend la fermeture avant /S /D= et nettoie les anciens installeurs temporaires.',
       'Fenêtre de Progression de Mise à Jour : Affiche une barre de progression pendant l’installation silencieuse (/S) avant le redémarrage.',
       'Mise à Jour Silencieuse Automatique : Les mises à jour s’installent sans assistant (/S) et relancent automatiquement l’application.',
@@ -911,6 +916,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Исправление Базы данных и Терминала: кнопка Терминал открывает видимое окно PowerShell; База данных открывает HeidiSQL или вкладку База данных.',
       'Надёжная установка обновлений: ждёт завершения процесса перед запуском /S /D= и очищает старые временные установщики.',
       'Окно прогресса обновления: показывает статус во время тихой установки (/S) до автоматического перезапуска программы.',
       'Тихое автообновление без мастера: обновления внутри приложения устанавливаются автоматически (/S) и перезапускают программу.',

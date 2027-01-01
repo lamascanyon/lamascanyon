@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.0
+- **Services Toolbar Database & Terminal Fix:** Fixed **Terminal** button on the Services toolbar by launching a visible PowerShell console via `cmd.exe /c start` with dynamic `PATH` (PHP, MySQL, Composer, Node, Python), and updated **Database** button to open HeidiSQL if installed or navigate directly to **Database & Mail** when HeidiSQL is not present.
+
 ## v1.8.9
 - **Reliable Silent Auto-Update & Temp Cleanup:** Updater now waits for `LamasCanyon.exe` PID to exit cleanly before launching `/S /D=<installDir>`, cleans up old `lamascanyon-update-*.exe` files from `%TEMP%`, and falls back to interactive Setup if silent exit code is non-zero.
 

@@ -80,13 +80,19 @@ export class TerminalManager {
       return;
     }
 
-    // Fallback to Windows Terminal or PowerShell
-    spawn('powershell.exe', ['-NoExit', '-Command', `Set-Location '${targetCwd}'`], {
-      cwd: targetCwd,
-      env,
-      detached: true,
-      stdio: 'ignore',
-    }).unref();
+    // Launch a visible external console window via `cmd /c start` (required for GUI Electron apps on Windows)
+    const escapedCwd = targetCwd.replace(/'/g, "''");
+    spawn(
+      'cmd.exe',
+      ['/c', 'start', '"LamasCanyon Terminal"', 'powershell.exe', '-NoExit', '-Command', `Set-Location '${escapedCwd}'`],
+      {
+        cwd: targetCwd,
+        env,
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+      }
+    ).unref();
   }
 
   runCommand(command: string, cwd?: string): Promise<{ stdout: string; stderr: string; code: number }> {
