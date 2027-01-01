@@ -150,6 +150,7 @@ export interface LocalForgeApi {
     snapCorner: (corner: 'tl' | 'tr' | 'bl' | 'br') => Promise<void>;
     focusTarget: (title: string) => Promise<void>;
     copySnapshot: (dataUrl: string) => Promise<boolean>;
+    grabFrame: (sourceId: string) => Promise<string | null>;
     close: () => Promise<void>;
     closeAll: () => Promise<void>;
   };
@@ -317,6 +318,7 @@ const api: LocalForgeApi = {
     snapCorner: (corner) => ipcRenderer.invoke('replica:snapCorner', corner),
     focusTarget: (title) => ipcRenderer.invoke('replica:focusTarget', title),
     copySnapshot: (dataUrl) => ipcRenderer.invoke('replica:copySnapshot', dataUrl),
+    grabFrame: (sourceId) => ipcRenderer.invoke('replica:grabFrame', sourceId),
     close: () => ipcRenderer.invoke('replica:close'),
     closeAll: () => ipcRenderer.invoke('replica:closeAll'),
   },

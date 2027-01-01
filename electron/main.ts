@@ -698,6 +698,10 @@ function registerIpcHandlers(): void {
       },
     });
 
+    if (opts.alwaysOnTop ?? true) {
+      win.setAlwaysOnTop(true, 'screen-saver');
+    }
+
     if (typeof opts.opacity === 'number') {
       win.setOpacity(Math.min(1, Math.max(0.25, opts.opacity)));
     }
@@ -767,6 +771,18 @@ function registerIpcHandlers(): void {
       return true;
     }
     return false;
+  });
+
+  ipcMain.handle('replica:grabFrame', async (_e, sourceId: string) => {
+    const type = sourceId.startsWith('screen:') ? 'screen' : 'window';
+    const sources = await desktopCapturer.getSources({
+      types: [type],
+      thumbnailSize: { width: 1280, height: 720 },
+      fetchWindowIcons: false,
+    });
+    const match = sources.find((s) => s.id === sourceId);
+    if (!match || match.thumbnail.isEmpty()) return null;
+    return match.thumbnail.toDataURL();
   });
 
   ipcMain.handle('replica:close', (e) => {

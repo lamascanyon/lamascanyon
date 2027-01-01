@@ -36,8 +36,12 @@ export const ReplicaOverlayWindow: React.FC = () => {
   const [retryNonce, setRetryNonce] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const fallbackImgRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const [useFallbackCapture, setUseFallbackCapture] = useState(false);
+  const [fallbackImgUrl, setFallbackImgUrl] = useState<string | null>(null);
 
   const [alwaysOnTop, setAlwaysOnTop] = useState(true);
   const [opacity, setOpacity] = useState(95);
@@ -73,6 +77,8 @@ export const ReplicaOverlayWindow: React.FC = () => {
     };
     const startCapture = async () => {
       setError(null);
+      setUseFallbackCapture(false);
+      setFallbackImgUrl(null);
       try {
         try {
           stream = await tryCapture({
@@ -108,7 +114,14 @@ export const ReplicaOverlayWindow: React.FC = () => {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : String(err));
+          // Automatically fall back to desktopCapturer live frame polling (works on DirectX/protected windows)
+          const firstFrame = await window.localforge.replica.grabFrame(activeSourceId).catch(() => null);
+          if (!cancelled && firstFrame) {
+            setFallbackImgUrl(firstFrame);
+            setUseFallbackCapture(true);
+          } else if (!cancelled) {
+            setError(err instanceof Error ? err.message : String(err));
+          }
         }
       }
     };
@@ -118,6 +131,35 @@ export const ReplicaOverlayWindow: React.FC = () => {
       stream?.getTracks().forEach((t) => t.stop());
     };
   }, [activeSourceId, retryNonce]);
+
+  useEffect(() => {
+    if (!useFallbackCapture || !activeSourceId) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    const poll = async () => {
+      if (cancelled) return;
+      try {
+        const frame = await window.localforge.replica.grabFrame(activeSourceId);
+        if (!cancelled && frame) {
+          setFallbackImgUrl(frame);
+        }
+      } catch {
+        // keep last good frame
+      }
+      if (!cancelled) {
+        timer = window.setTimeout(() => {
+          void poll();
+        }, 70);
+      }
+    };
+    timer = window.setTimeout(() => {
+      void poll();
+    }, 70);
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [useFallbackCapture, activeSourceId]);
 
   const handleFallbackToScreen = useCallback(async () => {
     try {
@@ -137,26 +179,30 @@ export const ReplicaOverlayWindow: React.FC = () => {
     let raf = 0;
     const render = () => {
       const video = videoRef.current;
+      const img = fallbackImgRef.current;
       const canvas = canvasRef.current;
-      if (video && canvas && video.videoWidth > 0 && video.videoHeight > 0) {
-        const sx = Math.floor(cropRect.x * video.videoWidth);
-        const sy = Math.floor(cropRect.y * video.videoHeight);
-        const sw = Math.max(16, Math.floor(cropRect.w * video.videoWidth));
-        const sh = Math.max(16, Math.floor(cropRect.h * video.videoHeight));
+      const srcEl = useFallbackCapture ? img : video;
+      const srcW = useFallbackCapture ? (img?.naturalWidth ?? 0) : (video?.videoWidth ?? 0);
+      const srcH = useFallbackCapture ? (img?.naturalHeight ?? 0) : (video?.videoHeight ?? 0);
+      if (srcEl && canvas && srcW > 0 && srcH > 0) {
+        const sx = Math.floor(cropRect.x * srcW);
+        const sy = Math.floor(cropRect.y * srcH);
+        const sw = Math.max(16, Math.floor(cropRect.w * srcW));
+        const sh = Math.max(16, Math.floor(cropRect.h * srcH));
         if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
           canvas.width = Math.max(1, canvas.clientWidth);
           canvas.height = Math.max(1, canvas.clientHeight);
         }
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(srcEl, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
         }
       }
       raf = requestAnimationFrame(render);
     };
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
-  }, [cropRect]);
+  }, [cropRect, useFallbackCapture]);
 
   const handleToggleTop = useCallback(() => {
     setAlwaysOnTop((prev) => {
@@ -204,20 +250,24 @@ export const ReplicaOverlayWindow: React.FC = () => {
 
   const handleCopySnapshot = async () => {
     const video = videoRef.current;
-    if (!video || video.videoWidth === 0) return;
+    const img = fallbackImgRef.current;
+    const srcEl = useFallbackCapture ? img : video;
+    const srcW = useFallbackCapture ? (img?.naturalWidth ?? 0) : (video?.videoWidth ?? 0);
+    const srcH = useFallbackCapture ? (img?.naturalHeight ?? 0) : (video?.videoHeight ?? 0);
+    if (!srcEl || srcW === 0 || srcH === 0) return;
     const off = document.createElement('canvas');
     if (cropRect) {
-      const sx = Math.floor(cropRect.x * video.videoWidth);
-      const sy = Math.floor(cropRect.y * video.videoHeight);
-      const sw = Math.max(16, Math.floor(cropRect.w * video.videoWidth));
-      const sh = Math.max(16, Math.floor(cropRect.h * video.videoHeight));
+      const sx = Math.floor(cropRect.x * srcW);
+      const sy = Math.floor(cropRect.y * srcH);
+      const sw = Math.max(16, Math.floor(cropRect.w * srcW));
+      const sh = Math.max(16, Math.floor(cropRect.h * srcH));
       off.width = sw;
       off.height = sh;
-      off.getContext('2d')?.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+      off.getContext('2d')?.drawImage(srcEl, sx, sy, sw, sh, 0, 0, sw, sh);
     } else {
-      off.width = video.videoWidth;
-      off.height = video.videoHeight;
-      off.getContext('2d')?.drawImage(video, 0, 0);
+      off.width = srcW;
+      off.height = srcH;
+      off.getContext('2d')?.drawImage(srcEl, 0, 0);
     }
     const ok = await window.localforge.replica.copySnapshot(off.toDataURL('image/png'));
     if (ok) {
@@ -494,8 +544,29 @@ export const ReplicaOverlayWindow: React.FC = () => {
           autoPlay
           muted
           playsInline
-          className={`h-full w-full object-contain ${cropRect ? 'hidden' : 'block'}`}
+          className={`h-full w-full object-contain ${cropRect || useFallbackCapture ? 'hidden' : 'block'}`}
         />
+        {useFallbackCapture && fallbackImgUrl && (
+          <img
+            ref={fallbackImgRef}
+            src={fallbackImgUrl}
+            alt={title}
+            draggable={false}
+            className={`h-full w-full object-contain ${cropRect ? 'hidden' : 'block'}`}
+          />
+        )}
+        {useFallbackCapture && !error && (
+          <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-slate-900/85 px-2 py-0.5 text-[10px] text-slate-300 backdrop-blur">
+            <span>Canlı Kare Modu</span>
+            <button
+              type="button"
+              onClick={() => void handleFallbackToScreen()}
+              className="font-semibold text-sky-400 hover:underline"
+            >
+              Ekran Modu (60fps)
+            </button>
+          </div>
+        )}
         {cropRect && <canvas ref={canvasRef} className="block h-full w-full" />}
         {cropMode && (
           <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 px-3 py-0.5 text-[11px] font-bold text-slate-950 shadow">

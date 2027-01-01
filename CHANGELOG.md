@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.2
+- **Window Replica Automatic Live Frame Fallback:** Added `replica:grabFrame` in Electron main/preload so when `getUserMedia` fails on DirectX/protected/game windows (such as `Knight OnLine Client`), `ReplicaOverlayWindow` automatically switches to **Canlı Kare Modu** (`desktopCapturer` live frame polling at ~14fps with full Crop, Opacity, Click-Through, and Snapshot support) plus a 1-click **Ekran Modu (60fps)** switch and `'screen-saver'` top-level enforcement on open.
+
 ## v2.2.1
 - **Window Replica Game/Protected Window Fallback:** Added a `1920×1080 @ 30fps` constrained capture retry plus **Ekranı Yakala & Kırp** (1-click Screen Capture & Crop fallback) and **Tekrar Dene** buttons when games or elevated/fullscreen windows return `Could not start video source`.
 
