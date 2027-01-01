@@ -10,8 +10,8 @@
     <a href="README.ru.md">🇷🇺 Русский</a>
   </p>
   <p>
-    <strong>Akdeniz'in İncisi Mersin & Erdemli'den ilham alan, Limon ve Yaz temalı taşınabilir Windows localhost stüdyosu.</strong><br />
-    <em>Modern, portable Windows localhost development studio — inspired by Erdemli, Mersin.</em>
+    <strong>Linux &amp; Windows Sunucu Dünyası Tek Stüdyoda!</strong><br />
+    <em>Apache, Nginx ve IIS Express (.aspx / .NET Core) ile devrim niteliğinde hibrit Windows localhost stüdyosu — Erdemli, Mersin.</em>
   </p>
 
   <p>
@@ -39,7 +39,7 @@
 
 ## 🍋 LamasCanyon Nedir? & Hikayemiz
 
-Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’daki Yüğlük Dağı’ndan doğan **130 km’lik antik Lamos Nehri** ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**; **Apache, Nginx, çoklu PHP (NTS & TS), MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached ve Mailpit** servislerini yöneten **ömür boyu %100 ücretsiz** ve açık kaynaklı Windows localhost geliştirme stüdyosudur.
+Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’daki Yüğlük Dağı’ndan doğan **130 km’lik antik Lamos Nehri** ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**; klasik Linux yığınını (**Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Mailpit**) ve **Windows Sunucu (IIS Express 10, ASP.NET `.aspx`, `.NET Core`)** teknolojilerini **tek pencerede birleştiren devrim niteliğinde, ömür boyu %100 ücretsiz** açık kaynaklı geliştirme stüdyosudur.
 
 > **📜 İsim Hikayemiz — Toroslar'dan Kodlara:** MS 1. ve 2. yüzyıllarda inşa edilen yaklaşık **15 km’lik tarihi Lamas Su Kemerleri**, dağların içine oyulmuş **7 kaya tünelini** aşarak Lamos Nehri’nin suyunu antik *Elaiussa Sebaste* ve *Korikos* kentlerine kesintisiz ulaştırmıştır. Logomuzdaki sarı limon **Lamas Limonu**'nu, turkuaz dalga ise **Limonlu Çayı** ve Akdeniz’i simgeler; **LamasCanyon** da bu antik mühendislik akışını modern geliştiricilerin bilgisayarına taşır.
 
@@ -66,6 +66,7 @@ Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayac�
 | Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **Ömür Boyu %100 Ücretsiz & Açık Kaynak (MIT)** | ✅ | ❌ (Ticari Lisans) | ✅ |
+| **Linux + Windows Bir Arada (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
 | **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Kısmi |
 | **PostgreSQL & MongoDB Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
 | **Tek Tıkla Resmi PHP Sürümü & phpMyAdmin İndirme** | ✅ | ❌ (Manuel ZIP) | ❌ |
@@ -92,7 +93,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 | Modül | Açıklama |
 | :--- | :--- |
-| **Servis Orkestrasyonu** | Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
+| **Hibrit Servis Orkestrasyonu (Linux + Windows)** | Apache, Nginx, **IIS Express 10 (`.aspx` / `.NET Core`)**, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached ve Mailpit'i tek tıkla başlatma, durdurma ve sistem tepsisi (Tray) yönetimi. |
 | **Pencere Replikası (Modern OnTopReplica)** | İstediğiniz açık pencereyi veya ekranı her zaman üstte (`Ctrl+T`), saydam (`%25–%100`), bölge kırpmalı + kayıtlı bölgeli, 4 köşeye yaslanabilen (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt (`Ctrl+H`), tıklama geçirgen (`Ctrl+G`) ve panoya anlık görüntü (`📸`) kopyalayan canlı önizleme penceresine dönüştürme. |
 | **Canlı Görev Yöneticisi (`Private RAM`)** | Uygulama çekirdeği ve yalnızca LamasCanyon'un başlattığı aktif sunucu süreçlerinin gerçek özel bellek (`privateBytes`), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
 | **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432`, `27017` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve yönetici yetkisiyle (UAC) tek tıkla sonlandırır. |

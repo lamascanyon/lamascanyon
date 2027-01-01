@@ -32,7 +32,7 @@ Inspirado en el **Cañón de Lamas** en Erdemli, Mersin, el **río Lamos (130 km
 </p>
 
 ## ✨ Características Principales
-- **Multi-Servicio y Puertos:** Apache, Nginx, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached y Mailpit.
+- **Linux + Windows Unidos:** Apache, Nginx, **IIS Express 10 (ASP.NET `.aspx` / `.NET Core`)**, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached y Mailpit.
 - **Dominios `*.test` y SSL Local:** VirtualHosts automáticos y certificados HTTPS locales.
 - **Administrador de Tareas y Copias Programadas:** RAM/CPU/PID en vivo y restauración en un clic.
 - **Interfaz de Escritorio Nativa y Paquetes:** Barra de título de Windows, barra de estado, menú lateral redimensionable e instalación en un clic de **phpMyAdmin 5 y 6 (PHP 8.4/8.5)**, PostgreSQL 17 y MongoDB 8.

@@ -32,7 +32,7 @@
 </p>
 
 ## ✨ Основные возможности
-- **Мульти-сервисы и порты:** Apache, Nginx, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached и Mailpit.
+- **Linux + Windows вместе:** Apache, Nginx, **IIS Express 10 (ASP.NET `.aspx` / `.NET Core`)**, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached и Mailpit.
 - **Авто `*.test` и локальный SSL:** Автоматические VirtualHosts и локальный HTTPS.
 - **Диспетчер задач и бэкапы:** Мониторинг RAM/CPU/PID и восстановление в один клик.
 - **Нативный интерфейс и Центр пакетов:** Заголовок окна Windows, строка состояния, изменяемая ширина меню и установка в один клик **phpMyAdmin 5 и 6 (PHP 8.4/8.5)**, PostgreSQL 17 и MongoDB 8.

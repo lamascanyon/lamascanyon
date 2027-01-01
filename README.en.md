@@ -10,7 +10,8 @@
     <a href="README.ru.md">🇷🇺 Русский</a>
   </p>
   <p>
-    <strong>Modern, 100% free &amp; open-source Windows localhost development studio — inspired by Erdemli, Mersin.</strong>
+    <strong>Linux &amp; Windows Server Stacks Unified in One Studio!</strong><br />
+    <em>Revolutionary hybrid Windows localhost studio combining Apache, Nginx, PHP &amp; Databases with IIS Express 10 (ASP.NET .aspx &amp; .NET Core).</em>
   </p>
 
   <p>
@@ -35,7 +36,7 @@
 
 ## 🍋 What is LamasCanyon? & Our Story
 
-Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km ancient Lamos River**, and the GI-certified **Lamas Lemon**, **LamasCanyon** is a **100% free-forever**, open-source Windows localhost studio managing **Apache, Nginx, multi-PHP (NTS & TS), MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, and Mailpit**.
+Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km ancient Lamos River**, and the GI-certified **Lamas Lemon**, **LamasCanyon** is a **revolutionary, 100% free-forever** open-source Windows localhost studio that unites classic Linux stacks (**Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Mailpit**) with native **Windows Server (IIS Express 10, ASP.NET `.aspx`, `.NET Core`)** in one app.
 
 > **📜 Our Origin Story — From the Taurus Mountains to Code:** Built in the 1st–2nd centuries AD, the **15 km Lamas Roman Aqueducts** passed through **7 rock-cut tunnels** to bring crystal-clear water from the Lamos River to the ancient coastal cities of *Elaiussa Sebaste* and *Korikos*. The golden lemon in our logo honors the Lamas Lemon, and the turquoise wave represents the river and the Mediterranean—channeling that timeless engineering flow into modern local development.
 
@@ -62,6 +63,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 | Feature | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **100% Free Forever & Open Source (MIT)** | ✅ | ❌ (Commercial) | ✅ |
+| **Linux + Windows Unified (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
 | **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Partial |
 | **PostgreSQL & MongoDB One-Click Install** | ✅ | ❌ (Manual) | ❌ |
 | **One-Click Official PHP & phpMyAdmin Installer** | ✅ | ❌ (Manual ZIP) | ❌ |
@@ -86,7 +88,7 @@ Download the latest Windows installer (`LamasCanyon.Setup.1.9.2.exe`) from **[Re
 
 | Module | Description |
 | :--- | :--- |
-| **Service Orchestration** | One-click start/stop/restart and system tray management for Apache, Nginx, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached, and Mailpit. |
+| **Hybrid Service Orchestration (Linux + Windows)** | One-click start/stop/restart and system tray management for Apache, Nginx, **IIS Express 10 (`.aspx` / `.NET Core`)**, PHP FastCGI, MySQL/MariaDB, PostgreSQL 17, MongoDB 8, Redis, Memcached, and Mailpit. |
 | **Window Replica (Modern OnTopReplica)** | Float any open window or screen always-on-top (`Ctrl+T`) with opacity (`25%–100%`), interactive region crop + saved regions, 4-corner snap (`↖ ↗ ↙ ↘`), double-click fullscreen (`Esc`), compact borderless mode (`Ctrl+H`), hover-safe click-through (`Ctrl+G`), and snapshot to clipboard (`📸`). |
 | **Live Task Manager (`Private RAM`)** | Monitor real unshared memory (`privateBytes`), CPU, and PID usage for LamasCanyon and its managed server processes, with one-click stop. |
 | **Port Conflict Killer** | Detects any process holding ports (`80`, `3306`, `5432`, `27017`, etc.) and terminates it in one click with UAC elevation. |

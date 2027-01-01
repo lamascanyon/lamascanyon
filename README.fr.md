@@ -32,7 +32,7 @@ Nommé d’après le **Canyon de Lamas** à Erdemli, Mersin, le **fleuve Lamos (
 </p>
 
 ## ✨ Fonctionnalités Clés
-- **Multi-Services & Ports :** Apache, Nginx, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached & Mailpit.
+- **Linux + Windows Réunis :** Apache, Nginx, **IIS Express 10 (ASP.NET `.aspx` / `.NET Core`)**, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached & Mailpit.
 - **Domaines `*.test` & SSL Local :** Hôtes virtuels automatiques et HTTPS local.
 - **Gestionnaire de Tâches & Sauvegardes :** RAM/CPU/PID en direct et restauration en un clic.
 - **Interface Bureau Native & Centre de Paquets :** Barre de titre Windows, barre d'état, menu latéral redimensionnable et installation en un clic de **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, PostgreSQL 17 & MongoDB 8.
