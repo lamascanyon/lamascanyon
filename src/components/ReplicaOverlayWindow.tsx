@@ -30,8 +30,10 @@ const SAVED_REGIONS_KEY = 'lamas-replica-regions';
 
 export const ReplicaOverlayWindow: React.FC = () => {
   const params = new URLSearchParams(window.location.search);
-  const sourceId = params.get('sourceId') || '';
+  const initialSourceId = params.get('sourceId') || '';
   const title = params.get('title') || 'Window Replica';
+  const [activeSourceId, setActiveSourceId] = useState(initialSourceId);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -65,30 +67,70 @@ export const ReplicaOverlayWindow: React.FC = () => {
 
   useEffect(() => {
     let stream: MediaStream | null = null;
+    let cancelled = false;
+    const tryCapture = async (constraints: MediaStreamConstraints): Promise<MediaStream> => {
+      return navigator.mediaDevices.getUserMedia(constraints);
+    };
     const startCapture = async () => {
+      setError(null);
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            mandatory: {
-              chromeMediaSource: 'desktop',
-              chromeMediaSourceId: sourceId,
-            },
-          } as unknown as MediaTrackConstraints,
-        });
+        try {
+          stream = await tryCapture({
+            audio: false,
+            video: {
+              mandatory: {
+                chromeMediaSource: 'desktop',
+                chromeMediaSourceId: activeSourceId,
+              },
+            } as unknown as MediaTrackConstraints,
+          });
+        } catch {
+          stream = await tryCapture({
+            audio: false,
+            video: {
+              mandatory: {
+                chromeMediaSource: 'desktop',
+                chromeMediaSourceId: activeSourceId,
+                maxWidth: 1920,
+                maxHeight: 1080,
+                maxFrameRate: 30,
+              },
+            } as unknown as MediaTrackConstraints,
+          });
+        }
+        if (cancelled) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
           await videoRef.current.play();
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : String(err));
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
       }
     };
-    if (sourceId) void startCapture();
+    if (activeSourceId) void startCapture();
     return () => {
+      cancelled = true;
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [sourceId]);
+  }, [activeSourceId, retryNonce]);
+
+  const handleFallbackToScreen = useCallback(async () => {
+    try {
+      const sources = await window.localforge.replica.listSources();
+      const screenSrc = sources.find((s) => s.id.startsWith('screen:'));
+      if (screenSrc) {
+        setError(null);
+        setActiveSourceId(screenSrc.id);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     if (!cropRect) return;
@@ -472,8 +514,29 @@ export const ReplicaOverlayWindow: React.FC = () => {
           />
         )}
         {error && (
-          <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-rose-300">
-            Pencere yakalanamadı: {error}
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/90 p-5 text-center text-xs">
+            <div className="font-semibold text-rose-300">
+              Pencere yakalanamadı: {error}
+            </div>
+            <div className="max-w-xs text-[11px] text-slate-400">
+              Oyun/uygulama tam ekran, simge durumunda veya Yönetici (Admin) yetkisiyle çalışıyorsa Windows pencere yakalamayı engelleyebilir.
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleFallbackToScreen()}
+                className="rounded-lg bg-sky-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-500"
+              >
+                Ekranı Yakala & Kırp
+              </button>
+              <button
+                type="button"
+                onClick={() => setRetryNonce((n) => n + 1)}
+                className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+              >
+                Tekrar Dene
+              </button>
+            </div>
           </div>
         )}
       </div>
