@@ -71,6 +71,7 @@ function MainApp() {
   const [tab, setTab] = useState<TabId>('dashboard');
   const [dashboardSub, setDashboardSub] = useState<'services' | 'packages'>('services');
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
+  const [hoveredNav, setHoveredNav] = useState<{ label: string; hint: string; top: number; left: number; active: boolean } | null>(null);
   const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(() => {
     const saved = localStorage.getItem('lamas-lang') as Lang | null;
@@ -278,13 +279,13 @@ function MainApp() {
 
   const runningCount = services.filter((s) => s.status === 'running').length;
 
-  const navItems: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-    { id: 'dashboard', label: `${t.nav.dashboard} & ${t.nav.php.replace('PHP & ', '')}`, icon: <Server className="h-4 w-4" /> },
-    { id: 'sites', label: t.nav.sites, icon: <Globe className="h-4 w-4" /> },
-    { id: 'tools', label: t.nav.tools, icon: <Database className="h-4 w-4" /> },
-    { id: 'devtools', label: `${t.nav.terminal.split(' ')[0]} & ${t.nav.taskManager}`, icon: <Activity className="h-4 w-4" /> },
-    { id: 'settings', label: t.nav.settings, icon: <Settings className="h-4 w-4" /> },
-    { id: 'about', label: t.nav.about, icon: <Info className="h-4 w-4" /> },
+  const navItems: Array<{ id: TabId; label: string; hint: string; icon: React.ReactNode }> = [
+    { id: 'dashboard', label: `${t.nav.dashboard} & ${t.nav.php.replace('PHP & ', '')}`, hint: 'Apache · Nginx · IIS Express · PHP', icon: <Server className="h-4 w-4" /> },
+    { id: 'sites', label: t.nav.sites, hint: '*.test · SSL Root CA · Quick App', icon: <Globe className="h-4 w-4" /> },
+    { id: 'tools', label: t.nav.tools, hint: 'phpMyAdmin · Mailpit · SQL', icon: <Database className="h-4 w-4" /> },
+    { id: 'devtools', label: `${t.nav.terminal.split(' ')[0]} & ${t.nav.taskManager}`, hint: 'Cmder · Task Manager · DWM Replica', icon: <Activity className="h-4 w-4" /> },
+    { id: 'settings', label: t.nav.settings, hint: 'PATH · Ports · Theme · Backups', icon: <Settings className="h-4 w-4" /> },
+    { id: 'about', label: t.nav.about, hint: 'Lamas Canyon · Updates · Info', icon: <Info className="h-4 w-4" /> },
   ];
 
   const handleStartAll = async () => {
@@ -578,12 +579,31 @@ function MainApp() {
             resizingSidebar ? 'transition-none' : 'transition-[width] duration-150'
           }`}
         >
-          <nav className="flex-1 space-y-1 overflow-y-auto p-2">
+          <nav
+            onMouseLeave={() => setHoveredNav(null)}
+            className="flex-1 space-y-1 overflow-y-auto p-2"
+          >
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => setTab(item.id)}
-                title={sidebarCollapsed ? item.label : undefined}
+                onClick={() => {
+                  setTab(item.id);
+                  setHoveredNav(null);
+                }}
+                onMouseEnter={(e) => {
+                  if (!sidebarCollapsed) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setHoveredNav({
+                    label: item.label,
+                    hint: item.hint,
+                    top: rect.top + rect.height / 2,
+                    left: rect.right + 10,
+                    active: tab === item.id,
+                  });
+                }}
+                onMouseLeave={() => {
+                  if (sidebarCollapsed) setHoveredNav(null);
+                }}
                 className={`flex w-full items-center rounded-md border text-[13px] font-medium transition ${
                   sidebarCollapsed ? 'justify-center px-0 py-2.5' : 'gap-2.5 px-3 py-2'
                 } ${
@@ -597,6 +617,24 @@ function MainApp() {
               </button>
             ))}
           </nav>
+
+          {sidebarCollapsed && hoveredNav && (
+            <div
+              style={{ top: hoveredNav.top, left: hoveredNav.left, transform: 'translateY(-50%)' }}
+              className="pointer-events-none fixed z-50 flex items-center"
+            >
+              <div className="-mr-1.5 h-2.5 w-2.5 rotate-45 border-b border-l border-sky-400/35 bg-slate-900/95" />
+              <div className="min-w-[180px] rounded-xl border border-sky-400/35 bg-slate-900/95 px-3 py-2 shadow-2xl shadow-black/60 backdrop-blur-md">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-100">
+                  {hoveredNav.active && <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />}
+                  <span>{hoveredNav.label}</span>
+                </div>
+                <div className="mt-0.5 text-[10.5px] font-medium text-slate-400">
+                  {hoveredNav.hint}
+                </div>
+              </div>
+            </div>
+          )}
 
           {!sidebarCollapsed && (
             <div className="space-y-1 border-t border-slate-800 p-2.5 text-[11px] text-slate-400">
