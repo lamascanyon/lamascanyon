@@ -518,6 +518,17 @@
       }
       .mobile-drawer a:hover { background: var(--surface); color: var(--text); }
 
+      .hybrid-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .hybrid-grid .bento-card { grid-column: auto !important; }
+      @media (max-width: 768px) {
+        .hybrid-grid { grid-template-columns: 1fr; }
+      }
+
       @media (max-width: 920px) {
         .bento-card, .bento-card.wide { grid-column: span 6; }
         .story-card { grid-template-columns: 1fr; }
@@ -727,7 +738,7 @@
         <div class="section-eyebrow reveal" data-i18n="hybEyebrow">DEVRİM NİTELİĞİNDE HİBRİT MİMARİ</div>
         <h2 class="section-title reveal" data-i18n="hybTitle">Piyasada Kaç Tane Local Server Hem Linux Hem Windows Çalıştırıyor?</h2>
         <p class="section-sub reveal" data-i18n="hybSub">Laragon, XAMPP veya WAMP yalnızca PHP dünyasını yönetir. LamasCanyon ise Apache/Nginx/PHP yığınıyla birlikte Windows IIS Express ve ASP.NET (.aspx / .NET Core) gücünü tek tıkla aynı çatı altında sunar.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px;">
+        <div class="hybrid-grid">
           <div class="bento-card reveal" style="border-color:rgba(56,189,248,0.38);background:linear-gradient(145deg,rgba(14,42,74,0.85),rgba(10,22,40,0.92));">
             <div class="mini-pill" style="margin-bottom:10px;color:#38bdf8;border-color:rgba(56,189,248,0.35);" data-i18n="hybLinuxTag">AÇIK KAYNAK &amp; LINUX YIĞINI</div>
             <h3 style="font-size:20px;margin-bottom:8px;" data-i18n="hybLinuxTitle">Apache · Nginx · PHP · Veritabanları</h3>
