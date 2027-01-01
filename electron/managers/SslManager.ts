@@ -97,11 +97,15 @@ export class SslManager {
       '-days',
       '3650',
       '-subj',
-      '/C=TR/ST=Local/L=Local/O=LocalForge/CN=LocalForge Root CA',
+      '/C=TR/ST=Mersin/L=Erdemli/O=LamasCanyon/CN=LamasCanyon Root CA',
+      '-addext',
+      'basicConstraints=critical,CA:TRUE',
+      '-addext',
+      'keyUsage=critical,keyCertSign,cRLSign',
       '-out',
       caCert,
     ]);
-    this.logManager.add('ssl', 'info', 'Generated LocalForge Root CA');
+    this.logManager.add('ssl', 'info', 'Generated LamasCanyon Root CA');
     return { caCert, caKey };
   }
 
@@ -131,6 +135,10 @@ export class SslManager {
       csrPath,
     ]);
 
+    const extraSan =
+      domain === 'localhost'
+        ? `DNS.3 = *.test\nIP.1 = 127.0.0.1\nIP.2 = ::1\n`
+        : '';
     const extContent = `authorityKeyIdentifier=keyid,issuer
 basicConstraints=CA:FALSE
 keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
@@ -139,7 +147,7 @@ subjectAltName = @alt_names
 [alt_names]
 DNS.1 = ${domain}
 DNS.2 = *.${domain}
-`;
+${extraSan}`;
     fs.writeFileSync(extPath, extContent, 'utf8');
 
     await this.runOpenSsl([

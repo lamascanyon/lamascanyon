@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.2.0
+- **Automatic Laragon-Style HTTPS / SSL (`localhost` & `*.test`):**
+  - `SslManager` now generates a standards-compliant X.509 v3 **LamasCanyon Root CA** (`basicConstraints=critical,CA:TRUE`, `keyCertSign`) and SAN certificates covering `localhost`, `*.localhost`, `*.test`, `127.0.0.1`, and `::1`.
+  - `ServiceManager` automatically ensures default SSL certificates exist on startup and before starting **Apache** or **Nginx** (no manual step needed for `https://localhost`).
+  - Added full **Nginx HTTPS (`listen 443 ssl`)** support for both `localhost` (`/phpmyadmin` + PHP FastCGI) and all `*.test` virtual hosts in `VhostManager`.
+  - Updated the Dashboard **Web** button to open `https://localhost` automatically when SSL is enabled.
+
 ## v2.1.4
 - **Bundled Cmder (`cmder.app`) Integration:** Bundled **Cmder v1.3.26** (`cmder_mini.zip`) directly into the installer (`bundled-bin/cmder.zip`) and `installDefaultStack` / startup auto-extraction, so clicking **Terminal** launches **Cmder** out-of-the-box with LamasCanyon's dynamic `PATH` (PHP, Composer, MySQL, Node, Git).
 

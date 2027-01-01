@@ -175,6 +175,30 @@ ${
         include fastcgi_params;
     }
 }
+${
+  certPath && keyPath
+    ? `server {
+    listen ${config.ports.https} ssl;
+    server_name ${site.domain} *.${site.domain};
+    ssl_certificate "${this.toPosix(certPath)}";
+    ssl_certificate_key "${this.toPosix(keyPath)}";
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root "${docRootPosix}";
+    index index.php index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \\.php$ {
+        fastcgi_pass 127.0.0.1:${config.ports.phpCgi};
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}`
+    : ''
+}
 `;
       fs.writeFileSync(path.join(nginxDir, `${site.name}.conf`), nginxConf, 'utf8');
     }

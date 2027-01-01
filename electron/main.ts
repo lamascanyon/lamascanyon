@@ -37,8 +37,8 @@ const baseDataDir = path.join(app.getPath('appData'), 'LamasCanyon');
 const logManager = new LogManager();
 const configManager = new ConfigManager(baseDataDir);
 const binaryManager = new BinaryManager(configManager);
-const serviceManager = new ServiceManager(configManager, binaryManager, logManager);
 const sslManager = new SslManager(configManager, binaryManager, logManager);
+const serviceManager = new ServiceManager(configManager, binaryManager, logManager, sslManager);
 const vhostManager = new VhostManager(configManager, sslManager, logManager);
 const phpIniManager = new PhpIniManager(binaryManager);
 const databaseManager = new DatabaseManager(configManager, binaryManager);
@@ -873,6 +873,12 @@ if (!gotSingleInstanceLock) {
       } catch (err) {
         logManager.add('package', 'warn', `Auto-extract bundled stack failed: ${String(err)}`);
       }
+    }
+
+    if (configManager.get().sslEnabled) {
+      sslManager.ensureDefaultLocalhostCert().catch((err) => {
+        logManager.add('ssl', 'warn', `Auto SSL init skipped: ${String(err)}`);
+      });
     }
 
     registerIpcHandlers();

@@ -159,7 +159,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
-            onClick={() => onOpenExternal(`http://localhost:${config.ports.http}`)}
+            onClick={() => {
+              const useHttps = config.sslEnabled && config.webServer !== 'iisexpress';
+              const url = useHttps
+                ? `https://localhost${config.ports.https === 443 ? '' : `:${config.ports.https}`}`
+                : `http://localhost${config.ports.http === 80 ? '' : `:${config.ports.http}`}`;
+              onOpenExternal(url);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <Globe className="h-3.5 w-3.5 text-sky-400" />
