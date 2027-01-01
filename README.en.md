@@ -34,6 +34,9 @@
 
 ---
 
+> ### ⚡ A Market First: Linux + Windows Server Unified in One Studio!
+> Most local servers (Laragon, XAMPP, WAMP) only run PHP stacks. **LamasCanyon** is a revolutionary hybrid localhost studio that runs both **Linux/Open-Source stacks** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) and **Windows Server stacks** (`IIS Express 10.0`, classic `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) side-by-side under one roof with automatic `*.test` domains!
+
 ## 🍋 What is LamasCanyon? & Our Story
 
 Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km ancient Lamos River**, and the GI-certified **Lamas Lemon**, **LamasCanyon** is a **revolutionary, 100% free-forever** open-source Windows localhost studio that unites classic Linux stacks (**Apache, Nginx, multi-PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Mailpit**) with native **Windows Server (IIS Express 10, ASP.NET `.aspx`, `.NET Core`)** in one app.

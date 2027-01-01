@@ -37,6 +37,9 @@
 
 ---
 
+> ### ⚡ Piyasada Bir İlk: Linux + Windows Sunucu Tek Pencerede!
+> Çoğu yerel sunucu aracı (Laragon, XAMPP, WAMP) yalnızca PHP yığınını çalıştırır. **LamasCanyon**, hem **Linux/Açık Kaynak yığınını** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) hem de **Windows Sunucu yığınını** (`IIS Express 10.0`, klasik `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) **aynı arayüzde ve aynı `*.test` alan adlarıyla** çalıştıran devrim niteliğinde hibrit bir geliştirme stüdyosudur!
+
 ## 🍋 LamasCanyon Nedir? & Hikayemiz
 
 Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayacı Vadisi)**, Toroslar’daki Yüğlük Dağı’ndan doğan **130 km’lik antik Lamos Nehri** ve dünyaca ünlü coğrafi işaretli **Lamas Limonu**’ndan alan **LamasCanyon**; klasik Linux yığınını (**Apache, Nginx, çoklu PHP, MySQL/MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Mailpit**) ve **Windows Sunucu (IIS Express 10, ASP.NET `.aspx`, `.NET Core`)** teknolojilerini **tek pencerede birleştiren devrim niteliğinde, ömür boyu %100 ücretsiz** açık kaynaklı geliştirme stüdyosudur.
