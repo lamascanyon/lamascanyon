@@ -602,6 +602,17 @@ ${
     : ''
 }
 
+<VirtualHost *:${config.ports.http}>
+    DocumentRoot "${docRoot}"
+    ServerName localhost
+    ServerAlias 127.0.0.1
+    <Directory "${docRoot}">
+        Options Indexes FollowSymLinks Includes ExecCGI
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
 IncludeOptional "${sitesGlob}"
 `;
 

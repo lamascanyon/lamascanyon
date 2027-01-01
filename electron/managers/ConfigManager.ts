@@ -127,6 +127,16 @@ export class ConfigManager {
 
         if (migrated) {
           fs.writeFileSync(this.configPath, JSON.stringify(merged, null, 2), 'utf8');
+          for (const sub of ['apache2', 'nginx']) {
+            const se = path.join(merged.etcRoot, sub, 'sites-enabled');
+            if (fs.existsSync(se)) {
+              for (const f of fs.readdirSync(se)) {
+                if (f.endsWith('.conf')) {
+                  try { fs.rmSync(path.join(se, f), { force: true }); } catch {}
+                }
+              }
+            }
+          }
         }
         return merged;
       } catch {

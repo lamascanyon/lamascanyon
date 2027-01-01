@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.2
+- **Apache `http://localhost/` `403 Forbidden` Fix:** Added an explicit default `<VirtualHost *:80>` for `localhost` / `127.0.0.1` before `sites-enabled/*.conf` in `ServiceManager.writeApacheConfig` so `http://localhost/` always serves `C:\LamasCanyon\www\index.php` instead of falling back to the first `*.test` vhost, and cleared stale `sites-enabled/*.conf` files during `C:\laragon` migration.
+
 ## v1.8.1
 - **CI Apache URL Regex Fix:** Joined `curl.exe` array output to a scalar string before `-match` in `.github/workflows/release.yml` so `$Matches[1]` resolves cleanly (with fallback URL).
 
