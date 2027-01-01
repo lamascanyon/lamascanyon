@@ -102,15 +102,33 @@ export class ConfigManager {
       try {
         const raw = fs.readFileSync(this.configPath, 'utf8');
         const parsed = JSON.parse(raw) as Partial<AppConfig>;
-        return {
+        const isLegacyLaragon = (p?: string) =>
+          typeof p === 'string' && /^c:[\\/]laragon([\\/]|$)/i.test(p.trim());
+
+        const migrated =
+          isLegacyLaragon(parsed.binRoot) ||
+          isLegacyLaragon(parsed.wwwRoot) ||
+          isLegacyLaragon(parsed.dataRoot) ||
+          isLegacyLaragon(parsed.etcRoot);
+
+        const merged: AppConfig = {
           ...defaults,
           ...parsed,
+          binRoot: isLegacyLaragon(parsed.binRoot) ? defaults.binRoot : (parsed.binRoot || defaults.binRoot),
+          wwwRoot: isLegacyLaragon(parsed.wwwRoot) ? defaults.wwwRoot : (parsed.wwwRoot || defaults.wwwRoot),
+          dataRoot: isLegacyLaragon(parsed.dataRoot) ? defaults.dataRoot : (parsed.dataRoot || defaults.dataRoot),
+          etcRoot: isLegacyLaragon(parsed.etcRoot) ? defaults.etcRoot : (parsed.etcRoot || defaults.etcRoot),
           onboardingCompleted: parsed.onboardingCompleted ?? true,
           enabledServices: { ...defaults.enabledServices, ...(parsed.enabledServices ?? {}) },
           activeVersions: { ...defaults.activeVersions, ...(parsed.activeVersions ?? {}) },
           ports: { ...defaults.ports, ...(parsed.ports ?? {}) },
           backupSchedule: { ...defaults.backupSchedule, ...(parsed.backupSchedule ?? {}) },
         };
+
+        if (migrated) {
+          fs.writeFileSync(this.configPath, JSON.stringify(merged, null, 2), 'utf8');
+        }
+        return merged;
       } catch {
         // Fallback to defaults if corrupted
       }

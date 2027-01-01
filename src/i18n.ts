@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Bağımsız Kök Klasör (C:\\LamasCanyon): Eski C:\\laragon\\* yolları otomatik olarak C:\\LamasCanyon\\* altına taşındı.',
       'Gerçek Masaüstü Program Arayüzü: Özel pencere başlık çubuğu, alt durum çubuğu ve serbestçe genişletilip daraltılabilen sol menü eklendi.',
       'phpMyAdmin 5 & 6 (PHP 8.4/8.5) Paket Merkezi’ne taşındı; Apache FastCGI (/phpmyadmin) ve SSL Root CA OpenSSL hataları çözüldü.',
       'Siteler & Projeler’e güvenli proje silme (dosya + veritabanı + vhost temizliği ve servis durdurma) eklendi.',
@@ -434,6 +435,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Independent Root (C:\\LamasCanyon): Automatically migrates legacy C:\\laragon\\* paths to C:\\LamasCanyon\\*.',
       'Native Windows Desktop UI: Custom frameless titlebar, bottom status bar, and collapsible + freely drag-resizable sidebar.',
       'Moved phpMyAdmin 5 & 6 (PHP 8.4/8.5) to Package Hub and fixed Apache FastCGI (/phpmyadmin) & SSL Root CA OpenSSL fallback.',
       'Added safe Project Delete in Sites & Projects (stops services and removes files, matching databases, and vhosts).',
@@ -561,6 +563,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Eigenes Stammverzeichnis (C:\\LamasCanyon): Veraltete C:\\laragon\\*-Pfade werden automatisch auf C:\\LamasCanyon\\* umgestellt.',
       'Native Windows-Desktop-UI: Rahmenlose Titelleiste, Statusleiste und einklappbare, frei skalierbare Seitenleiste.',
       'phpMyAdmin 5 & 6 (PHP 8.4/8.5) ins Paketzentrum verschoben; Apache FastCGI (/phpmyadmin) & SSL Root CA OpenSSL behoben.',
       'Sicheres Projekt-Löschen hinzugefügt (stoppt Dienste, löscht Dateien, passende Datenbanken & VHosts).',
@@ -658,6 +661,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Directorio Raíz Independiente (C:\\LamasCanyon): Migra automáticamente rutas heredadas C:\\laragon\\* a C:\\LamasCanyon\\*.',
       'Interfaz de Escritorio Nativa: Barra de título propia, barra de estado y menú lateral plegable y redimensionable.',
       'phpMyAdmin 5 y 6 (PHP 8.4/8.5) movidos al Centro de Paquetes; corregidos Apache FastCGI (/phpmyadmin) y SSL Root CA OpenSSL.',
       'Eliminación segura de proyectos en Sitios (detiene servicios y limpia archivos, bases de datos y vhosts).',
@@ -756,6 +760,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Racine Indépendante (C:\\LamasCanyon) : Migration automatique des anciens chemins C:\\laragon\\* vers C:\\LamasCanyon\\*.',
       'Interface Bureau Native : Barre de titre dédiée, barre d’état et menu latéral pliable et redimensionnable.',
       'phpMyAdmin 5 & 6 (PHP 8.4/8.5) déplacés dans le Centre de Paquets ; correctifs Apache FastCGI (/phpmyadmin) et SSL Root CA OpenSSL.',
       'Suppression sécurisée de projets dans Sites (arrête les services et supprime fichiers, BDD et vhosts).',
@@ -856,6 +861,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Независимый корень (C:\\LamasCanyon): Автоматический перенос устаревших путей C:\\laragon\\* в C:\\LamasCanyon\\*.',
       'Нативный интерфейс Windows: собственный заголовок окна, строка состояния и сворачиваемое/растягиваемое меню.',
       'phpMyAdmin 5 и 6 (PHP 8.4/8.5) перенесены в Центр пакетов; исправлены Apache FastCGI (/phpmyadmin) и SSL Root CA OpenSSL.',
       'Безопасное удаление проектов в разделе Сайты (остановка служб, удаление файлов, БД и vhost).',

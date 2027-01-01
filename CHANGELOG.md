@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.4
+- **Independent `C:\LamasCanyon` Root Migration:** Automatically migrates any legacy `C:\laragon\*` root paths (`binRoot`, `wwwRoot`, `dataRoot`, `etcRoot`) in existing user configs to `C:\LamasCanyon\*` so LamasCanyon runs 100% independently in its own directory.
+
 ## v1.7.3
 - **phpMyAdmin 5 & 6 in Package Hub:** Moved phpMyAdmin 5 (`5.2.3`) and phpMyAdmin 6 (`6.0-dev` for PHP 8.4/8.5) one-click installers into **PHP & Package Hub → Core Tools**, keeping the quick-open button in **Database & Mail**.
 - **SSL Root CA OpenSSL Verification Fix:** `SslManager.findOpenSsl()` now verifies each `openssl.exe` candidate with `openssl version` so a broken Apache `openssl.exe` automatically falls back to working Git/system OpenSSL, and ensures `etc/ssl` exists.
