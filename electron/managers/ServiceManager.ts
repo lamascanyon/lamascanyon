@@ -204,7 +204,19 @@ export class ServiceManager extends EventEmitter {
       }
     }
 
-    const port = this.getPortForService(id);
+    let port = this.getPortForService(id);
+    if (id === 'php-cgi' && (await this.isPortOpen(port))) {
+      // Avoid Xdebug / external port 9000 conflicts automatically (like Laragon 8.6+)
+      for (const fallback of [10987, 20987]) {
+        if (!(await this.isPortOpen(fallback))) {
+          const cfg = this.configManager.get();
+          this.configManager.update({ ports: { ...cfg.ports, phpCgi: fallback } });
+          port = fallback;
+          this.logManager.add(id, 'warn', `Port ${cfg.ports.phpCgi} busy (e.g. Xdebug); switched PHP FastCGI to port ${fallback}.`);
+          break;
+        }
+      }
+    }
     if (await this.isPortOpen(port)) {
       const msg = `Port ${port} is already in use by another process.`;
       current.status = 'error';

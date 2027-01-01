@@ -90,6 +90,9 @@ export interface LocalForgeApi {
     openExternal: (cwd?: string) => Promise<void>;
     runCommand: (command: string, cwd?: string) => Promise<{ stdout: string; stderr: string; code: number }>;
     getPathSegments: () => Promise<string[]>;
+    isInUserPath: () => Promise<boolean>;
+    addToUserPath: () => Promise<string[]>;
+    removeFromUserPath: () => Promise<void>;
   };
   tunnel: {
     getStatus: () => Promise<TunnelInfo>;
@@ -235,6 +238,9 @@ const api: LocalForgeApi = {
     openExternal: (cwd) => ipcRenderer.invoke('terminal:openExternal', cwd),
     runCommand: (command, cwd) => ipcRenderer.invoke('terminal:runCommand', command, cwd),
     getPathSegments: () => ipcRenderer.invoke('terminal:getPathSegments'),
+    isInUserPath: () => ipcRenderer.invoke('terminal:isInUserPath'),
+    addToUserPath: () => ipcRenderer.invoke('terminal:addToUserPath'),
+    removeFromUserPath: () => ipcRenderer.invoke('terminal:removeFromUserPath'),
   },
   tunnel: {
     getStatus: () => ipcRenderer.invoke('tunnel:getStatus'),

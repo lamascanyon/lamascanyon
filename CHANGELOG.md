@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.0
+- **Global Windows User `PATH` Integration (`Settings`):** Added one-click **Windows PATH'e Ekle / Kaldır** so PHP, Composer, MySQL, Node.js, and Python tools managed by LamasCanyon are immediately available in VS Code, Windows Terminal, and external shells.
+- **Xdebug + PHP FastCGI Port `9000` Conflict Protection:** `ServiceManager` automatically detects if port `9000` is occupied (e.g. by Xdebug) and switches PHP FastCGI cleanly to fallback port `10987` / `20987`.
+- **Unified Linux + Windows Hybrid Studio:** Combines Apache, Nginx, IIS Express 10 (`ASP.NET .aspx` & `.NET Core`), simplified 6-tab UI, and silent auto-updates — 100% free forever under MIT.
+
 ## v1.9.9
 - **Simplified 6-Tab Navigation Architecture:** Consolidated 9 scattered sidebar items into 6 clear, logical sections: **Services & Packages** (Services + PHP & Package Hub in one place), **Sites & Projects**, **Database & Mail**, **Tools & Monitoring** (Terminal/Logs, Task Manager, Window Replica), **Settings**, and **About**.
 

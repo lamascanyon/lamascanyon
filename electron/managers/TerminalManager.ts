@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BinaryManager } from './BinaryManager';
@@ -115,5 +115,59 @@ export class TerminalManager {
         resolve({ stdout, stderr, code: code ?? 0 });
       });
     });
+  }
+
+  private runPs(script: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      execFile(
+        'powershell.exe',
+        ['-NoProfile', '-Command', script],
+        { windowsHide: true },
+        (err, stdout, stderr) => {
+          if (err) reject(new Error(stderr || err.message));
+          else resolve((stdout || '').trim());
+        }
+      );
+    });
+  }
+
+  async isInUserPath(): Promise<boolean> {
+    const segs = this.getDynamicPathSegments();
+    if (segs.length === 0) return false;
+    const raw = await this.runPs("[Environment]::GetEnvironmentVariable('Path', 'User')");
+    const current = raw
+      .split(';')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    return segs.some((s) => current.includes(s.toLowerCase()));
+  }
+
+  async addToUserPath(): Promise<string[]> {
+    const segs = this.getDynamicPathSegments();
+    const { binRoot } = this.configManager.get();
+    const raw = await this.runPs("[Environment]::GetEnvironmentVariable('Path', 'User')");
+    const existing = raw
+      .split(';')
+      .map((s) => s.trim())
+      .filter((s) => s && !s.toLowerCase().startsWith(binRoot.toLowerCase()));
+    const merged = [...existing, ...segs];
+    const encoded = Buffer.from(merged.join(';'), 'utf8').toString('base64');
+    await this.runPs(
+      `$v = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${encoded}')); [Environment]::SetEnvironmentVariable('Path', $v, 'User')`
+    );
+    return segs;
+  }
+
+  async removeFromUserPath(): Promise<void> {
+    const { binRoot } = this.configManager.get();
+    const raw = await this.runPs("[Environment]::GetEnvironmentVariable('Path', 'User')");
+    const filtered = raw
+      .split(';')
+      .map((s) => s.trim())
+      .filter((s) => s && !s.toLowerCase().startsWith(binRoot.toLowerCase()));
+    const encoded = Buffer.from(filtered.join(';'), 'utf8').toString('base64');
+    await this.runPs(
+      `$v = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('${encoded}')); [Environment]::SetEnvironmentVariable('Path', $v, 'User')`
+    );
   }
 }

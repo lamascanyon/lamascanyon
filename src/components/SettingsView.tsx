@@ -22,6 +22,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
   const [selectedConfigPath, setSelectedConfigPath] = useState('');
   const [configContent, setConfigContent] = useState('');
   const [configSaved, setConfigSaved] = useState(false);
+  const [inUserPath, setInUserPath] = useState(false);
+  const [pathBusy, setPathBusy] = useState(false);
+
+  useEffect(() => {
+    void window.localforge.terminal.isInUserPath().then(setInUserPath).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (subTab === 'configs') {
@@ -275,6 +281,41 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                     />
                     {t.sslEnabled}
                   </label>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+                    <div>
+                      <div className="text-xs font-semibold text-slate-200">
+                        Windows PATH (VS Code &amp; Harici Terminal)
+                      </div>
+                      <div className="text-[11px] text-slate-400">
+                        PHP, Composer, MySQL, Node ve Python araçlarını tüm terminallerde kullanın.
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={pathBusy}
+                      onClick={async () => {
+                        setPathBusy(true);
+                        try {
+                          if (inUserPath) {
+                            await window.localforge.terminal.removeFromUserPath();
+                            setInUserPath(false);
+                          } else {
+                            await window.localforge.terminal.addToUserPath();
+                            setInUserPath(true);
+                          }
+                        } finally {
+                          setPathBusy(false);
+                        }
+                      }}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                        inUserPath
+                          ? 'border border-rose-500/40 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25'
+                          : 'bg-sky-600 text-white hover:bg-sky-500'
+                      }`}
+                    >
+                      {inUserPath ? "PATH'ten Kaldır" : "Windows PATH'e Ekle"}
+                    </button>
+                  </div>
                 </div>
               </div>
 

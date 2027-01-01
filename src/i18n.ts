@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'v2.0.0 — Global Windows PATH & Xdebug Koruması: Ayarlar’dan tek tıkla Windows PATH’e ekleme (VS Code/Terminal uyumu) ve Xdebug port 9000 çakışma koruması eklendi.',
       'Sadeleştirilmiş 6 Sekmeli Mimari: 9 dağınık menü öğesi Servisler & Paketler, Siteler & Projeler, Veritabanı & Mail, Araçlar & İzleme, Ayarlar ve Hakkında olarak 6 net bölümde toplandı.',
       'Güncellemede Veri Koruma & ASPX Düzeltmesi: Güncelleme sırasında kurulu PHP sürümleri, projeler ve veritabanları %100 korunur; Default.aspx ayrıştırıcı hatası (ResponseEncoding) giderildi.',
       'Windows Sunucu & ASPX Desteği (IIS Express): Apache ve Nginx yanına IIS Express eklendi; tek tıkla kurulum ve ASP.NET (.aspx) / .NET Core Quick App şablonları eklendi.',
@@ -449,6 +450,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'v2.0.0 — Global Windows PATH & Xdebug Guard: One-click Add/Remove Windows User PATH for VS Code & external terminals, plus automatic PHP FastCGI fallback (10987) on port 9000 conflict.',
       'Simplified 6-Tab Navigation: Consolidated 9 scattered sidebar items into 6 unified sections (Services & Packages, Sites, Database & Mail, Tools & Monitoring, Settings, About).',
       'Upgrade Data Preservation & ASPX Fix: NSIS upgrades (--updated / silent) now 100% preserve installed PHP versions, projects, and databases; fixed Default.aspx @Page ResponseEncoding parser error.',
       'Windows Server & ASPX Support (IIS Express): Added IIS Express 10.0 alongside Apache & Nginx, one-click installer, and ASP.NET (.aspx) / .NET Core Quick App templates.',
@@ -591,6 +593,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'v2.0.0 — Globaler Windows-PATH & Xdebug-Schutz: Ein-Klick-Integration in den Windows-PATH für VS Code & Terminals sowie automatischer FastCGI-Port-Fallback (10987).',
       'Vereinfachte 6-Tab-Navigation: 9 verstreute Menüpunkte in 6 klare Bereiche zusammengeführt.',
       'Update-Datenschutz & ASPX-Fix: Installierte PHP-Versionen, Projekte und Datenbanken bleiben bei Updates zu 100 % erhalten; Default.aspx Parser-Fehler behoben.',
       'Windows-Server & ASPX-Unterstützung (IIS Express): IIS Express 10.0 neben Apache & Nginx sowie ASP.NET (.aspx) / .NET Core Quick App-Vorlagen hinzugefügt.',
@@ -703,6 +706,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'v2.0.0 — PATH Global de Windows y Protección Xdebug: Añadir/quitar PATH de Windows en un clic para VS Code y terminales, más respaldo automático de puerto FastCGI (10987).',
       'Navegación Simplificada de 6 Pestañas: 9 elementos dispersos unificados en 6 secciones claras.',
       'Protección de Datos en Actualizaciones y Fix ASPX: Las versiones de PHP, proyectos y BD se conservan al 100 % al actualizar; corregido error de análisis en Default.aspx.',
       'Soporte Windows Server y ASPX (IIS Express): Añadido IIS Express 10.0 junto a Apache y Nginx, más plantillas ASP.NET (.aspx) y .NET Core.',
@@ -816,6 +820,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'v2.0.0 — PATH Windows Global & Protection Xdebug : Ajout/retrait du PATH Windows en un clic pour VS Code et terminaux, plus repli automatique FastCGI (10987).',
       'Navigation Simplifiée en 6 Onglets : 9 menus dispersés regroupés en 6 sections logiques.',
       'Protection des Données à la Mise à Jour & Fix ASPX : Versions PHP, projets et BDD 100 % préservés lors des mises à jour ; erreur Default.aspx corrigée.',
       'Support Serveur Windows & ASPX (IIS Express) : Ajout d’IIS Express 10.0 avec Apache et Nginx, et modèles Quick App ASP.NET (.aspx) / .NET Core.',
@@ -931,6 +936,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'v2.0.0 — Глобальный Windows PATH и защита Xdebug: добавление в PATH в один клик для VS Code и терминалов, а также авто-фолбэк порта FastCGI (10987).',
       'Упрощённая навигация (6 вкладок): 9 разрозненных пунктов меню объединены в 6 логических разделов.',
       'Защита данных при обновлении и фикс ASPX: версии PHP, проекты и БД сохраняются на 100%; исправлена ошибка парсера Default.aspx.',
       'Поддержка Windows Server и ASPX (IIS Express): добавлен IIS Express 10.0 наряду с Apache и Nginx, а также шаблоны ASP.NET (.aspx) и .NET Core.',

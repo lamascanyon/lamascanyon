@@ -571,6 +571,9 @@ function registerIpcHandlers(): void {
     terminalManager.runCommand(command, cwd)
   );
   ipcMain.handle('terminal:getPathSegments', () => terminalManager.getDynamicPathSegments());
+  ipcMain.handle('terminal:isInUserPath', () => terminalManager.isInUserPath());
+  ipcMain.handle('terminal:addToUserPath', () => terminalManager.addToUserPath());
+  ipcMain.handle('terminal:removeFromUserPath', () => terminalManager.removeFromUserPath());
 
   ipcMain.handle('tunnel:getStatus', () => tunnelManager.getStatus());
   ipcMain.handle('tunnel:start', (_e, port: number, domain: string) =>
