@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.1
+- **CI Apache URL Regex Fix:** Joined `curl.exe` array output to a scalar string before `-match` in `.github/workflows/release.yml` so `$Matches[1]` resolves cleanly (with fallback URL).
+
 ## v1.8.0
 - **Pre-Installed Apache HTTP & `www/index.php` Welcome Page:** Bundled the latest Apache 2.4 Win64 in the installer alongside PHP, Nginx, MariaDB 11.4, Composer, Mailpit, and phpMyAdmin 6; automatically creates a modern `C:\LamasCanyon\www\index.php` welcome & diagnostics page on first setup.
 - **`/phpmyadmin/public/` (phpMyAdmin 6) Routing Fix:** Updated Nginx `location ^~ /phpmyadmin` to use `root` + `try_files` instead of nested `alias` and updated `isPhpMyAdminInstalled()` to detect `public/index.php`, so both phpMyAdmin 5 and phpMyAdmin 6 open cleanly on Apache and Nginx.
