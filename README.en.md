@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.0.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.0.0" />
+      <img src="https://img.shields.io/badge/version-v2.1.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.1.0" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -66,6 +66,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 | Feature | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **100% Free Forever & Open Source (MIT)** | ✅ | ❌ (Commercial) | ✅ |
+| **Mini Mode + Full Studio Mode & Clean 6-Tab UI** | ✅ | Partial (Mini Only) | ❌ |
 | **Linux + Windows Unified (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
 | **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Partial |
 | **PostgreSQL & MongoDB One-Click Install** | ✅ | ❌ (Manual) | ❌ |
@@ -81,7 +82,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 
 ## 📥 Download
 
-Download the latest Windows installer (`LamasCanyon.Setup.2.0.0.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+Download the latest Windows installer (`LamasCanyon.Setup.2.1.0.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 
 > Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 

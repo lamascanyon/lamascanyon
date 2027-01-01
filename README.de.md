@@ -35,7 +35,7 @@ Benannt nach dem **Lamas-Canyon (Kayacı-Tal)** in Erdemli, Mersin, dem **130 km
 - **Linux + Windows Vereint:** Apache, Nginx, **IIS Express 10 (ASP.NET `.aspx` / `.NET Core`)**, PHP, MySQL, PostgreSQL 17, MongoDB 8, Redis, Memcached & Mailpit.
 - **Auto `*.test` & Lokales SSL:** Automatische VirtualHosts, `hosts`-Einträge und lokales HTTPS.
 - **Live-Task-Manager & Geplante Backups:** RAM/CPU/PID-Echtzeitüberwachung und Ein-Klick-Wiederherstellung.
-- **Native Desktop-UI & Paketzentrum:** Rahmenlose Windows-Titelleiste, Statusleiste, frei skalierbare Seitenleiste sowie Ein-Klick-Installation für **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, PostgreSQL 17 & MongoDB 8.
+- **Mini-Modus + Vollstudio & Globaler PATH:** Ein-Klick-Wechsel zwischen kompaktem Kontrollfeld und Vollstudio sowie Windows-PATH-Integration.
 - **Quick App, Projekt-Löschung & `.env`-Editor:** Laravel, WordPress, Symfony, CodeIgniter 4, Vite + React, Node Express & Python Flask inkl. sicherer Projekt-/DB-Bereinigung.
 
 ---

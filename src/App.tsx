@@ -21,6 +21,10 @@ import {
   Copy,
   PanelLeftClose,
   PanelLeftOpen,
+  Minimize2,
+  Maximize2,
+  FolderOpen,
+  Play,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import type {
@@ -114,9 +118,18 @@ function MainApp() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
   const [isMaximized, setIsMaximized] = useState<boolean>(false);
+  const [miniMode, setMiniMode] = useState<boolean>(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     return localStorage.getItem('lamas-sidebar-collapsed') === '1';
   });
+
+  const toggleMiniMode = () => {
+    setMiniMode((prev) => {
+      const next = !prev;
+      void window.localforge.windowCtrl.setMiniMode(next);
+      return next;
+    });
+  };
 
   const toggleSidebar = () => {
     setSidebarCollapsed((prev) => {
@@ -410,6 +423,14 @@ function MainApp() {
 
           <button
             type="button"
+            onClick={toggleMiniMode}
+            className="flex h-full w-10 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
+            title={miniMode ? 'Tam Stüdyo Modu' : 'Mini Mod (Kompakt Panel)'}
+          >
+            {miniMode ? <Maximize2 className="h-3.5 w-3.5 text-sky-400" /> : <Minimize2 className="h-3.5 w-3.5" />}
+          </button>
+          <button
+            type="button"
             onClick={() => void window.localforge.windowCtrl.minimize()}
             className="flex h-full w-11 items-center justify-center opacity-75 transition hover:bg-slate-800 hover:opacity-100"
             title="Simge Durumuna Küçült"
@@ -436,6 +457,110 @@ function MainApp() {
       </header>
 
       {/* Desktop Workspace */}
+      {miniMode ? (
+        <div className="flex min-h-0 flex-1 flex-col justify-between p-3.5">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleStartAll}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  {t.dashboard.startAll}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleStopAll}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+                >
+                  <Square className="h-3 w-3" />
+                  {t.dashboard.stopAll}
+                </button>
+              </div>
+              <span className="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-[11px] text-slate-300">
+                {config.webServer.toUpperCase()} · PHP {config.activeVersions.php.match(/\d+\.\d+/)?.[0] ?? '—'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-1.5">
+              <button
+                type="button"
+                onClick={() => window.localforge.shell.openExternal(`http://localhost:${config.ports.http}`)}
+                className="flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-slate-800 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              >
+                <Globe className="h-3.5 w-3.5 text-sky-400" />
+                {t.dashboard.web}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const opened = await window.localforge.db.openHeidiSql();
+                  if (!opened) {
+                    toggleMiniMode();
+                    setTab('tools');
+                  }
+                }}
+                className="flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-slate-800 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              >
+                <Database className="h-3.5 w-3.5 text-amber-400" />
+                {t.dashboard.database}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.localforge.terminal.openExternal()}
+                className="flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-slate-800 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              >
+                <Terminal className="h-3.5 w-3.5 text-emerald-400" />
+                {t.dashboard.terminal}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.localforge.shell.openPath(config.wwwRoot)}
+                className="flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-slate-800 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+              >
+                <FolderOpen className="h-3.5 w-3.5 text-violet-400" />
+                Root
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {services
+                .filter((s) => s.status === 'running' || s.id === config.webServer || s.id === 'mysql')
+                .map((s) => (
+                  <span
+                    key={s.id}
+                    className="inline-flex items-center gap-1.5 rounded border border-slate-800 bg-slate-900/70 px-2 py-1 text-[11px]"
+                  >
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        s.status === 'running'
+                          ? 'bg-emerald-400'
+                          : s.status === 'error'
+                          ? 'bg-rose-400'
+                          : 'bg-slate-500'
+                      }`}
+                    />
+                    <span className="font-medium text-slate-200">{s.name}</span>
+                    <span className="font-mono text-[10px] text-slate-400">:{s.port}</span>
+                  </span>
+                ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleMiniMode}
+            className="flex w-full items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-slate-900/60 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            <Maximize2 className="h-3.5 w-3.5 text-sky-400" />
+            Tam Stüdyo Moduna Dön
+          </button>
+        </div>
+      ) : (
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Sidebar */}
         <aside
@@ -863,6 +988,7 @@ function MainApp() {
         </div>
       </main>
       </div>
+      )}
 
       {/* Native Desktop Status Bar */}
       <footer className="lamas-statusbar flex h-7 shrink-0 items-center justify-between border-t px-3 text-[11px]">

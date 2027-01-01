@@ -30,6 +30,7 @@ import { BackupManager } from './managers/BackupManager';
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let isQuitting = false;
+let savedNormalBounds: Electron.Rectangle | null = null;
 const replicaWindows = new Set<BrowserWindow>();
 
 const baseDataDir = path.join(app.getPath('appData'), 'LamasCanyon');
@@ -644,6 +645,22 @@ function registerIpcHandlers(): void {
     mainWindow?.close();
   });
   ipcMain.handle('window:isMaximized', () => mainWindow?.isMaximized() ?? false);
+  ipcMain.handle('window:setMiniMode', (_e, mini: boolean) => {
+    if (!mainWindow) return;
+    if (mini) {
+      if (mainWindow.isMaximized()) mainWindow.unmaximize();
+      savedNormalBounds = mainWindow.getBounds();
+      mainWindow.setMinimumSize(420, 260);
+      mainWindow.setSize(470, 315, true);
+    } else {
+      mainWindow.setMinimumSize(960, 640);
+      if (savedNormalBounds) {
+        mainWindow.setBounds(savedNormalBounds, true);
+      } else {
+        mainWindow.setSize(1240, 820, true);
+      }
+    }
+  });
 
   ipcMain.handle('replica:listSources', async () => {
     const sources = await desktopCapturer.getSources({

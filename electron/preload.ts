@@ -162,6 +162,7 @@ export interface LocalForgeApi {
     maximizeToggle: () => Promise<boolean>;
     close: () => Promise<void>;
     isMaximized: () => Promise<boolean>;
+    setMiniMode: (mini: boolean) => Promise<void>;
     onMaximizedChanged: (cb: (maximized: boolean) => void) => () => void;
   };
 }
@@ -328,6 +329,7 @@ const api: LocalForgeApi = {
     maximizeToggle: () => ipcRenderer.invoke('window:maximizeToggle'),
     close: () => ipcRenderer.invoke('window:close'),
     isMaximized: () => ipcRenderer.invoke('window:isMaximized'),
+    setMiniMode: (mini) => ipcRenderer.invoke('window:setMiniMode', mini),
     onMaximizedChanged: (cb) => {
       const listener = (_e: Electron.IpcRendererEvent, maximized: boolean) => cb(maximized);
       ipcRenderer.on('window:maximized', listener);

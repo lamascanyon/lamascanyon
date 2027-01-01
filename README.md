@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.0.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.0.0" />
+      <img src="https://img.shields.io/badge/version-v2.1.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.1.0" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -69,6 +69,7 @@ Adını Mersin’in Erdemli ilçesindeki doğa harikası **Lamas Kanyonu (Kayac�
 | Özellik | LamasCanyon | Laragon (v7+) | XAMPP |
 | :--- | :---: | :---: | :---: |
 | **Ömür Boyu %100 Ücretsiz & Açık Kaynak (MIT)** | ✅ | ❌ (Ticari Lisans) | ✅ |
+| **Mini Mod + Tam Stüdyo Modu & 6 Sekmeli Sade Arayüz** | ✅ | Kısmi (Yalnızca Mini) | ❌ |
 | **Linux + Windows Bir Arada (Apache + Nginx + IIS Express `.aspx` / `.NET`)** | ✅ | ❌ | ❌ |
 | **Apache, Nginx, MySQL, Redis, Memcached, Mailpit** | ✅ | ✅ | Kısmi |
 | **PostgreSQL & MongoDB Tek Tıkla Kurulum** | ✅ | ❌ (Manuel) | ❌ |
@@ -113,7 +114,7 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v2.0.0)
+## 📋 Son Sürüm Notları (v2.1.0)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
 - **Gerçek Masaüstü Program Arayüzü (v1.6.9–v1.7.2):** Özel pencere başlık çubuğu (Küçült / Ekranı Kapla / Kapat), alt durum çubuğu, üstten tek tıkla daraltılabilir ve sağ kenardan serbestçe genişletilebilir sol menü.
