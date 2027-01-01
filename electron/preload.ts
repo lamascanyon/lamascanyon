@@ -111,7 +111,7 @@ export interface LocalForgeApi {
     listPhpReleases: () => Promise<PhpReleaseOption[]>;
     installPhp: (url: string) => Promise<string>;
     isPhpMyAdminInstalled: () => Promise<boolean>;
-    installPhpMyAdmin: () => Promise<string>;
+    installPhpMyAdmin: (version?: '5' | '6') => Promise<string>;
     listToolPackages: () => Promise<ToolPackageOption[]>;
     installToolPackage: (id: ToolPackageOption['id']) => Promise<string>;
     importLocalRuntime: (
@@ -257,7 +257,7 @@ const api: LocalForgeApi = {
     listPhpReleases: () => ipcRenderer.invoke('packages:listPhpReleases'),
     installPhp: (url) => ipcRenderer.invoke('packages:installPhp', url),
     isPhpMyAdminInstalled: () => ipcRenderer.invoke('packages:isPhpMyAdminInstalled'),
-    installPhpMyAdmin: () => ipcRenderer.invoke('packages:installPhpMyAdmin'),
+    installPhpMyAdmin: (version = '5') => ipcRenderer.invoke('packages:installPhpMyAdmin', version),
     listToolPackages: () => ipcRenderer.invoke('packages:listToolPackages'),
     installToolPackage: (id) => ipcRenderer.invoke('packages:installToolPackage', id),
     importLocalRuntime: (category, sourcePath) =>

@@ -599,7 +599,9 @@ function registerIpcHandlers(): void {
   ipcMain.handle('packages:listPhpReleases', () => packageManager.listAvailablePhpReleases());
   ipcMain.handle('packages:installPhp', (_e, url: string) => packageManager.installPhpFromUrl(url));
   ipcMain.handle('packages:isPhpMyAdminInstalled', () => packageManager.isPhpMyAdminInstalled());
-  ipcMain.handle('packages:installPhpMyAdmin', () => packageManager.installPhpMyAdmin());
+  ipcMain.handle('packages:installPhpMyAdmin', (_e, version: '5' | '6' = '5') =>
+    packageManager.installPhpMyAdmin(version)
+  );
   ipcMain.handle('packages:listToolPackages', () => packageManager.listToolPackages());
   ipcMain.handle('packages:installToolPackage', (_e, id: ToolPackageOption['id']) =>
     packageManager.installToolPackage(id)

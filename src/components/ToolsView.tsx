@@ -111,13 +111,15 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
     });
   };
 
-  const handleInstallPma = async () => {
+  const handleInstallPma = async (version: '5' | '6' = '5') => {
     setInstallingPma(true);
     setPmaMsg(null);
     try {
-      await window.localforge.packages.installPhpMyAdmin();
+      await window.localforge.packages.installPhpMyAdmin(version);
       setPmaInstalled(true);
-      setPmaMsg('phpMyAdmin kuruldu! Apache/Nginx yeniden başlatıldığında /phpmyadmin üzerinden açılır.');
+      setPmaMsg(
+        `phpMyAdmin ${version === '6' ? '6.0 (PHP 8.4/8.5)' : '5.x'} kuruldu! Apache/Nginx yeniden başlatıldığında /phpmyadmin üzerinden açılır.`
+      );
     } catch (err) {
       setPmaMsg(`Hata: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
@@ -486,8 +488,8 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
             <Database className="h-4 w-4 text-amber-400" />
             {t.mysqlTitle}
           </div>
-          <div className="flex items-center gap-2">
-            {pmaInstalled ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {pmaInstalled && (
               <button
                 onClick={() =>
                   onOpenExternal(`http://localhost:${config.ports.http}/phpmyadmin`)
@@ -497,20 +499,32 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                 <ExternalLink className="h-3 w-3" />
                 phpMyAdmin
               </button>
-            ) : (
-              <button
-                disabled={installingPma}
-                onClick={handleInstallPma}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
-              >
-                {installingPma ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <Download className="h-3 w-3" />
-                )}
-                phpMyAdmin Kur
-              </button>
             )}
+            <button
+              disabled={installingPma}
+              onClick={() => void handleInstallPma('5')}
+              className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
+            >
+              {installingPma ? (
+                <Loader2 className="h-3 w-3 animate-spin" />
+              ) : (
+                <Download className="h-3 w-3" />
+              )}
+              phpMyAdmin 5 Kur
+            </button>
+            <button
+              disabled={installingPma}
+              onClick={() => void handleInstallPma('6')}
+              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 disabled:opacity-50"
+              title="PHP 8.4 / 8.5 uyumlu phpMyAdmin 6.0"
+            >
+              {installingPma ? (
+                <Loader2 className="h-3 w-3 animate-spin" />
+              ) : (
+                <Download className="h-3 w-3" />
+              )}
+              phpMyAdmin 6 Kur
+            </button>
             <button
               onClick={() => window.localforge.db.openHeidiSql()}
               className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700"

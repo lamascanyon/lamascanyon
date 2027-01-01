@@ -85,19 +85,29 @@ export class PackageManager {
     return results.sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
   }
 
-  private downloadAndExtract(url: string, destDir: string, zipName: string): Promise<void> {
+  private async downloadAndExtract(url: string, destDir: string, zipName: string): Promise<void> {
     const { etcRoot } = this.configManager.get();
-    const tmpZip = path.join(etcRoot, 'tmp', zipName);
+    const tmpDir = path.join(etcRoot, 'tmp');
+    const tmpZip = path.join(tmpDir, zipName);
+    if (!fs.existsSync(tmpDir)) {
+      fs.mkdirSync(tmpDir, { recursive: true });
+    }
     if (!fs.existsSync(destDir)) {
       fs.mkdirSync(destDir, { recursive: true });
     }
 
+    const res = await fetch(url, { redirect: 'follow' });
+    if (!res.ok) {
+      throw new Error(`İndirme başarısız (${res.status} ${res.statusText}): ${url}`);
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(tmpZip, buf);
+
     const psScript = `
+      $ErrorActionPreference = 'Stop';
       $ProgressPreference = 'SilentlyContinue';
-      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12;
-      Invoke-WebRequest -Uri '${url}' -OutFile '${tmpZip}' -UseBasicParsing;
-      Expand-Archive -Path '${tmpZip}' -DestinationPath '${destDir}' -Force;
-      Remove-Item -Path '${tmpZip}' -Force -ErrorAction SilentlyContinue;
+      Expand-Archive -LiteralPath '${tmpZip.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force;
+      Remove-Item -LiteralPath '${tmpZip.replace(/'/g, "''")}' -Force -ErrorAction SilentlyContinue;
     `.trim();
 
     return new Promise((resolve, reject) => {
@@ -147,14 +157,17 @@ export class PackageManager {
     return fs.existsSync(path.join(binRoot, 'phpmyadmin', 'index.php'));
   }
 
-  async installPhpMyAdmin(): Promise<string> {
+  async installPhpMyAdmin(version: '5' | '6' = '5'): Promise<string> {
     const { binRoot, etcRoot } = this.configManager.get();
     const pmaDir = path.join(binRoot, 'phpmyadmin');
     const extractTmp = path.join(etcRoot, 'tmp', `pma-${Date.now()}`);
-    const url = 'https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip';
+    const url =
+      version === '6'
+        ? 'https://files.phpmyadmin.net/snapshots/phpMyAdmin-6.0+snapshot-all-languages.zip'
+        : 'https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip';
 
-    this.logManager.add('package', 'info', 'Downloading latest phpMyAdmin...');
-    await this.downloadAndExtract(url, extractTmp, 'phpmyadmin-latest.zip');
+    this.logManager.add('package', 'info', `Downloading phpMyAdmin ${version}...`);
+    await this.downloadAndExtract(url, extractTmp, `phpmyadmin-${version}.zip`);
 
     // Find extracted inner folder (e.g. phpMyAdmin-5.2.x-all-languages)
     const entries = fs.readdirSync(extractTmp, { withFileTypes: true });
