@@ -22,7 +22,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.2.5-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.5" />
+      <img src="https://img.shields.io/badge/version-v2.2.6-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.6" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
       <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />
@@ -60,7 +60,7 @@
 
 ## 📥 Download & Quick Start
 
-1. Download the latest Windows installer **`LamasCanyon.Setup.2.2.5.exe`** from **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+1. Download the latest Windows installer **`LamasCanyon.Setup.2.2.6.exe`** from **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 2. Run the installer — it auto-detects your Windows language (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) and ships **Apache, Nginx, latest PHP NTS, MariaDB/MySQL, Composer, Mailpit, phpMyAdmin 6, and Cmder v1.3.26** ready out-of-the-box.
 3. Click **Start All** — `http://localhost` and `https://localhost` are live immediately!
 4. Drop any project into `C:\LamasCanyon\www\<project>` (or use **Quick App**) → automatically mapped to `https://<project>.test`.
@@ -162,10 +162,10 @@ C:\LamasCanyon\
 
 ---
 
-## 📋 Latest Release Notes (`v2.2.5`)
+## 📋 Latest Release Notes (`v2.2.6`)
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete version history:
-- **Native DWM Window Replica (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) helper for zero-lag 60–144 FPS replicas on games and apps, plus dark-themed opacity slider.
+- **Native DWM Window Replica (`v2.2.4–v2.2.6`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) helper for zero-lag 60–144 FPS replicas on games and apps, plus dark-themed opacity slider.
 - **Automatic Laragon-Style HTTPS / SSL (`v2.2.0`):** X.509 v3 `LamasCanyon Root CA` + SAN certificates (`localhost`, `*.test`, `127.0.0.1`) auto-generated on startup and before Apache/Nginx launch, with full Nginx HTTPS (`443`) support.
 - **Bundled Cmder Terminal (`v2.1.4`):** Ships with **Cmder v1.3.26** (`cmder_mini.zip`) out-of-the-box and launches directly with dynamic `PATH`.
 - **Mini Mode (`v2.1.0–v2.1.1`):** Compact `520×320` control bar toggle in the desktop titlebar.

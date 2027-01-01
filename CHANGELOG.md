@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.6
+- **Auto-Detected OS/Browser Language & English Default:** Automatically detects the Windows/browser locale across `EN`, `TR`, `DE`, `ES`, `FR`, and `RU` (falling back to English when unsupported), and makes English the default across the app, website, docs, and GitHub `README.md`.
+- **Modern Collapsed Sidebar Tooltip:** Replaced native browser tooltips in the collapsed sidebar with a floating glassmorphic tooltip displaying section title, active dot indicator, and module hint.
+- **GitHub Community Health & Discovery:** Added `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/FUNDING.yml`, `SECURITY.md`, and `CONTRIBUTING.md`.
+
 ## v2.2.5
 - **DWM Replica Hotfix (`DwmUpdateThumbnailProperties`):** Fixed the `dwmapi.dll` entrypoint name (`DwmUpdateThumbnailProperties`) and matched the opacity TrackBar dark background in `LamasCanyonReplica.cs`.
 
