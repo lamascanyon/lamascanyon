@@ -24,6 +24,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
   const [configSaved, setConfigSaved] = useState(false);
   const [inUserPath, setInUserPath] = useState(false);
   const [pathBusy, setPathBusy] = useState(false);
+  const [accent, setAccent] = useState<string>(() => localStorage.getItem('lamas-accent') || 'lemon');
+
+  const applyAccent = (next: string) => {
+    setAccent(next);
+    localStorage.setItem('lamas-accent', next);
+    if (next === 'lemon') delete document.documentElement.dataset.accent;
+    else document.documentElement.dataset.accent = next;
+  };
 
   useEffect(() => {
     void window.localforge.terminal.isInUserPath().then(setInUserPath).catch(() => {});
@@ -202,6 +210,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                       onChange={(e) => setForm({ ...form, domainSuffix: e.target.value })}
                       className="w-48 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-100 outline-none focus:border-sky-500"
                     />
+                  </div>
+                  <div className="pt-2">
+                    <label className="mb-1.5 block text-slate-400">Vurgu Rengi (Accent)</label>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { id: 'lemon', label: 'Lamas Limonu', dot: 'bg-amber-300' },
+                        { id: 'sky', label: 'Turkuaz', dot: 'bg-sky-400' },
+                        { id: 'emerald', label: 'Zümrüt', dot: 'bg-emerald-400' },
+                        { id: 'violet', label: 'Lavanta', dot: 'bg-violet-400' },
+                      ].map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => applyAccent(c.id)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                            accent === c.id
+                              ? 'border-sky-500 bg-sky-500/15 text-white'
+                              : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} />
+                          {c.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -23,6 +23,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
   onKillPid,
 }) => {
   const [report, setReport] = useState<SystemResourceReport | null>(null);
+  const [ramHistory, setRamHistory] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [filter, setFilter] = useState<FilterMode>('all');
@@ -33,6 +34,7 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
     try {
       const data = await window.localforge.system.getResourceStats();
       setReport(data);
+      setRamHistory((prev) => [...prev.slice(-19), data.appTotalMemMb]);
     } finally {
       setLoading(false);
     }
@@ -128,8 +130,35 @@ export const TaskManagerView: React.FC<TaskManagerViewProps> = ({
             <span>LamasCanyon Toplam RAM</span>
             <HardDrive className="h-4 w-4 text-sky-400" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-100">
-            {report ? `${report.appTotalMemMb.toFixed(1)} MB` : '—'}
+          <div className="mt-2 flex items-end justify-between gap-2">
+            <div className="text-2xl font-bold text-slate-100">
+              {report ? `${report.appTotalMemMb.toFixed(1)} MB` : '—'}
+            </div>
+            {ramHistory.length > 1 && (
+              <svg viewBox="0 0 80 24" className="h-6 w-20 shrink-0 overflow-visible">
+                {(() => {
+                  const min = Math.min(...ramHistory);
+                  const max = Math.max(...ramHistory, min + 1);
+                  const pts = ramHistory
+                    .map((v, idx) => {
+                      const x = (idx / Math.max(1, ramHistory.length - 1)) * 80;
+                      const y = 22 - ((v - min) / (max - min)) * 18;
+                      return `${x.toFixed(1)},${y.toFixed(1)}`;
+                    })
+                    .join(' ');
+                  return (
+                    <polyline
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      points={pts}
+                    />
+                  );
+                })()}
+              </svg>
+            )}
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
             <div

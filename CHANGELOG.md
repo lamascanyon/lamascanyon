@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.0
+- **Command Palette (`Ctrl + K`):** Added a global quick launcher in the titlebar (`Ctrl+K`) to search and run service actions, switch PHP versions, jump between tabs, or open any `*.test` project in the browser, **VS Code**, or **Cmder**.
+- **Quick Projects Strip (`DashboardView`):** Added a **Hızlı Projeler (`*.test`)** strip below the service cards with 1-click **Open HTTPS**, **VS Code**, and **Cmder** buttons (`shell:openInVsCode` IPC).
+- **Live RAM Sparkline (`TaskManagerView`):** Added a real-time 20-sample SVG sparkline graph inside the **LamasCanyon Total RAM** card.
+- **Accent Color Presets (`SettingsView`):** Added 4 selectable UI accent themes (**Lamas Limonu**, **Turkuaz**, **Zümrüt**, **Lavanta**) persisted in `localStorage`.
+
 ## v2.2.6
 - **Auto-Detected OS/Browser Language & English Default:** Automatically detects the Windows/browser locale across `EN`, `TR`, `DE`, `ES`, `FR`, and `RU` (falling back to English when unsupported), and makes English the default across the app, website, docs, and GitHub `README.md`.
 - **Modern Collapsed Sidebar Tooltip:** Replaced native browser tooltips in the collapsed sidebar with a floating glassmorphic tooltip displaying section title, active dot indicator, and module hint.

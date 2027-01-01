@@ -15,6 +15,8 @@ import {
   RefreshCw,
   FolderArchive,
   X,
+  Code2,
+  ExternalLink,
 } from 'lucide-react';
 import type {
   AppConfig,
@@ -22,6 +24,7 @@ import type {
   BinaryVersion,
   ServiceId,
   ServiceInfo,
+  VirtualHost,
   WebServerType,
 } from '../../shared/types';
 import type { Translations } from '../i18n';
@@ -30,6 +33,7 @@ interface DashboardViewProps {
   config: AppConfig;
   services: ServiceInfo[];
   binaries: Record<BinaryCategory, BinaryVersion[]>;
+  sites: VirtualHost[];
   busy: boolean;
   onStartAll: () => void;
   onStopAll: () => void;
@@ -38,7 +42,8 @@ interface DashboardViewProps {
   onWebServerChange: (server: WebServerType) => void;
   onOpenExternal: (url: string) => void;
   onOpenPath: (p: string) => void;
-  onOpenTerminal: () => void;
+  onOpenTerminal: (cwd?: string) => void;
+  onOpenVsCode: (p: string) => void;
   onOpenHeidiSql: () => void;
   onKillPortOwner: (pid: number) => void;
   onGoToPackages: () => void;
@@ -62,6 +67,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   config,
   services,
   binaries,
+  sites,
   busy,
   onStartAll,
   onStopAll,
@@ -71,6 +77,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenExternal,
   onOpenPath,
   onOpenTerminal,
+  onOpenVsCode,
   onOpenHeidiSql,
   onKillPortOwner,
   onGoToPackages,
@@ -179,7 +186,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {t.database}
           </button>
           <button
-            onClick={onOpenTerminal}
+            onClick={() => onOpenTerminal()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
             <Terminal className="h-3.5 w-3.5 text-emerald-400" />
@@ -423,6 +430,65 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         })}
       </div>
 
+      {/* Quick Projects Strip */}
+      {sites.length > 0 && (
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
+          <div className="mb-2.5 flex items-center justify-between text-xs font-semibold text-slate-300">
+            <span className="flex items-center gap-1.5">
+              <Globe className="h-3.5 w-3.5 text-sky-400" />
+              Hızlı Projeler (*.test)
+            </span>
+            <span className="font-mono text-[11px] text-slate-500">{sites.length} proje</span>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {sites.slice(0, 4).map((site) => {
+              const useHttps = site.sslEnabled && config.sslEnabled && config.webServer !== 'iisexpress';
+              const siteUrl = useHttps
+                ? `https://${site.domain}${config.ports.https === 443 ? '' : `:${config.ports.https}`}`
+                : `http://${site.domain}${config.ports.http === 80 ? '' : `:${config.ports.http}`}`;
+              return (
+                <div
+                  key={site.name}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-semibold text-slate-100">{site.name}</div>
+                    <div className="truncate font-mono text-[10px] text-sky-400">{site.domain}</div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onOpenExternal(siteUrl)}
+                      title={siteUrl}
+                      className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-sky-400"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenVsCode(site.rootPath)}
+                      title="VS Code ile Aç"
+                      className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-sky-400"
+                    >
+                      <Code2 className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenTerminal(site.rootPath)}
+                      title="Cmder Terminalde Aç"
+                      className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-emerald-400"
+                    >
+                      <Terminal className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Add Local Version Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">

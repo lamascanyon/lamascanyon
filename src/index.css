@@ -87,6 +87,23 @@
     color: #f3e4a8;
   }
 
+  /* === Accent Color Presets === */
+  :root[data-accent='sky'] .lamas-sidebar-brand,
+  :root[data-accent='sky'] .lamas-nav-active {
+    color: #38bdf8;
+    border-color: #38bdf8;
+  }
+  :root[data-accent='emerald'] .lamas-sidebar-brand,
+  :root[data-accent='emerald'] .lamas-nav-active {
+    color: #34d399;
+    border-color: #10b981;
+  }
+  :root[data-accent='violet'] .lamas-sidebar-brand,
+  :root[data-accent='violet'] .lamas-nav-active {
+    color: #a78bfa;
+    border-color: #8b5cf6;
+  }
+
   /* === Akdeniz Yazı (Pastel Soft Light) === */
   html.summer body {
     background-color: #f4f6f8;

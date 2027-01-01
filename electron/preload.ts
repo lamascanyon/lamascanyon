@@ -157,6 +157,7 @@ export interface LocalForgeApi {
   shell: {
     openExternal: (url: string) => Promise<void>;
     openPath: (targetPath: string) => Promise<void>;
+    openInVsCode: (targetPath: string) => Promise<void>;
   };
   windowCtrl: {
     minimize: () => Promise<void>;
@@ -325,6 +326,7 @@ const api: LocalForgeApi = {
   shell: {
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
     openPath: (targetPath) => ipcRenderer.invoke('shell:openPath', targetPath),
+    openInVsCode: (targetPath) => ipcRenderer.invoke('shell:openInVsCode', targetPath),
   },
   windowCtrl: {
     minimize: () => ipcRenderer.invoke('window:minimize'),

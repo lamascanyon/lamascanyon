@@ -25,6 +25,7 @@ import {
   Maximize2,
   FolderOpen,
   Play,
+  Search,
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import type {
@@ -51,6 +52,7 @@ import { TaskManagerView } from './components/TaskManagerView';
 import { ReplicaView } from './components/ReplicaView';
 import { ReplicaOverlayWindow } from './components/ReplicaOverlayWindow';
 import { OnboardingTourModal } from './components/OnboardingTourModal';
+import { CommandPaletteModal, type CommandItem } from './components/CommandPaletteModal';
 
 type TabId = 'dashboard' | 'sites' | 'tools' | 'devtools' | 'settings' | 'about';
 
@@ -72,6 +74,7 @@ function MainApp() {
   const [dashboardSub, setDashboardSub] = useState<'services' | 'packages'>('services');
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
   const [hoveredNav, setHoveredNav] = useState<{ label: string; hint: string; top: number; left: number; active: boolean } | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(() => {
     const saved = localStorage.getItem('lamas-lang') as Lang | null;
@@ -195,6 +198,21 @@ function MainApp() {
       setToasts((prev) => prev.filter((item) => item.id !== id));
     }, 3500);
   };
+
+  useEffect(() => {
+    const savedAccent = localStorage.getItem('lamas-accent');
+    if (savedAccent && savedAccent !== 'lemon') {
+      document.documentElement.dataset.accent = savedAccent;
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('lamas-lang', lang);
@@ -420,6 +438,18 @@ function MainApp() {
         </div>
 
         <div className="app-no-drag flex h-full shrink-0 items-center whitespace-nowrap">
+          {!miniMode && (
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="mr-2 flex items-center gap-1.5 rounded border border-slate-700/70 bg-slate-900/60 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-sky-500/50 hover:text-slate-200"
+              title="Hızlı Komut Paleti (Ctrl+K)"
+            >
+              <Search className="h-3 w-3 text-sky-400" />
+              <span>Komut</span>
+              <kbd className="rounded bg-slate-800 px-1 font-mono text-[9.5px] text-slate-300">Ctrl+K</kbd>
+            </button>
+          )}
           <div className="mr-2 flex items-center gap-1.5 rounded border border-slate-700/70 bg-slate-900/50 px-2 py-0.5 text-[11px]">
             <span
               className={`h-2 w-2 shrink-0 rounded-full ${
@@ -824,6 +854,7 @@ function MainApp() {
                   config={config}
                   services={services}
                   binaries={binaries}
+                  sites={sites}
                   busy={busy}
                   onStartAll={handleStartAll}
                   onStopAll={handleStopAll}
@@ -832,7 +863,8 @@ function MainApp() {
                   onWebServerChange={handleWebServerChange}
                   onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
                   onOpenPath={(p) => window.localforge.shell.openPath(p)}
-                  onOpenTerminal={() => window.localforge.terminal.openExternal()}
+                  onOpenTerminal={(cwd) => window.localforge.terminal.openExternal(cwd)}
+                  onOpenVsCode={(p) => window.localforge.shell.openInVsCode(p)}
                   onOpenHeidiSql={async () => {
                     const opened = await window.localforge.db.openHeidiSql();
                     if (!opened) {
@@ -1163,6 +1195,36 @@ function MainApp() {
           }}
         />
       )}
+
+      <CommandPaletteModal
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        items={(() => {
+          const list: CommandItem[] = [
+            { id: 'act-start', title: 'Tüm Servisleri Başlat', subtitle: 'Apache/Nginx, PHP, MySQL & Mailpit', category: 'action', keywords: 'start all', run: handleStartAll },
+            { id: 'act-stop', title: 'Tüm Servisleri Durdur', subtitle: 'Çalışan tüm sunucu süreçlerini durdur', category: 'action', keywords: 'stop all', run: handleStopAll },
+            { id: 'act-term', title: 'Cmder Terminal Aç', subtitle: config.wwwRoot, category: 'action', keywords: 'terminal cmder powershell', run: () => window.localforge.terminal.openExternal() },
+            { id: 'act-root', title: 'Root (www) Klasörünü Aç', subtitle: config.wwwRoot, category: 'action', keywords: 'www folder root', run: () => window.localforge.shell.openPath(config.wwwRoot) },
+            { id: 'act-mini', title: miniMode ? 'Tam Stüdyo Moduna Geç' : 'Mini Moda Geç (520×320)', category: 'action', keywords: 'mini mode', run: toggleMiniMode },
+            { id: 'act-ssl', title: 'SSL Root CA Güvenilir Yap', subtitle: 'HTTPS yeşil kilit için Windows kök sertifikası', category: 'action', keywords: 'ssl https root ca', run: async () => { await window.localforge.ssl.trustRootCA(); addToast(t.toasts.caTrusted); } },
+            { id: 'act-sync', title: 'Vhosts & Hosts Eşitle', subtitle: '*.test alan adlarını güncelle', category: 'action', keywords: 'vhost hosts sync', run: async () => { setSites(await window.localforge.vhosts.syncAll(true)); addToast(t.toasts.vhostsSynced); } },
+            { id: 'act-upd', title: 'Güncellemeleri Kontrol Et', category: 'action', keywords: 'update version', run: () => void handleManualCheckUpdates() },
+          ];
+          for (const nav of navItems) {
+            list.push({ id: `nav-${nav.id}`, title: nav.label, subtitle: nav.hint, category: 'nav', run: () => setTab(nav.id) });
+          }
+          for (const php of binaries.php || []) {
+            list.push({ id: `php-${php.id}`, title: `PHP ${php.version} Geçiş Yap`, subtitle: php.name, category: 'php', keywords: 'php version', run: () => handleVersionChange('php', php.name) });
+          }
+          for (const s of sites) {
+            const proto = s.sslEnabled && config.sslEnabled && config.webServer !== 'iisexpress' ? 'https' : 'http';
+            list.push({ id: `site-open-${s.name}`, title: `${s.domain} Aç`, subtitle: s.framework, category: 'site', keywords: `${s.name} ${s.domain}`, run: () => window.localforge.shell.openExternal(`${proto}://${s.domain}`) });
+            list.push({ id: `site-vscode-${s.name}`, title: `${s.name} → VS Code'da Aç`, subtitle: s.rootPath, category: 'site', keywords: `vscode ${s.name}`, run: () => window.localforge.shell.openInVsCode(s.rootPath) });
+            list.push({ id: `site-term-${s.name}`, title: `${s.name} → Cmder Terminal`, subtitle: s.rootPath, category: 'site', keywords: `cmder terminal ${s.name}`, run: () => window.localforge.terminal.openExternal(s.rootPath) });
+          }
+          return list;
+        })()}
+      />
 
       {/* Global Toast Notifications */}
       {toasts.length > 0 && (

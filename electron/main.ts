@@ -859,6 +859,15 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('shell:openExternal', (_e, url: string) => shell.openExternal(url));
   ipcMain.handle('shell:openPath', (_e, targetPath: string) => shell.openPath(targetPath));
+  ipcMain.handle('shell:openInVsCode', (_e, targetPath: string) => {
+    const child = spawn('cmd.exe', ['/c', 'code', targetPath], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    child.on('error', () => {});
+    child.unref();
+  });
 
   serviceManager.on('status-changed', async () => {
     const statuses = await serviceManager.getStatuses();

@@ -22,7 +22,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.2.6-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.6" />
+      <img src="https://img.shields.io/badge/version-v2.3.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.3.0" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
       <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />
@@ -60,7 +60,7 @@
 
 ## 📥 İndirme & Hızlı Başlangıç
 
-1. **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından en güncel **`LamasCanyon.Setup.2.2.6.exe`** kurulum dosyasını indirin.
+1. **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)** sayfasından en güncel **`LamasCanyon.Setup.2.3.0.exe`** kurulum dosyasını indirin.
 2. Kurulumu çalıştırın — Windows sistem dilinizi (`TR`, `EN`, `DE`, `ES`, `FR`, `RU`) otomatik tanır; **Apache, Nginx, son PHP NTS, MariaDB/MySQL, Composer, Mailpit, phpMyAdmin 6 ve Cmder v1.3.26** kurulu gelir.
 3. **Tümünü Başlat**'a tıklayın — `http://localhost` ve `https://localhost` anında hazır olur!
 4. `C:\LamasCanyon\www\<proje>` altına proje ekleyin (veya **Quick App** kullanın) → otomatik olarak `https://<proje>.test` alan adına bağlanır.
@@ -162,10 +162,10 @@ C:\LamasCanyon\
 
 ---
 
-## 📋 Son Sürüm Notları (`v2.2.6`)
+## 📋 Son Sürüm Notları (`v2.3.0`)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Yerel DWM Pencere Replikası (`v2.2.4–v2.2.6`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
+- **Yerel DWM Pencere Replikası (`v2.2.4–v2.3.0`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) yardımcısıyla oyunlar dahil 60–144 FPS sıfır kasma replika deneyimi.
 - **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** Açılışta ve Apache/Nginx başlatılırken otomatik `LamasCanyon Root CA` + SAN sertifikaları ve tam Nginx HTTPS (`443`) desteği.
 - **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulumla birlikte gelir ve dinamik `PATH` ile açılır.
 - **Mini Mod (`v2.1.0–v2.1.1`):** Başlık çubuğundan tek tıkla `520×320` kompakt kontrol paneline geçiş.
