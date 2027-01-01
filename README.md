@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.1.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.1.1" />
+      <img src="https://img.shields.io/badge/version-v2.2.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.0" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -102,11 +102,11 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 | **Canlı Görev Yöneticisi (`Private RAM`)** | Uygulama çekirdeği ve yalnızca LamasCanyon'un başlattığı aktif sunucu süreçlerinin gerçek özel bellek (`privateBytes`), CPU ve PID kullanımını izleme, filtreleme ve tek tıkla sonlandırma. |
 | **Port Çakışma Çözücü** | Dolu portları (`80`, `3306`, `5432`, `27017` vb.) tutan işlemi (PID ve uygulama adı) tespit eder ve yönetici yetkisiyle (UAC) tek tıkla sonlandırır. |
 | **Çoklu Sürüm & Paket Merkezi** | PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python ve Redis sürümleri arasında anında geçiş; resmi `windows.php.net` PHP sürümlerini, **PostgreSQL 17**, **MongoDB 8**, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, **Adminer**, **Composer**, **Nginx**, **Redis** ve **Mailpit**'i tek tıkla kurma veya özel `.zip`/klasör ekleme. |
-| **Otomatik Virtual Host, SSL & Proje Silme** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, yerel Root CA ile HTTPS sertifikası üretir, aktif Apache/Nginx'i otomatik yeniler ve tek tıkla proje dosyaları + veritabanı + vhost temizliği yapar. |
+| **Otomatik Virtual Host, Laragon Tarzı HTTPS/SSL & Proje Silme** | `C:\LamasCanyon\www` altındaki projeleri otomatik `*.test` alan adına bağlar, Windows `hosts` dosyasını günceller, **LamasCanyon Root CA** ile hem `localhost` hem `*.test` için **Apache & Nginx HTTPS (`443`)** sertifikalarını otomatik üretir ve tek tıkla proje dosyaları + veritabanı + vhost temizliği yapar. |
 | **Quick App & Görsel `.env` Editörü** | Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express ve Python Flask projelerini tek tıkla oluşturur; her proje için görsel `.env` editörü sunar. |
 | **PHP Eklentileri & Xdebug** | `php.ini` limitlerini düzenleme, eklentileri açıp kapatma ve Xdebug'ı (port `9003`) tek tıkla aktif etme. |
 | **Veritabanı & Mailpit** | Veritabanı oluşturma/silme, `.sql` dışa/içe aktarma (`mysqldump`), HeidiSQL & `/phpmyadmin` & `/adminer` erişimi ve yerel e-posta yakalayıcı (`1025` / `8025`). |
-| **Dinamik Terminal, Loglar & Ngrok** | Seçili sürümleri `PATH`'e ekleyen terminal, harici log dosyası görüntüleyici (`error_log`, `php_errors.log`, `mysqld.log`) ve yerel projeleri HTTPS üzerinden paylaşan Ngrok tüneli. |
+| **Yerleşik Cmder Terminal, Loglar & Ngrok** | Kurulumla gelen **Cmder (`v1.3.26`)** konsol emülatörü (ve seçili PHP, Node, MySQL, Composer, Git sürümleriyle dinamik `PATH`), harici log görüntüleyici ve yerel projeleri HTTPS üzerinden paylaşan Ngrok tüneli. |
 | **Otomatik Tam Yedekleme & Geri Yükleme** | Günlük, haftalık, aylık veya özel planla tüm veritabanlarını, `www/` projelerini ve `etc/` ayarlarını `.zip` olarak yedekler ve tek tıkla geri yükler. |
 | **Mobil Test QR & Config Editörü** | Yerel Wi-Fi IP'si ile telefon testi için QR kod ve uygulama içi `httpd`/`nginx`/`my.ini`/`php.ini`/`hosts` düzenleyici. |
 | **Akıllı Güncelleyici & Duyuru Sistemi** | Sol menüde kalıcı indirme yüzdesi (`%`), GitHub API `HTTP 403` yedek yönlendirmesi, uzaktan duyuru banner'ı (`announcements.json`), hatırlanan kurulum dili, **Fabrika Ayarlarına Sıfırlama** ve iz bırakmayan **Temiz Kaldırma (Uninstaller)**. |
@@ -114,15 +114,13 @@ Hazır Windows kurulum (`Setup`) `.exe` dosyasını **[Releases](https://github.
 
 ---
 
-## 📋 Son Sürüm Notları (v2.1.1)
+## 📋 Son Sürüm Notları (v2.2.0)
 
 Tüm sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz:
-- **Gerçek Masaüstü Program Arayüzü (v1.6.9–v1.7.2):** Özel pencere başlık çubuğu (Küçült / Ekranı Kapla / Kapat), alt durum çubuğu, üstten tek tıkla daraltılabilir ve sağ kenardan serbestçe genişletilebilir sol menü.
-- **phpMyAdmin 5 & phpMyAdmin 6 (PHP 8.4/8.5):** Kurulum **PHP & Paket Merkezi → Temel Araçlar** altına taşındı; Apache FastCGI `ProxyFCGIBackendType GENERIC` ile `/phpmyadmin` (`No input file specified.` & `9000c:`) hatası giderildi.
-- **Güvenli Proje Silme (Siteler & Projeler):** Proje silerken çalışan servisleri durdurur, proje dosyalarını, eşleşen veritabanını ve vhost/hosts kayıtlarını temizler.
-- **WordPress Quick App & SSL Root CA Düzeltmeleri:** Güvenilir Node `fetch` ile WordPress indirme ve bozuk Apache `openssl.exe` durumunda çalışan OpenSSL'e otomatik geçiş.
-- **Modern Pencere Replikası (OnTopReplica):** Her zaman üstte (`Ctrl+T`), saydamlık (`%25–%100`), bölge kırpma + kayıtlı bölgeler, 4 köşeye yaslama (`↖ ↗ ↙ ↘`), çift tıkla tam ekran (`Esc`), kompakt çerçevesiz mod (`Ctrl+H`), hayalet tıklama geçirgenliği (`Ctrl+G`), anlık görüntü kopyalama (`📸`) ve hedef pencereyi öne getirme.
-- **Düşük RAM & Gerçek Bellek Ölçümü:** `in-process-gpu` ile ayrı GPU süreci kaldırıldı, MySQL geliştirici bellek ayarları optimize edildi ve Görev Yöneticisi gerçek özel belleği (`privateBytes`) gösterecek şekilde güncellendi.
+- **Otomatik Laragon Tarzı HTTPS / SSL (`v2.2.0`):** `LamasCanyon Root CA` (X.509 v3 CA) ve `localhost` + `*.test` + `127.0.0.1` SAN sertifikaları açılışta ve **Apache / Nginx** başlatılmadan önce otomatik üretilir; **Nginx HTTPS (`listen 443 ssl`)** desteği eklendi.
+- **Yerleşik Cmder Terminal (`v2.1.4`):** **Cmder v1.3.26** (`cmder_mini.zip`) kurulum paketine dahil edildi; **Terminal** butonu doğrudan Cmder'ı dinamik `PATH` ortamıyla açar.
+- **Mini Mod & Tam Stüdyo Modu (`v2.1.0–v2.1.1`):** Tek tıkla `520×320` kompakt kontrol paneli (**Mini Mod**) ve 6 sekmeli **Tam Stüdyo Modu** arasında geçiş.
+- **Global Windows `PATH` & Xdebug Koruması (`v2.0.0`):** Tek tıkla Windows kullanıcı `PATH`'ine ekleme ve Xdebug port `9000` çakışma koruması.
 
 ---
 

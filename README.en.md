@@ -16,7 +16,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.1.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.1.1" />
+      <img src="https://img.shields.io/badge/version-v2.2.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.2.0" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-06b6d4?style=for-the-badge&labelColor=061428" alt="MIT License" />
@@ -82,7 +82,7 @@ Named after **Lamas Canyon (Kayacı Valley)** in Erdemli, Mersin, the **130 km a
 
 ## 📥 Download
 
-Download the latest Windows installer (`LamasCanyon.Setup.2.1.1.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+Download the latest Windows installer (`LamasCanyon.Setup.2.2.0.exe`) from **[Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 
 > Free code signing provided by [SignPath.io](https://signpath.io), using a certificate by [SignPath Foundation](https://signpath.org).
 
@@ -97,11 +97,11 @@ Download the latest Windows installer (`LamasCanyon.Setup.2.1.1.exe`) from **[Re
 | **Live Task Manager (`Private RAM`)** | Monitor real unshared memory (`privateBytes`), CPU, and PID usage for LamasCanyon and its managed server processes, with one-click stop. |
 | **Port Conflict Killer** | Detects any process holding ports (`80`, `3306`, `5432`, `27017`, etc.) and terminates it in one click with UAC elevation. |
 | **Multi-Version & Package Hub** | Switch PHP, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Node.js, Python, and Redis versions; one-click install for official PHP, PostgreSQL 17, MongoDB 8, **phpMyAdmin 5 & 6 (PHP 8.4/8.5)**, Adminer, Composer, Nginx, Redis, Mailpit, or custom ZIPs. |
-| **Auto Virtual Hosts, Local SSL & Project Delete** | Maps `C:\LamasCanyon\www` projects to `*.test`, updates Windows `hosts`, trusts a local Root CA for HTTPS (with verified OpenSSL fallback), auto-reloads Apache/Nginx, and cleanly deletes project files, databases, and vhosts in one click. |
-| **Native Desktop Shell & Resizable Sidebar** | Frameless Windows desktop titlebar, bottom status bar, and collapsible + freely drag-resizable navigation sidebar. |
+| **Auto Virtual Hosts, Laragon-Style HTTPS/SSL & Project Delete** | Maps `C:\LamasCanyon\www` projects to `*.test`, updates Windows `hosts`, automatically generates X.509 v3 **LamasCanyon Root CA** & SAN certificates for `localhost` and `*.test` on both **Apache & Nginx (`443`)**, and cleanly deletes project files, databases, and vhosts in one click. |
+| **Mini Mode & Native Desktop Shell** | Switch in one click between a compact `520×320` **Mini Mode** control panel and the full 6-tab Studio workspace with collapsible, drag-resizable sidebar. |
 | **Quick App & Visual `.env` Editor** | Scaffold Blank PHP, Laravel, WordPress, Symfony, CodeIgniter 4, Tailwind HTML, Vite + React, Node Express, and Python Flask with a visual `.env` editor. |
 | **Scheduled Full Backup & Restore** | Automate full `.zip` backups of databases, `www/`, and `etc/` daily, weekly, monthly, or custom, and restore in one click. |
-| **Mobile QR, Ngrok, Terminal & Logs** | LAN QR code preview, Ngrok HTTPS tunnel, dynamic-PATH terminal, live log tailing, and built-in config editor. |
+| **Bundled Cmder Terminal, Mobile QR, Ngrok & Logs** | Launches **Cmder (`v1.3.26`)** out-of-the-box with dynamic `PATH` (PHP, Node, MySQL, Composer, Git), plus LAN QR code preview, Ngrok HTTPS tunnel, live log tailing, and config editor. |
 | **Smart Updater, Announcements & Clean Uninstall** | Persistent sidebar download progress (`%`), GitHub API `HTTP 403` web fallback, remote announcements (`announcements.json`), Factory Reset, and trace-free NSIS uninstaller. |
 
 ---
