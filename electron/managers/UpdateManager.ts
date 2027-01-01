@@ -240,14 +240,42 @@ export class UpdateManager extends EventEmitter {
 
     await onBeforeExit();
 
-    // Write a temporary PowerShell script that displays a clean progress dialog
-    // while running the silent NSIS installer (/S) with UAC elevation, then relaunches the app.
+    // Clean up older downloaded update installers in temp to save disk space
+    try {
+      const tmpRoot = app.getPath('temp');
+      for (const f of fs.readdirSync(tmpRoot)) {
+        if (f.startsWith('lamascanyon-update-') && f.endsWith('.exe') && path.join(tmpRoot, f) !== tempFile) {
+          try { fs.rmSync(path.join(tmpRoot, f), { force: true }); } catch {}
+        }
+      }
+    } catch {}
+
+    // Write a temporary PowerShell script that waits for the app PID to exit,
+    // shows a clean progress dialog while running the silent NSIS installer (/S) with UAC,
+    // falls back to interactive Setup if silent exit code != 0, and relaunches the app.
     const exePath = process.execPath.replace(/'/g, "''");
     const setupPath = tempFile.replace(/'/g, "''");
+    const installDir = path.dirname(process.execPath).replace(/'/g, "''");
     const psFile = path.join(app.getPath('temp'), `lamascanyon-updater-${Date.now()}.ps1`);
     const psContent = `
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
+
+Wait-Process -Id ${process.pid} -Timeout 10 -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 400
+
+$proc = $null
+try {
+  $proc = Start-Process -FilePath '${setupPath}' -ArgumentList '/S', "/D=${installDir}" -Verb RunAs -PassThru
+} catch {
+  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+  exit 1
+}
+
+if (-not $proc) {
+  Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue
+  exit 1
+}
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'LamasCanyon'
@@ -281,23 +309,18 @@ $bar.Location = New-Object System.Drawing.Point(18, 68)
 $bar.Size = New-Object System.Drawing.Size(348, 14)
 $form.Controls.Add($bar)
 
-$script:proc = $null
-$form.Add_Shown({
-  Start-Sleep -Milliseconds 500
-  try {
-    $script:proc = Start-Process -FilePath '${setupPath}' -ArgumentList '/S' -Verb RunAs -PassThru
-  } catch {
-    $form.Close()
-  }
-})
-
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 250
 $timer.Add_Tick({
-  if ($script:proc -and $script:proc.HasExited) {
+  if ($proc.HasExited) {
     $timer.Stop()
     $form.Close()
-    Start-Process -FilePath '${exePath}'
+    if ($proc.ExitCode -ne 0) {
+      Start-Process -FilePath '${setupPath}' -Verb RunAs
+    } else {
+      Remove-Item -LiteralPath '${setupPath}' -Force -ErrorAction SilentlyContinue
+      Start-Process -FilePath '${exePath}'
+    }
   }
 })
 $timer.Start()

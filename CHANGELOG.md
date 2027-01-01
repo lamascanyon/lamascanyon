@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.9
+- **Reliable Silent Auto-Update & Temp Cleanup:** Updater now waits for `LamasCanyon.exe` PID to exit cleanly before launching `/S /D=<installDir>`, cleans up old `lamascanyon-update-*.exe` files from `%TEMP%`, and falls back to interactive Setup if silent exit code is non-zero.
+
 ## v1.8.8
 - **Visible Update Progress Dialog:** During silent auto-updates (`/S`), LamasCanyon now displays a clean centered **"LamasCanyon Güncelleniyor..."** progress window until installation finishes and the updated app automatically reopens.
 
