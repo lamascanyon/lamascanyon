@@ -1,4 +1,5 @@
 import { app, Notification, shell } from 'electron';
+import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -239,12 +240,16 @@ export class UpdateManager extends EventEmitter {
 
     await onBeforeExit();
 
-    // Use shell.openPath (ShellExecuteEx) so Windows UAC elevation works reliably without EACCES.
-    // Installer language is automatically remembered via HKCU\Software\LamasCanyon\Installer Language.
-    const openErr = await shell.openPath(tempFile);
-    if (openErr) {
-      throw new Error(`Kurulum başlatılamadı: ${openErr}`);
-    }
+    // Run NSIS installer silently (/S) with UAC elevation, wait for completion, then relaunch app.
+    const exePath = process.execPath.replace(/'/g, "''");
+    const setupPath = tempFile.replace(/'/g, "''");
+    const psScript = `Start-Sleep -Milliseconds 600; Start-Process -FilePath '${setupPath}' -ArgumentList '/S' -Verb RunAs -Wait; Start-Process -FilePath '${exePath}'`;
+    const child = spawn(
+      'powershell.exe',
+      ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psScript],
+      { detached: true, stdio: 'ignore', windowsHide: true }
+    );
+    child.unref();
 
     app.exit(0);
   }

@@ -201,6 +201,7 @@ const tr = {
     githubBtn: 'GitHub Sayfamız',
     changelogTitle: 'Sürüm Notları & İyileştirmeler',
     changelogItems: [
+      'Sihirbazsız Otomatik Güncelleme: Uygulama içi güncellemeler artık kurulum adımlarını sormadan sessizce (/S) kurulur ve programı otomatik yeniden başlatır.',
       'Quick App Tam Onarım: Laravel/Symfony/CodeIgniter için otomatik Composer & php.ini, WordPress için otomatik wp-config.php, Vite/Express için npm install ve Flask için .venv kurulumu eklendi.',
       'Windows Sistem Teması Uyumu: Varsayılan olarak Windows Açık/Koyu temasına göre Akdeniz Yazı veya Akdeniz Gecesi otomatik seçilir.',
       'Apache FastCGI & phpMyAdmin 6 Tam Düzeltme: Windows SCRIPT_FILENAME öneki (No input file specified) ve phpMyAdmin 6 için sodium eklentisi otomatik etkinleştirildi.',
@@ -442,6 +443,7 @@ const en: Translations = {
     githubBtn: 'GitHub Repository',
     changelogTitle: 'Release Notes & Improvements',
     changelogItems: [
+      'Silent Zero-Wizard Auto-Update: In-app updates install silently (/S) without repeating the setup wizard and relaunch automatically.',
       'Quick App Reliability Fix: Auto-fetches Composer & php.ini for PHP frameworks, auto-writes wp-config.php for WordPress, runs npm install for Vite/Express, and sets up .venv for Flask.',
       'Windows System Theme Sync: Automatically switches between Akdeniz Gecesi and Akdeniz Yazı based on Windows Dark/Light mode.',
       'Apache FastCGI & phpMyAdmin 6 Fix: Added ProxyFCGISetEnvIf SCRIPT_FILENAME normalization and enabled PHP sodium extension by default for phpMyAdmin 6.',
@@ -577,6 +579,7 @@ const de: Translations = {
     githubBtn: 'GitHub-Repository',
     changelogTitle: 'Versionshinweise & Verbesserungen',
     changelogItems: [
+      'Stilles Auto-Update ohne Assistent: In-App-Updates installieren sich automatisch (/S) ohne Setup-Schritte und starten die App neu.',
       'Quick App Zuverlässigkeits-Update: Auto-Composer & php.ini für PHP, auto wp-config.php für WordPress, npm install für Vite/Express & .venv für Flask.',
       'Windows-Systemtheme-Sync: Wechselt automatisch zwischen Akdeniz Gecesi und Akdeniz Yazı passend zum Windows-Design.',
       'Apache FastCGI & phpMyAdmin 6 Fix: SCRIPT_FILENAME-Normalisierung und PHP-Erweiterung sodium standardmäßig aktiviert.',
@@ -682,6 +685,7 @@ const es: Translations = {
     githubBtn: 'Repositorio GitHub',
     changelogTitle: 'Notas de la versión y mejoras',
     changelogItems: [
+      'Actualización Silenciosa Automática: Las actualizaciones internas se instalan automáticamente (/S) sin asistente y reinician la app.',
       'Mejora Total de Quick App: Composer y php.ini automáticos para PHP, wp-config.php para WordPress, npm install para Vite/Express y .venv para Flask.',
       'Sincronización con Tema de Windows: Alterna automáticamente entre Akdeniz Gecesi y Akdeniz Yazı según el modo claro/oscuro.',
       'Fix Apache FastCGI y phpMyAdmin 6: Normalización de SCRIPT_FILENAME y extensión PHP sodium activada por defecto.',
@@ -788,6 +792,7 @@ const fr: Translations = {
     githubBtn: 'Dépôt GitHub',
     changelogTitle: 'Notes de version & améliorations',
     changelogItems: [
+      'Mise à Jour Silencieuse Automatique : Les mises à jour s’installent sans assistant (/S) et relancent automatiquement l’application.',
       'Fiabilisation Quick App : Composer & php.ini auto pour PHP, wp-config.php pour WordPress, npm install pour Vite/Express et .venv pour Flask.',
       'Synchronisation Thème Windows : Bascule automatiquement entre Akdeniz Gecesi et Akdeniz Yazı selon le mode clair/sombre.',
       'Correctif Apache FastCGI & phpMyAdmin 6 : Normalisation SCRIPT_FILENAME et extension PHP sodium activée par défaut.',
@@ -896,6 +901,7 @@ const ru: Translations = {
     githubBtn: 'Репозиторий GitHub',
     changelogTitle: 'Список изменений и улучшений',
     changelogItems: [
+      'Тихое автообновление без мастера: обновления внутри приложения устанавливаются автоматически (/S) и перезапускают программу.',
       'Надёжный Quick App: авто-Composer и php.ini для PHP, wp-config.php для WordPress, npm install для Vite/Express и .venv для Flask.',
       'Синхронизация с темой Windows: автоматическое переключение между Akdeniz Gecesi и Akdeniz Yazı в зависимости от темы ОС.',
       'Исправление Apache FastCGI и phpMyAdmin 6: нормализация SCRIPT_FILENAME и включение расширения PHP sodium по умолчанию.',

@@ -193,12 +193,7 @@ function MainApp() {
     ]);
     setAppVersion(ver);
     setConfig(cfg);
-    const noCoreBinaries =
-      (bins.php?.length ?? 0) === 0 &&
-      (bins.mysql?.length ?? 0) === 0 &&
-      (bins.nginx?.length ?? 0) === 0 &&
-      (bins.apache?.length ?? 0) === 0;
-    if ((cfg.onboardingCompleted === false || noCoreBinaries) && !localStorage.getItem('lamas-tour-done')) {
+    if (cfg.onboardingCompleted === false && !localStorage.getItem('lamas-tour-done')) {
       setShowTour(true);
     }
     setServices(svcs);

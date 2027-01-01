@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.6
+- **Zero-Wizard Silent Auto-Update:** In-app updates now run the NSIS installer silently (`/S` with UAC elevation) without showing the fresh-install wizard steps, and automatically relaunch `LamasCanyon.exe` once the update finishes.
+
 ## v1.8.5
 - **Quick App 100% Reliability Upgrade:** Auto-downloads `composer.phar` if missing and passes `-c php.ini` + non-interactive flags for Laravel/Symfony/CodeIgniter; uses direct `execFile` PowerShell extraction + auto-configured `wp-config.php` for WordPress; runs `npm install` automatically for Vite + React and Node Express; creates `.venv` and installs Flask for Python Flask; and rolls back partial project folders on failure.
 
