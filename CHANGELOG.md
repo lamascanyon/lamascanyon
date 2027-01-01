@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.9.9
+- **Simplified 6-Tab Navigation Architecture:** Consolidated 9 scattered sidebar items into 6 clear, logical sections: **Services & Packages** (Services + PHP & Package Hub in one place), **Sites & Projects**, **Database & Mail**, **Tools & Monitoring** (Terminal/Logs, Task Manager, Window Replica), **Settings**, and **About**.
+
 ## v1.9.8
 - **Critical NSIS Upgrade Data-Preservation Fix:** Fixed `build/installer.nsh` (`customUnInstall`) so in-place upgrades (`--updated` / silent uninstall) NEVER wipe `$APPDATA\LamasCanyon` or `C:\LamasCanyon` (all installed PHP versions, databases, `www` projects, and configs are 100% preserved across updates!).
 - **ASP.NET `.aspx` `@Page` Parser Fix:** Removed mutually-exclusive `CodePage="65001"` from `<%@ Page Language="C#" ResponseEncoding="utf-8" %>` (with UTF-8 BOM) so ASP.NET 4.8 renders `Default.aspx` without parser errors.

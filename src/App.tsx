@@ -48,7 +48,7 @@ import { ReplicaView } from './components/ReplicaView';
 import { ReplicaOverlayWindow } from './components/ReplicaOverlayWindow';
 import { OnboardingTourModal } from './components/OnboardingTourModal';
 
-type TabId = 'dashboard' | 'sites' | 'php' | 'tools' | 'terminal' | 'taskmanager' | 'replica' | 'settings' | 'about';
+type TabId = 'dashboard' | 'sites' | 'tools' | 'devtools' | 'settings' | 'about';
 
 interface ToastItem {
   id: number;
@@ -65,6 +65,8 @@ export function App() {
 
 function MainApp() {
   const [tab, setTab] = useState<TabId>('dashboard');
+  const [dashboardSub, setDashboardSub] = useState<'services' | 'packages'>('services');
+  const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
   const [appVersion, setAppVersion] = useState('1.6.8');
   const [lang, setLang] = useState<Lang>(() => {
     return (localStorage.getItem('lamas-lang') as Lang) || 'tr';
@@ -261,13 +263,10 @@ function MainApp() {
   const runningCount = services.filter((s) => s.status === 'running').length;
 
   const navItems: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-    { id: 'dashboard', label: t.nav.dashboard, icon: <Server className="h-4 w-4" /> },
+    { id: 'dashboard', label: `${t.nav.dashboard} & ${t.nav.php.replace('PHP & ', '')}`, icon: <Server className="h-4 w-4" /> },
     { id: 'sites', label: t.nav.sites, icon: <Globe className="h-4 w-4" /> },
-    { id: 'php', label: t.nav.php, icon: <Sliders className="h-4 w-4" /> },
     { id: 'tools', label: t.nav.tools, icon: <Database className="h-4 w-4" /> },
-    { id: 'terminal', label: t.nav.terminal, icon: <Terminal className="h-4 w-4" /> },
-    { id: 'taskmanager', label: t.nav.taskManager, icon: <Activity className="h-4 w-4" /> },
-    { id: 'replica', label: t.nav.replica, icon: <PictureInPicture2 className="h-4 w-4" /> },
+    { id: 'devtools', label: `${t.nav.terminal.split(' ')[0]} & ${t.nav.taskManager}`, icon: <Activity className="h-4 w-4" /> },
     { id: 'settings', label: t.nav.settings, icon: <Settings className="h-4 w-4" /> },
     { id: 'about', label: t.nav.about, icon: <Info className="h-4 w-4" /> },
   ];
@@ -624,44 +623,88 @@ function MainApp() {
 
         <div className="min-h-0 flex-1">
         {tab === 'dashboard' && (
-          <DashboardView
-            config={config}
-            services={services}
-            binaries={binaries}
-            busy={busy}
-            onStartAll={handleStartAll}
-            onStopAll={handleStopAll}
-            onServiceAction={handleServiceAction}
-            onVersionChange={handleVersionChange}
-            onWebServerChange={handleWebServerChange}
-            onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
-            onOpenPath={(p) => window.localforge.shell.openPath(p)}
-            onOpenTerminal={() => window.localforge.terminal.openExternal()}
-            onOpenHeidiSql={async () => {
-              const opened = await window.localforge.db.openHeidiSql();
-              if (!opened) {
-                setTab('tools');
-              }
-            }}
-            onKillPortOwner={async (pid) => {
-              try {
-                await window.localforge.services.killPortOwner(pid);
-                setServices(await window.localforge.services.getStatuses());
-                addToast(t.toasts.portKilled);
-              } catch (err) {
-                addToast(err instanceof Error ? err.message : String(err), 'error');
-              }
-            }}
-            onGoToPackages={() => setTab('php')}
-            onGoToLogs={() => setTab('terminal')}
-            onRescanBinaries={async () => {
-              setBinaries(await window.localforge.binaries.scanAll());
-              setConfig(await window.localforge.config.get());
-              setServices(await window.localforge.services.getStatuses());
-              addToast(t.toasts.settingsSaved);
-            }}
-            t={t.dashboard}
-          />
+          <div className="flex h-full flex-col gap-3">
+            <div className="flex items-center gap-1.5 self-start rounded-lg border border-slate-800 bg-slate-900/70 p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setDashboardSub('services')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                  dashboardSub === 'services' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Server className="h-3.5 w-3.5" />
+                {t.nav.dashboard}
+              </button>
+              <button
+                type="button"
+                onClick={() => setDashboardSub('packages')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                  dashboardSub === 'packages' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Sliders className="h-3.5 w-3.5" />
+                {t.nav.php}
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">
+              {dashboardSub === 'services' ? (
+                <DashboardView
+                  config={config}
+                  services={services}
+                  binaries={binaries}
+                  busy={busy}
+                  onStartAll={handleStartAll}
+                  onStopAll={handleStopAll}
+                  onServiceAction={handleServiceAction}
+                  onVersionChange={handleVersionChange}
+                  onWebServerChange={handleWebServerChange}
+                  onOpenExternal={(url) => window.localforge.shell.openExternal(url)}
+                  onOpenPath={(p) => window.localforge.shell.openPath(p)}
+                  onOpenTerminal={() => window.localforge.terminal.openExternal()}
+                  onOpenHeidiSql={async () => {
+                    const opened = await window.localforge.db.openHeidiSql();
+                    if (!opened) {
+                      setTab('tools');
+                    }
+                  }}
+                  onKillPortOwner={async (pid) => {
+                    try {
+                      await window.localforge.services.killPortOwner(pid);
+                      setServices(await window.localforge.services.getStatuses());
+                      addToast(t.toasts.portKilled);
+                    } catch (err) {
+                      addToast(err instanceof Error ? err.message : String(err), 'error');
+                    }
+                  }}
+                  onGoToPackages={() => setDashboardSub('packages')}
+                  onGoToLogs={() => {
+                    setTab('devtools');
+                    setDevtoolsSub('terminal');
+                  }}
+                  onRescanBinaries={async () => {
+                    setBinaries(await window.localforge.binaries.scanAll());
+                    setConfig(await window.localforge.config.get());
+                    setServices(await window.localforge.services.getStatuses());
+                    addToast(t.toasts.settingsSaved);
+                  }}
+                  t={t.dashboard}
+                />
+              ) : (
+                <PhpView
+                  onBinariesChanged={async () => {
+                    setBinaries(await window.localforge.binaries.scanAll());
+                    setConfig(await window.localforge.config.get());
+                    setServices(await window.localforge.services.getStatuses());
+                  }}
+                  onRestartWebServer={async () => {
+                    await window.localforge.services.restart(config.webServer);
+                    setServices(await window.localforge.services.getStatuses());
+                  }}
+                  t={t.php}
+                />
+              )}
+            </div>
+          </div>
         )}
 
         {tab === 'sites' && (
@@ -708,19 +751,68 @@ function MainApp() {
           />
         )}
 
-        {tab === 'php' && (
-          <PhpView
-            onBinariesChanged={async () => {
-              setBinaries(await window.localforge.binaries.scanAll());
-              setConfig(await window.localforge.config.get());
-              setServices(await window.localforge.services.getStatuses());
-            }}
-            onRestartWebServer={async () => {
-              await window.localforge.services.restart(config.webServer);
-              setServices(await window.localforge.services.getStatuses());
-            }}
-            t={t.php}
-          />
+        {tab === 'devtools' && (
+          <div className="flex h-full flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-1.5 self-start rounded-lg border border-slate-800 bg-slate-900/70 p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setDevtoolsSub('terminal')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                  devtoolsSub === 'terminal' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Terminal className="h-3.5 w-3.5" />
+                {t.nav.terminal}
+              </button>
+              <button
+                type="button"
+                onClick={() => setDevtoolsSub('taskmanager')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                  devtoolsSub === 'taskmanager' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Activity className="h-3.5 w-3.5" />
+                {t.nav.taskManager}
+              </button>
+              <button
+                type="button"
+                onClick={() => setDevtoolsSub('replica')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                  devtoolsSub === 'replica' ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <PictureInPicture2 className="h-3.5 w-3.5" />
+                {t.nav.replica}
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">
+              {devtoolsSub === 'terminal' && (
+                <TerminalLogsView
+                  logs={logs}
+                  etcRoot={config.etcRoot}
+                  onClearLogs={() => {
+                    void window.localforge.logs.clear();
+                    setLogs([]);
+                  }}
+                  onOpenExternalTerminal={() => window.localforge.terminal.openExternal()}
+                  t={t.terminal}
+                />
+              )}
+              {devtoolsSub === 'taskmanager' && (
+                <TaskManagerView
+                  onStopService={async (id) => {
+                    await handleServiceAction(id, 'stop');
+                  }}
+                  onKillPid={async (pid) => {
+                    await window.localforge.services.killPortOwner(pid);
+                    setServices(await window.localforge.services.getStatuses());
+                    addToast(t.toasts.portKilled);
+                  }}
+                />
+              )}
+              {devtoolsSub === 'replica' && <ReplicaView />}
+            </div>
+          </div>
         )}
 
         {tab === 'tools' && (
@@ -733,19 +825,6 @@ function MainApp() {
               addToast(t.toasts.settingsSaved);
             }}
             t={t.tools}
-          />
-        )}
-
-        {tab === 'terminal' && (
-          <TerminalLogsView
-            logs={logs}
-            etcRoot={config.etcRoot}
-            onClearLogs={() => {
-              void window.localforge.logs.clear();
-              setLogs([]);
-            }}
-            onOpenExternalTerminal={() => window.localforge.terminal.openExternal()}
-            t={t.terminal}
           />
         )}
 
@@ -781,19 +860,6 @@ function MainApp() {
             />
           </div>
         )}
-        {tab === 'taskmanager' && (
-          <TaskManagerView
-            onStopService={async (id) => {
-              await handleServiceAction(id, 'stop');
-            }}
-            onKillPid={async (pid) => {
-              await window.localforge.services.killPortOwner(pid);
-              setServices(await window.localforge.services.getStatuses());
-              addToast(t.toasts.portKilled);
-            }}
-          />
-        )}
-        {tab === 'replica' && <ReplicaView />}
         </div>
       </main>
       </div>
