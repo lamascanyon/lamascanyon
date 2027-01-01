@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { QuickAppRequest } from '../../shared/types';
@@ -30,8 +30,43 @@ export class QuickAppManager {
     }
     return {
       ...process.env,
+      CI: 'true',
+      COMPOSER_NO_INTERACTION: '1',
+      COMPOSER_ALLOW_SUPERUSER: '1',
       PATH: `${paths.join(';')};${process.env.PATH ?? ''}`,
     };
+  }
+
+  private expandZip(zipPath: string, destDir: string): Promise<void> {
+    if (!fs.existsSync(destDir)) {
+      fs.mkdirSync(destDir, { recursive: true });
+    }
+    const psCmd = `$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; Expand-Archive -LiteralPath '${zipPath.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force`;
+    return new Promise((resolve, reject) => {
+      execFile('powershell.exe', ['-NoProfile', '-Command', psCmd], { windowsHide: true }, (err, _s, stderr) => {
+        if (err) reject(new Error(stderr || err.message));
+        else resolve();
+      });
+    });
+  }
+
+  private async ensureComposerPhar(binRoot: string): Promise<string> {
+    const composerBin = this.binaryManager.getActiveBinary('composer');
+    const candidates = [
+      composerBin ? path.join(composerBin.dirPath, 'composer.phar') : '',
+      path.join(binRoot, 'composer', 'composer.phar'),
+    ].filter(Boolean);
+    for (const c of candidates) {
+      if (fs.existsSync(c)) return c;
+    }
+    const dir = path.join(binRoot, 'composer');
+    fs.mkdirSync(dir, { recursive: true });
+    const pharPath = path.join(dir, 'composer.phar');
+    const res = await fetch('https://getcomposer.org/composer-stable.phar', { redirect: 'follow' });
+    if (!res.ok) throw new Error(`Composer indirilemedi (HTTP ${res.status})`);
+    fs.writeFileSync(pharPath, Buffer.from(await res.arrayBuffer()));
+    fs.writeFileSync(path.join(dir, 'composer.bat'), '@php "%~dp0composer.phar" %*\r\n', 'utf8');
+    return pharPath;
   }
 
   private runShell(command: string, cwd: string): Promise<void> {
@@ -80,95 +115,127 @@ export class QuickAppManager {
 
     this.logManager.add('quickapp', 'info', `Creating ${req.template} project: ${safeName}`);
 
-    if (req.template === 'blank') {
-      fs.mkdirSync(projectPath, { recursive: true });
-      fs.writeFileSync(
-        path.join(projectPath, 'index.php'),
-        `<?php\n// ${safeName} — Created by LamasCanyon\nphpinfo();\n`,
-        'utf8'
-      );
-    } else if (req.template === 'laravel' || req.template === 'symfony' || req.template === 'codeigniter') {
-      const php = this.binaryManager.getActiveBinary('php');
-      const composer = this.binaryManager.getActiveBinary('composer');
-      if (!php) throw new Error('PHP kurulu değil. Önce PHP & Paketler sekmesinden PHP kurun.');
-      const pkgMap = {
-        laravel: 'laravel/laravel',
-        symfony: 'symfony/skeleton',
-        codeigniter: 'codeigniter4/appstarter',
-      } as const;
-      const composerPhar = composer ? path.join(composer.dirPath, 'composer.phar') : '';
-      const cmd =
-        composerPhar && fs.existsSync(composerPhar)
-          ? `"${php.exePath}" "${composerPhar}" create-project ${pkgMap[req.template]} ${safeName} --no-interaction`
-          : `composer create-project ${pkgMap[req.template]} ${safeName} --no-interaction`;
-      await this.runShell(cmd, config.wwwRoot);
-    } else if (req.template === 'tailwind-html') {
-      fs.mkdirSync(projectPath, { recursive: true });
-      fs.writeFileSync(
-        path.join(projectPath, 'index.html'),
-        `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${safeName}</title>\n  <script src="https://cdn.tailwindcss.com"></script>\n</head>\n<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">\n  <div class="text-center space-y-2">\n    <h1 class="text-3xl font-bold text-sky-400">${safeName}</h1>\n    <p class="text-slate-400">Created with LamasCanyon</p>\n  </div>\n</body>\n</html>\n`,
-        'utf8'
-      );
-    } else if (req.template === 'wordpress') {
-      const zipPath = path.join(tmpDir, `wordpress-${Date.now()}.zip`);
-      const extractDir = path.join(tmpDir, `wp-${Date.now()}`);
-      const res = await fetch('https://wordpress.org/latest.zip', {
-        headers: { 'User-Agent': 'LamasCanyon/1.6' },
-      });
-      if (!res.ok || !res.body) {
-        throw new Error(`WordPress indirilemedi (HTTP ${res.status})`);
+    try {
+      if (req.template === 'blank') {
+        fs.mkdirSync(projectPath, { recursive: true });
+        fs.writeFileSync(
+          path.join(projectPath, 'index.php'),
+          `<?php\n// ${safeName} — Created by LamasCanyon\nphpinfo();\n`,
+          'utf8'
+        );
+      } else if (req.template === 'laravel' || req.template === 'symfony' || req.template === 'codeigniter') {
+        const php = this.binaryManager.getActiveBinary('php');
+        if (!php) throw new Error('PHP kurulu değil. Önce PHP & Paketler sekmesinden PHP kurun.');
+        const composerPhar = await this.ensureComposerPhar(config.binRoot);
+        const phpIni = path.join(php.dirPath, 'php.ini');
+        const iniFlag = fs.existsSync(phpIni) ? `-c "${phpIni}" ` : '';
+        const pkgMap = {
+          laravel: 'laravel/laravel',
+          symfony: 'symfony/skeleton',
+          codeigniter: 'codeigniter4/appstarter',
+        } as const;
+        const cmd = `"${php.exePath}" ${iniFlag}"${composerPhar}" create-project ${pkgMap[req.template]} ${safeName} --no-interaction --prefer-dist`;
+        await this.runShell(cmd, config.wwwRoot);
+      } else if (req.template === 'tailwind-html') {
+        fs.mkdirSync(projectPath, { recursive: true });
+        fs.writeFileSync(
+          path.join(projectPath, 'index.html'),
+          `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${safeName}</title>\n  <script src="https://cdn.tailwindcss.com"></script>\n</head>\n<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">\n  <div class="text-center space-y-2">\n    <h1 class="text-3xl font-bold text-sky-400">${safeName}</h1>\n    <p class="text-slate-400">Created with LamasCanyon</p>\n  </div>\n</body>\n</html>\n`,
+          'utf8'
+        );
+      } else if (req.template === 'wordpress') {
+        const zipPath = path.join(tmpDir, `wordpress-${Date.now()}.zip`);
+        const extractDir = path.join(tmpDir, `wp-${Date.now()}`);
+        try {
+          const res = await fetch('https://wordpress.org/latest.zip', {
+            redirect: 'follow',
+            headers: { 'User-Agent': 'LamasCanyon/1.8' },
+          });
+          if (!res.ok || !res.body) {
+            throw new Error(`WordPress indirilemedi (HTTP ${res.status})`);
+          }
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length < 1024 * 100) {
+            throw new Error('İndirilen WordPress arşivi bozuk veya eksik.');
+          }
+          fs.writeFileSync(zipPath, buf);
+          await this.expandZip(zipPath, extractDir);
+          const nestedWp = path.join(extractDir, 'wordpress');
+          const sourceDir = fs.existsSync(nestedWp) ? nestedWp : extractDir;
+          fs.cpSync(sourceDir, projectPath, { recursive: true });
+
+          const wpSample = path.join(projectPath, 'wp-config-sample.php');
+          const wpConf = path.join(projectPath, 'wp-config.php');
+          if (req.createDatabase && fs.existsSync(wpSample) && !fs.existsSync(wpConf)) {
+            const dbSafe = safeName.replace(/[^a-zA-Z0-9_]/g, '_');
+            let wp = fs.readFileSync(wpSample, 'utf8');
+            wp = wp
+              .replace("'database_name_here'", `'${dbSafe}'`)
+              .replace("'username_here'", "'root'")
+              .replace("'password_here'", "''")
+              .replace("'localhost'", `'127.0.0.1:${config.ports.mysql}'`);
+            fs.writeFileSync(wpConf, wp, 'utf8');
+          }
+        } finally {
+          fs.rmSync(extractDir, { recursive: true, force: true });
+          fs.rmSync(zipPath, { force: true });
+        }
+      } else if (req.template === 'vite-react') {
+        const node = this.binaryManager.getActiveBinary('nodejs');
+        if (!node) throw new Error('Node.js kurulu değil. Önce Node.js ekleyin.');
+        await this.runShell(
+          `npm create -y vite@latest ${safeName} -- --template react-ts`,
+          config.wwwRoot
+        );
+        await this.runShell('npm install', projectPath);
+      } else if (req.template === 'node-express') {
+        const node = this.binaryManager.getActiveBinary('nodejs');
+        if (!node) throw new Error('Node.js kurulu değil. Önce Node.js ekleyin.');
+        fs.mkdirSync(projectPath, { recursive: true });
+        fs.writeFileSync(
+          path.join(projectPath, 'package.json'),
+          JSON.stringify(
+            {
+              name: safeName,
+              version: '1.0.0',
+              main: 'index.js',
+              scripts: { start: 'node index.js' },
+              dependencies: { express: '^4.21.0' },
+            },
+            null,
+            2
+          ),
+          'utf8'
+        );
+        fs.writeFileSync(
+          path.join(projectPath, 'index.js'),
+          `const express = require('express');\nconst app = express();\napp.get('/', (_req, res) => res.send('Hello from ${safeName}!'));\napp.listen(3000, () => console.log('Running on http://localhost:3000'));\n`,
+          'utf8'
+        );
+        await this.runShell('npm install', projectPath);
+      } else if (req.template === 'python-flask') {
+        fs.mkdirSync(projectPath, { recursive: true });
+        fs.writeFileSync(
+          path.join(projectPath, 'requirements.txt'),
+          'flask>=3.0.0\n',
+          'utf8'
+        );
+        fs.writeFileSync(
+          path.join(projectPath, 'app.py'),
+          `from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return '<h1>Hello from ${safeName} (LamasCanyon Python Flask)!</h1>'\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000, debug=True)\n`,
+          'utf8'
+        );
+        const py = this.binaryManager.getActiveBinary('python');
+        if (py) {
+          await this.runShell(`"${py.exePath}" -m venv .venv`, projectPath);
+          await this.runShell('".venv\\Scripts\\pip.exe" install -r requirements.txt', projectPath);
+        }
       }
-      const buf = Buffer.from(await res.arrayBuffer());
-      fs.writeFileSync(zipPath, buf);
-      fs.mkdirSync(extractDir, { recursive: true });
-      const psCmd = `$ErrorActionPreference = 'Stop'; Expand-Archive -Path '${zipPath.replace(/'/g, "''")}' -DestinationPath '${extractDir.replace(/'/g, "''")}' -Force`;
-      await this.runShell(`powershell.exe -NoProfile -Command "${psCmd}"`, config.wwwRoot);
-      const nestedWp = path.join(extractDir, 'wordpress');
-      const sourceDir = fs.existsSync(nestedWp) ? nestedWp : extractDir;
-      fs.cpSync(sourceDir, projectPath, { recursive: true });
-      fs.rmSync(extractDir, { recursive: true, force: true });
-      if (fs.existsSync(zipPath)) fs.rmSync(zipPath, { force: true });
-    } else if (req.template === 'vite-react') {
-      const node = this.binaryManager.getActiveBinary('nodejs');
-      if (!node) throw new Error('Node.js kurulu değil. Önce Node.js ekleyin.');
-      await this.runShell(
-        `npm create -y vite@latest ${safeName} -- --template react-ts`,
-        config.wwwRoot
-      );
-    } else if (req.template === 'node-express') {
-      fs.mkdirSync(projectPath, { recursive: true });
-      fs.writeFileSync(
-        path.join(projectPath, 'package.json'),
-        JSON.stringify(
-          {
-            name: safeName,
-            version: '1.0.0',
-            main: 'index.js',
-            scripts: { start: 'node index.js' },
-            dependencies: { express: '^4.21.0' },
-          },
-          null,
-          2
-        ),
-        'utf8'
-      );
-      fs.writeFileSync(
-        path.join(projectPath, 'index.js'),
-        `const express = require('express');\nconst app = express();\napp.get('/', (_req, res) => res.send('Hello from ${safeName}!'));\napp.listen(3000, () => console.log('Running on http://localhost:3000'));\n`,
-        'utf8'
-      );
-    } else if (req.template === 'python-flask') {
-      fs.mkdirSync(projectPath, { recursive: true });
-      fs.writeFileSync(
-        path.join(projectPath, 'requirements.txt'),
-        'flask>=3.0.0\n',
-        'utf8'
-      );
-      fs.writeFileSync(
-        path.join(projectPath, 'app.py'),
-        `from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return '<h1>Hello from ${safeName} (LamasCanyon Python Flask)!</h1>'\n\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000, debug=True)\n`,
-        'utf8'
-      );
+    } catch (err) {
+      if (fs.existsSync(projectPath)) {
+        fs.rmSync(projectPath, { recursive: true, force: true });
+      }
+      throw err;
     }
 
     if (req.createDatabase) {

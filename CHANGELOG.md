@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.8.5
+- **Quick App 100% Reliability Upgrade:** Auto-downloads `composer.phar` if missing and passes `-c php.ini` + non-interactive flags for Laravel/Symfony/CodeIgniter; uses direct `execFile` PowerShell extraction + auto-configured `wp-config.php` for WordPress; runs `npm install` automatically for Vite + React and Node Express; creates `.venv` and installs Flask for Python Flask; and rolls back partial project folders on failure.
+
 ## v1.8.4
 - **Windows System Theme Sync:** LamasCanyon now defaults to `System` theme mode, automatically matching Windows Dark/Light mode to **Akdeniz Gecesi** or **Akdeniz Yazı** (including live switching via `prefers-color-scheme` and `nativeTheme.shouldUseDarkColors` startup background), while still allowing manual cycling in the status bar.
 
