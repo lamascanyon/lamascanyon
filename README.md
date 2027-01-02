@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="public/logo.png" alt="LamasCanyon Logo" width="110" />
-  <h1>LamasCanyon</h1>
+  <h1>Uğur ARIKAN · LamasCanyon Open-Source</h1>
   <p>
     <strong>🇺🇸 English</strong> |
     <a href="README.tr.md">🇹🇷 Türkçe</a> |
@@ -9,6 +8,39 @@
     <a href="README.fr.md">🇫🇷 Français</a> |
     <a href="README.ru.md">🇷🇺 Русский</a>
   </p>
+  <p>
+    <em>Fast, lightweight, 100% free &amp; open-source Windows developer tools from Erdemli, Mersin, Türkiye.</em><br />
+    🌐 <a href="https://www.ugurarikan.com.tr">ugurarikan.com.tr</a> · ✉️ <code>mektup@ugurarikan.com.tr</code> · ☕ <a href="https://buymeacoffee.com/ugurarkn">Buy Me a Coffee</a>
+  </p>
+
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <a href="https://github.com/lamascanyon/lamascanyon">
+          <img src="public/logo.png" alt="LamasCanyon Logo" width="76" /><br />
+          <strong>LamasCanyon</strong>
+        </a><br />
+        <sub>Hybrid Linux &amp; Windows Server Localhost Studio (Apache, Nginx, PHP, IIS Express <code>.aspx</code>, Auto HTTPS, Cmder)</sub><br /><br />
+        <a href="https://lamascanyon.github.io/lamascanyon/">🌐 Website</a> ·
+        <a href="https://github.com/lamascanyon/lamascanyon/releases/latest">⬇️ Download</a>
+      </td>
+      <td align="center" width="50%">
+        <a href="https://github.com/lamascanyon/lamasreplica">
+          <img src="https://raw.githubusercontent.com/lamascanyon/lamasreplica/main/docs/logo.png" alt="LamasReplica Logo" width="76" /><br />
+          <strong>LamasReplica</strong>
+        </a><br />
+        <sub>60–144 FPS Native Windows DWM Window Replica (Dark/Light Themes, Saved Profiles, Hardware Zoom, Global Ghost Mode)</sub><br /><br />
+        <a href="https://lamascanyon.github.io/lamasreplica/">🌐 Website</a> ·
+        <a href="https://github.com/lamascanyon/lamasreplica/releases/latest">⬇️ Download</a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+<div align="center">
+  <h2>🍋 LamasCanyon Studio</h2>
   <p>
     <strong>Hybrid Linux &amp; Windows Server Localhost Studio — 100% Free &amp; Open Source Forever</strong><br />
     <em>Uniting Apache, Nginx, multi-PHP, MariaDB/MySQL, PostgreSQL, MongoDB, Redis &amp; Mailpit with native Windows IIS Express 10 (ASP.NET .aspx &amp; .NET Core), automatic HTTPS, bundled Cmder, and a 60–144 FPS DWM Window Replica.</em>

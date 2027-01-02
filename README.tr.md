@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="public/logo.png" alt="LamasCanyon Logo" width="110" />
-  <h1>LamasCanyon</h1>
+  <h1>Uğur ARIKAN · LamasCanyon Açık Kaynak</h1>
   <p>
     <a href="README.md">🇺🇸 English</a> |
     <strong>🇹🇷 Türkçe</strong> |
@@ -9,6 +8,39 @@
     <a href="README.fr.md">🇫🇷 Français</a> |
     <a href="README.ru.md">🇷🇺 Русский</a>
   </p>
+  <p>
+    <em>Erdemli, Mersin'den hızlı, hafif, %100 ücretsiz ve açık kaynak Windows geliştirici araçları.</em><br />
+    🌐 <a href="https://www.ugurarikan.com.tr">ugurarikan.com.tr</a> · ✉️ <code>mektup@ugurarikan.com.tr</code> · ☕ <a href="https://buymeacoffee.com/ugurarkn">Buy Me a Coffee</a>
+  </p>
+
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <a href="https://github.com/lamascanyon/lamascanyon">
+          <img src="public/logo.png" alt="LamasCanyon Logo" width="76" /><br />
+          <strong>LamasCanyon</strong>
+        </a><br />
+        <sub>Hibrit Linux &amp; Windows Sunucu Localhost Stüdyosu (Apache, Nginx, PHP, IIS Express <code>.aspx</code>, Otomatik HTTPS, Cmder)</sub><br /><br />
+        <a href="https://lamascanyon.github.io/lamascanyon/">🌐 Web Sitesi</a> ·
+        <a href="https://github.com/lamascanyon/lamascanyon/releases/latest">⬇️ İndir</a>
+      </td>
+      <td align="center" width="50%">
+        <a href="https://github.com/lamascanyon/lamasreplica">
+          <img src="https://raw.githubusercontent.com/lamascanyon/lamasreplica/main/docs/logo.png" alt="LamasReplica Logo" width="76" /><br />
+          <strong>LamasReplica</strong>
+        </a><br />
+        <sub>60–144 FPS Yerel Windows DWM Pencere Replikası (Koyu/Açık Tema, Profiller, Donanım Zoom, Global Hayalet Modu)</sub><br /><br />
+        <a href="https://lamascanyon.github.io/lamasreplica/">🌐 Web Sitesi</a> ·
+        <a href="https://github.com/lamascanyon/lamasreplica/releases/latest">⬇️ İndir</a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+<div align="center">
+  <h2>🍋 LamasCanyon Stüdyo</h2>
   <p>
     <strong>Hibrit Linux &amp; Windows Sunucu Localhost Stüdyosu — Ömür Boyu %100 Ücretsiz &amp; Açık Kaynak</strong><br />
     <em>Apache, Nginx, çoklu PHP, MariaDB/MySQL, PostgreSQL, MongoDB, Redis ve Mailpit'i Windows IIS Express 10 (ASP.NET .aspx &amp; .NET Core), otomatik HTTPS, yerleşik Cmder ve 60–144 FPS DWM Pencere Replikası ile tek stüdyoda birleştirir.</em>
