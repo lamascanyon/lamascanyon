@@ -54,7 +54,7 @@
 
   <p>
     <a href="https://github.com/lamascanyon/lamascanyon/releases">
-      <img src="https://img.shields.io/badge/version-v2.3.1-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.3.1" />
+      <img src="https://img.shields.io/badge/version-v2.4.0-facc15?style=for-the-badge&labelColor=061428" alt="Version v2.4.0" />
     </a>
     <a href="https://github.com/lamascanyon/lamascanyon/stargazers">
       <img src="https://img.shields.io/github/stars/lamascanyon/lamascanyon?style=for-the-badge&color=38bdf8&labelColor=061428" alt="GitHub Stars" />

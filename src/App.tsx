@@ -83,7 +83,7 @@ function MainApp() {
   const [devtoolsSub, setDevtoolsSub] = useState<'terminal' | 'taskmanager' | 'replica'>('terminal');
   const [hoveredNav, setHoveredNav] = useState<{ label: string; hint: string; top: number; left: number; active: boolean } | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [appVersion, setAppVersion] = useState('2.2.0');
+  const [appVersion, setAppVersion] = useState('2.4.0');
   const [lang, setLang] = useState<Lang>(getSavedLang);
   const [activeLangCode, setActiveLangCode] = useState<string>(() => localStorage.getItem('lamas-lang') || getSavedLang());
   const [customLangs, setCustomLangs] = useState<CustomLangItem[]>([]);
