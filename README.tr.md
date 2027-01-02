@@ -52,6 +52,15 @@
 
 ---
 
+## 🌟 LamasCanyon Ekosistemi (Açık Kaynak Projelerimiz)
+
+| Proje | Açıklama | Bağlantılar |
+| :--- | :--- | :--- |
+| <img src="public/logo.png" width="24" align="absmiddle" /> **[LamasCanyon](https://github.com/lamascanyon/lamascanyon)** | Hibrit Linux & Windows Sunucu Localhost Stüdyosu (Apache, Nginx, PHP, IIS Express `.aspx`, Otomatik HTTPS, Cmder) | [🌐 Web Sitesi](https://lamascanyon.github.io/lamascanyon/) · [⬇️ İndir](https://github.com/lamascanyon/lamascanyon/releases/latest) |
+| <img src="https://raw.githubusercontent.com/lamascanyon/lamasreplica/main/docs/logo.png" width="24" align="absmiddle" /> **[LamasReplica](https://github.com/lamascanyon/lamasreplica)** | 60–144 FPS Yerel Windows DWM Pencere Replikası (Modern OnTopReplica Varisi · Koyu/Açık Tema, Profiller & Donanım Zoom) | [🌐 Web Sitesi](https://lamascanyon.github.io/lamasreplica/) · [⬇️ İndir](https://github.com/lamascanyon/lamasreplica/releases/latest) |
+
+---
+
 > [!IMPORTANT]
 > **Piyasada Bir İlk: Linux + Windows Sunucu Tek Pencerede!**  
 > Çoğu yerel sunucu aracı (Laragon, XAMPP, WAMP) yalnızca PHP yığınını çalıştırır. **LamasCanyon**, hem **Linux/Açık Kaynak yığınını** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) hem de **Windows Sunucu yığınını** (`IIS Express 10.0`, klasik `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) `C:\LamasCanyon` altında tek arayüzde ve aynı `*.test` alan adlarıyla çalıştıran devrim niteliğinde hibrit bir geliştirme stüdyosudur.

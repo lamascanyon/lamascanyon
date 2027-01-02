@@ -52,6 +52,15 @@
 
 ---
 
+## 🌟 LamasCanyon Ecosystem (Our Open-Source Projects)
+
+| Project | Description | Links |
+| :--- | :--- | :--- |
+| <img src="public/logo.png" width="24" align="absmiddle" /> **[LamasCanyon](https://github.com/lamascanyon/lamascanyon)** | Hybrid Linux & Windows Server Localhost Studio (Apache, Nginx, PHP, IIS Express `.aspx`, Auto HTTPS, Cmder) | [🌐 Website](https://lamascanyon.github.io/lamascanyon/) · [⬇️ Download](https://github.com/lamascanyon/lamascanyon/releases/latest) |
+| <img src="https://raw.githubusercontent.com/lamascanyon/lamasreplica/main/docs/logo.png" width="24" align="absmiddle" /> **[LamasReplica](https://github.com/lamascanyon/lamasreplica)** | 60–144 FPS Native Windows DWM Window Replica (Modern OnTopReplica Successor · Dark/Light Themes, Saved Profiles & Hardware Zoom) | [🌐 Website](https://lamascanyon.github.io/lamasreplica/) · [⬇️ Download](https://github.com/lamascanyon/lamasreplica/releases/latest) |
+
+---
+
 > [!IMPORTANT]
 > **A Market First: Linux + Windows Server Unified in One Studio!**  
 > Traditional local servers (Laragon, XAMPP, WAMP) only manage PHP stacks. **LamasCanyon** runs both **Linux/Open-Source stacks** (`Apache 2.4`, `Nginx 1.26`, `PHP 8.x`, `MariaDB / MySQL`, `PostgreSQL 17`, `MongoDB 8`, `Redis`, `Python Flask`) and **Windows Server stacks** (`IIS Express 10.0`, classic `ASP.NET .aspx`, `web.config`, `ASP.NET Core .NET`) side-by-side in one self-contained `C:\LamasCanyon` workspace—with automatic `*.test` domains and trusted HTTPS certificates.
