@@ -983,6 +983,97 @@ if (!gotSingleInstanceLock) {
   });
 }
 
+// Custom User Language Files (preserved in userData/languages across updates)
+const getLangDir = () => path.join(app.getPath('userData'), 'languages');
+
+ipcMain.handle('lang:list', async () => {
+  const dir = getLangDir();
+  try {
+    if (!fs.existsSync(dir)) return [];
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+    const out: Array<{ code: string; name: string; translations: Record<string, string> }> = [];
+    for (const file of files) {
+      try {
+        const raw = fs.readFileSync(path.join(dir, file), 'utf-8');
+        const parsed = JSON.parse(raw);
+        const code = path.basename(file, '.json');
+        out.push({
+          code,
+          name: typeof parsed._name === 'string' && parsed._name ? parsed._name : code.toUpperCase(),
+          translations: parsed.translations && typeof parsed.translations === 'object' ? parsed.translations : {},
+        });
+      } catch {
+        // skip malformed file
+      }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+});
+
+ipcMain.handle('lang:save', async (_e, payload: { code: string; name: string; translations: Record<string, string> }) => {
+  const dir = getLangDir();
+  fs.mkdirSync(dir, { recursive: true });
+  const safeCode = (payload.code || 'custom').replace(/[^a-z0-9_-]/gi, '').toLowerCase() || 'custom';
+  const target = path.join(dir, `${safeCode}.json`);
+  fs.writeFileSync(
+    target,
+    JSON.stringify(
+      {
+        _name: payload.name || safeCode.toUpperCase(),
+        _version: app.getVersion(),
+        translations: payload.translations || {},
+      },
+      null,
+      2
+    ),
+    'utf-8'
+  );
+  return safeCode;
+});
+
+ipcMain.handle('lang:export', async (_e, payload: { code: string; name: string; translations: Record<string, string> }) => {
+  const res = await dialog.showSaveDialog(mainWindow!, {
+    title: 'Export Language File',
+    defaultPath: `${payload.code || 'custom'}.json`,
+    filters: [{ name: 'LamasCanyon Language (*.json)', extensions: ['json'] }],
+  });
+  if (res.canceled || !res.filePath) return false;
+  fs.writeFileSync(
+    res.filePath,
+    JSON.stringify(
+      {
+        _name: payload.name || payload.code,
+        _version: app.getVersion(),
+        translations: payload.translations || {},
+      },
+      null,
+      2
+    ),
+    'utf-8'
+  );
+  return true;
+});
+
+ipcMain.handle('lang:import', async () => {
+  const res = await dialog.showOpenDialog(mainWindow!, {
+    title: 'Import Language File',
+    properties: ['openFile'],
+    filters: [{ name: 'LamasCanyon Language (*.json)', extensions: ['json'] }],
+  });
+  if (res.canceled || res.filePaths.length === 0) return null;
+  const filePath = res.filePaths[0];
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const parsed = JSON.parse(raw);
+  const code = path.basename(filePath, '.json').replace(/[^a-z0-9_-]/gi, '').toLowerCase() || 'custom';
+  return {
+    code,
+    name: typeof parsed._name === 'string' && parsed._name ? parsed._name : code.toUpperCase(),
+    translations: parsed.translations && typeof parsed.translations === 'object' ? parsed.translations : {},
+  };
+});
+
 app.on('before-quit', async (e) => {
   if (!isQuitting) {
     isQuitting = true;

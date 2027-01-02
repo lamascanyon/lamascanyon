@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { FolderOpen, Save, FileCode2, RotateCcw, AlertTriangle } from 'lucide-react';
 import type { AppConfig } from '../../shared/types';
 import type { Lang, Translations } from '../i18n';
+import { LANGUAGE_LABELS } from '../i18n';
 import { L, XS } from '../i18nExtra';
+import { countMissingKeys, type CustomLangItem } from '../customI18n';
 
 interface SettingsViewProps {
   config: AppConfig;
@@ -10,9 +12,23 @@ interface SettingsViewProps {
   onResetAll: () => Promise<void>;
   t: Translations['settings'];
   lang: Lang;
+  activeLangCode?: string;
+  customLangs?: CustomLangItem[];
+  onSelectLang?: (code: string) => void;
+  onOpenTranslator?: (item: CustomLangItem | null) => void;
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onResetAll, t, lang }) => {
+export const SettingsView: React.FC<SettingsViewProps> = ({
+  config,
+  onSave,
+  onResetAll,
+  t,
+  lang,
+  activeLangCode = lang,
+  customLangs = [],
+  onSelectLang,
+  onOpenTranslator,
+}) => {
   const [subTab, setSubTab] = useState<'general' | 'services' | 'configs'>('general');
   const [form, setForm] = useState<AppConfig>(config);
   const [saved, setSaved] = useState(false);
@@ -238,6 +254,60 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ config, onSave, onRe
                       ))}
                     </div>
                   </div>
+                  {onSelectLang && onOpenTranslator && (
+                    <div className="border-t border-slate-800 pt-3">
+                      <label className="mb-1.5 block text-slate-400">
+                        {lang === 'tr' ? 'Dil & Kullanıcı Çevirileri' : 'Language & User Translations'}
+                      </label>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          value={activeLangCode}
+                          onChange={(e) => onSelectLang(e.target.value)}
+                          className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 outline-none focus:border-sky-500"
+                        >
+                          {(Object.keys(LANGUAGE_LABELS) as Lang[]).map((code) => (
+                            <option key={code} value={code}>
+                              {LANGUAGE_LABELS[code]}
+                            </option>
+                          ))}
+                          {customLangs.map((cl) => {
+                            const miss = countMissingKeys(cl.translations);
+                            return (
+                              <option key={cl.code} value={cl.code}>
+                                {cl.name} ({cl.code}){miss > 0 ? ` [⚠ ${miss}]` : ''}
+                              </option>
+                            );
+                          })}
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const cur = customLangs.find((c) => c.code === activeLangCode) || null;
+                            onOpenTranslator(cur);
+                          }}
+                          className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+                        >
+                          ➕ {lang === 'tr' ? 'Dil Ekle / Çevir' : 'Add / Translate'}
+                        </button>
+                      </div>
+                      {(() => {
+                        const cur = customLangs.find((c) => c.code === activeLangCode);
+                        const miss = cur ? countMissingKeys(cur.translations) : 0;
+                        if (miss <= 0) return null;
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => onOpenTranslator(cur || null)}
+                            className="mt-2 text-left text-[11px] font-semibold text-amber-400 hover:underline"
+                          >
+                            {lang === 'tr'
+                              ? `⚠ Bu sürümde ${miss} çevrilmemiş metin var — çevirmek için tıklayın`
+                              : `⚠ ${miss} untranslated keys in this version — click to translate`}
+                          </button>
+                        );
+                      })()}
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -167,6 +167,12 @@ export interface LocalForgeApi {
     setMiniMode: (mini: boolean) => Promise<void>;
     onMaximizedChanged: (cb: (maximized: boolean) => void) => () => void;
   };
+  languages: {
+    list: () => Promise<Array<{ code: string; name: string; translations: Record<string, string> }>>;
+    save: (payload: { code: string; name: string; translations: Record<string, string> }) => Promise<string>;
+    exportFile: (payload: { code: string; name: string; translations: Record<string, string> }) => Promise<boolean>;
+    importFile: () => Promise<{ code: string; name: string; translations: Record<string, string> } | null>;
+  };
 }
 
 const api: LocalForgeApi = {
@@ -339,6 +345,12 @@ const api: LocalForgeApi = {
       ipcRenderer.on('window:maximized', listener);
       return () => ipcRenderer.removeListener('window:maximized', listener);
     },
+  },
+  languages: {
+    list: () => ipcRenderer.invoke('lang:list'),
+    save: (payload) => ipcRenderer.invoke('lang:save', payload),
+    exportFile: (payload) => ipcRenderer.invoke('lang:export', payload),
+    importFile: () => ipcRenderer.invoke('lang:import'),
   },
 };
 

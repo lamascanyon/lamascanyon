@@ -1,8 +1,11 @@
 import type { Lang } from './i18n';
+import { getActiveCustomXsValue } from './customI18n';
 
 export type MultiLang = Record<Lang, string>;
 
 export function L(lang: Lang, m: MultiLang): string {
+  const custom = getActiveCustomXsValue(m.en);
+  if (custom) return custom;
   return m[lang] || m.en;
 }
 

@@ -29,6 +29,13 @@ import {
 } from 'lucide-react';
 import { LANGUAGE_LABELS, translations, type Lang } from './i18n';
 import { getSavedLang, L, XS } from './i18nExtra';
+import {
+  buildEffectiveTranslations,
+  countMissingKeys,
+  setActiveCustomXsMap,
+  type CustomLangItem,
+} from './customI18n';
+import { TranslationModal } from './components/TranslationModal';
 import type {
   AppConfig,
   BinaryCategory,
@@ -78,6 +85,10 @@ function MainApp() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [appVersion, setAppVersion] = useState('2.2.0');
   const [lang, setLang] = useState<Lang>(getSavedLang);
+  const [activeLangCode, setActiveLangCode] = useState<string>(() => localStorage.getItem('lamas-lang') || getSavedLang());
+  const [customLangs, setCustomLangs] = useState<CustomLangItem[]>([]);
+  const [translatorOpen, setTranslatorOpen] = useState(false);
+  const [translatorTarget, setTranslatorTarget] = useState<CustomLangItem | null>(null);
   const [showTour, setShowTour] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [config, setConfig] = useState<AppConfig | null>(null);
@@ -185,7 +196,10 @@ function MainApp() {
     localStorage.setItem('lamas-theme', summerMode ? 'summer' : 'night');
   }, [summerMode, themePref]);
 
-  const t = translations[lang];
+  const activeCustomLang = customLangs.find((c) => c.code === activeLangCode) || null;
+  setActiveCustomXsMap(activeCustomLang ? activeCustomLang.translations : null);
+  const t = activeCustomLang ? buildEffectiveTranslations(activeCustomLang.translations) : translations[lang];
+  const activeCustomMissing = activeCustomLang ? countMissingKeys(activeCustomLang.translations) : 0;
 
   const addToast = (message: string, type: 'success' | 'error' = 'success') => {
     const id = Date.now() + Math.random();
@@ -211,8 +225,28 @@ function MainApp() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('lamas-lang', lang);
-  }, [lang]);
+    localStorage.setItem('lamas-lang', activeLangCode);
+  }, [activeLangCode]);
+
+  const selectLanguageCode = (code: string) => {
+    setActiveLangCode(code);
+    if (['tr', 'en', 'de', 'es', 'fr', 'ru'].includes(code)) {
+      setLang(code as Lang);
+    } else {
+      setLang('en');
+    }
+  };
+
+  const refreshCustomLangs = async () => {
+    try {
+      const list = await window.localforge.languages.list();
+      setCustomLangs(list);
+    } catch {}
+  };
+
+  useEffect(() => {
+    void refreshCustomLangs();
+  }, []);
 
   const loadAll = async () => {
     const [ver, cfg, svcs, bins, vhosts, allLogs, tun] = await Promise.all([
@@ -1054,6 +1088,13 @@ function MainApp() {
             }}
             t={t.settings}
             lang={lang}
+            activeLangCode={activeLangCode}
+            customLangs={customLangs}
+            onSelectLang={selectLanguageCode}
+            onOpenTranslator={(item) => {
+              setTranslatorTarget(item);
+              setTranslatorOpen(true);
+            }}
           />
         )}
 
@@ -1159,9 +1200,28 @@ function MainApp() {
             </span>
           </button>
 
+          {activeCustomMissing > 0 && (
+            <button
+              onClick={() => {
+                setTranslatorTarget(activeCustomLang);
+                setTranslatorOpen(true);
+              }}
+              className="rounded border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 hover:bg-amber-500/25"
+              title={lang === 'tr' ? `${activeCustomMissing} yeni/eksik metni çevir` : `Translate ${activeCustomMissing} missing keys`}
+            >
+              ⚠ {activeCustomMissing}
+            </button>
+          )}
           <select
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
+            value={activeLangCode}
+            onChange={(e) => {
+              if (e.target.value === '__add__') {
+                setTranslatorTarget(null);
+                setTranslatorOpen(true);
+                return;
+              }
+              selectLanguageCode(e.target.value);
+            }}
             className="rounded border border-slate-700/70 bg-transparent px-1.5 py-0.5 text-[10px] font-semibold outline-none"
             title="Language / Dil"
           >
@@ -1170,6 +1230,14 @@ function MainApp() {
                 {code.toUpperCase()}
               </option>
             ))}
+            {customLangs.map((cl) => (
+              <option key={cl.code} value={cl.code} className="bg-slate-900 text-slate-100">
+                {cl.name}
+              </option>
+            ))}
+            <option value="__add__" className="bg-slate-900 text-sky-300">
+              + {lang === 'tr' ? 'Dil Ekle / Çevir' : 'Add / Translate'}
+            </option>
           </select>
           <span className="opacity-35">|</span>
           <span className="font-medium opacity-85">
@@ -1177,6 +1245,19 @@ function MainApp() {
           </span>
         </div>
       </footer>
+      )}
+
+      {translatorOpen && (
+        <TranslationModal
+          isOpen={translatorOpen}
+          isTr={lang === 'tr'}
+          initialLang={translatorTarget}
+          onClose={() => setTranslatorOpen(false)}
+          onSaved={async (savedCode) => {
+            await refreshCustomLangs();
+            selectLanguageCode(savedCode);
+          }}
+        />
       )}
 
       {showTour && (
