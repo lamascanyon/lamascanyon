@@ -101,7 +101,7 @@
 
 ## 📥 Download & Quick Start
 
-1. Download the latest Windows installer **`LamasCanyon.Setup.2.3.1.exe`** from **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
+1. Download the latest Windows installer **`LamasCanyon.Setup.2.4.0.exe`** from **[GitHub Releases](https://github.com/lamascanyon/lamascanyon/releases/latest)**.
 2. Run the installer — it auto-detects your Windows language (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) and ships **Apache, Nginx, latest PHP NTS, MariaDB/MySQL, Composer, Mailpit, phpMyAdmin 6, and Cmder v1.3.26** ready out-of-the-box.
 3. Click **Start All** — `http://localhost` and `https://localhost` are live immediately!
 4. Drop any project into `C:\LamasCanyon\www\<project>` (or use **Quick App**) → automatically mapped to `https://<project>.test`.
@@ -206,9 +206,11 @@ C:\LamasCanyon\
 
 ---
 
-## 📋 Latest Release Notes (`v2.3.1`)
+## 📋 Latest Release Notes (`v2.4.0`)
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete version history:
+- **Custom Language & Translation Studio (`v2.4.0`):** Create your own translations in **Settings → Language** or from the status bar, export/import `.json` language packs, preserve user language files across updates (`userData/languages`), and get amber highlights + alerts for untranslated keys in new releases.
+- **Redesigned Developer & Ecosystem About Page (`v2.4.0`):** Balanced 2-column Developer & Publisher card, LamasReplica sister project showcase, and scrollable release notes.
 - **Command Palette (`Ctrl+K`) & Quick Projects (`v2.3.1`):** Global `Ctrl+K` quick launcher, Dashboard **Quick Projects (`*.test`)** strip with 1-click **HTTPS / VS Code / Cmder**, live 20-sample **RAM Sparkline** in Task Manager, **4 Accent Color Presets**, and a modern glassmorphic collapsed-sidebar tooltip.
 - **Auto-Detected OS/Browser Language (`v2.2.6`):** Automatically detects Windows/browser locale (`EN`, `TR`, `DE`, `ES`, `FR`, `RU`) with English as default.
 - **Native DWM Window Replica (`v2.2.4–v2.2.5`):** Win32 `dwmapi.dll` (`DwmRegisterThumbnail` / `DwmUpdateThumbnailProperties`) helper for zero-lag 60–144 FPS replicas on games and apps, plus dark-themed opacity slider.
